@@ -1,0 +1,57 @@
+import { readdirSync, readFileSync } from 'node:fs';
+import path from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { cityPages, maintenancePlans, serviceAreaZips, services, sizeClasses } from './catalog';
+
+const migrationsDir = path.join(import.meta.dirname, '../../../supabase/migrations');
+const sql = readdirSync(migrationsDir)
+  .filter((file) => file.endsWith('.sql'))
+  .sort()
+  .map((file) => readFileSync(path.join(migrationsDir, file), 'utf8'))
+  .join('\n');
+
+describe('catalog prices', () => {
+  it('uses integer cents from the booking shop for every bookable service', () => {
+    for (const service of services) {
+      expect(sql).toContain(service.id);
+      expect(sql).toContain(service.slug);
+      for (const price of Object.values(service.prices)) {
+        expect(price).not.toBeNull();
+        expect(Number.isInteger(price)).toBe(true);
+        expect(price as number).toBeGreaterThan(0);
+      }
+    }
+    const essentials = services.find((service) => service.slug === 'essentials');
+    expect(essentials?.prices.car).toBe(24900);
+    expect(essentials?.prices.minivan).toBe(29900);
+    const exterior = services.find((service) => service.slug === 'exterior');
+    expect(exterior?.prices.truck).toBe(21900);
+    expect(exterior?.prices.suv).toBe(20900);
+  });
+
+  it('keeps maintenance as a single published price, not a size matrix', () => {
+    expect(maintenancePlans.map((plan) => plan.amountCents)).toEqual([9900, 14900]);
+    expect(maintenancePlans.every((plan) => plan.sized === false)).toBe(true);
+  });
+
+  it('marks every demo ZIP unconfirmed', () => {
+    for (const area of serviceAreaZips) {
+      expect(area.confirmed).toBe(false);
+      expect(sql).toContain(area.zip);
+    }
+    expect(cityPages.filter((city) => city.namedOnCurrentSite).map((city) => city.name)).toEqual([
+      'Georgetown',
+      'Nicholasville',
+      'Richmond',
+      'Berea',
+    ]);
+    expect(sizeClasses.map((size) => size.id)).toEqual([
+      'car',
+      'suv',
+      'truck',
+      'large_suv',
+      'large_truck',
+      'minivan',
+    ]);
+  });
+});

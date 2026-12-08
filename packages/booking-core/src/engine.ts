@@ -1,0 +1,405 @@
+import { createHash, createHmac, randomUUID, timingSafeEqual } from 'node:crypto';
+import type { AttributionState, ClickIds } from './attribution';
+import { normalizeEmail, normalizePersonName, normalizePhone, normalizeZip } from './contact';
+import {
+  placeholderCheckoutAllowed,
+  quoteSelection,
+  type CatalogService,
+  type Quote,
+  type SizeClassId,
+} from './quote';
+import type { BookingRecord, BookingStore } from './store';
+import { generateWindows, rangesOverlap, type Schedule } from './time';
+
+export const HOLD_TTL_MINUTES = 10;
+export const PLACEHOLDER_TEST_DEPOSIT_CENTS = 100;
+export const SMS_TEXT_VERSION = 'sms-v0-unreviewed';
+
+export interface ServiceAreaZip {
+  zip: string;
+  city: string;
+  confirmed: boolean;
+}
+
+export interface SafeBooking {
+  id: string;
+  status: BookingRecord['status'];
+  serviceId: string;
+  sizeClassId: SizeClassId;
+  zip: string;
+  windowStart: string;
+  windowEnd: string;
+  depositCents: number | null;
+  depositStatus: string | null;
+  placeholderDeposit: boolean;
+  subtotalCents: number | null;
+}
+
+export interface EngineDeps {
+  store: BookingStore;
+  services: CatalogService[];
+  areas: ServiceAreaZip[];
+  schedule: Schedule;
+  crewId: string;
+  depositBasisPoints: number | null;
+  production: boolean;
+  allowPlaceholderCheckout: boolean;
+  tokenSecret: string;
+}
+
+export interface ContactInput {
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone: string;
+  smsConsent: boolean;
+  addressLine1: string;
+  city: string;
+  companyWebsite?: string;
+}
+
+function hashPayload(input: {
+  serviceId: string;
+  sizeClassId: string;
+  addonIds: string[];
+  zip: string;
+  holdId: string;
+  email: string;
+  phone: string;
+}): string {
+  return createHash('sha256')
+    .update(
+      JSON.stringify({
+        ...input,
+        addonIds: [...input.addonIds].sort(),
+      }),
+    )
+    .digest('hex');
+}
+
+export function confirmationToken(secret: string, bookingId: string): string {
+  return createHmac('sha256', secret).update(bookingId).digest('base64url');
+}
+
+function tokenHash(token: string): string {
+  return createHash('sha256').update(token).digest('hex');
+}
+
+export function tokenMatches(secret: string, bookingId: string, presented: string): boolean {
+  const expected = confirmationToken(secret, bookingId);
+  const a = Buffer.from(expected);
+  const b = Buffer.from(presented);
+  if (a.length !== b.length) return false;
+  return timingSafeEqual(a, b);
+}
+
+export function toSafeBooking(booking: BookingRecord): SafeBooking {
+  return {
+    id: booking.id,
+    status: booking.status,
+    serviceId: booking.serviceId,
+    sizeClassId: booking.sizeClassId,
+    zip: booking.zip,
+    windowStart: booking.windowStart,
+    windowEnd: booking.windowEnd,
+    depositCents: booking.depositCents,
+    depositStatus: booking.depositStatus,
+    placeholderDeposit: booking.placeholderDeposit,
+    subtotalCents: booking.subtotalCents,
+  };
+}
+
+export class BookingEngine {
+  constructor(private readonly deps: EngineDeps) {}
+
+  lookupZip(zip: string): { zip: string; city: string; confirmed: boolean } | 'invalid' | null {
+    const normalized = normalizeZip(zip);
+    if (!normalized) return 'invalid';
+    return this.deps.areas.find((area) => area.zip === normalized) ?? null;
+  }
+
+  async availability(input: { zip: string; now: Date; days?: number }) {
+    const match = this.lookupZip(input.zip);
+    if (match === 'invalid') return { ok: false as const, error: 'invalid_zip' as const };
+    if (!match)
+      return { ok: true as const, inArea: false as const, confirmed: false, city: null, days: [] };
+
+    const schedule = {
+      ...this.deps.schedule,
+      horizonDays: input.days ?? this.deps.schedule.horizonDays,
+    };
+    await this.deps.store.expireHolds(input.now.toISOString());
+    const from = input.now.toISOString();
+    const to = new Date(input.now.getTime() + schedule.horizonDays * 86_400_000).toISOString();
+    const blocking = await this.deps.store.listBlockingReservations(this.deps.crewId, from, to);
+    const windows = generateWindows(input.now, schedule).map((window) => ({
+      ...window,
+      available: !blocking.some((reservation) => rangesOverlap(reservation, window)),
+    }));
+    const byDate = new Map<string, typeof windows>();
+    for (const window of windows) {
+      const list = byDate.get(window.date) ?? [];
+      list.push(window);
+      byDate.set(window.date, list);
+    }
+    return {
+      ok: true as const,
+      inArea: true as const,
+      confirmed: match.confirmed,
+      city: match.city,
+      days: [...byDate.entries()].map(([date, dayWindows]) => ({ date, windows: dayWindows })),
+    };
+  }
+
+  async createHold(input: {
+    sessionId: string;
+    zip: string;
+    serviceId: string;
+    sizeClassId: SizeClassId;
+    addonIds: string[];
+    start: string;
+    end: string;
+    now: Date;
+  }) {
+    const selection = this.selectionQuote(input.serviceId, input.sizeClassId, input.addonIds);
+    if (!selection) return { ok: false as const, error: 'unknown_service' as const };
+    if (
+      selection.quote.reasons.includes('service_not_bookable') ||
+      selection.quote.reasons.includes('addon_not_bookable')
+    ) {
+      return { ok: false as const, error: 'not_bookable' as const };
+    }
+    const area = this.lookupZip(input.zip);
+    if (area === 'invalid') return { ok: false as const, error: 'invalid_zip' as const };
+    if (!area) return { ok: false as const, error: 'out_of_area' as const };
+
+    const offered = generateWindows(input.now, this.deps.schedule);
+    const match = offered.find(
+      (window) =>
+        window.start === new Date(input.start).toISOString() &&
+        window.end === new Date(input.end).toISOString(),
+    );
+    if (!match) return { ok: false as const, error: 'window_not_offered' as const };
+
+    const created = await this.deps.store.createHold({
+      id: randomUUID(),
+      crewId: this.deps.crewId,
+      start: match.start,
+      end: match.end,
+      sessionId: input.sessionId,
+      now: input.now.toISOString(),
+      ttlMinutes: HOLD_TTL_MINUTES,
+    });
+    if (!created.ok) return created;
+    return { ok: true as const, hold: created.hold, label: match.label, quote: selection.quote };
+  }
+
+  async releaseHold(holdId: string, sessionId: string, now: Date) {
+    return this.deps.store.releaseHold(holdId, sessionId, now.toISOString());
+  }
+
+  async createBooking(input: {
+    idempotencyKey: string;
+    holdId: string;
+    sessionId: string;
+    serviceId: string;
+    sizeClassId: SizeClassId;
+    addonIds: string[];
+    zip: string;
+    contact: ContactInput;
+    attribution: AttributionState | null;
+    now: Date;
+  }) {
+    if (input.contact.companyWebsite && input.contact.companyWebsite.trim() !== '') {
+      return { ok: true as const, ignored: true as const };
+    }
+    if (!/^[0-9a-f-]{36}$/i.test(input.idempotencyKey)) {
+      return { ok: false as const, error: 'invalid_idempotency_key' as const };
+    }
+    const selection = this.selectionQuote(input.serviceId, input.sizeClassId, input.addonIds);
+    if (!selection) return { ok: false as const, error: 'unknown_service' as const };
+    if (!selection.quote.purchasable || selection.quote.depositCents === null) {
+      return { ok: false as const, error: 'not_purchasable' as const, quote: selection.quote };
+    }
+    const area = this.lookupZip(input.zip);
+    if (area === 'invalid') return { ok: false as const, error: 'invalid_zip' as const };
+    if (!area) return { ok: false as const, error: 'out_of_area' as const };
+
+    const firstName = normalizePersonName(input.contact.firstName);
+    const lastName = normalizePersonName(input.contact.lastName);
+    const email = normalizeEmail(input.contact.email);
+    const phone = normalizePhone(input.contact.phone);
+    const city = normalizePersonName(input.contact.city);
+    const address = input.contact.addressLine1.trim();
+    if (
+      !firstName ||
+      !lastName ||
+      !email ||
+      !phone ||
+      !city ||
+      address.length < 3 ||
+      address.length > 120
+    ) {
+      return { ok: false as const, error: 'invalid_contact' as const };
+    }
+
+    const bookingId = randomUUID();
+    const token = confirmationToken(this.deps.tokenSecret, bookingId);
+    const created = await this.deps.store.createBooking({
+      id: bookingId,
+      idempotencyKey: input.idempotencyKey,
+      payloadHash: hashPayload({
+        serviceId: input.serviceId,
+        sizeClassId: input.sizeClassId,
+        addonIds: input.addonIds,
+        zip: area.zip,
+        holdId: input.holdId,
+        email,
+        phone,
+      }),
+      holdId: input.holdId,
+      sessionId: input.sessionId,
+      now: input.now.toISOString(),
+      ttlMinutes: HOLD_TTL_MINUTES,
+      firstName,
+      lastName,
+      email,
+      phone,
+      smsConsent: input.contact.smsConsent,
+      smsTextVersion: SMS_TEXT_VERSION,
+      addressLine1: address,
+      city,
+      zip: area.zip,
+      serviceId: input.serviceId,
+      sizeClassId: input.sizeClassId,
+      addonIds: input.addonIds,
+      subtotalCents: selection.quote.subtotalCents,
+      depositCents: selection.quote.depositCents,
+      totalCents: selection.quote.totalCents,
+      placeholderDeposit: selection.quote.placeholderDeposit,
+      confirmationTokenHash: tokenHash(token),
+      firstTouch: input.attribution?.first ?? null,
+      lastTouch: input.attribution?.last ?? null,
+    });
+    if (!created.ok) return created;
+    const returnedToken = confirmationToken(this.deps.tokenSecret, created.booking.id);
+    return {
+      ok: true as const,
+      ignored: false as const,
+      reused: created.reused,
+      booking: toSafeBooking(created.booking),
+      confirmationToken: returnedToken,
+      quote: selection.quote,
+    };
+  }
+
+  depositIdempotencyKey(bookingId: string): string {
+    return `dep_${bookingId}`;
+  }
+
+  async prepareDeposit(bookingId: string, presentedToken: string) {
+    if (!tokenMatches(this.deps.tokenSecret, bookingId, presentedToken)) {
+      return { ok: false as const, error: 'not_found' as const };
+    }
+    const booking = await this.deps.store.getBooking(bookingId);
+    if (!booking || booking.depositCents === null) {
+      return { ok: false as const, error: 'not_found' as const };
+    }
+    return {
+      ok: true as const,
+      booking,
+      idempotencyKey: this.depositIdempotencyKey(booking.id),
+      amountCents: booking.depositCents,
+    };
+  }
+
+  async rememberDeposit(input: {
+    bookingId: string;
+    paymentIntentId: string;
+    amountCents: number;
+    now: Date;
+  }) {
+    return this.deps.store.recordDeposit({
+      id: randomUUID(),
+      bookingId: input.bookingId,
+      idempotencyKey: this.depositIdempotencyKey(input.bookingId),
+      paymentIntentId: input.paymentIntentId,
+      amountCents: input.amountCents,
+      now: input.now.toISOString(),
+    });
+  }
+
+  async ingestStripeEvent(input: {
+    eventId: string;
+    type: string;
+    paymentIntentId: string | null;
+    amountCents: number | null;
+    now: Date;
+  }) {
+    return this.deps.store.ingestStripeEvent({ ...input, now: input.now.toISOString() });
+  }
+
+  async readByToken(bookingId: string, presentedToken: string): Promise<SafeBooking | null> {
+    if (!tokenMatches(this.deps.tokenSecret, bookingId, presentedToken)) return null;
+    const booking = await this.deps.store.getBooking(bookingId);
+    return booking ? toSafeBooking(booking) : null;
+  }
+
+  async readByEmail(bookingId: string, email: string): Promise<SafeBooking | null> {
+    const normalized = normalizeEmail(email);
+    if (!normalized) return null;
+    const booking = await this.deps.store.getBooking(bookingId);
+    if (!booking) return null;
+    const stored = await this.deps.store.customerEmail(booking.customerId);
+    if (stored !== normalized) return null;
+    return toSafeBooking(booking);
+  }
+
+  async addWaitlist(input: { zip: string; email: string; companyWebsite?: string; now: Date }) {
+    if (input.companyWebsite && input.companyWebsite.trim() !== '') {
+      return { ok: true as const, ignored: true as const };
+    }
+    const zip = normalizeZip(input.zip);
+    const email = normalizeEmail(input.email);
+    if (!zip || !email) return { ok: false as const, error: 'invalid_contact' as const };
+    await this.deps.store.addWaitlist({
+      id: randomUUID(),
+      zip,
+      email,
+      now: input.now.toISOString(),
+    });
+    return { ok: true as const, ignored: false as const };
+  }
+
+  private selectionQuote(
+    serviceId: string,
+    sizeClassId: SizeClassId,
+    addonIds: string[],
+  ): { quote: Quote; packageService: CatalogService } | null {
+    const packageService = this.deps.services.find((service) => service.id === serviceId);
+    if (!packageService) return null;
+    const addons = addonIds.map((id) => this.deps.services.find((service) => service.id === id));
+    if (addons.some((addon) => !addon)) return null;
+    const quote = quoteSelection({
+      packageService,
+      sizeClassId,
+      addons: addons.filter((addon): addon is CatalogService => Boolean(addon)),
+      depositBasisPoints: this.deps.depositBasisPoints,
+      placeholder: placeholderCheckoutAllowed({
+        production: this.deps.production,
+        allowFlag: this.deps.allowPlaceholderCheckout,
+      })
+        ? { enabled: true, amountCents: PLACEHOLDER_TEST_DEPOSIT_CENTS }
+        : null,
+    });
+    return { quote, packageService };
+  }
+}
+
+export function touchesForBooking(state: AttributionState | null): {
+  first: ClickIds | null;
+  last: ClickIds | null;
+} {
+  if (!state) return { first: null, last: null };
+  return { first: state.first, last: state.last };
+}

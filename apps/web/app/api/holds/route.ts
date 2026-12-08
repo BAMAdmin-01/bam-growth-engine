@@ -1,0 +1,41 @@
+import { NextResponse } from 'next/server';
+import { SIZE_CLASS_IDS, type SizeClassId } from '@bam/booking-core';
+import {
+  asRecord,
+  asString,
+  asStringArray,
+  clientKey,
+  errorBody,
+  rateLimit,
+  readJson,
+  sameOrigin,
+} from '@/lib/http';
+import { getRuntime } from '@/lib/runtime';
+
+const sizes = new Set<string>(SIZE_CLASS_IDS);
+
+export async function POST(req: Request) {
+  if (!sameOrigin(req)) return errorBody('forbidden', 403);
+  if (!rateLimit(clientKey(req, 'holds'), 20)) return errorBody('rate_limited', 429);
+  const body = asRecord(await readJson(req));
+  const size = asString(body?.sizeClassId);
+  if (!body || !sizes.has(size)) return errorBody('invalid', 400);
+  const result = await getRuntime().engine.createHold({
+    sessionId: asString(body.sessionId),
+    zip: asString(body.zip),
+    serviceId: asString(body.serviceId),
+    sizeClassId: size as SizeClassId,
+    addonIds: asStringArray(body.addonIds),
+    start: asString(body.start),
+    end: asString(body.end),
+    now: new Date(),
+  });
+  if (!result.ok) return errorBody(result.error, result.error === 'overlap' ? 409 : 400);
+  return NextResponse.json({
+    holdId: result.hold.id,
+    expiresAt: result.hold.expiresAt,
+    start: result.hold.start,
+    end: result.hold.end,
+    label: result.label,
+  });
+}
