@@ -31,7 +31,7 @@ export function localBusiness(): Record<string, unknown> {
       ...cityPages.map((city) => ({ '@type': 'City', name: `${city.name}, KY` })),
     ],
     description:
-      'Mobile auto detailing based in Lexington, Kentucky. Prices on this staging site are not final.',
+      'BAM Mobile Detailing LLC is an insured mobile detailing company in Lexington, Kentucky. Technicians are IDA-certified and trained in-house. 500+ cars detailed.',
   };
 }
 

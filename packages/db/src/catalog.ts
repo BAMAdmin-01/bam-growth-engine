@@ -17,7 +17,7 @@ export type { ServiceOffer } from './offers';
 export const CREW_ID = '11111111-1111-4111-8111-111111111111';
 
 export const business = {
-  legalName: 'BAM Mobile Detailing',
+  legalName: 'BAM Mobile Detailing LLC',
   shortName: 'BAM',
   city: 'Lexington',
   region: 'KY',
@@ -31,8 +31,11 @@ export const business = {
   facebook: 'https://facebook.com/profile.php?id=61578574164886',
   instagram: 'https://instagram.com/bammobiledetail/',
   hours: 'Monday–Saturday, 8:00 AM–5:00 PM. Sunday closed.',
-  llcStatedOnSite: false,
-  insuredStatedOnSite: false,
+  insured: true,
+  idaCertifiedTechnicians: true,
+  trainedInHouse: true,
+  carsDetailedLabel: '500+',
+  factsConfirmedOn: '2026-12-08',
 } as const;
 
 export const sizeClasses: Array<{ id: SizeClassId; name: string; description: string }> = [

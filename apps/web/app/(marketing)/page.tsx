@@ -9,8 +9,11 @@ import {
   startingAtCents,
 } from '@bam/db/catalog';
 import { JsonLd } from '@/components/JsonLd';
+import { FeaturedReviews, GoogleRatingLink, ReviewQuote } from '@/components/Reviews';
+import { TrustStrip } from '@/components/TrustStrip';
 import { workPhotos } from '@/content/photos';
 import { faqs } from '@/content/faq';
+import { reviewLines } from '@bam/db/reviews';
 import { faqSchema, localBusiness } from '@/lib/schema';
 
 const full = packages.filter((service) => service.group === 'full');
@@ -61,6 +64,13 @@ export default function HomePage() {
               Call {business.phoneDisplay}
             </a>
           </div>
+          <div className="mt-4">
+            <GoogleRatingLink />
+          </div>
+          <ReviewQuote
+            author={reviewLines.easyBooking.author}
+            text={reviewLines.easyBooking.text}
+          />
           <p className="mt-3 text-sm text-ink/70">
             We bring water and power. The real deposit is 25%, forfeited inside 72 hours. This
             preview charges $1.00 in test mode.
@@ -78,25 +88,47 @@ export default function HomePage() {
 
       <section data-section="credibility" className="mx-auto max-w-5xl px-4 py-6">
         <h2 className="font-serif text-3xl uppercase text-brand">Why the work holds up</h2>
+        <TrustStrip />
         <ul className="mt-4 grid gap-3 sm:grid-cols-3">
           <li className="rounded-3xl bg-paper p-5">
-            <p className="font-semibold">Local since {business.foundedYear}</p>
+            <p className="font-semibold">Insured, and local since {business.foundedYear}</p>
             <p className="mt-1 text-sm text-ink/75">
-              {business.founder} started BAM in Central Kentucky. A share of each detail supports
-              local charities. The site does not publish a car count.
+              {business.founder} started {business.legalName} in Central Kentucky. A share of each
+              detail supports local charities. {business.carsDetailedLabel} cars detailed.
+            </p>
+          </li>
+          <li className="rounded-3xl bg-paper p-5">
+            <p className="font-semibold">IDA-certified technicians</p>
+            <p className="mt-1 text-sm text-ink/75">
+              The technicians are certified by the International Detailing Association and trained
+              in-house. The company itself is not the certified party.
             </p>
           </li>
           <li className="rounded-3xl bg-paper p-5">
             <p className="font-semibold">Self-contained van</p>
             <p className="mt-1 text-sm text-ink/75">{policies.water}</p>
           </li>
-          <li className="rounded-3xl bg-paper p-5">
-            <p className="font-semibold">Gtechniq sealant on the deeper packages</p>
-            <p className="mt-1 text-sm text-ink/75">
-              Deluxe and BAM details include a 6-month Gtechniq ceramic sealant. The current site
-              does not list an insurance badge.
-            </p>
-          </li>
+        </ul>
+      </section>
+
+      <section data-section="social-proof" className="mx-auto max-w-5xl px-4 py-6">
+        <h2 className="font-serif text-3xl uppercase text-brand">What customers wrote</h2>
+        <GoogleRatingLink />
+        <FeaturedReviews limit={3} />
+        <p className="mt-4 max-w-2xl text-sm text-ink/75">Photos from BAM’s current site.</p>
+        <ul className="mt-4 grid grid-cols-2 gap-3">
+          {workPhotos.map((photo) => (
+            <li key={photo.src} className="overflow-hidden rounded-2xl bg-paper">
+              <Image
+                src={photo.src}
+                alt={photo.alt}
+                width={photo.width}
+                height={photo.height}
+                className="h-48 w-full object-cover"
+                sizes="(max-width: 768px) 50vw, 240px"
+              />
+            </li>
+          ))}
         </ul>
       </section>
 
@@ -124,28 +156,6 @@ export default function HomePage() {
               >
                 Book in 60 seconds
               </a>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section data-section="social-proof" className="mx-auto max-w-5xl px-4 py-6">
-        <h2 className="font-serif text-3xl uppercase text-brand">Work, not quotes</h2>
-        <p className="mt-2 max-w-2xl text-sm text-ink/75">
-          The current reviews page does not publish written reviews or a star rating. These photos
-          are from that site. A Google reviews widget can be added later.
-        </p>
-        <ul className="mt-4 grid grid-cols-2 gap-3">
-          {workPhotos.map((photo) => (
-            <li key={photo.src} className="overflow-hidden rounded-2xl bg-paper">
-              <Image
-                src={photo.src}
-                alt={photo.alt}
-                width={photo.width}
-                height={photo.height}
-                className="h-48 w-full object-cover"
-                sizes="(max-width: 768px) 50vw, 240px"
-              />
             </li>
           ))}
         </ul>

@@ -4,19 +4,15 @@ Updated after reading bamdetailingllc.com and the public Urable shop on 2026-12-
 
 ## Do not treat these as facts yet
 
-- **Insured.** Not stated on the current site. No badge is shown.
-- **“LLC” on the public pages.** The pages say BAM Mobile Detailing. They do not print “LLC.”
 - **Owner or team photo.** None found.
-- **Cars detailed, years beyond “founded in 2025,” or a review count.** Not published. The reviews page has no quotes and no star rating.
 - **Before/after pairs.** The site has work photos. They are not labeled as a before and an after of the same vehicle.
 - **Cyberion font license.** The file is the one the current site serves. Bailey should confirm BAM may keep using it before launch.
 - **Product list beyond Gtechniq.** The shop names Gtechniq on Deluxe and BAM packages. Other chemical brands are not named.
 
-## Prices that do not match, or have no size breakdown
+## Prices
 
-- Website Deluxe Detail “from $349” vs shop car price **$319**. Booking uses $319.
-- Website Deluxe Interior “from $279” vs shop car price **$249**. Booking uses $249.
-- Website stain removal and air purification **$100** vs shop **$99**. Booking uses $99.
+Bailey confirmed on 8 Dec 2026 that Urable is the price source of truth. The old website figures are not shown.
+
 - **Exterior Essentials from $149** is on the exterior page only. It is not in the public shop and has no size prices, so it cannot be booked here.
 - **Bi-weekly $99 and monthly $149** maintenance are on the website as “starting at” prices. The shop does not list them or a size matrix. They are shown on the maintenance page and are not in the booking form.
 - Durations on the shop are one number per package, not per vehicle size.

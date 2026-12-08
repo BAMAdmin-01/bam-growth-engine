@@ -14,6 +14,7 @@ export default defineConfig({
       '@bam/booking-core/quote': path.resolve(__dirname, 'packages/booking-core/src/quote.ts'),
       '@bam/booking-core': path.resolve(__dirname, 'packages/booking-core/src/index.ts'),
       '@bam/db/catalog': path.resolve(__dirname, 'packages/db/src/catalog.ts'),
+      '@bam/db/reviews': path.resolve(__dirname, 'packages/db/src/reviews.ts'),
       '@bam/integrations': path.resolve(__dirname, 'packages/integrations/src/index.ts'),
     },
   },

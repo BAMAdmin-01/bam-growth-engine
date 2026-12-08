@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { useState } from 'react';
+import { GoogleRatingLink } from '@/components/Reviews';
 const links = [
   { href: '/services', label: 'Services' },
   { href: '/service-areas', label: 'Areas' },
@@ -112,6 +113,9 @@ export function SiteFooter({
           <p className="mt-2 text-sm text-paper/80">
             {legalName}. {city}, {region}.
           </p>
+          <div className="mt-2 font-normal">
+            <GoogleRatingLink tone="paper" />
+          </div>
           <p className="mt-2 text-sm text-paper/70">{phoneSource}</p>
           <a className="mt-2 inline-block text-sm underline" href={`tel:${phoneTel}`}>
             {phoneDisplay}

@@ -11,6 +11,9 @@ import {
 } from '@bam/db/catalog';
 import { faqs } from '@/content/faq';
 import { findPath } from '@/content/paths';
+import { reviewLines } from '@bam/db/reviews';
+import { GoogleRatingLink, MoreReviews, ReviewQuote } from './Reviews';
+import { TrustStrip } from './TrustStrip';
 import { JsonLd } from './JsonLd';
 import { ContactForm } from './ContactForm';
 import { ZipChecker } from './ZipChecker';
@@ -128,6 +131,14 @@ export function PageView({ path }: { path: string }) {
       <Shell kicker="Service" title={meta.title} lede={meta.description}>
         <JsonLd data={serviceSchema(meta.title, meta.description, path)} />
         <JsonLd data={breadcrumb(path, meta.title)} />
+        <TrustStrip compact />
+        <div data-section="social-proof">
+          <GoogleRatingLink />
+          <ReviewQuote
+            author={group === 'interior' ? reviewLines.stains.author : reviewLines.results.author}
+            text={group === 'interior' ? reviewLines.stains.text : reviewLines.results.text}
+          />
+        </div>
         <div className="grid gap-4" data-section="result">
           {listed.map((service) => (
             <article key={service.id} className="rounded-2xl border border-line bg-paper p-4">
@@ -156,6 +167,7 @@ export function PageView({ path }: { path: string }) {
                   ))}
                 </tbody>
               </table>
+              <ReviewQuote author={reviewLines.results.author} text={reviewLines.results.text} />
               <a
                 data-cta="book-service"
                 className="mt-3 inline-flex min-h-11 items-center font-semibold text-brass underline"
@@ -297,11 +309,11 @@ export function PageView({ path }: { path: string }) {
 
   if (path === '/reviews') {
     return (
-      <Shell kicker="Reviews" title="Reviews will wait" lede={meta.description}>
-        <p>
-          The current public site mentions reviews. This page will not show a star rating, a quote,
-          or a name until Bailey confirms which reviews BAM may publish.
-        </p>
+      <Shell kicker="Reviews" title="Google reviews" lede={meta.description}>
+        <div data-section="social-proof">
+          <GoogleRatingLink />
+          <MoreReviews />
+        </div>
       </Shell>
     );
   }
@@ -379,6 +391,10 @@ export function PageView({ path }: { path: string }) {
   if (path === '/about') {
     return (
       <Shell kicker="About" title="Bailey’s shop" lede={meta.description}>
+        <TrustStrip />
+        <div className="mt-4" data-section="social-proof">
+          <GoogleRatingLink />
+        </div>
         <p>
           Bailey Morgerson owns BAM Mobile Detailing LLC in Lexington. Photos, the longer founder
           story, and community notes are waiting on brand files. This page does not invent them.

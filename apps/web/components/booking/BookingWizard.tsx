@@ -1,6 +1,9 @@
 'use client';
 
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import { reviewLines } from '@bam/db/reviews';
+import { GoogleRatingLink, ReviewQuote } from '@/components/Reviews';
+import { TrustStrip } from '@/components/TrustStrip';
 import { StripePay } from './StripePay';
 
 interface Choice {
@@ -247,6 +250,11 @@ export function BookingWizard({
       <h1 id="step-title" tabIndex={-1} className="mt-6 font-serif text-4xl outline-none">
         {steps[step]}
       </h1>
+      <TrustStrip compact />
+      <div className="mt-3" data-section="social-proof">
+        <GoogleRatingLink />
+      </div>
+      <ReviewQuote author={reviewLines.easyBooking.author} text={reviewLines.easyBooking.text} />
       {error ? (
         <p role="alert" className="mt-4 rounded-2xl bg-clay/10 px-4 py-3 text-sm text-clay">
           {error}

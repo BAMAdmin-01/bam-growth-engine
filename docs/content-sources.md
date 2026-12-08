@@ -37,7 +37,13 @@ Buttons on that site use `--color_2` (red) or `--color_4` (blue) with white text
 - Facebook `https://facebook.com/profile.php?id=61578574164886`.
 - Instagram `https://instagram.com/bammobiledetail/`.
 - The reviews page (`/reviews`) has the heading “See Our Work In Action” and no written reviews, no star rating, and no reviewer names.
-- The words “insured” and “LLC” are not on the pages that were read. No owner portrait was found.
+- No owner portrait was found.
+
+Bailey confirmed these facts on 8 Dec 2026. They were not printed on the pages above:
+
+- BAM Mobile Detailing LLC is insured. “LLC” may be shown.
+- Technicians are IDA-certified (International Detailing Association) and trained in-house. The company itself is not described as IDA-certified. No IDA logo is used.
+- 500+ cars detailed.
 
 ## Pictures
 
@@ -97,12 +103,19 @@ Ceramic sealant $40. Hot mess $35. It's wrecked $75. Pet hair $50. Shampooing $6
 
 Inclusions in the booking flow are the bullet lists on that shop (Essentials includes wax; Deluxe and BAM include Gtechniq 6-month ceramic sealant). The sentences around them were written for this site. Advanced Mobile Detailing was not copied.
 
+## Price source of truth
+
+On 8 Dec 2026 Bailey confirmed that the Urable shop prices are correct and Urable is the price source of truth. The older website figures are not shown anywhere: Deluxe is not “from $349,” Deluxe Interior is not “from $279,” and stain removal and air purification are $99, not $100.
+
 ## Prices that are on the current website and not in the shop
 
-- Exterior Essentials “starting at $149” on https://www.bamdetailingllc.com/exterior-detailing — no size list in the shop.
-- Bi-weekly maintenance “starting at $99” and monthly “starting at $149” on https://www.bamdetailingllc.com/maintenance-detailing — not a category in the shop.
-- The website’s full Deluxe Detail says “starting at $349.” The shop’s car price for Deluxe Detail is $319.
-- The website’s Deluxe Interior says “starting at $279.” The shop’s car price is $249.
-- The interior page lists stain removal and air purification at $100. The shop lists both at $99.
+- Exterior Essentials “starting at $149” on https://www.bamdetailingllc.com/exterior-detailing — no size list in the shop. Not bookable.
+- Bi-weekly maintenance “starting at $99” and monthly “starting at $149” on https://www.bamdetailingllc.com/maintenance-detailing — not a category in the shop. Shown on the maintenance page only. Not bookable.
 
-The booking form uses the shop prices. The website-only packages are described on their pages and are not bookable here.
+## Google reviews
+
+Pulled 8 Dec 2026 from the public Elfsight Google Reviews widget on https://www.bamdetailingllc.com/reviews. Place ID `ChIJB56UkpZFiKoR8GWke6RgKPE`. Average shown there is 5.0. Link: https://search.google.com/local/reviews?placeid=ChIJB56UkpZFiKoR8GWke6RgKPE
+
+The widget also showed 112 reviews, and 107 had been seen earlier. Bailey said on 8 Dec 2026 that Google deleted some of those reviews, so 112 includes reviews that are no longer live. The site shows a floor of `100+` from the single value `googleReviewCountLabel` in `packages/db/src/reviews.ts`. Public lines are “5.0 · 100+ reviews on Google” and “100+ five-star Google reviews.” The stored review texts stay as pulled. JSON-LD still has no aggregateRating: the count is a floor, not an exact total, and Google ignores self-hosted review markup on LocalBusiness.
+
+Author names and wording are stored as given. Short quotes on the home page, service pages, and booking steps are exact sentences from those reviews. The reviews page lists the longer set.

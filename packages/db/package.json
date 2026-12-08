@@ -5,6 +5,7 @@
   "type": "module",
   "exports": {
     "./catalog": "./src/catalog.ts",
+    "./reviews": "./src/reviews.ts",
     "./server": "./src/server.ts"
   },
   "scripts": {

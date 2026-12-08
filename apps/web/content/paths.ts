@@ -1,3 +1,5 @@
+import { googleRatingSummary } from '@bam/db/reviews';
+
 export interface PublicPath {
   path: string;
   title: string;
@@ -142,8 +144,7 @@ export const publicPaths: PublicPath[] = [
   {
     path: '/reviews',
     title: 'Reviews',
-    description:
-      'No reviews are shown here yet. BAM will publish only reviews it has permission to show.',
+    description: `Google reviews of BAM Mobile Detailing. ${googleRatingSummary()}.`,
   },
   {
     path: '/gallery',
