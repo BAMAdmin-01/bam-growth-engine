@@ -1,6 +1,24 @@
 # Still missing or ambiguous
 
-Updated after reading bamdetailingllc.com and the public Urable shop on 2026-12-08. Sources are in [content-sources.md](content-sources.md).
+Updated 2026-12-08 after the redesign audit. The full shot list and the questions for Bailey are in [redesign/00-audit-and-direction.md](redesign/00-audit-and-direction.md). Sources are in [content-sources.md](content-sources.md).
+
+Customer pages now speak as BAM. Unknown policies use a short placeholder here, not a research note on the page.
+
+## Open, and written as placeholders on the site
+
+- **Rain.** The page says we will contact the customer to move the visit if weather makes the work unsafe. The fee, if any, is not set.
+- **Balance payment.** The page says the deposit is by card and the balance method is confirmed before the visit. Card on site, text invoice, and cash are not chosen.
+- **Gift cards.** Not for sale on this site. Amounts, bonus, and expiry are not set.
+- **Being home.** The page says you generally do not need to be home if the vehicle is accessible. Keys, unlocked cars, and gate codes are not written down.
+- **Heated extraction.** Deluxe interior copy uses that phrase. Confirm it matches the tool on the van.
+- **Travel, late arrival, same-day, and which ZIPs are actually served.** Mount Sterling has no page yet. Versailles, Winchester, Paris, Wilmore, Midway, and Frankfort are not confirmed.
+- **Legal pages.** Cancellation, privacy, SMS, and accessibility still need a lawyer. The site no longer says “draft” on those pages.
+- **Charity and local partners.** No organization is named. Do not add one without written permission.
+- **Guarantee.** None is advertised.
+- **Cyberion license.** Confirm BAM may keep the font file.
+- **Crew and van photography.** See the shot list. Do not use stock.
+
+Updated after reading bamdetailingllc.com and the public Urable shop on 2026-12-08.
 
 ## Do not treat these as facts yet
 

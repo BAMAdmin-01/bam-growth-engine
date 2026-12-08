@@ -2,12 +2,15 @@
 
 import Image from 'next/image';
 import { useState } from 'react';
+import { business } from '@bam/db/catalog';
 import { GoogleRatingLink } from '@/components/Reviews';
 const links = [
   { href: '/services', label: 'Services' },
-  { href: '/service-areas', label: 'Areas' },
-  { href: '/faq', label: 'FAQ' },
-  { href: '/about', label: 'About' },
+  { href: '/pricing', label: 'Pricing' },
+  { href: '/service-areas', label: 'Service Areas' },
+  { href: '/about', label: 'About BAM' },
+  { href: '/reviews', label: 'Reviews' },
+  { href: '/gift-cards', label: 'Gift Cards' },
 ];
 
 export function SiteHeader({ phoneDisplay, phoneTel }: { phoneDisplay: string; phoneTel: string }) {
@@ -37,7 +40,7 @@ export function SiteHeader({ phoneDisplay, phoneTel }: { phoneDisplay: string; p
             href="/book"
             className="inline-flex min-h-11 items-center rounded-full bg-pine px-4 text-sm font-semibold text-paper"
           >
-            Book in 60 seconds
+            Book online
           </a>
         </nav>
         <button
@@ -78,7 +81,7 @@ export function SiteHeader({ phoneDisplay, phoneTel }: { phoneDisplay: string; p
                 href="/book"
                 className="mt-1 block rounded-full bg-pine px-4 py-3 text-center font-semibold text-paper"
               >
-                Book in 60 seconds
+                Book online
               </a>
             </li>
           </ul>
@@ -190,13 +193,20 @@ export function StagingBanner({ show }: { show: boolean }) {
 
 export function MobileBookBar() {
   return (
-    <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-paper/95 p-3 backdrop-blur md:hidden">
+    <div className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-3 border-t border-line bg-paper/95 px-4 py-2 backdrop-blur md:hidden">
+      <a
+        data-cta="call"
+        href={`tel:${business.phoneTel}`}
+        className="text-sm font-semibold text-pine"
+      >
+        Call
+      </a>
       <a
         data-cta="sticky-book"
         href="/book"
-        className="flex min-h-11 items-center justify-center rounded-full bg-pine font-semibold text-paper"
+        className="inline-flex min-h-11 flex-1 items-center justify-center bg-pine text-sm font-semibold text-paper"
       >
-        Book in 60 seconds
+        Book online
       </a>
     </div>
   );

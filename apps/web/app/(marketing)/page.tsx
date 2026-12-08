@@ -1,22 +1,15 @@
 import Image from 'next/image';
-import {
-  activeOffer,
-  business,
-  formatFromPrice,
-  lowestPriceCents,
-  packages,
-  policies,
-  startingAtCents,
-} from '@bam/db/catalog';
+import { business, policies } from '@bam/db/catalog';
 import { JsonLd } from '@/components/JsonLd';
 import { FeaturedReviews, GoogleRatingLink, ReviewQuote } from '@/components/Reviews';
+import { ServiceSelector } from '@/components/ServiceSelector';
 import { TrustStrip } from '@/components/TrustStrip';
 import { workPhotos } from '@/content/photos';
 import { faqs } from '@/content/faq';
 import { reviewLines } from '@bam/db/reviews';
 import { faqSchema, localBusiness } from '@/lib/schema';
 
-const full = packages.filter((service) => service.group === 'full');
+const heroPhoto = workPhotos[0];
 
 export default function HomePage() {
   return (
@@ -26,177 +19,243 @@ export default function HomePage() {
 
       <section
         data-section="lure"
-        className="mx-auto grid max-w-5xl items-center gap-8 px-4 py-8 md:grid-cols-[1.1fr_0.9fr] md:py-14"
+        className="mx-auto grid max-w-5xl items-end gap-10 px-4 py-12 md:grid-cols-[1.15fr_0.85fr] md:py-20"
       >
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-brass">
-            {business.city}, {business.region} · we come to you
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-pine">
+            Mobile car detailing in {business.city}, {business.region}
           </p>
-          <h1 className="mt-3 font-serif text-[2.6rem] uppercase leading-[0.95] text-brand sm:text-6xl">
-            Shop-clean, in your driveway.
+          <h1 className="mt-3 max-w-xl font-serif text-[2.7rem] uppercase leading-[0.92] text-brand sm:text-6xl">
+            A clean car. Without changing your plans.
           </h1>
-          <p className="mt-4 text-lg font-semibold text-ink">
-            {formatFromPrice(startingAtCents)} for an interior refresh. A full detail starts at{' '}
-            {formatFromPrice(lowestPriceCents(full[0]!.prices)).replace('From ', '')}.
+          <p className="mt-5 max-w-md text-lg leading-relaxed">
+            Professional mobile detailing at your home or workplace. We bring the water, the power,
+            and the equipment.
           </p>
-          <p className="mt-3 max-w-md text-base leading-relaxed text-ink/80">
-            BAM brings the water, the power, and the products. You keep your day. Founded in{' '}
-            {business.foundedYear} by {business.founder} in Central Kentucky.
-          </p>
-          {activeOffer ? (
-            <p className="mt-4 rounded-2xl bg-clay px-4 py-3 text-sm font-semibold text-paper">
-              {activeOffer.title}. {activeOffer.detail}
-            </p>
-          ) : null}
-          <div className="mt-6 flex flex-wrap gap-3">
+          <div className="mt-8 flex flex-wrap gap-3">
             <a
               data-cta="book"
               href="/book"
-              className="inline-flex min-h-12 items-center rounded-full bg-pine px-6 font-semibold text-paper"
+              className="inline-flex min-h-12 items-center bg-pine px-6 font-semibold text-paper"
             >
-              Book in 60 seconds
+              Book online
             </a>
             <a
-              data-cta="call"
-              href={`tel:${business.phoneTel}`}
-              className="inline-flex min-h-12 items-center rounded-full border border-ink/15 bg-paper px-6 font-semibold"
+              data-cta="pricing"
+              href="#services"
+              className="inline-flex min-h-12 items-center border border-ink/20 bg-paper px-6 font-semibold"
             >
-              Call {business.phoneDisplay}
+              See pricing
             </a>
           </div>
-          <div className="mt-4">
+          <div className="mt-8 max-w-md">
             <GoogleRatingLink />
+            <ReviewQuote
+              author={reviewLines.easyBooking.author}
+              text={reviewLines.easyBooking.text}
+            />
           </div>
-          <ReviewQuote
-            author={reviewLines.easyBooking.author}
-            text={reviewLines.easyBooking.text}
-          />
-          <p className="mt-3 text-sm text-ink/70">
-            We bring water and power. The real deposit is 25%, forfeited inside 72 hours. This
-            preview charges $1.00 in test mode.
-          </p>
         </div>
-        <Image
-          src="/brand/logo.webp"
-          alt="BAM Mobile Detailing logo"
-          width={1024}
-          height={898}
-          priority
-          className="mx-auto w-full max-w-sm"
-        />
+        {heroPhoto ? (
+          <figure>
+            <Image
+              src={heroPhoto.src}
+              alt={heroPhoto.alt}
+              width={heroPhoto.width}
+              height={heroPhoto.height}
+              priority
+              className="h-80 w-full object-cover md:h-[28rem]"
+              sizes="(max-width: 768px) 100vw, 420px"
+            />
+            <figcaption className="mt-2 text-xs text-ink/60">
+              A finished cabin from a BAM visit.
+            </figcaption>
+          </figure>
+        ) : null}
       </section>
 
-      <section data-section="credibility" className="mx-auto max-w-5xl px-4 py-6">
-        <h2 className="font-serif text-3xl uppercase text-brand">Why the work holds up</h2>
-        <TrustStrip />
-        <ul className="mt-4 grid gap-3 sm:grid-cols-3">
-          <li className="rounded-3xl bg-paper p-5">
-            <p className="font-semibold">Insured, and local since {business.foundedYear}</p>
-            <p className="mt-1 text-sm text-ink/75">
-              {business.founder} started {business.legalName} in Central Kentucky. A share of each
-              detail supports local charities. {business.carsDetailedLabel} cars detailed.
-            </p>
-          </li>
-          <li className="rounded-3xl bg-paper p-5">
-            <p className="font-semibold">IDA-certified technicians</p>
-            <p className="mt-1 text-sm text-ink/75">
-              The technicians are certified by the International Detailing Association and trained
-              in-house. The company itself is not the certified party.
-            </p>
-          </li>
-          <li className="rounded-3xl bg-paper p-5">
-            <p className="font-semibold">Self-contained van</p>
-            <p className="mt-1 text-sm text-ink/75">{policies.water}</p>
-          </li>
-        </ul>
+      <section data-section="credibility" className="border-y border-line bg-paper">
+        <div className="mx-auto max-w-5xl px-4 py-8">
+          <TrustStrip />
+        </div>
       </section>
 
-      <section data-section="social-proof" className="mx-auto max-w-5xl px-4 py-6">
-        <h2 className="font-serif text-3xl uppercase text-brand">What customers wrote</h2>
-        <GoogleRatingLink />
-        <FeaturedReviews limit={3} />
-        <p className="mt-4 max-w-2xl text-sm text-ink/75">Photos from BAM’s current site.</p>
-        <ul className="mt-4 grid grid-cols-2 gap-3">
+      <section data-section="ease" className="mx-auto max-w-5xl px-4 py-16 md:py-24">
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-pine">How it works</p>
+        <h2 className="mt-3 max-w-xl font-serif text-4xl uppercase leading-none text-brand">
+          Three steps. Then your day continues.
+        </h2>
+        <ol className="mt-8 grid gap-8 md:grid-cols-3">
+          {[
+            [
+              'Book online.',
+              'Choose the vehicle, the service, and a time. The price is on the screen before you pay the deposit.',
+            ],
+            [
+              'We come to you.',
+              'Home or work. The van carries water, power, and the equipment, so you do not set anything up.',
+            ],
+            ['Enjoy the car.', 'We finish the service and send the invoice electronically.'],
+          ].map(([title, body], index) => (
+            <li key={title}>
+              <p className="font-serif text-3xl text-pine">0{index + 1}</p>
+              <h3 className="mt-2 font-serif text-2xl uppercase">{title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-ink/80">{body}</p>
+            </li>
+          ))}
+        </ol>
+        <p className="mt-8 max-w-2xl text-sm leading-relaxed">{policies.home}</p>
+      </section>
+
+      <section id="services" className="mx-auto max-w-5xl px-4 py-16 md:py-24">
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-pine">Services</p>
+        <h2 className="mt-3 max-w-2xl font-serif text-4xl uppercase leading-none text-brand">
+          Pick the vehicle. See the price.
+        </h2>
+        <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink/80">
+          Full, interior, or exterior. Each service says who it is for and what is included. Machine
+          polishing is only on the BAM service.
+        </p>
+        <div className="mt-8">
+          <ServiceSelector />
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-5xl px-4 py-16 md:py-24">
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-pine">Results</p>
+        <h2 className="mt-3 font-serif text-4xl uppercase leading-none text-brand">
+          Work from real visits
+        </h2>
+        <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink/75">
+          Interiors and details from BAM visits.
+        </p>
+        <ul className="mt-8 grid gap-4 sm:grid-cols-2">
           {workPhotos.map((photo) => (
-            <li key={photo.src} className="overflow-hidden rounded-2xl bg-paper">
+            <li key={photo.src}>
               <Image
                 src={photo.src}
                 alt={photo.alt}
                 width={photo.width}
                 height={photo.height}
-                className="h-48 w-full object-cover"
-                sizes="(max-width: 768px) 50vw, 240px"
+                className="h-72 w-full object-cover"
+                sizes="(max-width: 768px) 100vw, 480px"
               />
             </li>
           ))}
         </ul>
       </section>
 
-      <section
-        data-section="result"
-        className="mx-auto max-w-5xl px-4 py-6"
-        aria-labelledby="services-heading"
-      >
-        <h2 id="services-heading" className="font-serif text-3xl uppercase text-brand">
-          Full details
-        </h2>
-        <ul className="mt-4 grid gap-4 md:grid-cols-3">
-          {full.map((service) => (
-            <li key={service.id} className="rounded-3xl border border-line bg-paper p-5">
-              <h3 className="font-serif text-2xl uppercase">{service.name}</h3>
-              <p className="mt-1 text-lg font-semibold text-clay">
-                {formatFromPrice(lowestPriceCents(service.prices))}
-              </p>
-              <p className="mt-2 text-sm leading-relaxed">{service.result}</p>
-              <p className="mt-2 text-sm text-ink/70">{service.durationLabel}</p>
-              <a
-                data-cta="book-service"
-                className="mt-4 inline-flex min-h-11 items-center font-semibold text-brass underline"
-                href={`/book?service=${service.slug}`}
-              >
-                Book in 60 seconds
-              </a>
-            </li>
-          ))}
-        </ul>
+      <section data-section="objection" className="bg-ink text-paper">
+        <div className="mx-auto max-w-5xl px-4 py-16 md:py-24">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-sun">Why BAM</p>
+          <h2 className="mt-3 max-w-xl font-serif text-4xl uppercase leading-none">
+            The visit should feel the same every time.
+          </h2>
+          <dl className="mt-10 grid gap-8 md:grid-cols-2">
+            {[
+              [
+                'Trained technicians',
+                'The person at your car is IDA-certified and trained in-house.',
+              ],
+              [
+                'We come to you',
+                'Home or work. You do not drive anywhere or give up the afternoon.',
+              ],
+              [
+                'A price you can see',
+                'The number follows the vehicle size. It is on the page before you book.',
+              ],
+              [
+                'Clear communication',
+                'You know who is coming, what was booked, and when the invoice arrives.',
+              ],
+              ['Equipment on the van', 'Water, power, and the products ride with the technician.'],
+              [
+                'Locally owned',
+                'BAM Mobile Detailing LLC is a Lexington company, built for more than one van.',
+              ],
+            ].map(([title, body]) => (
+              <div key={title}>
+                <dt className="font-serif text-2xl uppercase">{title}</dt>
+                <dd className="mt-2 text-sm leading-relaxed text-paper/80">{body}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </section>
 
-      <section data-section="objection" className="mx-auto max-w-5xl px-4 py-6">
-        <h2 className="font-serif text-3xl uppercase text-brand">Before you book</h2>
-        <dl className="mt-4 divide-y divide-line rounded-3xl border border-line bg-paper">
-          {faqs.slice(0, 6).map((faq) => (
-            <div key={faq.question} className="px-5 py-4">
+      <section data-section="social-proof" className="mx-auto max-w-5xl px-4 py-16 md:py-24">
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-pine">Reviews</p>
+        <h2 className="mt-3 font-serif text-4xl uppercase leading-none text-brand">
+          What customers wrote
+        </h2>
+        <div className="mt-4">
+          <GoogleRatingLink />
+        </div>
+        <FeaturedReviews limit={3} />
+      </section>
+
+      <section className="mx-auto grid max-w-5xl gap-10 px-4 py-16 md:grid-cols-2 md:py-24">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-pine">The crew</p>
+          <h2 className="mt-3 font-serif text-4xl uppercase leading-none text-brand">
+            A company, not one person’s side job.
+          </h2>
+          <p className="mt-4 text-sm leading-relaxed text-ink/80">
+            {business.founder} founded {business.legalName} in {business.city} in{' '}
+            {business.foundedYear}. Connor, Hayden, and the technicians who come after them are the
+            people who do the work. The standard stays with the company when the schedule grows.
+          </p>
+        </div>
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-pine">Lexington</p>
+          <h2 className="mt-3 font-serif text-4xl uppercase leading-none text-brand">
+            Central Kentucky, at your curb.
+          </h2>
+          <p className="mt-4 text-sm leading-relaxed text-ink/80">
+            We detail where you already parked: a driveway, a workplace, an apartment lot. Local
+            partners are named here only after they have agreed to be listed.
+          </p>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-5xl px-4 py-16 md:py-24">
+        <h2 className="font-serif text-4xl uppercase leading-none text-brand">Questions</h2>
+        <dl className="mt-8 divide-y divide-line border-y border-line">
+          {faqs.map((faq) => (
+            <div key={faq.question} className="py-5">
               <dt className="font-semibold">{faq.question}</dt>
-              <dd className="mt-1 text-sm leading-relaxed text-ink/75">{faq.answer}</dd>
+              <dd className="mt-2 max-w-3xl text-sm leading-relaxed text-ink/80">{faq.answer}</dd>
             </div>
           ))}
         </dl>
       </section>
 
-      <section data-section="ease" className="mx-auto max-w-5xl px-4 py-8">
-        <h2 className="font-serif text-3xl uppercase text-brand">Three steps, then a window</h2>
-        <ol className="mt-4 grid gap-3 md:grid-cols-3">
-          {[
-            ['Pick the package', 'The from-price is the car size. Trucks and minivans cost more.'],
-            ['Check the ZIP', 'We only hold a time if the ZIP is on the working list.'],
-            ['Leave a way to reach you', 'Name, phone, email, and the driveway. That is the form.'],
-          ].map(([title, body], index) => (
-            <li key={title} className="rounded-3xl bg-ink px-5 py-6 text-paper">
-              <p className="text-sm text-sun">0{index + 1}</p>
-              <h3 className="mt-2 font-serif text-2xl uppercase">{title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-paper/85">{body}</p>
-            </li>
-          ))}
-        </ol>
-        <p className="mt-4 text-sm">
+      <section className="mx-auto max-w-5xl px-4 pb-20">
+        <h2 className="font-serif text-4xl uppercase leading-none text-brand">Book the visit.</h2>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <a
+            data-cta="book"
+            href="/book"
+            className="inline-flex min-h-12 items-center bg-pine px-6 font-semibold text-paper"
+          >
+            Book online
+          </a>
+          <a
+            data-cta="call"
+            href={`tel:${business.phoneTel}`}
+            className="inline-flex min-h-12 items-center border border-ink/20 bg-paper px-6 font-semibold"
+          >
+            Call {business.phoneDisplay}
+          </a>
           <a
             data-cta="text"
-            className="font-semibold text-pine underline"
             href={`sms:${business.smsTel}`}
+            className="inline-flex min-h-12 items-center px-2 font-semibold text-pine underline"
           >
             Text {business.phoneDisplay}
           </a>
-        </p>
+        </div>
       </section>
     </main>
   );

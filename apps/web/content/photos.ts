@@ -1,13 +1,13 @@
 export const workPhotos = [
   {
     src: '/work/work-interior-3.webp',
-    alt: 'Front cabin of a Toyota after cleaning, from BAM Mobile Detailing’s current website.',
+    alt: 'Front cabin of a Toyota after a BAM detail.',
     width: 1600,
     height: 1233,
   },
   {
     src: '/work/work-full-1.webp',
-    alt: 'A gloved hand washing a steering wheel during an interior detail, from BAM’s current website.',
+    alt: 'A gloved hand cleaning a steering wheel during a BAM interior detail.',
     width: 1290,
     height: 2185,
   },

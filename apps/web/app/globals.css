@@ -37,6 +37,14 @@
       scroll-behavior: auto;
     }
   }
+  @media (prefers-reduced-motion: no-preference) {
+    a,
+    button {
+      transition:
+        background-color 160ms ease,
+        color 160ms ease;
+    }
+  }
 }
 
 /* Primary buttons darken on hover and press. The ring sits outside the fill, on the page. */

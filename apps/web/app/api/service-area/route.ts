@@ -13,7 +13,7 @@ export async function GET(req: Request) {
     return NextResponse.json({
       inArea: false,
       confirmed: false,
-      message: 'That ZIP is not on the placeholder list. The real service area is not confirmed.',
+      message: 'That ZIP is not on our list yet.',
     });
   }
   return NextResponse.json({
@@ -22,6 +22,6 @@ export async function GET(req: Request) {
     city: match.city,
     message: match.confirmed
       ? `${match.city} is confirmed.`
-      : `${match.city} is on the placeholder list only. Bailey has not confirmed this ZIP.`,
+      : `${match.city} is in the area we are booking. We confirm the address before the visit is held.`,
   });
 }

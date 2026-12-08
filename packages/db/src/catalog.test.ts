@@ -1,7 +1,15 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { cityPages, maintenancePlans, serviceAreaZips, services, sizeClasses } from './catalog';
+import {
+  announcement,
+  cityPages,
+  maintenancePlans,
+  policies,
+  serviceAreaZips,
+  services,
+  sizeClasses,
+} from './catalog';
 
 const migrationsDir = path.join(import.meta.dirname, '../../../supabase/migrations');
 const sql = readdirSync(migrationsDir)
@@ -45,6 +53,15 @@ describe('catalog prices', () => {
       'Richmond',
       'Berea',
     ]);
+    expect(announcement.enabled).toBe(false);
+    expect(policies.deposit).not.toMatch(/booking shop|BAM says/i);
+    expect(policies.home).toMatch(/generally do not need to be home/i);
+    const deluxe = services.find((service) => service.slug === 'deluxe');
+    const bam = services.find((service) => service.slug === 'bam-detail');
+    expect(deluxe?.inclusions.join(' ')).not.toMatch(/polish/i);
+    expect(deluxe?.summary).toMatch(/not included/i);
+    expect(bam?.inclusions.join(' ')).toMatch(/machine polish/i);
+    expect(services.find((service) => service.slug === 'pet-hair')?.group).toBe('addon');
     expect(sizeClasses.map((size) => size.id)).toEqual([
       'car',
       'suv',

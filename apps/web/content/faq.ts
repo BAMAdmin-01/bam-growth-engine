@@ -2,39 +2,47 @@ import { policies } from '@bam/db/catalog';
 
 export const faqs: Array<{ question: string; answer: string }> = [
   {
+    question: 'Do I need to be home?',
+    answer: policies.home,
+  },
+  {
     question: 'Do I need to provide water or power?',
     answer: policies.water,
   },
   {
     question: 'How long does it take?',
     answer:
-      'Essentials interior is about 2 hours. A full Essentials detail is about 2 hours 40 minutes. Deluxe is about 3 hours. The BAM detail is about 5 hours. Larger vehicles can run longer. Those times are on the booking shop.',
+      'An interior essentials visit is about 2 hours. A full essentials detail is about 2 hours 40 minutes. Deluxe is about 3 hours. The BAM detail is about 5 hours. A larger vehicle can take longer.',
   },
   {
-    question: 'Do I need to be home?',
-    answer: policies.home,
-  },
-  {
-    question: 'How is the price set?',
+    question: 'Which service should I book?',
     answer:
-      'The booking shop prices each package by size: car, compact/midsize SUV, truck, large/XL SUV, large/XL truck, and minivan. The “from” price is the car. A truck is not always the same price as an SUV.',
+      'Essentials is a wash, wax, and a standard interior clean. Deluxe goes deeper inside, with shampoo and heated extraction, and protects the paint with a sealant. It does not include machine polishing. The BAM detail adds that polish. Interior-only and exterior-only are there when you do not need both. Pet hair is an add-on.',
   },
   {
-    question: 'What is the deposit and cancellation rule?',
+    question: 'What if it rains?',
+    answer: policies.rain,
+  },
+  {
+    question: 'Do you remove pet hair?',
+    answer:
+      'Yes, as an add-on when the cabin needs it. It is not included in Essentials or Deluxe.',
+  },
+  {
+    question: 'What is the deposit?',
     answer: `${policies.deposit} ${policies.cancellation}`,
   },
   {
-    question: 'What if it rains, or something is damaged?',
-    answer: `${policies.rain} A damage or satisfaction guarantee is not published on the current site or the booking shop.`,
+    question: 'Where do you come?',
+    answer:
+      'Lexington, and the Central Kentucky cities listed on the service area page. We come to your home or workplace. We will confirm the address before the visit is held.',
   },
   {
-    question: 'Is this the live BAM website?',
-    answer:
-      'No. The shop people know today is still at bamdetailingllc.com. This preview uses that site’s menu and asks search engines not to list it.',
+    question: 'How do I pay?',
+    answer: policies.payment,
   },
   {
-    question: 'Can I buy a gift card here?',
-    answer:
-      'Not on this preview. The booking shop lists a holiday gift-card sale. Buying one stays on that shop until this site is ready to sell stored value.',
+    question: 'Can I buy a gift card?',
+    answer: policies.giftCards,
   },
 ];

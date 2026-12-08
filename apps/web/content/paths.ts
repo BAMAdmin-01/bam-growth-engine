@@ -13,133 +13,143 @@ export const publicPaths: PublicPath[] = [
     path: '/',
     title: 'Mobile detailing in Lexington, Kentucky',
     description:
-      'BAM Mobile Detailing comes to driveways around Lexington. This staging site does not list final prices yet.',
+      'Mobile car detailing at your home or workplace in Lexington, Kentucky. Book online. We bring water, power, and the equipment.',
   },
   {
     path: '/services',
     title: 'Detailing services',
-    description:
-      'Interior, exterior, and full-detail visits. Menus and prices are still being confirmed.',
+    description: 'Full, interior, and exterior detailing. Prices are by vehicle size.',
   },
   {
     path: '/pricing',
     title: 'Detailing prices',
-    description: 'Prices are not published on this preview. Every package says Price TBD.',
+    description: 'Detailing prices by vehicle size for full, interior, and exterior services.',
   },
   {
     path: '/car-detailing',
     title: 'Car detailing',
     description:
-      'A full inside-and-out detail at your parking spot in Lexington. The checklist is not final.',
+      'Full mobile detailing in Lexington. Wax on Essentials. Sealant on Deluxe. Machine polish on the BAM detail.',
   },
   {
     path: '/interior-detailing',
     title: 'Interior detailing',
     description:
-      'Interior cleaning for seats, carpets, and the surfaces you touch. Inclusions are not final.',
+      'Interior detailing at your home or workplace. Standard cleaning, or shampoo and heated extraction.',
   },
   {
     path: '/exterior-detailing',
     title: 'Exterior detailing',
-    description: 'Paint, glass, and wheels, done where the vehicle is parked. Steps are not final.',
+    description:
+      'Exterior detailing where the vehicle is parked. Sealant, or machine polish on the BAM exterior.',
   },
   {
     path: '/maintenance-detailing',
     title: 'Maintenance detailing',
-    description: 'Repeat visits for a vehicle you want to keep ahead of. Plan prices are not set.',
+    description: 'Repeat detailing to keep a vehicle ahead of the mess. Call to set up a plan.',
   },
   {
     path: '/ceramic-coating',
     title: 'Ceramic coating',
     description:
-      'Whether BAM offers ceramic coating is not confirmed. There is no price on this page.',
+      'A multi-year ceramic coating is not offered. Six-month sealant is part of Deluxe and BAM services.',
   },
   {
     path: '/paint-correction',
     title: 'Paint correction',
     description:
-      'Whether BAM offers paint correction is not confirmed. There is no price on this page.',
+      'Machine polishing is part of the BAM detail and BAM exterior. A separate correction menu is not offered.',
   },
   {
     path: '/headlight-restoration',
     title: 'Headlight restoration',
-    description: 'An add-on for cloudy headlights. The price is not set.',
+    description: 'Headlight restoration for both lenses, added to a detailing visit.',
   },
   {
     path: '/pet-hair-removal',
     title: 'Pet hair removal',
-    description: 'Extra time for pet hair. The price is not set.',
+    description: 'Pet hair removal as an add-on. It is not included in Essentials or Deluxe.',
   },
   {
     path: '/stain-odor-removal',
     title: 'Stain and odor removal',
-    description: 'Extra work for stains or smells. The price is not set.',
+    description: 'Stain removal and interior air purification as add-ons to a detailing visit.',
   },
   {
     path: '/fleet-detailing',
     title: 'Fleet detailing',
-    description: 'A note for shops and fleets. This page does not send a live email yet.',
+    description: 'Fleet detailing for businesses. Tell us how many vehicles and where they park.',
   },
   {
     path: '/service-areas',
     title: 'Service area',
     description:
-      'A placeholder list of Central Kentucky cities. BAM has not confirmed the final ZIP list.',
+      'Mobile detailing around Lexington and Central Kentucky. Enter a ZIP to see open times.',
   },
   {
     path: '/service-areas/georgetown-ky',
     title: 'Mobile detailing in Georgetown, Kentucky',
-    description: 'A staging page for Georgetown. Service there is not confirmed.',
+    description:
+      'Mobile detailing in Georgetown. We come to your home or workplace and confirm the address when you book.',
   },
   {
     path: '/service-areas/nicholasville-ky',
     title: 'Mobile detailing in Nicholasville, Kentucky',
-    description: 'A staging page for Nicholasville. Service there is not confirmed.',
+    description:
+      'Mobile detailing in Nicholasville. We come to your home or workplace and confirm the address when you book.',
   },
   {
     path: '/service-areas/richmond-ky',
     title: 'Mobile detailing in Richmond, Kentucky',
-    description: 'A staging page for Richmond. Service there is not confirmed.',
+    description:
+      'Mobile detailing in Richmond. We come to your home or workplace and confirm the address when you book.',
   },
   {
     path: '/service-areas/berea-ky',
     title: 'Mobile detailing in Berea, Kentucky',
-    description: 'A staging page for Berea. Service there is not confirmed.',
+    description:
+      'Mobile detailing in Berea. We come to your home or workplace and confirm the address when you book.',
   },
   {
     path: '/service-areas/versailles-ky',
     title: 'Mobile detailing in Versailles, Kentucky',
-    description: 'A staging page for Versailles. Service there is not confirmed.',
+    description:
+      'Mobile detailing in Versailles. We come to your home or workplace and confirm the address when you book.',
   },
   {
     path: '/service-areas/winchester-ky',
     title: 'Mobile detailing in Winchester, Kentucky',
-    description: 'A staging page for Winchester. Service there is not confirmed.',
+    description:
+      'Mobile detailing in Winchester. We come to your home or workplace and confirm the address when you book.',
   },
   {
     path: '/service-areas/paris-ky',
     title: 'Mobile detailing in Paris, Kentucky',
-    description: 'A staging page for Paris. Service there is not confirmed.',
+    description:
+      'Mobile detailing in Paris. We come to your home or workplace and confirm the address when you book.',
   },
   {
     path: '/service-areas/wilmore-ky',
     title: 'Mobile detailing in Wilmore, Kentucky',
-    description: 'A staging page for Wilmore. Service there is not confirmed.',
+    description:
+      'Mobile detailing in Wilmore. We come to your home or workplace and confirm the address when you book.',
   },
   {
     path: '/service-areas/midway-ky',
     title: 'Mobile detailing in Midway, Kentucky',
-    description: 'A staging page for Midway. Service there is not confirmed.',
+    description:
+      'Mobile detailing in Midway. We come to your home or workplace and confirm the address when you book.',
   },
   {
     path: '/service-areas/frankfort-ky',
     title: 'Mobile detailing in Frankfort, Kentucky',
-    description: 'A staging page for Frankfort. Service there is not confirmed.',
+    description:
+      'Mobile detailing in Frankfort. We come to your home or workplace and confirm the address when you book.',
   },
   {
     path: '/gift-cards',
     title: 'Gift cards',
-    description: 'Gift cards will be a balance BAM keeps. You cannot buy one on this preview.',
+    description: 'Gift cards are not for sale on this site yet.',
   },
   {
     path: '/reviews',

@@ -20,9 +20,7 @@ export async function POST(req: Request) {
   });
   if (!result.ok) return errorBody(result.error, 400);
   const message = result.inArea
-    ? result.confirmed
-      ? `${result.city} is on the service-area list.`
-      : `${result.city} is on the placeholder list only. Bailey has not confirmed this ZIP (D4).`
-    : 'That ZIP is not on the placeholder list. You can leave an email and we will keep it on this staging server only.';
+    ? `${result.city} is in the area we are booking. We confirm the address before the visit is held.`
+    : 'That ZIP is not on our list yet. Leave your email and we will tell you if service opens there.';
   return NextResponse.json({ ...result, message });
 }

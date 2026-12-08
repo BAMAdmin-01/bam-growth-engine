@@ -4,6 +4,7 @@ import localFont from 'next/font/local';
 import { business } from '@bam/db/catalog';
 import { Analytics } from '@/components/Analytics';
 import { AttributionCapture } from '@/components/AttributionCapture';
+import { AnnouncementBar } from '@/components/AnnouncementBar';
 import { SiteFooter, SiteHeader, StagingBanner } from '@/components/chrome';
 import { isProduction, siteUrl } from '@/lib/env';
 import './globals.css';
@@ -55,6 +56,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <StagingBanner show={!isProduction()} />
+        <AnnouncementBar />
         <SiteHeader phoneDisplay={business.phoneDisplay} phoneTel={business.phoneTel} />
         <AttributionCapture />
         <Analytics />

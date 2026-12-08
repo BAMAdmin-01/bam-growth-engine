@@ -42,6 +42,8 @@ export function BookingWizard({
   addons,
   sizes,
   initialServiceId,
+  initialSizeId,
+  quotePrices,
   stripeMode,
   publishableKey,
 }: {
@@ -49,12 +51,14 @@ export function BookingWizard({
   addons: Array<Choice & { priceLabel: string }>;
   sizes: SizeChoice[];
   initialServiceId: string | null;
+  initialSizeId: SizeChoice['id'] | null;
+  quotePrices: Record<string, Partial<Record<SizeChoice['id'], number | null>>>;
   stripeMode: 'mock' | 'test' | 'refused';
   publishableKey: string | null;
 }) {
   const [step, setStep] = useState(0);
   const [serviceId, setServiceId] = useState(initialServiceId);
-  const [sizeId, setSizeId] = useState<SizeChoice['id'] | null>(null);
+  const [sizeId, setSizeId] = useState<SizeChoice['id'] | null>(initialSizeId);
   const [addonIds, setAddonIds] = useState<string[]>([]);
   const [zip, setZip] = useState('');
   const [zipMessage, setZipMessage] = useState<string | null>(null);
@@ -230,6 +234,15 @@ export function BookingWizard({
     () => [service?.name, size?.name, hold?.label].filter(Boolean).join(' · '),
     [service, size, hold],
   );
+  const depositLabel = useMemo(() => {
+    const amount = serviceId && sizeId ? quotePrices[serviceId]?.[sizeId] : null;
+    if (typeof amount !== 'number') {
+      return 'A 25% deposit holds the time and applies to the service total. Cancel or move inside 72 hours and that deposit is kept.';
+    }
+    const deposit = Math.round((amount * 25) / 100);
+    const dollars = (cents: number) => `$${(cents / 100).toFixed(2)}`;
+    return `A 25% deposit on ${dollars(amount)} is ${dollars(deposit)}. It applies to the service total. Cancel or move inside 72 hours and that deposit is kept.`;
+  }, [quotePrices, serviceId, sizeId]);
 
   return (
     <main id="content" data-section="ease" className="mx-auto max-w-xl px-4 py-8">
@@ -432,10 +445,9 @@ export function BookingWizard({
       {step === 6 ? (
         <div className="mt-4 grid gap-4">
           <p className="rounded-2xl bg-paper p-4 text-sm">{summary}</p>
-          <p className="rounded-2xl border border-clay/40 bg-paper p-4 text-sm">
-            BAM’s shop asks for a 25% deposit, kept if you cancel or move the visit inside 72 hours.
-            This staging button charges $1.00 in test mode instead. It is not 25% of the price
-            above. Card numbers stay with Stripe.
+          <p className="border border-clay/40 bg-paper p-4 text-sm">
+            {depositLabel} The card on this preview is charged $1.00 in test mode. That $1.00 is not
+            the 25% deposit. Card numbers stay with Stripe.
           </p>
           {paymentMode === 'refused' ? (
             <p role="alert">A live Stripe key was refused. Use test-mode keys.</p>
@@ -549,12 +561,10 @@ function Waitlist({ zip }: { zip: string }) {
           }),
         });
         const body = (await response.json()) as { message?: string };
-        setNote(body.message ?? 'Saved on this staging server only.');
+        setNote(body.message ?? 'Saved. We will use it only if service opens in that ZIP.');
       }}
     >
-      <p className="text-sm">
-        Outside the placeholder list? Leave an email. It is not sent to the CRM.
-      </p>
+      <p className="text-sm">Not on the list yet? Leave an email.</p>
       <input
         className="min-h-11 rounded-xl border border-line px-3"
         type="email"

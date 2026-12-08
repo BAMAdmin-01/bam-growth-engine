@@ -4,6 +4,7 @@ export {
   activeOffer,
   addons,
   formatFromPrice,
+  formatPrice,
   giftCardMenu,
   lowestPriceCents,
   maintenancePlans,
@@ -39,32 +40,16 @@ export const business = {
 } as const;
 
 export const sizeClasses: Array<{ id: SizeClassId; name: string; description: string }> = [
-  {
-    id: 'car',
-    name: 'Car',
-    description: 'The booking shop’s Car size. Deluxe Exterior calls this tier a sedan.',
-  },
-  {
-    id: 'suv',
-    name: 'Compact/Midsize SUV',
-    description: 'The booking shop’s compact and midsize SUV size.',
-  },
+  { id: 'car', name: 'Car', description: 'Sedans and smaller cars.' },
+  { id: 'suv', name: 'Compact/Midsize SUV', description: 'Most crossovers and midsize SUVs.' },
   {
     id: 'truck',
     name: 'Truck',
-    description: 'The booking shop’s truck size. Bed cleaning is a separate add-on.',
+    description: 'Half-ton and midsize trucks. The bed is a separate add-on.',
   },
-  {
-    id: 'large_suv',
-    name: 'Large/XL SUV',
-    description: 'The booking shop’s large and XL SUV size.',
-  },
-  {
-    id: 'large_truck',
-    name: 'Large/XL Truck',
-    description: 'The booking shop’s large and XL truck size.',
-  },
-  { id: 'minivan', name: 'Minivan', description: 'The booking shop’s minivan size.' },
+  { id: 'large_suv', name: 'Large/XL SUV', description: 'Full-size and extra-large SUVs.' },
+  { id: 'large_truck', name: 'Large/XL Truck', description: 'Heavy-duty trucks.' },
+  { id: 'minivan', name: 'Minivan', description: 'Minivans.' },
 ];
 
 export const schedule: Schedule = {
@@ -141,20 +126,28 @@ export const depositBasisPoints: number | null = null;
 export const policies = {
   depositPercent: 25,
   noticeHours: 72,
-  deposit:
-    'The booking shop requires a 25% deposit when you reserve. It is applied to the service total and is not refunded. This staging checkout charges $1.00 so Stripe stays in test mode.',
-  cancellation:
-    'Cancel or move the visit with less than 72 hours’ notice and the deposit is forfeited. That text is on the booking shop.',
+  deposit: 'A 25% deposit holds your time. It applies to the service total and is not refunded.',
+  cancellation: 'Cancel or move the visit with less than 72 hours’ notice and the deposit is kept.',
   reschedule:
-    'Rescheduling inside 72 hours forfeits the deposit. A separate late-arrival fee is not published.',
-  late: 'A late-arrival fee is not published on the current site or the booking shop.',
-  rain: 'A rain-day rule is not published. The 72-hour reschedule rule is the only timing policy on the booking shop.',
-  sameDay: 'A same-day fee is not published.',
-  home: 'BAM says the visit can happen while you are home or at work. The site does not say whether someone must stay with the car.',
-  water: 'BAM brings water and power. You do not hook up a hose or an outlet.',
-  travelFee: 'A travel fee by ZIP is not published.',
+    'Move the visit at least 72 hours ahead and the deposit carries to the new time. Inside 72 hours, the deposit is kept.',
+  late: 'If we are running late, we will contact you. A late fee is not part of the current policy.',
+  rain: 'If weather makes the work unsafe, we will contact you to move the visit.',
+  sameDay: 'Same-day visits depend on the schedule that day.',
+  home: 'You generally do not need to be home if the vehicle is accessible, at your home or at work. Tell us how to reach it when you book.',
+  water: 'We bring water, power, and the equipment. You do not hook up a hose or an outlet.',
+  travelFee:
+    'The price you book is the service price. Travel outside the usual area is confirmed before the visit.',
   veterans:
-    'The current site offers 10% off any package for first responders and military veterans. Tell them when you book.',
-  headliner:
-    'Headliner cleaning is not in the standard packages. Spot treatment may be available if you ask.',
+    'First responders and military veterans receive 10% off any service. Tell us when you book.',
+  headliner: 'Headliner cleaning is not part of a standard service. Ask if a spot needs attention.',
+  payment:
+    'You pay the 25% deposit by card when you book. We confirm how the balance is paid before the visit.',
+  giftCards: 'Gift cards are not for sale on this site yet.',
 } as const;
+
+/** Sitewide bar. Off until a campaign is ready. Never use it for a discount. */
+export const announcement: { enabled: boolean; text: string; href: string } = {
+  enabled: false,
+  text: '',
+  href: '',
+};
