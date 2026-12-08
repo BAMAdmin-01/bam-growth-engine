@@ -1,0 +1,166 @@
+export const BUSINESS_TIME_ZONE = 'America/New_York';
+
+export interface ArrivalWindowTemplate {
+  id: string;
+  label: string;
+  startMinute: number;
+  endMinute: number;
+}
+
+export interface Schedule {
+  timeZone: string;
+  /** 0 = Sunday … 6 = Saturday, in the business time zone. */
+  openWeekdays: number[];
+  windows: ArrivalWindowTemplate[];
+  /** How many calendar days ahead to offer, including today. */
+  horizonDays: number;
+}
+
+export interface OfferedWindow {
+  date: string;
+  label: string;
+  start: string;
+  end: string;
+  weekday: number;
+}
+
+const WEEKDAY: Record<string, number> = {
+  Sun: 0,
+  Mon: 1,
+  Tue: 2,
+  Wed: 3,
+  Thu: 4,
+  Fri: 5,
+  Sat: 6,
+};
+
+function zoneOffsetMs(instant: Date, timeZone: string): number {
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone,
+    hourCycle: 'h23',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+  }).formatToParts(instant);
+  const map: Record<string, string> = {};
+  for (const part of parts) {
+    if (part.type !== 'literal') map[part.type] = part.value;
+  }
+  const hour = map.hour === '24' ? '0' : map.hour;
+  const asUtc = Date.UTC(
+    Number(map.year),
+    Number(map.month) - 1,
+    Number(map.day),
+    Number(hour),
+    Number(map.minute),
+    Number(map.second),
+  );
+  return asUtc - instant.getTime();
+}
+
+export function zonedPartsToUtc(input: {
+  year: number;
+  month: number;
+  day: number;
+  hour: number;
+  minute: number;
+  timeZone: string;
+}): Date {
+  const utcGuess = new Date(
+    Date.UTC(input.year, input.month - 1, input.day, input.hour, input.minute, 0),
+  );
+  const first = new Date(utcGuess.getTime() - zoneOffsetMs(utcGuess, input.timeZone));
+  return new Date(utcGuess.getTime() - zoneOffsetMs(first, input.timeZone));
+}
+
+export function formatCivilDate(instant: Date, timeZone: string): string {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(instant);
+}
+
+export function addCivilDays(date: string, days: number): string {
+  const [year, month, day] = date.split('-').map(Number);
+  if (!year || !month || !day) throw new Error('bad date');
+  const next = new Date(Date.UTC(year, month - 1, day + days));
+  return next.toISOString().slice(0, 10);
+}
+
+export function weekdayOfCivilDate(date: string, timeZone: string): number {
+  const [year, month, day] = date.split('-').map(Number);
+  if (!year || !month || !day) throw new Error('bad date');
+  const noon = zonedPartsToUtc({ year, month, day, hour: 12, minute: 0, timeZone });
+  const name = new Intl.DateTimeFormat('en-US', { timeZone, weekday: 'short' }).format(noon);
+  const weekday = WEEKDAY[name];
+  if (weekday === undefined) throw new Error(`unknown weekday ${name}`);
+  return weekday;
+}
+
+export function civilDateAtMinutes(date: string, minutes: number, timeZone: string): Date {
+  const [year, month, day] = date.split('-').map(Number);
+  if (!year || !month || !day) throw new Error('bad date');
+  return zonedPartsToUtc({
+    year,
+    month,
+    day,
+    hour: Math.floor(minutes / 60),
+    minute: minutes % 60,
+    timeZone,
+  });
+}
+
+export function generateWindows(now: Date, schedule: Schedule): OfferedWindow[] {
+  const startDate = formatCivilDate(now, schedule.timeZone);
+  const offered: OfferedWindow[] = [];
+  for (let offset = 0; offset < schedule.horizonDays; offset += 1) {
+    const date = addCivilDays(startDate, offset);
+    const weekday = weekdayOfCivilDate(date, schedule.timeZone);
+    if (!schedule.openWeekdays.includes(weekday)) continue;
+    for (const window of schedule.windows) {
+      const start = civilDateAtMinutes(date, window.startMinute, schedule.timeZone);
+      const end = civilDateAtMinutes(date, window.endMinute, schedule.timeZone);
+      if (start.getTime() <= now.getTime()) continue;
+      offered.push({
+        date,
+        label: window.label,
+        start: start.toISOString(),
+        end: end.toISOString(),
+        weekday,
+      });
+    }
+  }
+  return offered;
+}
+
+export function formatWindowLabel(startIso: string, endIso: string, timeZone: string): string {
+  const start = new Date(startIso);
+  const end = new Date(endIso);
+  const day = new Intl.DateTimeFormat('en-US', {
+    timeZone,
+    weekday: 'short',
+    month: 'short',
+    day: 'numeric',
+  }).format(start);
+  const time = new Intl.DateTimeFormat('en-US', {
+    timeZone,
+    hour: 'numeric',
+    minute: '2-digit',
+  });
+  return `${day}, ${time.format(start)}–${time.format(end)} ET`;
+}
+
+export function rangesOverlap(
+  a: { start: string; end: string },
+  b: { start: string; end: string },
+): boolean {
+  return (
+    new Date(a.start).getTime() < new Date(b.end).getTime() &&
+    new Date(b.start).getTime() < new Date(a.end).getTime()
+  );
+}
