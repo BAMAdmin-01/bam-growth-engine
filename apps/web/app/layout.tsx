@@ -1,13 +1,25 @@
 import type { Metadata } from 'next';
-import { Fraunces, Outfit } from 'next/font/google';
+import { Ubuntu } from 'next/font/google';
+import localFont from 'next/font/local';
 import { business } from '@bam/db/catalog';
+import { Analytics } from '@/components/Analytics';
 import { AttributionCapture } from '@/components/AttributionCapture';
 import { SiteFooter, SiteHeader, StagingBanner } from '@/components/chrome';
 import { isProduction, siteUrl } from '@/lib/env';
 import './globals.css';
 
-const outfit = Outfit({ subsets: ['latin'], variable: '--font-outfit', display: 'swap' });
-const fraunces = Fraunces({ subsets: ['latin'], variable: '--font-fraunces', display: 'swap' });
+const ubuntu = Ubuntu({
+  subsets: ['latin'],
+  weight: ['400', '500', '700'],
+  variable: '--font-ubuntu',
+  display: 'swap',
+});
+const cyberion = localFont({
+  src: '../fonts/Cyberion-Regular.ttf',
+  variable: '--font-cyberion',
+  display: 'swap',
+  weight: '400',
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
@@ -30,7 +42,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${outfit.variable} ${fraunces.variable}`}>
+    <html lang="en" className={`${ubuntu.variable} ${cyberion.variable}`}>
       <body className="font-sans antialiased">
         <a
           href="#content"
@@ -41,12 +53,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <StagingBanner show={!isProduction()} />
         <SiteHeader phoneDisplay={business.phoneDisplay} phoneTel={business.phoneTel} />
         <AttributionCapture />
+        <Analytics />
         {children}
         <SiteFooter
           legalName={business.legalName}
           city={business.city}
           region={business.region}
-          phoneSource={business.phoneSource}
+          phoneSource={business.hours}
+          email={business.email}
           phoneDisplay={business.phoneDisplay}
           phoneTel={business.phoneTel}
         />

@@ -18,7 +18,14 @@ const services: CatalogService[] = [
     kind: 'package',
     summary: '',
     bookable: true,
-    prices: { car: null, suv: null, large_suv: null, xl: null },
+    prices: {
+      car: null,
+      suv: null,
+      truck: null,
+      large_suv: null,
+      large_truck: null,
+      minivan: null,
+    },
   },
   {
     id: '20000000-0000-4000-8000-000000000004',
@@ -27,7 +34,14 @@ const services: CatalogService[] = [
     kind: 'addon',
     summary: '',
     bookable: true,
-    prices: { car: null, suv: null, large_suv: null, xl: null },
+    prices: {
+      car: null,
+      suv: null,
+      truck: null,
+      large_suv: null,
+      large_truck: null,
+      minivan: null,
+    },
   },
 ];
 

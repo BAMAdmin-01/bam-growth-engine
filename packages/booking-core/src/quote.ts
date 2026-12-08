@@ -1,6 +1,16 @@
 import { assertCents, percentOfCents } from './money';
 
-export type SizeClassId = 'car' | 'suv' | 'large_suv' | 'xl';
+/** Vehicle sizes as BAM's public Urable shop names them. */
+export const SIZE_CLASS_IDS = [
+  'car',
+  'suv',
+  'truck',
+  'large_suv',
+  'large_truck',
+  'minivan',
+] as const;
+
+export type SizeClassId = (typeof SIZE_CLASS_IDS)[number];
 
 export interface CatalogService {
   id: string;

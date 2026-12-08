@@ -7,10 +7,11 @@ interface Choice {
   id: string;
   name: string;
   summary: string;
+  priceLabel?: string;
 }
 
 interface SizeChoice {
-  id: 'car' | 'suv' | 'large_suv' | 'xl';
+  id: string;
   name: string;
   description: string;
 }
@@ -27,7 +28,7 @@ interface DayChoice {
   windows: WindowChoice[];
 }
 
-const steps = ['Service', 'Vehicle', 'Add-ons', 'ZIP', 'Time', 'Contact', 'Deposit'];
+const steps = ['Service', 'ZIP', 'Vehicle', 'Add-ons', 'Time', 'Contact', 'Deposit'];
 
 function uuid(): string {
   return crypto.randomUUID();
@@ -42,7 +43,7 @@ export function BookingWizard({
   publishableKey,
 }: {
   packages: Choice[];
-  addons: Choice[];
+  addons: Array<Choice & { priceLabel: string }>;
   sizes: SizeChoice[];
   initialServiceId: string | null;
   stripeMode: 'mock' | 'test' | 'refused';
@@ -110,7 +111,7 @@ export function BookingWizard({
       setZipOk(inArea);
       setZipMessage(typeof payload.message === 'string' ? payload.message : null);
       setDays(Array.isArray(payload.days) ? (payload.days as DayChoice[]) : []);
-      if (inArea) setStep(4);
+      if (inArea) setStep(2);
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : 'Could not check that ZIP.');
     } finally {
@@ -228,7 +229,7 @@ export function BookingWizard({
   );
 
   return (
-    <main id="content" className="mx-auto max-w-xl px-4 py-8">
+    <main id="content" data-section="ease" className="mx-auto max-w-xl px-4 py-8">
       <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brass">
         Step {step + 1} of {steps.length}
       </p>
@@ -268,21 +269,30 @@ export function BookingWizard({
         />
       ) : null}
 
-      {step === 1 ? (
-        <ChoiceList
-          items={sizes.map((item) => ({ id: item.id, name: item.name, summary: item.description }))}
-          selected={sizeId}
-          onSelect={(id) => {
-            setSizeId(id as SizeChoice['id']);
-            setStep(2);
-          }}
-        />
-      ) : null}
-
       {step === 2 ? (
         <div>
           <p className="mt-2 text-sm text-ink/70">
-            Add-ons are optional. Every price still says Price TBD.
+            Price changes with the size. A truck is not always the same as an SUV.
+          </p>
+          <ChoiceList
+            items={sizes.map((item) => ({
+              id: item.id,
+              name: item.name,
+              summary: item.description,
+            }))}
+            selected={sizeId}
+            onSelect={(id) => {
+              setSizeId(id);
+              setStep(3);
+            }}
+          />
+        </div>
+      ) : null}
+
+      {step === 3 ? (
+        <div>
+          <p className="mt-2 text-sm text-ink/70">
+            Add-ons are optional. The price shown is the same for every size.
           </p>
           <ul className="mt-4 grid gap-3">
             {addons.map((addon) => {
@@ -304,7 +314,7 @@ export function BookingWizard({
                     <span className="block font-semibold">{addon.name}</span>
                     <span className="mt-1 block text-sm opacity-80">{addon.summary}</span>
                     <span className="mt-2 block text-xs font-semibold uppercase tracking-wide">
-                      Price TBD
+                      {addon.priceLabel}
                     </span>
                   </button>
                 </li>
@@ -314,15 +324,19 @@ export function BookingWizard({
           <button
             type="button"
             className="mt-4 min-h-12 w-full rounded-full bg-pine font-semibold text-paper"
-            onClick={() => setStep(3)}
+            onClick={() => setStep(4)}
+            data-cta="continue-addons"
           >
             Continue
           </button>
         </div>
       ) : null}
 
-      {step === 3 ? (
+      {step === 1 ? (
         <form className="mt-4 grid gap-3" onSubmit={checkZip}>
+          <p className="text-sm text-ink/75">
+            We come to the driveway and bring water and power. You do not hook up a hose.
+          </p>
           <label className="grid gap-1 text-sm font-semibold">
             ZIP code
             <input
@@ -411,9 +425,9 @@ export function BookingWizard({
         <div className="mt-4 grid gap-4">
           <p className="rounded-2xl bg-paper p-4 text-sm">{summary}</p>
           <p className="rounded-2xl border border-clay/40 bg-paper p-4 text-sm">
-            Placeholder test deposit: $1.00. This is not BAM’s price. Real prices are not set. Card
-            numbers are handled by Stripe’s test form, or by a pretend button when test keys are
-            absent. Nothing here charges a live card.
+            BAM’s shop asks for a 25% deposit, kept if you cancel or move the visit inside 72 hours.
+            This staging button charges $1.00 in test mode instead. It is not 25% of the price
+            above. Card numbers stay with Stripe.
           </p>
           {paymentMode === 'refused' ? (
             <p role="alert">A live Stripe key was refused. Use test-mode keys.</p>
@@ -472,9 +486,11 @@ function ChoiceList({
           >
             <span className="block font-semibold">{item.name}</span>
             <span className="mt-1 block text-sm opacity-80">{item.summary}</span>
-            <span className="mt-2 block text-xs font-semibold uppercase tracking-wide">
-              Price TBD
-            </span>
+            {item.priceLabel ? (
+              <span className="mt-2 block text-xs font-semibold uppercase tracking-wide">
+                {item.priceLabel}
+              </span>
+            ) : null}
           </button>
         </li>
       ))}

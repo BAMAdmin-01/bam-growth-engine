@@ -8,7 +8,7 @@ const full: CatalogService = {
   kind: 'package',
   summary: '',
   bookable: true,
-  prices: { car: null, suv: null, large_suv: null, xl: null },
+  prices: { car: null, suv: null, truck: null, large_suv: null, large_truck: null, minivan: null },
 };
 
 const addon: CatalogService = {
@@ -18,7 +18,7 @@ const addon: CatalogService = {
   kind: 'addon',
   summary: '',
   bookable: true,
-  prices: { car: null, suv: null, large_suv: null, xl: null },
+  prices: { car: null, suv: null, truck: null, large_suv: null, large_truck: null, minivan: null },
 };
 
 describe('quote', () => {
@@ -53,11 +53,25 @@ describe('quote', () => {
   it('sums fixture prices in integer cents and takes the deposit from policy', () => {
     const priced: CatalogService = {
       ...full,
-      prices: { car: 10000, suv: 12000, large_suv: 14000, xl: 16000 },
+      prices: {
+        car: 10000,
+        suv: 12000,
+        truck: 12000,
+        large_suv: 14000,
+        large_truck: 14000,
+        minivan: 16000,
+      },
     };
     const pricedAddon: CatalogService = {
       ...addon,
-      prices: { car: 2500, suv: 2500, large_suv: 2500, xl: 2500 },
+      prices: {
+        car: 2500,
+        suv: 2500,
+        truck: 2500,
+        large_suv: 2500,
+        large_truck: 2500,
+        minivan: 2500,
+      },
     };
     const quote = quoteSelection({
       packageService: priced,

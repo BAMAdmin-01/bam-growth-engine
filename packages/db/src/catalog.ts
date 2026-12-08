@@ -1,133 +1,68 @@
-import type { CatalogService, SizeClassId } from '@bam/booking-core/quote';
+import type { SizeClassId } from '@bam/booking-core/quote';
 import { BUSINESS_TIME_ZONE, type Schedule } from '@bam/booking-core/time';
+export {
+  activeOffer,
+  addons,
+  formatFromPrice,
+  giftCardMenu,
+  lowestPriceCents,
+  maintenancePlans,
+  packages,
+  priceSourceUrl,
+  services,
+  startingAtCents,
+} from './offers';
+export type { ServiceOffer } from './offers';
 
 export const CREW_ID = '11111111-1111-4111-8111-111111111111';
 
 export const business = {
-  legalName: 'BAM Mobile Detailing LLC',
+  legalName: 'BAM Mobile Detailing',
   shortName: 'BAM',
   city: 'Lexington',
   region: 'KY',
   country: 'US',
   phoneDisplay: '(859) 710-1320',
   phoneTel: '+18597101320',
-  phoneSource: 'Listed on the current public website. Confirm before launch.',
-  hoursSource:
-    'The current public website lists Monday–Saturday, 8:00 AM–5:00 PM Eastern. Not confirmed for this new site (D4).',
-  /** No public email was confirmed for this build. */
-  email: null as string | null,
+  smsTel: '+18597101320',
+  email: 'info@bamdetailingllc.com',
+  foundedYear: 2025,
+  founder: 'Bailey Morgerson',
+  facebook: 'https://facebook.com/profile.php?id=61578574164886',
+  instagram: 'https://instagram.com/bammobiledetail/',
+  hours: 'Monday–Saturday, 8:00 AM–5:00 PM. Sunday closed.',
+  llcStatedOnSite: false,
+  insuredStatedOnSite: false,
 } as const;
-
-const unset = {
-  car: null,
-  suv: null,
-  large_suv: null,
-  xl: null,
-} satisfies Record<SizeClassId, number | null>;
 
 export const sizeClasses: Array<{ id: SizeClassId; name: string; description: string }> = [
   {
     id: 'car',
     name: 'Car',
-    description: 'Sedans and smaller cars. Which models land here is not confirmed yet.',
+    description: 'The booking shop’s Car size. Deluxe Exterior calls this tier a sedan.',
   },
   {
     id: 'suv',
-    name: 'SUV',
-    description: 'Most two-row crossovers and SUVs. The cutoff is not confirmed yet.',
+    name: 'Compact/Midsize SUV',
+    description: 'The booking shop’s compact and midsize SUV size.',
+  },
+  {
+    id: 'truck',
+    name: 'Truck',
+    description: 'The booking shop’s truck size. Bed cleaning is a separate add-on.',
   },
   {
     id: 'large_suv',
-    name: 'Large SUV',
-    description: 'Three-row SUVs and similar. The cutoff is not confirmed yet.',
+    name: 'Large/XL SUV',
+    description: 'The booking shop’s large and XL SUV size.',
   },
   {
-    id: 'xl',
-    name: 'XL',
-    description: 'Vans and oversized vehicles. The definition is not confirmed yet.',
+    id: 'large_truck',
+    name: 'Large/XL Truck',
+    description: 'The booking shop’s large and XL truck size.',
   },
+  { id: 'minivan', name: 'Minivan', description: 'The booking shop’s minivan size.' },
 ];
-
-export const services: CatalogService[] = [
-  {
-    id: '20000000-0000-4000-8000-000000000001',
-    slug: 'essentials',
-    name: 'Essentials Detail',
-    kind: 'package',
-    summary:
-      'A full inside-and-out visit. The checklist on the current site is not copied here. Inclusions are still to be confirmed.',
-    bookable: true,
-    prices: { ...unset },
-  },
-  {
-    id: '20000000-0000-4000-8000-000000000002',
-    slug: 'interior',
-    name: 'Interior Detail',
-    kind: 'package',
-    summary: 'Seats, carpets, and the surfaces you touch. The exact interior menu is not final.',
-    bookable: true,
-    prices: { ...unset },
-  },
-  {
-    id: '20000000-0000-4000-8000-000000000003',
-    slug: 'exterior',
-    name: 'Exterior Detail',
-    kind: 'package',
-    summary: 'Paint, glass, and wheels, done where the vehicle is parked. Steps are not final.',
-    bookable: true,
-    prices: { ...unset },
-  },
-  {
-    id: '20000000-0000-4000-8000-000000000004',
-    slug: 'pet-hair',
-    name: 'Pet hair',
-    kind: 'addon',
-    summary: 'Extra time for pet hair. Price is not set.',
-    bookable: true,
-    prices: { ...unset },
-  },
-  {
-    id: '20000000-0000-4000-8000-000000000005',
-    slug: 'headlight-restoration',
-    name: 'Headlight restoration',
-    kind: 'addon',
-    summary: 'Add-on for cloudy headlights. Price is not set.',
-    bookable: true,
-    prices: { ...unset },
-  },
-  {
-    id: '20000000-0000-4000-8000-000000000006',
-    slug: 'stain-odor',
-    name: 'Stain and odor',
-    kind: 'addon',
-    summary: 'Extra work for stains or odor. Price is not set.',
-    bookable: true,
-    prices: { ...unset },
-  },
-];
-
-export const plans = [
-  {
-    id: '30000000-0000-4000-8000-000000000001',
-    slug: 'maintenance-biweekly',
-    name: 'Maintenance, every two weeks',
-    intervalLabel: 'every two weeks',
-    amountCents: null,
-    active: false,
-    notes:
-      'The current public site mentions a maintenance plan. Price and billing system are not confirmed (D3, D12).',
-  },
-  {
-    id: '30000000-0000-4000-8000-000000000002',
-    slug: 'maintenance-monthly',
-    name: 'Maintenance, monthly',
-    intervalLabel: 'monthly',
-    amountCents: null,
-    active: false,
-    notes:
-      'The current public site mentions a monthly maintenance plan. Price and billing system are not confirmed (D3, D12).',
-  },
-] as const;
 
 export const schedule: Schedule = {
   timeZone: BUSINESS_TIME_ZONE,
@@ -182,29 +117,41 @@ export const serviceAreaZips: Array<{
 export const cityPages: Array<{
   slug: string;
   name: string;
-  offeringConfirmed: boolean;
+  /** Named on the current BAM website. ZIP list is still unpublished. */
+  namedOnCurrentSite: boolean;
 }> = [
-  { slug: 'georgetown-ky', name: 'Georgetown', offeringConfirmed: false },
-  { slug: 'nicholasville-ky', name: 'Nicholasville', offeringConfirmed: false },
-  { slug: 'richmond-ky', name: 'Richmond', offeringConfirmed: false },
-  { slug: 'berea-ky', name: 'Berea', offeringConfirmed: false },
-  { slug: 'versailles-ky', name: 'Versailles', offeringConfirmed: false },
-  { slug: 'winchester-ky', name: 'Winchester', offeringConfirmed: false },
-  { slug: 'paris-ky', name: 'Paris', offeringConfirmed: false },
-  { slug: 'wilmore-ky', name: 'Wilmore', offeringConfirmed: false },
-  { slug: 'midway-ky', name: 'Midway', offeringConfirmed: false },
-  { slug: 'frankfort-ky', name: 'Frankfort', offeringConfirmed: false },
+  { slug: 'georgetown-ky', name: 'Georgetown', namedOnCurrentSite: true },
+  { slug: 'nicholasville-ky', name: 'Nicholasville', namedOnCurrentSite: true },
+  { slug: 'richmond-ky', name: 'Richmond', namedOnCurrentSite: true },
+  { slug: 'berea-ky', name: 'Berea', namedOnCurrentSite: true },
+  { slug: 'versailles-ky', name: 'Versailles', namedOnCurrentSite: false },
+  { slug: 'winchester-ky', name: 'Winchester', namedOnCurrentSite: false },
+  { slug: 'paris-ky', name: 'Paris', namedOnCurrentSite: false },
+  { slug: 'wilmore-ky', name: 'Wilmore', namedOnCurrentSite: false },
+  { slug: 'midway-ky', name: 'Midway', namedOnCurrentSite: false },
+  { slug: 'frankfort-ky', name: 'Frankfort', namedOnCurrentSite: false },
 ];
 
+/** Kept null so staging still charges the $1 test deposit, not 25% of the real total. */
 export const depositBasisPoints: number | null = null;
 
 export const policies = {
-  deposit: 'Deposit amount is not set (D3).',
-  cancellation: 'Cancellation rules are not set (D3, D10).',
-  reschedule: 'Reschedule rules are not set (D3).',
-  late: 'Late-arrival rules are not set (D3).',
-  rain: 'Weather policy is not set (D3).',
-  sameDay: 'Same-day rules are not set (D3).',
-  home: 'Whether someone needs to be home is not set (D3).',
-  travelFee: 'Travel fees are not set (D4).',
+  depositPercent: 25,
+  noticeHours: 72,
+  deposit:
+    'The booking shop requires a 25% deposit when you reserve. It is applied to the service total and is not refunded. This staging checkout charges $1.00 so Stripe stays in test mode.',
+  cancellation:
+    'Cancel or move the visit with less than 72 hours’ notice and the deposit is forfeited. That text is on the booking shop.',
+  reschedule:
+    'Rescheduling inside 72 hours forfeits the deposit. A separate late-arrival fee is not published.',
+  late: 'A late-arrival fee is not published on the current site or the booking shop.',
+  rain: 'A rain-day rule is not published. The 72-hour reschedule rule is the only timing policy on the booking shop.',
+  sameDay: 'A same-day fee is not published.',
+  home: 'BAM says the visit can happen while you are home or at work. The site does not say whether someone must stay with the car.',
+  water: 'BAM brings water and power. You do not hook up a hose or an outlet.',
+  travelFee: 'A travel fee by ZIP is not published.',
+  veterans:
+    'The current site offers 10% off any package for first responders and military veterans. Tell them when you book.',
+  headliner:
+    'Headliner cleaning is not in the standard packages. Spot treatment may be available if you ask.',
 } as const;

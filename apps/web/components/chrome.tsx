@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useState } from 'react';
 const links = [
   { href: '/services', label: 'Services' },
@@ -14,10 +15,13 @@ export function SiteHeader({ phoneDisplay, phoneTel }: { phoneDisplay: string; p
     <header className="border-b border-line bg-cream/90 backdrop-blur">
       <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3">
         <a href="/" className="min-w-0">
-          <span className="block font-serif text-2xl leading-none tracking-tight">BAM</span>
-          <span className="block text-[11px] uppercase tracking-[0.18em] text-ink/70">
-            Mobile Detailing
-          </span>
+          <Image
+            src="/brand/logo-mark.webp"
+            alt="BAM Mobile Detailing"
+            width={64}
+            height={56}
+            priority
+          />
         </a>
         <nav className="hidden items-center gap-5 text-sm md:flex" aria-label="Primary">
           {links.map((link) => (
@@ -32,7 +36,7 @@ export function SiteHeader({ phoneDisplay, phoneTel }: { phoneDisplay: string; p
             href="/book"
             className="inline-flex min-h-11 items-center rounded-full bg-pine px-4 text-sm font-semibold text-paper"
           >
-            Book a visit
+            Book in 60 seconds
           </a>
         </nav>
         <button
@@ -73,7 +77,7 @@ export function SiteHeader({ phoneDisplay, phoneTel }: { phoneDisplay: string; p
                 href="/book"
                 className="mt-1 block rounded-full bg-pine px-4 py-3 text-center font-semibold text-paper"
               >
-                Book a visit
+                Book in 60 seconds
               </a>
             </li>
           </ul>
@@ -90,6 +94,7 @@ export function SiteFooter({
   phoneSource,
   phoneDisplay,
   phoneTel,
+  email,
 }: {
   legalName: string;
   city: string;
@@ -97,6 +102,7 @@ export function SiteFooter({
   phoneSource: string;
   phoneDisplay: string;
   phoneTel: string;
+  email: string;
 }) {
   return (
     <footer className="mt-16 border-t border-line bg-pine-deep text-paper">
@@ -109,6 +115,9 @@ export function SiteFooter({
           <p className="mt-2 text-sm text-paper/70">{phoneSource}</p>
           <a className="mt-2 inline-block text-sm underline" href={`tel:${phoneTel}`}>
             {phoneDisplay}
+          </a>
+          <a className="mt-1 block text-sm underline" href={`mailto:${email}`}>
+            {email}
           </a>
         </div>
         <div className="text-sm">
@@ -169,7 +178,7 @@ export function SiteFooter({
 export function StagingBanner({ show }: { show: boolean }) {
   if (!show) return null;
   return (
-    <div className="bg-pine px-4 py-2 text-center text-sm text-paper">
+    <div className="bg-ink px-4 py-2 text-center text-sm text-paper">
       Staging preview. This is not the live BAM website. Search engines are asked not to index it.
     </div>
   );
@@ -179,10 +188,11 @@ export function MobileBookBar() {
   return (
     <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-paper/95 p-3 backdrop-blur md:hidden">
       <a
+        data-cta="sticky-book"
         href="/book"
         className="flex min-h-11 items-center justify-center rounded-full bg-pine font-semibold text-paper"
       >
-        Book a visit
+        Book in 60 seconds
       </a>
     </div>
   );

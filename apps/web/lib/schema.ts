@@ -7,8 +7,19 @@ export function localBusiness(): Record<string, unknown> {
     '@type': 'AutoDetailing',
     name: business.legalName,
     telephone: business.phoneTel,
+    email: business.email,
     url: siteUrl(),
-    image: `${siteUrl()}/icon`,
+    image: `${siteUrl()}/brand/logo.webp`,
+    logo: `${siteUrl()}/brand/logo.webp`,
+    sameAs: [business.facebook, business.instagram],
+    openingHoursSpecification: [
+      {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+        opens: '08:00',
+        closes: '17:00',
+      },
+    ],
     address: {
       '@type': 'PostalAddress',
       addressLocality: business.city,

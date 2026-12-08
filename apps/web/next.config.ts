@@ -32,6 +32,9 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
   trailingSlash: false,
+  images: {
+    formats: ['image/avif', 'image/webp'],
+  },
   transpilePackages: ['@bam/booking-core', '@bam/db', '@bam/integrations', '@bam/ui'],
   async redirects() {
     return nextRedirects();

@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import type { SizeClassId } from '@bam/booking-core';
+import { SIZE_CLASS_IDS, type SizeClassId } from '@bam/booking-core';
 import {
   asRecord,
   asString,
@@ -12,7 +12,7 @@ import {
 } from '@/lib/http';
 import { getRuntime } from '@/lib/runtime';
 
-const sizes = new Set(['car', 'suv', 'large_suv', 'xl']);
+const sizes = new Set<string>(SIZE_CLASS_IDS);
 
 export async function POST(req: Request) {
   if (!sameOrigin(req)) return errorBody('forbidden', 403);

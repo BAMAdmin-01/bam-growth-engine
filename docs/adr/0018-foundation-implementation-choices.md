@@ -41,7 +41,9 @@ The first pull request builds a staging site and the booking skeleton before BAM
 
 15. **Turnstile is not wired.** There is a honeypot and a simple in-memory rate limit. A real bot check needs keys from Bailey.
 
-16. **Hosted database URLs are not opened from `DATABASE_URL`.** That variable is used only when the host is `localhost` or `127.0.0.1`. Staging Postgres is reached with `NEXT_PUBLIC_SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`. A pasted production connection string does not get used.
+16. **Menu prices and vehicle sizes follow the public Urable shop (2026-12-08).** The placeholder four sizes are replaced by Car, Compact/Midsize SUV, Truck, Large/XL SUV, Large/XL Truck, and Minivan. Staging still charges a $1.00 test deposit. The 25% deposit is shown as BAM’s rule and is not the amount Stripe is asked for.
+
+17. **Hosted database URLs are not opened from `DATABASE_URL`.** That variable is used only when the host is `localhost` or `127.0.0.1`. Staging Postgres is reached with `NEXT_PUBLIC_SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`. A pasted production connection string does not get used.
 
 ## Rationale / consequences
 

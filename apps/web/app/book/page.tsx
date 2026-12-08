@@ -1,4 +1,4 @@
-import { services, sizeClasses } from '@bam/db/catalog';
+import { formatFromPrice, lowestPriceCents, services, sizeClasses } from '@bam/db/catalog';
 import { publishableMode } from '@bam/integrations';
 import { BookingWizard } from '@/components/booking/BookingWizard';
 
@@ -14,10 +14,20 @@ export default async function BookPage({
     <BookingWizard
       packages={services
         .filter((item) => item.kind === 'package' && item.bookable)
-        .map((item) => ({ id: item.id, name: item.name, summary: item.summary }))}
+        .map((item) => ({
+          id: item.id,
+          name: item.name,
+          summary: item.summary,
+          priceLabel: formatFromPrice(lowestPriceCents(item.prices)),
+        }))}
       addons={services
         .filter((item) => item.kind === 'addon' && item.bookable)
-        .map((item) => ({ id: item.id, name: item.name, summary: item.summary }))}
+        .map((item) => ({
+          id: item.id,
+          name: item.name,
+          summary: item.summary,
+          priceLabel: formatFromPrice(item.prices.car).replace('From ', ''),
+        }))}
       sizes={sizeClasses}
       initialServiceId={initial?.id ?? null}
       stripeMode={mode}

@@ -1,36 +1,57 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { cityPages, plans, serviceAreaZips, services, sizeClasses } from './catalog';
+import { cityPages, maintenancePlans, serviceAreaZips, services, sizeClasses } from './catalog';
 
-const seed = readFileSync(
-  path.join(import.meta.dirname, '../../../supabase/migrations/20261208120300_seed.sql'),
-  'utf8',
-);
+const migrationsDir = path.join(import.meta.dirname, '../../../supabase/migrations');
+const sql = readdirSync(migrationsDir)
+  .filter((file) => file.endsWith('.sql'))
+  .sort()
+  .map((file) => readFileSync(path.join(migrationsDir, file), 'utf8'))
+  .join('\n');
 
-describe('placeholder catalog', () => {
-  it('does not invent prices', () => {
+describe('catalog prices', () => {
+  it('uses integer cents from the booking shop for every bookable service', () => {
     for (const service of services) {
-      expect(Object.values(service.prices).every((price) => price === null)).toBe(true);
-      expect(seed).toContain(service.id);
-      expect(seed).toContain(service.slug);
+      expect(sql).toContain(service.id);
+      expect(sql).toContain(service.slug);
+      for (const price of Object.values(service.prices)) {
+        expect(price).not.toBeNull();
+        expect(Number.isInteger(price)).toBe(true);
+        expect(price as number).toBeGreaterThan(0);
+      }
     }
-    for (const plan of plans) {
-      expect(plan.amountCents).toBeNull();
-      expect(plan.active).toBe(false);
-      expect(seed).toContain(plan.slug);
-    }
+    const essentials = services.find((service) => service.slug === 'essentials');
+    expect(essentials?.prices.car).toBe(24900);
+    expect(essentials?.prices.minivan).toBe(29900);
+    const exterior = services.find((service) => service.slug === 'exterior');
+    expect(exterior?.prices.truck).toBe(21900);
+    expect(exterior?.prices.suv).toBe(20900);
   });
 
-  it('marks every demo ZIP unconfirmed and keeps the city pages in the seed', () => {
-    expect(serviceAreaZips.length).toBeGreaterThan(0);
+  it('keeps maintenance as a single published price, not a size matrix', () => {
+    expect(maintenancePlans.map((plan) => plan.amountCents)).toEqual([9900, 14900]);
+    expect(maintenancePlans.every((plan) => plan.sized === false)).toBe(true);
+  });
+
+  it('marks every demo ZIP unconfirmed', () => {
     for (const area of serviceAreaZips) {
       expect(area.confirmed).toBe(false);
-      expect(seed).toContain(area.zip);
+      expect(sql).toContain(area.zip);
     }
-    for (const city of cityPages) {
-      expect(city.offeringConfirmed).toBe(false);
-    }
-    expect(sizeClasses.map((size) => size.id)).toEqual(['car', 'suv', 'large_suv', 'xl']);
+    expect(cityPages.filter((city) => city.namedOnCurrentSite).map((city) => city.name)).toEqual([
+      'Georgetown',
+      'Nicholasville',
+      'Richmond',
+      'Berea',
+    ]);
+    expect(sizeClasses.map((size) => size.id)).toEqual([
+      'car',
+      'suv',
+      'truck',
+      'large_suv',
+      'large_truck',
+      'minivan',
+    ]);
   });
 });

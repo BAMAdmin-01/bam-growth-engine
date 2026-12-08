@@ -1,20 +1,20 @@
 import { notFound } from 'next/navigation';
-import { business, cityPages, plans, policies, services, sizeClasses } from '@bam/db/catalog';
+import {
+  business,
+  cityPages,
+  formatFromPrice,
+  lowestPriceCents,
+  maintenancePlans,
+  policies,
+  services,
+  sizeClasses,
+} from '@bam/db/catalog';
 import { faqs } from '@/content/faq';
 import { findPath } from '@/content/paths';
 import { JsonLd } from './JsonLd';
 import { ContactForm } from './ContactForm';
 import { ZipChecker } from './ZipChecker';
 import { breadcrumb, faqSchema, serviceSchema } from '@/lib/schema';
-
-const packagePaths: Record<string, string> = {
-  '/car-detailing': 'essentials',
-  '/interior-detailing': 'interior',
-  '/exterior-detailing': 'exterior',
-  '/pet-hair-removal': 'pet-hair',
-  '/headlight-restoration': 'headlight-restoration',
-  '/stain-odor-removal': 'stain-odor',
-};
 
 function Shell({
   kicker,
@@ -60,7 +60,9 @@ export function PageView({ path }: { path: string }) {
             <li key={service.id} className="rounded-2xl border border-line bg-paper p-4">
               <h2 className="font-serif text-2xl">{service.name}</h2>
               <p className="mt-1 text-sm text-ink/75">{service.summary}</p>
-              <p className="mt-2 text-sm font-semibold text-clay">Price TBD</p>
+              <p className="mt-2 text-sm font-semibold text-clay">
+                {formatFromPrice(lowestPriceCents(service.prices))}
+              </p>
             </li>
           ))}
         </ul>
@@ -74,7 +76,11 @@ export function PageView({ path }: { path: string }) {
 
   if (path === '/pricing') {
     return (
-      <Shell kicker="Pricing" title="Prices are not set" lede={meta.description}>
+      <Shell
+        kicker="Pricing"
+        title="Prices by vehicle size"
+        lede="Taken from BAM’s public booking shop. The from-price on other pages is the car size."
+      >
         <div className="overflow-x-auto rounded-2xl border border-line bg-paper">
           <table className="w-full min-w-[36rem] text-left text-sm">
             <thead>
@@ -93,7 +99,7 @@ export function PageView({ path }: { path: string }) {
                   <th className="p-3 font-medium">{service.name}</th>
                   {sizeClasses.map((size) => (
                     <td key={size.id} className="p-3 text-clay">
-                      Price TBD
+                      {formatFromPrice(service.prices[size.id]).replace('From ', '')}
                     </td>
                   ))}
                 </tr>
@@ -108,27 +114,65 @@ export function PageView({ path }: { path: string }) {
     );
   }
 
-  if (packagePaths[path]) {
-    const service = services.find((item) => item.slug === packagePaths[path]);
-    if (!service) notFound();
+  const group =
+    path === '/car-detailing'
+      ? 'full'
+      : path === '/interior-detailing'
+        ? 'interior'
+        : path === '/exterior-detailing'
+          ? 'exterior'
+          : null;
+  if (group) {
+    const listed = services.filter((service) => service.group === group);
     return (
-      <Shell kicker="Service" title={meta.title} lede={service.summary}>
-        <JsonLd data={serviceSchema(service.name, service.summary, path)} />
+      <Shell kicker="Service" title={meta.title} lede={meta.description}>
+        <JsonLd data={serviceSchema(meta.title, meta.description, path)} />
         <JsonLd data={breadcrumb(path, meta.title)} />
-        <p className="font-semibold text-clay">Price TBD for every vehicle size.</p>
-        <ul className="list-disc pl-5">
-          {sizeClasses.map((size) => (
-            <li key={size.id}>
-              {size.name}: Price TBD. {size.description}
-            </li>
+        <div className="grid gap-4" data-section="result">
+          {listed.map((service) => (
+            <article key={service.id} className="rounded-2xl border border-line bg-paper p-4">
+              <h2 className="font-serif text-2xl uppercase">{service.name}</h2>
+              <p className="mt-1 text-lg font-semibold text-clay">
+                {formatFromPrice(lowestPriceCents(service.prices))}
+              </p>
+              <p className="mt-2 text-sm">{service.result}</p>
+              <p className="mt-2 text-sm text-ink/70">
+                {service.durationLabel}. {service.audience}
+              </p>
+              <ul className="mt-3 list-disc pl-5 text-sm">
+                {service.inclusions.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+              <table className="mt-3 w-full text-left text-sm">
+                <tbody>
+                  {sizeClasses.map((size) => (
+                    <tr key={size.id} className="border-t border-line">
+                      <th className="py-2 pr-3 font-medium">{size.name}</th>
+                      <td className="py-2">
+                        {formatFromPrice(service.prices[size.id]).replace('From ', '')}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <a
+                data-cta="book-service"
+                className="mt-3 inline-flex min-h-11 items-center font-semibold text-brass underline"
+                href={`/book?service=${service.slug}`}
+              >
+                Book in 60 seconds
+              </a>
+            </article>
           ))}
-        </ul>
-        <a
-          className="inline-flex min-h-11 items-center font-semibold text-pine underline"
-          href={`/book?service=${service.slug}`}
-        >
-          Book this visit
-        </a>
+        </div>
+        {path === '/exterior-detailing' ? (
+          <p className="text-sm">
+            The current website also lists Exterior Essentials from $149. That package is not in the
+            public booking shop and has no size breakdown, so it is not in this form.
+          </p>
+        ) : null}
+        <p className="text-sm">{policies.headliner}</p>
       </Shell>
     );
   }
@@ -151,18 +195,31 @@ export function PageView({ path }: { path: string }) {
     return (
       <Shell kicker="Memberships" title={meta.title} lede={meta.description}>
         <ul className="grid gap-3">
-          {plans.map((plan) => (
-            <li key={plan.id} className="rounded-2xl border border-line bg-paper p-4">
-              <h2 className="font-serif text-2xl">{plan.name}</h2>
-              <p className="mt-1 text-sm">{plan.notes}</p>
-              <p className="mt-2 font-semibold text-clay">Price TBD</p>
+          {maintenancePlans.map((plan) => (
+            <li
+              key={plan.id}
+              className="rounded-2xl border border-line bg-paper p-4"
+              data-section="result"
+            >
+              <h2 className="font-serif text-2xl uppercase">{plan.name}</h2>
+              <p className="mt-1 font-semibold text-clay">
+                From ${(plan.amountCents / 100).toFixed(2)}
+              </p>
+              <p className="mt-1 text-sm">
+                {plan.durationLabel}. {plan.frequency}.
+              </p>
+              <ul className="mt-2 list-disc pl-5 text-sm">
+                {plan.inclusions.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+              <p className="mt-2 text-sm">
+                This price is the starting price on the current website. The booking shop does not
+                list it by vehicle size, so it is not in the online booking form yet.
+              </p>
             </li>
           ))}
         </ul>
-        <p>
-          Online signup waits on a billing decision: Stripe Billing or Urable recurring billing.
-          Neither is turned on here.
-        </p>
       </Shell>
     );
   }
@@ -312,7 +369,7 @@ export function PageView({ path }: { path: string }) {
     return (
       <Shell kicker="Contact" title="Talk to the shop" lede={meta.description}>
         <p>
-          Phone {business.phoneDisplay}. {business.hoursSource}
+          Phone {business.phoneDisplay}. {business.hours} Email {business.email}.
         </p>
         <ContactForm topic="General" />
       </Shell>
