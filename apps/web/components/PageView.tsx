@@ -256,7 +256,7 @@ export function PageView({ path }: { path: string }) {
           {cityPages.map((city) => (
             <li key={city.slug}>
               <a
-                className="block rounded-2xl border border-line bg-paper px-4 py-3"
+                className="block rounded-2xl border border-line bg-paper px-4 py-3 text-pine"
                 href={`/service-areas/${city.slug}`}
               >
                 {city.name}, KY
@@ -352,12 +352,12 @@ export function PageView({ path }: { path: string }) {
       <Shell kicker="Blog" title={meta.title} lede={meta.description}>
         <ul className="space-y-3">
           <li>
-            <a className="font-semibold underline" href="/blog/spring-pollen-outline">
+            <a className="font-semibold text-pine underline" href="/blog/spring-pollen-outline">
               Spring pollen — outline only
             </a>
           </li>
           <li>
-            <a className="font-semibold underline" href="/blog/winter-salt-outline">
+            <a className="font-semibold text-pine underline" href="/blog/winter-salt-outline">
               Winter salt — outline only
             </a>
           </li>

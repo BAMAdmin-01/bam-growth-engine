@@ -44,7 +44,7 @@ export default function HomePage() {
             {business.foundedYear} by {business.founder} in Central Kentucky.
           </p>
           {activeOffer ? (
-            <p className="mt-4 rounded-2xl bg-sun px-4 py-3 text-sm font-semibold text-ink">
+            <p className="mt-4 rounded-2xl bg-clay px-4 py-3 text-sm font-semibold text-paper">
               {activeOffer.title}. {activeOffer.detail}
             </p>
           ) : null}
@@ -189,7 +189,11 @@ export default function HomePage() {
           ))}
         </ol>
         <p className="mt-4 text-sm">
-          <a data-cta="text" className="font-semibold underline" href={`sms:${business.smsTel}`}>
+          <a
+            data-cta="text"
+            className="font-semibold text-pine underline"
+            href={`sms:${business.smsTel}`}
+          >
             Text {business.phoneDisplay}
           </a>
         </p>

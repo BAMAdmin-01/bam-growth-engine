@@ -29,7 +29,7 @@ export function Button({
 }) {
   const classes =
     variant === 'primary'
-      ? 'bg-pine text-paper hover:bg-pine-deep'
+      ? 'bg-pine text-paper hover:bg-pine-deep active:bg-pine-active'
       : variant === 'secondary'
         ? 'border border-ink/20 bg-paper text-ink hover:border-ink/40'
         : 'text-pine underline-offset-4 hover:underline';

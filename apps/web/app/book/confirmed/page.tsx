@@ -58,7 +58,7 @@ export default function ConfirmedPage() {
       {missing ? (
         <p className="mt-6 text-sm">
           This browser does not have the booking receipt. Look it up on{' '}
-          <a className="font-semibold underline" href="/my-booking">
+          <a className="font-semibold text-pine underline" href="/my-booking">
             my booking
           </a>{' '}
           with the email you used.

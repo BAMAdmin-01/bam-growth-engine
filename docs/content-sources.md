@@ -16,7 +16,11 @@ From the CSS variables on https://www.bamdetailingllc.com/ (`--color_1` through 
 | `--color_6`               | `rgba(255,255,255,1)`   | `#FFFFFF` |
 | `--color_7`               | `rgba(32, 32, 32, 1)`   | `#202020` |
 
-Buttons on that site use `--color_2` (red) or `--color_4` (blue) with white text. White on `#E0313E` is about 4.49:1, just under WCAG AA for normal text. Staging buttons use `#C82532` (about 5.6:1 with white). `#E0313E` is still used for large headlines. `#FFF212` is only used on the near-black blocks, where it clears AA. `#364E9B` on white is about 7.7:1.
+Buttons on the current public site use `--color_2` (red) or `--color_4` (blue) with white text. White on `#E0313E` is 4.49:1, just under WCAG AA for normal text.
+
+On 8 Dec 2026 Bailey made BAM Blue `#364E9B` the primary brand color. Staging uses it for headlines, primary buttons and other CTAs, links, the sticky Book bar, booking progress, focus rings, and the header edge. White on `#364E9B` is 7.72:1. Hover `#304588` is 9.00:1 with white. Active and the footer `#273870` is 11.14:1 with white. White at 70% opacity on that footer is 6.33:1. Blue text on the cream page (`#F6F6F6`) is 7.14:1.
+
+Red is the accent, used for badges, sale or promo highlights, prices, and alerts. Official red stays `#E0313E`. Text and fills use `#C82532` (5.58:1 with white, 5.16:1 on cream) because `#E0313E` does not clear AA for small text. Yellow `#FFF212` is only on the near-black step cards, where it is 13.94:1 against `#202020`. The logo, favicon, and any Open Graph image are the real logo artwork. They were not recolored. The browser `theme-color` is `#364E9B`.
 
 ## Fonts
 

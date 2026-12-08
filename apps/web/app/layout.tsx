@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Ubuntu } from 'next/font/google';
 import localFont from 'next/font/local';
 import { business } from '@bam/db/catalog';
@@ -20,6 +20,10 @@ const cyberion = localFont({
   display: 'swap',
   weight: '400',
 });
+
+export const viewport: Viewport = {
+  themeColor: '#364E9B',
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),

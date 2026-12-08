@@ -19,10 +19,7 @@ export function TrustStrip({ compact = false }: { compact?: boolean }) {
       aria-label="About BAM Mobile Detailing LLC"
     >
       {badges.map((badge) => (
-        <li
-          key={badge}
-          className="rounded-full border border-line bg-paper px-3 py-1 text-xs font-semibold text-ink"
-        >
+        <li key={badge} className="rounded-full bg-clay px-3 py-1 text-xs font-semibold text-paper">
           {badge}
         </li>
       ))}

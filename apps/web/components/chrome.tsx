@@ -13,7 +13,7 @@ const links = [
 export function SiteHeader({ phoneDisplay, phoneTel }: { phoneDisplay: string; phoneTel: string }) {
   const [open, setOpen] = useState(false);
   return (
-    <header className="border-b border-line bg-cream/90 backdrop-blur">
+    <header className="border-b-2 border-pine bg-cream/90 backdrop-blur">
       <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3">
         <a href="/" className="min-w-0">
           <Image
@@ -26,11 +26,11 @@ export function SiteHeader({ phoneDisplay, phoneTel }: { phoneDisplay: string; p
         </a>
         <nav className="hidden items-center gap-5 text-sm md:flex" aria-label="Primary">
           {links.map((link) => (
-            <a key={link.href} href={link.href} className="hover:text-pine">
+            <a key={link.href} href={link.href} className="text-pine">
               {link.label}
             </a>
           ))}
-          <a href={`tel:${phoneTel}`} className="hover:text-pine">
+          <a href={`tel:${phoneTel}`} className="text-pine">
             {phoneDisplay}
           </a>
           <a
@@ -42,7 +42,7 @@ export function SiteHeader({ phoneDisplay, phoneTel }: { phoneDisplay: string; p
         </nav>
         <button
           type="button"
-          className="inline-flex min-h-11 items-center rounded-full border border-ink/15 px-4 text-sm font-semibold md:hidden"
+          className="inline-flex min-h-11 items-center rounded-full border border-pine px-4 text-sm font-semibold text-pine md:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
           onClick={() => setOpen((value) => !value)}
@@ -61,7 +61,7 @@ export function SiteHeader({ phoneDisplay, phoneTel }: { phoneDisplay: string; p
               <li key={link.href}>
                 <a
                   href={link.href}
-                  className="block rounded-xl px-2 py-3 text-lg"
+                  className="block rounded-xl px-2 py-3 text-lg text-pine"
                   onClick={() => setOpen(false)}
                 >
                   {link.label}
@@ -69,7 +69,7 @@ export function SiteHeader({ phoneDisplay, phoneTel }: { phoneDisplay: string; p
               </li>
             ))}
             <li>
-              <a href={`tel:${phoneTel}`} className="block rounded-xl px-2 py-3 text-lg">
+              <a href={`tel:${phoneTel}`} className="block rounded-xl px-2 py-3 text-lg text-pine">
                 Call {phoneDisplay}
               </a>
             </li>
@@ -106,7 +106,7 @@ export function SiteFooter({
   email: string;
 }) {
   return (
-    <footer className="mt-16 border-t border-line bg-pine-deep text-paper">
+    <footer className="mt-16 border-t border-line bg-pine-active text-paper">
       <div className="mx-auto grid max-w-5xl gap-8 px-4 py-10 sm:grid-cols-3">
         <div>
           <p className="font-serif text-2xl">BAM</p>

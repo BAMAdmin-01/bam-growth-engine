@@ -10,7 +10,11 @@ export function GoogleRatingLink({ tone = 'ink' }: { tone?: 'ink' | 'paper' }) {
   return (
     <p className={`text-sm font-semibold ${tone === 'paper' ? 'text-paper' : ''}`}>
       {googleRatingSummary()}.{' '}
-      <a className="underline" href={googleReviewLink} data-cta="google-reviews">
+      <a
+        className={`underline ${tone === 'paper' ? '' : 'text-pine'}`}
+        href={googleReviewLink}
+        data-cta="google-reviews"
+      >
         Read all reviews on Google
       </a>
     </p>
