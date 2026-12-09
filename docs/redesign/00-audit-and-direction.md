@@ -162,6 +162,12 @@ Service URLs that match real work stay: full, interior, exterior, pet hair, head
 
 ## 8. Shot list and questions for Bailey
 
+### In the repo as of the photo pass
+
+Hero, driveway van, van equipment, four before/after pairs, interior leather, and the white sedan are in `apps/web/public/images`. The polo portrait and the community booth are on staging and are one config entry each (`teamPortrait`, `communityPhoto`) until Bailey consents to the faces. Plates that were readable were blurred in the saved files.
+
+Still to shoot:
+
 ### Shoot these. Do not substitute stock.
 
 1. Hero, horizontal: a branded van parked at a Lexington house or workplace, technician visible, late-day light. No dealership backdrop.

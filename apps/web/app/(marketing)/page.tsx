@@ -4,12 +4,18 @@ import { JsonLd } from '@/components/JsonLd';
 import { FeaturedReviews, GoogleRatingLink, ReviewQuote } from '@/components/Reviews';
 import { ServiceSelector } from '@/components/ServiceSelector';
 import { TrustStrip } from '@/components/TrustStrip';
-import { workPhotos } from '@/content/photos';
+import { BeforeAfter } from '@/components/BeforeAfter';
+import {
+  communityPhoto,
+  comparisons,
+  drivewayVanPhoto,
+  heroPhoto,
+  teamPortrait,
+  vanEquipmentPhoto,
+} from '@/content/photos';
 import { faqs } from '@/content/faq';
 import { reviewLines } from '@bam/db/reviews';
 import { faqSchema, localBusiness } from '@/lib/schema';
-
-const heroPhoto = workPhotos[0];
 
 export default function HomePage() {
   return (
@@ -67,9 +73,7 @@ export default function HomePage() {
               className="h-80 w-full object-cover md:h-[28rem]"
               sizes="(max-width: 768px) 100vw, 420px"
             />
-            <figcaption className="mt-2 text-xs text-ink/60">
-              A finished cabin from a BAM visit.
-            </figcaption>
+            <figcaption className="mt-2 text-xs text-ink/60">{heroPhoto.alt}</figcaption>
           </figure>
         ) : null}
       </section>
@@ -127,22 +131,11 @@ export default function HomePage() {
           Work from real visits
         </h2>
         <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink/75">
-          Interiors and details from BAM visits.
+          Drag the slider. Each pair is the same spot, before and after.
         </p>
-        <ul className="mt-8 grid gap-4 sm:grid-cols-2">
-          {workPhotos.map((photo) => (
-            <li key={photo.src}>
-              <Image
-                src={photo.src}
-                alt={photo.alt}
-                width={photo.width}
-                height={photo.height}
-                className="h-72 w-full object-cover"
-                sizes="(max-width: 768px) 100vw, 480px"
-              />
-            </li>
-          ))}
-        </ul>
+        <div id="results" className="mt-8">
+          <BeforeAfter pairs={comparisons} />
+        </div>
       </section>
 
       <section data-section="objection" className="bg-ink text-paper">
@@ -151,6 +144,24 @@ export default function HomePage() {
           <h2 className="mt-3 max-w-xl font-serif text-4xl uppercase leading-none">
             The visit should feel the same every time.
           </h2>
+          <div className="mt-10 grid gap-4 md:grid-cols-2">
+            <Image
+              src={vanEquipmentPhoto.src}
+              alt={vanEquipmentPhoto.alt}
+              width={vanEquipmentPhoto.width}
+              height={vanEquipmentPhoto.height}
+              className="h-80 w-full object-cover"
+              sizes="(max-width: 768px) 100vw, 480px"
+            />
+            <Image
+              src={drivewayVanPhoto.src}
+              alt={drivewayVanPhoto.alt}
+              width={drivewayVanPhoto.width}
+              height={drivewayVanPhoto.height}
+              className="h-80 w-full object-cover"
+              sizes="(max-width: 768px) 100vw, 480px"
+            />
+          </div>
           <dl className="mt-10 grid gap-8 md:grid-cols-2">
             {[
               [
@@ -206,6 +217,14 @@ export default function HomePage() {
             {business.foundedYear}. Connor, Hayden, and the technicians who come after them are the
             people who do the work. The standard stays with the company when the schedule grows.
           </p>
+          <Image
+            src={teamPortrait.src}
+            alt={teamPortrait.alt}
+            width={teamPortrait.width}
+            height={teamPortrait.height}
+            className="mt-6 h-96 w-full object-cover object-top"
+            sizes="(max-width: 768px) 100vw, 480px"
+          />
         </div>
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-pine">Lexington</p>
@@ -216,6 +235,14 @@ export default function HomePage() {
             We detail where you already parked: a driveway, a workplace, an apartment lot. Local
             partners are named here only after they have agreed to be listed.
           </p>
+          <Image
+            src={communityPhoto.src}
+            alt={communityPhoto.alt}
+            width={communityPhoto.width}
+            height={communityPhoto.height}
+            className="mt-6 h-96 w-full object-cover object-top"
+            sizes="(max-width: 768px) 100vw, 480px"
+          />
         </div>
       </section>
 

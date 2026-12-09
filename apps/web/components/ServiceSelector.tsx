@@ -11,6 +11,8 @@ import {
 } from '@bam/db/catalog';
 import type { SizeClassId } from '@bam/booking-core/quote';
 import { inferSize, vehicleMakes, vehicleYears } from '@/lib/vehicle-size';
+import { servicePhotos } from '@/content/photos';
+import Image from 'next/image';
 
 const groups = [
   { id: 'full', label: 'Full detailing' },
@@ -151,6 +153,20 @@ export function ServiceSelector() {
           </button>
         ))}
       </div>
+      <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+        {servicePhotos[group].map((photo) => (
+          <li key={photo.src}>
+            <Image
+              src={photo.src}
+              alt={photo.alt}
+              width={photo.width}
+              height={photo.height}
+              className="h-56 w-full object-cover"
+              sizes="(max-width: 768px) 100vw, 480px"
+            />
+          </li>
+        ))}
+      </ul>
       <div className="mt-6 divide-y divide-line border-y border-line">
         {listed.map((service) => {
           const exact = sizeId ? service.prices[sizeId] : null;

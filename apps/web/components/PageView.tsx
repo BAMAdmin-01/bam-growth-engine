@@ -12,6 +12,8 @@ import {
 import { faqs } from '@/content/faq';
 import { findPath } from '@/content/paths';
 import { reviewLines } from '@bam/db/reviews';
+import Image from 'next/image';
+import { servicePhotos } from '@/content/photos';
 import { GoogleRatingLink, MoreReviews, ReviewQuote } from './Reviews';
 import { TrustStrip } from './TrustStrip';
 import { JsonLd } from './JsonLd';
@@ -49,6 +51,35 @@ export function PageView({ path }: { path: string }) {
   if (path === '/services') {
     return (
       <Shell kicker="Services" title={meta.title} lede={meta.description}>
+        <div className="grid gap-8">
+          {(
+            [
+              ['Full detailing', servicePhotos.full],
+              ['Interior detailing', servicePhotos.interior],
+              ['Exterior detailing', servicePhotos.exterior],
+            ] as const
+          ).map(([label, photos]) => (
+            <figure key={label}>
+              <figcaption className="text-xs font-semibold uppercase tracking-[0.16em] text-pine">
+                {label}
+              </figcaption>
+              <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+                {photos.map((photo) => (
+                  <li key={photo.src}>
+                    <Image
+                      src={photo.src}
+                      alt={photo.alt}
+                      width={photo.width}
+                      height={photo.height}
+                      className="h-56 w-full object-cover"
+                      sizes="(max-width: 768px) 100vw, 480px"
+                    />
+                  </li>
+                ))}
+              </ul>
+            </figure>
+          ))}
+        </div>
         <ul className="grid gap-3">
           {services.map((service) => (
             <li key={service.id} className="rounded-2xl border border-line bg-paper p-4">
@@ -123,6 +154,20 @@ export function PageView({ path }: { path: string }) {
         <JsonLd data={serviceSchema(meta.title, meta.description, path)} />
         <JsonLd data={breadcrumb(path, meta.title)} />
         <TrustStrip compact />
+        <ul className="grid gap-3 sm:grid-cols-2">
+          {servicePhotos[group].map((photo) => (
+            <li key={photo.src}>
+              <Image
+                src={photo.src}
+                alt={photo.alt}
+                width={photo.width}
+                height={photo.height}
+                className="h-56 w-full object-cover"
+                sizes="(max-width: 768px) 100vw, 420px"
+              />
+            </li>
+          ))}
+        </ul>
         <div data-section="social-proof">
           <GoogleRatingLink />
           <ReviewQuote

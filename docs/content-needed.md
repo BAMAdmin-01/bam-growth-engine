@@ -16,7 +16,8 @@ Customer pages now speak as BAM. Unknown policies use a short placeholder here, 
 - **Charity and local partners.** No organization is named. Do not add one without written permission.
 - **Guarantee.** None is advertised.
 - **Cyberion license.** Confirm BAM may keep the font file.
-- **Crew and van photography.** See the shot list. Do not use stock.
+- **Crew and van photography.** The homepage now uses BAM’s own photos. Two still need written consent before they stay up: the polo portrait (`teamPortrait` in `apps/web/content/photos.ts`) and the community booth (`communityPhoto` in the same file). Swap those entries to take them down. Named portraits of Connor, Hayden, and Bailey are still not in the set. See the shot list.
+- **License plates.** The readable plate on the van, and plates in the community photo, were blurred in the files in the repo. Do not replace those files with the originals.
 
 Updated after reading bamdetailingllc.com and the public Urable shop on 2026-12-08.
 
