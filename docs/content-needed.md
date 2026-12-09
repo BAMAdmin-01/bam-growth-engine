@@ -4,20 +4,18 @@ Updated 2026-12-08 after the redesign audit. The full shot list and the question
 
 Customer pages now speak as BAM. Unknown policies use a short placeholder here, not a research note on the page.
 
-## Open, and written as placeholders on the site
+## Open
 
-- **Rain.** The page says we will contact the customer to move the visit if weather makes the work unsafe. The fee, if any, is not set.
-- **Balance payment.** The page says the deposit is by card and the balance method is confirmed before the visit. Card on site, text invoice, and cash are not chosen.
-- **Gift cards.** Not for sale on this site. Amounts, bonus, and expiry are not set.
-- **Being home.** The page says you generally do not need to be home if the vehicle is accessible. Keys, unlocked cars, and gate codes are not written down.
+Bailey confirmed weather, deposit, balance invoice, 72-hour forfeiture, gift-card rules (no on-site sales), the service-area cities, vehicle access, unnamed military and first-responder discounts, the 24-hour satisfaction guarantee, and the community line on 2026-12-09. Face photos in `teamPortrait` and `communityPhoto` are approved.
+
+- **Exact ZIP codes.** Still a TODO (`serviceAreaZipListTodo`). Booking soft-accepts a ZIP that is not on the working list and says we will confirm.
 - **Heated extraction.** Deluxe interior copy uses that phrase. Confirm it matches the tool on the van.
-- **Travel, late arrival, same-day, and which ZIPs are actually served.** Mount Sterling has no page yet. Versailles, Winchester, Paris, Wilmore, Midway, and Frankfort are not confirmed.
-- **Legal pages.** Cancellation, privacy, SMS, and accessibility still need a lawyer. The site no longer says “draft” on those pages.
-- **Charity and local partners.** No organization is named. Do not add one without written permission.
-- **Guarantee.** None is advertised.
+- **Legal pages.** Privacy and SMS consent still need a lawyer.
 - **Cyberion license.** Confirm BAM may keep the font file.
-- **Crew and van photography.** The homepage now uses BAM’s own photos. Two still need written consent before they stay up: the polo portrait (`teamPortrait` in `apps/web/content/photos.ts`) and the community booth (`communityPhoto` in the same file). Swap those entries to take them down. Named portraits of Connor, Hayden, and Bailey are still not in the set. See the shot list.
-- **License plates.** The readable plate on the van, and plates in the community photo, were blurred in the files in the repo. Do not replace those files with the originals.
+- **Named portraits.** The approved photos are not labeled as Connor, Hayden, or Bailey. Those named portraits are still not in the set.
+- **License plates.** Blurred in the saved files. Do not replace those files with the originals.
+- **Gift card checkout.** Rules are published. Purchase stays off.
+- **Exterior Essentials and maintenance plans.** Still not bookable.
 
 Updated after reading bamdetailingllc.com and the public Urable shop on 2026-12-08.
 

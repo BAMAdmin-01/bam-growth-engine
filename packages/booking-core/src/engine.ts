@@ -55,6 +55,8 @@ export interface ContactInput {
   smsConsent: boolean;
   addressLine1: string;
   city: string;
+  /** Gate code, key location, or parking. Optional. Never log this value. */
+  accessInstructions?: string;
   companyWebsite?: string;
 }
 
@@ -66,6 +68,7 @@ function hashPayload(input: {
   holdId: string;
   email: string;
   phone: string;
+  accessNoteHash: string;
 }): string {
   return createHash('sha256')
     .update(
@@ -113,26 +116,36 @@ export class BookingEngine {
   constructor(private readonly deps: EngineDeps) {}
 
   lookupZip(zip: string): { zip: string; city: string; confirmed: boolean } | 'invalid' | null {
-    const normalized = normalizeZip(zip);
-    if (!normalized) return 'invalid';
-    return this.deps.areas.find((area) => area.zip === normalized) ?? null;
+    const resolved = this.resolveZip(zip);
+    if (resolved === 'invalid' || !resolved.listed || !resolved.city)
+      return resolved === 'invalid' ? 'invalid' : null;
+    return { zip: resolved.zip, city: resolved.city, confirmed: resolved.confirmed };
   }
 
-  async availability(input: { zip: string; now: Date; days?: number }) {
-    const match = this.lookupZip(input.zip);
-    if (match === 'invalid') return { ok: false as const, error: 'invalid_zip' as const };
-    if (!match)
-      return { ok: true as const, inArea: false as const, confirmed: false, city: null, days: [] };
+  /**
+   * Any valid ZIP can book. ZIPs outside the working list are soft-accepted
+   * (`needsConfirmation`) because the exact list is not final.
+   */
+  private resolveZip(
+    zip: string,
+  ): { zip: string; city: string | null; listed: boolean; confirmed: boolean } | 'invalid' {
+    const normalized = normalizeZip(zip);
+    if (!normalized) return 'invalid';
+    const match = this.deps.areas.find((area) => area.zip === normalized);
+    if (!match) return { zip: normalized, city: null, listed: false, confirmed: false };
+    return { zip: match.zip, city: match.city, listed: true, confirmed: match.confirmed };
+  }
 
+  private async openDays(now: Date, days?: number) {
     const schedule = {
       ...this.deps.schedule,
-      horizonDays: input.days ?? this.deps.schedule.horizonDays,
+      horizonDays: days ?? this.deps.schedule.horizonDays,
     };
-    await this.deps.store.expireHolds(input.now.toISOString());
-    const from = input.now.toISOString();
-    const to = new Date(input.now.getTime() + schedule.horizonDays * 86_400_000).toISOString();
+    await this.deps.store.expireHolds(now.toISOString());
+    const from = now.toISOString();
+    const to = new Date(now.getTime() + schedule.horizonDays * 86_400_000).toISOString();
     const blocking = await this.deps.store.listBlockingReservations(this.deps.crewId, from, to);
-    const windows = generateWindows(input.now, schedule).map((window) => ({
+    const windows = generateWindows(now, schedule).map((window) => ({
       ...window,
       available: !blocking.some((reservation) => rangesOverlap(reservation, window)),
     }));
@@ -142,12 +155,20 @@ export class BookingEngine {
       list.push(window);
       byDate.set(window.date, list);
     }
+    return [...byDate.entries()].map(([date, dayWindows]) => ({ date, windows: dayWindows }));
+  }
+
+  async availability(input: { zip: string; now: Date; days?: number }) {
+    const match = this.resolveZip(input.zip);
+    if (match === 'invalid') return { ok: false as const, error: 'invalid_zip' as const };
     return {
       ok: true as const,
       inArea: true as const,
+      listed: match.listed,
+      needsConfirmation: !match.listed,
       confirmed: match.confirmed,
       city: match.city,
-      days: [...byDate.entries()].map(([date, dayWindows]) => ({ date, windows: dayWindows })),
+      days: await this.openDays(input.now, input.days),
     };
   }
 
@@ -169,9 +190,8 @@ export class BookingEngine {
     ) {
       return { ok: false as const, error: 'not_bookable' as const };
     }
-    const area = this.lookupZip(input.zip);
+    const area = this.resolveZip(input.zip);
     if (area === 'invalid') return { ok: false as const, error: 'invalid_zip' as const };
-    if (!area) return { ok: false as const, error: 'out_of_area' as const };
 
     const offered = generateWindows(input.now, this.deps.schedule);
     const match = offered.find(
@@ -221,9 +241,12 @@ export class BookingEngine {
     if (!selection.quote.purchasable || selection.quote.depositCents === null) {
       return { ok: false as const, error: 'not_purchasable' as const, quote: selection.quote };
     }
-    const area = this.lookupZip(input.zip);
+    const area = this.resolveZip(input.zip);
     if (area === 'invalid') return { ok: false as const, error: 'invalid_zip' as const };
-    if (!area) return { ok: false as const, error: 'out_of_area' as const };
+    const accessInstructions = (input.contact.accessInstructions ?? '').replace(/\s+/g, ' ').trim();
+    if (accessInstructions.length > 400) {
+      return { ok: false as const, error: 'invalid_contact' as const };
+    }
 
     const firstName = normalizePersonName(input.contact.firstName);
     const lastName = normalizePersonName(input.contact.lastName);
@@ -256,6 +279,7 @@ export class BookingEngine {
         holdId: input.holdId,
         email,
         phone,
+        accessNoteHash: createHash('sha256').update(accessInstructions).digest('hex'),
       }),
       holdId: input.holdId,
       sessionId: input.sessionId,
@@ -270,6 +294,7 @@ export class BookingEngine {
       addressLine1: address,
       city,
       zip: area.zip,
+      accessInstructions,
       serviceId: input.serviceId,
       sizeClassId: input.sizeClassId,
       addonIds: input.addonIds,

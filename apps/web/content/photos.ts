@@ -1,13 +1,9 @@
-/**
- * BAM's own photographs. Swap a single entry to replace that picture.
- * `consent: 'pending'` means a face is on staging until Bailey signs off.
- */
+/** BAM's own photographs. Swap a single entry to replace that picture. */
 export interface SitePhoto {
   src: string;
   alt: string;
   width: number;
   height: number;
-  consent?: 'pending';
 }
 
 export const heroPhoto: SitePhoto = {
@@ -31,22 +27,18 @@ export const vanEquipmentPhoto: SitePhoto = {
   height: 2173,
 };
 
-/** One config entry. Pending Bailey’s consent to show this face. */
 export const teamPortrait: SitePhoto = {
   src: '/images/team-polo.webp',
   alt: 'A BAM technician in a blue polo, standing in front of the company van.',
   width: 1290,
   height: 1890,
-  consent: 'pending',
 };
 
-/** One config entry. Pending Bailey’s consent to show these faces. */
 export const communityPhoto: SitePhoto = {
   src: '/images/community-booth.webp',
   alt: 'Three BAM team members at a branded booth during a fall community event.',
   width: 1800,
   height: 2152,
-  consent: 'pending',
 };
 
 export const exteriorVwPhoto: SitePhoto = {

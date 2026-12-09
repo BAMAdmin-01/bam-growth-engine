@@ -81,6 +81,7 @@ export default function HomePage() {
       <section data-section="credibility" className="border-y border-line bg-paper">
         <div className="mx-auto max-w-5xl px-4 py-8">
           <TrustStrip />
+          <p className="mt-4 max-w-2xl text-sm leading-relaxed">{policies.guarantee}</p>
         </div>
       </section>
 
@@ -231,10 +232,7 @@ export default function HomePage() {
           <h2 className="mt-3 font-serif text-4xl uppercase leading-none text-brand">
             Central Kentucky, at your curb.
           </h2>
-          <p className="mt-4 text-sm leading-relaxed text-ink/80">
-            We detail where you already parked: a driveway, a workplace, an apartment lot. Local
-            partners are named here only after they have agreed to be listed.
-          </p>
+          <p className="mt-4 text-sm leading-relaxed text-ink/80">{policies.community}</p>
           <Image
             src={communityPhoto.src}
             alt={communityPhoto.alt}
@@ -260,6 +258,7 @@ export default function HomePage() {
 
       <section className="mx-auto max-w-5xl px-4 pb-20">
         <h2 className="font-serif text-4xl uppercase leading-none text-brand">Book the visit.</h2>
+        <p className="mt-4 max-w-2xl text-sm leading-relaxed">{policies.guarantee}</p>
         <div className="mt-6 flex flex-wrap gap-3">
           <a
             data-cta="book"

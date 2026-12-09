@@ -8,6 +8,7 @@ const badges = [
   'Trained in-house',
   '500+ cars detailed',
   googleReviewCountPhrase(),
+  '24-hour satisfaction guarantee',
 ];
 
 /** Text badges only. IDA’s logo is not used. */

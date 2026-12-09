@@ -67,10 +67,11 @@ export const schedule: Schedule = {
 export const scheduleConfirmed = false;
 
 /**
- * ZIP codes below are public postal codes for these cities, copied so the
- * checker can be tried. Bailey has not confirmed the service area (D4).
- * `confirmed` stays false on every row.
+ * TODO: Bailey has not finalized exact ZIP codes (2026-12-09).
+ * This list is a working set for lookup. It is not a hard boundary.
+ * `confirmed` stays false on every row until the ZIP list is final.
  */
+export const serviceAreaZipListTodo = true;
 export const serviceAreaZips: Array<{
   zip: string;
   city: string;
@@ -118,31 +119,38 @@ export const cityPages: Array<{
   { slug: 'wilmore-ky', name: 'Wilmore', namedOnCurrentSite: false },
   { slug: 'midway-ky', name: 'Midway', namedOnCurrentSite: false },
   { slug: 'frankfort-ky', name: 'Frankfort', namedOnCurrentSite: false },
+  { slug: 'mount-sterling-ky', name: 'Mt. Sterling', namedOnCurrentSite: false },
 ];
 
 /** Kept null so staging still charges the $1 test deposit, not 25% of the real total. */
 export const depositBasisPoints: number | null = null;
 
+/** Customer-facing policy. Confirmed by Bailey on 2026-12-09. Reuse these sentences. */
 export const policies = {
   depositPercent: 25,
   noticeHours: 72,
-  deposit: 'A 25% deposit holds your time. It applies to the service total and is not refunded.',
-  cancellation: 'Cancel or move the visit with less than 72 hours’ notice and the deposit is kept.',
-  reschedule:
-    'Move the visit at least 72 hours ahead and the deposit carries to the new time. Inside 72 hours, the deposit is kept.',
-  late: 'If we are running late, we will contact you. A late fee is not part of the current policy.',
-  rain: 'If weather makes the work unsafe, we will contact you to move the visit.',
-  sameDay: 'Same-day visits depend on the schedule that day.',
-  home: 'You generally do not need to be home if the vehicle is accessible, at your home or at work. Tell us how to reach it when you book.',
-  water: 'We bring water, power, and the equipment. You do not hook up a hose or an outlet.',
-  travelFee:
-    'The price you book is the service price. Travel outside the usual area is confirmed before the visit.',
-  veterans:
-    'First responders and military veterans receive 10% off any service. Tell us when you book.',
+  deposit: 'A 25% deposit confirms the appointment and is applied toward the total.',
+  payment: 'The remaining balance is invoiced electronically when the service is done.',
+  cancellation:
+    'If you cancel, or ask to move the visit, within 72 hours, the deposit is forfeited.',
+  weather:
+    'We work in light and moderate weather. If the weather would keep us from doing the job safely and well, we reschedule at no extra charge.',
+  polishWeather: 'Machine polishing needs dry conditions and temperatures above 40°F.',
+  home: 'You do not need to be home. We need access to the vehicle, and any instructions for gates, keys, or parking. We bring our own water, power, and equipment.',
+  water: 'We bring our own water, power, and equipment. You do not hook up a hose or an outlet.',
+  serviceArea:
+    'We come to Lexington, Richmond, Nicholasville, Georgetown, Versailles, Winchester, Mt. Sterling, and surrounding Central Kentucky communities.',
+  zipListed: 'We will confirm the address before the visit.',
+  zipOutside:
+    'That ZIP is outside the list we have so far. We will confirm we can reach you before the visit.',
+  veterans: 'Military and first responder discounts are available. Ask when you book.',
+  giftCards:
+    'Gift cards never expire and can be used toward any detailing service. Ask us if you want a presentable gift certificate. Buying a gift card on this site is not available yet.',
+  guarantee:
+    'We stand behind our work. If you have a concern about the quality of your service, contact us within 24 hours of completion and we’ll address it and make it right.',
+  community:
+    'BAM is locally owned and community-focused, and we are committed to creating living-wage jobs in Central Kentucky.',
   headliner: 'Headliner cleaning is not part of a standard service. Ask if a spot needs attention.',
-  payment:
-    'You pay the 25% deposit by card when you book. We confirm how the balance is paid before the visit.',
-  giftCards: 'Gift cards are not for sale on this site yet.',
 } as const;
 
 /** Sitewide bar. Off until a campaign is ready. Never use it for a discount. */

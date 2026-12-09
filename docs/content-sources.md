@@ -116,6 +116,10 @@ On 8 Dec 2026 Bailey confirmed that the Urable shop prices are correct and Urabl
 - Exterior Essentials “starting at $149” on https://www.bamdetailingllc.com/exterior-detailing — no size list in the shop. Not bookable.
 - Bi-weekly maintenance “starting at $99” and monthly “starting at $149” on https://www.bamdetailingllc.com/maintenance-detailing — not a category in the shop. Shown on the maintenance page only. Not bookable.
 
+## Policies Bailey confirmed on 2026-12-09
+
+Weather, the 25% deposit, electronic balance invoice, 72-hour forfeiture, gift cards that never expire (no sales on this site), the named service-area cities, vehicle access, military and first-responder discounts with no published amount, the 24-hour satisfaction guarantee, and the community line (locally owned, living-wage jobs, no named partners). Exact ZIP codes are still not final. The polo portrait and the community booth photo are approved for the site.
+
 ## Google reviews
 
 Pulled 8 Dec 2026 from the public Elfsight Google Reviews widget on https://www.bamdetailingllc.com/reviews. Place ID `ChIJB56UkpZFiKoR8GWke6RgKPE`. Average shown there is 5.0. Link: https://search.google.com/local/reviews?placeid=ChIJB56UkpZFiKoR8GWke6RgKPE

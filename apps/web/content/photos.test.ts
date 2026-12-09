@@ -7,12 +7,10 @@ import { communityPhoto, comparisons, heroPhoto, teamPortrait } from './photos';
 const images = resolve(dirname(fileURLToPath(import.meta.url)), '../public');
 
 describe('curated photos', () => {
-  it('keeps face photos as single swappable entries pending consent', () => {
-    expect(teamPortrait.consent).toBe('pending');
-    expect(communityPhoto.consent).toBe('pending');
-    expect(heroPhoto.consent).toBeUndefined();
+  it('keeps the approved crew and community photos on file', () => {
     expect(existsSync(resolve(images, teamPortrait.src.slice(1)))).toBe(true);
     expect(existsSync(resolve(images, communityPhoto.src.slice(1)))).toBe(true);
+    expect(existsSync(resolve(images, heroPhoto.src.slice(1)))).toBe(true);
   });
 
   it('leads the slider with the pet hair pair and stores every file', () => {

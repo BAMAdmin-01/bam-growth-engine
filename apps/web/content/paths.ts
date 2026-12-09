@@ -84,7 +84,7 @@ export const publicPaths: PublicPath[] = [
     path: '/service-areas',
     title: 'Service area',
     description:
-      'Mobile detailing around Lexington and Central Kentucky. Enter a ZIP to see open times.',
+      'We come to Lexington, Richmond, Nicholasville, Georgetown, Versailles, Winchester, Mt. Sterling, and surrounding Central Kentucky communities.',
   },
   {
     path: '/service-areas/georgetown-ky',
@@ -147,9 +147,16 @@ export const publicPaths: PublicPath[] = [
       'Mobile detailing in Frankfort. We come to your home or workplace and confirm the address when you book.',
   },
   {
+    path: '/service-areas/mount-sterling-ky',
+    title: 'Mobile detailing in Mt. Sterling, Kentucky',
+    description:
+      'Mobile detailing in Mt. Sterling. We come to your home or workplace and confirm the address when you book.',
+  },
+  {
     path: '/gift-cards',
     title: 'Gift cards',
-    description: 'Gift cards are not for sale on this site yet.',
+    description:
+      'Gift cards never expire and can be used toward any detailing service. Buying one on this site is not available yet.',
   },
   {
     path: '/reviews',
@@ -164,7 +171,7 @@ export const publicPaths: PublicPath[] = [
   {
     path: '/faq',
     title: 'Questions',
-    description: 'Plain answers about this staging site, booking, and what is still unknown.',
+    description: 'Answers about booking, weather, the deposit, and where BAM comes to you.',
   },
   {
     path: '/blog',
@@ -187,18 +194,18 @@ export const publicPaths: PublicPath[] = [
     path: '/about',
     title: 'About BAM',
     description:
-      'BAM Mobile Detailing is Bailey Morgerson’s shop in Lexington. The longer story is not written here yet.',
+      'BAM Mobile Detailing LLC is a locally owned mobile detailing company in Lexington, Kentucky.',
   },
   {
     path: '/guarantee',
     title: 'Guarantee',
-    description: 'A satisfaction guarantee is not written yet.',
+    description:
+      'If you have a concern about the quality of your service, contact us within 24 hours of completion and we’ll address it and make it right.',
   },
   {
     path: '/first-responders-veterans',
     title: 'First responders and veterans',
-    description:
-      'The current site has mentioned a discount. The exact offer is not confirmed on this preview.',
+    description: 'Military and first responder discounts are available. Ask when you book.',
   },
   {
     path: '/referral',

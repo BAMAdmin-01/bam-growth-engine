@@ -133,8 +133,16 @@ export function PageView({ path }: { path: string }) {
           </table>
         </div>
         <p>
-          {policies.deposit} {policies.travelFee}
+          {policies.deposit} {policies.payment} {policies.cancellation}
         </p>
+        <p>{policies.guarantee}</p>
+        <a
+          className="inline-flex min-h-12 items-center bg-pine px-6 font-semibold text-paper"
+          href="/book"
+          data-cta="book"
+        >
+          Book online
+        </a>
       </Shell>
     );
   }
@@ -220,6 +228,7 @@ export function PageView({ path }: { path: string }) {
           </p>
         ) : null}
         <p className="text-sm">{policies.headliner}</p>
+        <p className="text-sm">{policies.polishWeather}</p>
       </Shell>
     );
   }
@@ -282,7 +291,7 @@ export function PageView({ path }: { path: string }) {
 
   if (path === '/service-areas') {
     return (
-      <Shell kicker="Service area" title="Where we come to you" lede={meta.description}>
+      <Shell kicker="Service area" title="Where we come to you" lede={policies.serviceArea}>
         <ZipChecker />
         <ul className="grid gap-2 sm:grid-cols-2">
           {cityPages.map((city) => (
@@ -309,12 +318,15 @@ export function PageView({ path }: { path: string }) {
         <JsonLd data={serviceSchema(`Mobile detailing in ${city.name}`, meta.description, path)} />
         <JsonLd data={breadcrumb(path, city.name)} />
         <p>
-          We detail vehicles in {city.name} at a home or workplace. Book online and we confirm the
-          address before a time is held.
+          {policies.serviceArea} In {city.name}, we come to your home or workplace.{' '}
+          {policies.zipListed}
         </p>
-        <p>{policies.travelFee}</p>
-        <a className="font-semibold text-pine underline" href="/book">
-          Check a ZIP and see windows
+        <a
+          className="inline-flex min-h-12 items-center bg-pine px-6 font-semibold text-paper"
+          href="/book"
+          data-cta="book"
+        >
+          Book online
         </a>
       </Shell>
     );
@@ -332,6 +344,13 @@ export function PageView({ path }: { path: string }) {
             </div>
           ))}
         </dl>
+        <a
+          className="inline-flex min-h-12 items-center bg-pine px-6 font-semibold text-paper"
+          href="/book"
+          data-cta="book"
+        >
+          Book online
+        </a>
       </Shell>
     );
   }
@@ -357,8 +376,14 @@ export function PageView({ path }: { path: string }) {
 
   if (path === '/gift-cards') {
     return (
-      <Shell kicker="Gift cards" title="Gift cards" lede={meta.description}>
-        <p>Gift cards are not for sale on this site yet. Call or text if you need one sent.</p>
+      <Shell kicker="Gift cards" title="Gift cards" lede={policies.giftCards}>
+        <a
+          className="inline-flex min-h-12 items-center bg-pine px-6 font-semibold text-paper"
+          href="/book"
+          data-cta="book"
+        >
+          Book online
+        </a>
       </Shell>
     );
   }
@@ -422,11 +447,14 @@ export function PageView({ path }: { path: string }) {
 
   if (path === '/guarantee') {
     return (
-      <Shell title="No separate guarantee" lede={meta.description}>
-        <p>
-          BAM does not publish a satisfaction guarantee. If something about the visit is wrong, call
-          and we will look at it with you.
-        </p>
+      <Shell title="24-hour satisfaction guarantee" lede={policies.guarantee}>
+        <a
+          className="inline-flex min-h-12 items-center bg-pine px-6 font-semibold text-paper"
+          href="/book"
+          data-cta="book"
+        >
+          Book online
+        </a>
       </Shell>
     );
   }
@@ -461,10 +489,17 @@ export function PageView({ path }: { path: string }) {
   return (
     <Shell title={meta.title} lede={meta.description}>
       <p>{policies.cancellation}</p>
-      <p>{policies.reschedule}</p>
-      <p>{policies.late}</p>
-      <p>{policies.rain}</p>
-      <p>{policies.sameDay}</p>
+      <p>{policies.weather}</p>
+      <p>{policies.deposit}</p>
+      <p>{policies.payment}</p>
+      <p>{policies.guarantee}</p>
+      <a
+        className="inline-flex min-h-12 items-center bg-pine px-6 font-semibold text-paper"
+        href="/book"
+        data-cta="book"
+      >
+        Book online
+      </a>
       {path === '/sms-terms' ? (
         <p>
           Text messages about a visit are optional. Reply STOP to opt out. Marketing texts are not

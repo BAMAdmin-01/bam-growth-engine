@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import { policies } from '@bam/db/catalog';
 import { reviewLines } from '@bam/db/reviews';
 import { GoogleRatingLink, ReviewQuote } from '@/components/Reviews';
 import { TrustStrip } from '@/components/TrustStrip';
@@ -113,12 +114,11 @@ export function BookingWizard({
     setError(null);
     try {
       const payload = await post('/api/availability', { zip });
-      const inArea = payload.inArea === true;
       setZipChecked(true);
-      setZipOk(inArea);
       setZipMessage(typeof payload.message === 'string' ? payload.message : null);
       setDays(Array.isArray(payload.days) ? (payload.days as DayChoice[]) : []);
-      if (inArea) setStep(2);
+      setZipOk(true);
+      setStep(2);
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : 'Could not check that ZIP.');
     } finally {
@@ -180,6 +180,7 @@ export function BookingWizard({
           phone: form.get('phone'),
           addressLine1: form.get('address'),
           city: form.get('city'),
+          accessInstructions: form.get('accessInstructions'),
           smsConsent: sms,
           companyWebsite: form.get('companyWebsite'),
         },
@@ -236,12 +237,11 @@ export function BookingWizard({
   );
   const depositLabel = useMemo(() => {
     const amount = serviceId && sizeId ? quotePrices[serviceId]?.[sizeId] : null;
-    if (typeof amount !== 'number') {
-      return 'A 25% deposit holds the time and applies to the service total. Cancel or move inside 72 hours and that deposit is kept.';
-    }
-    const deposit = Math.round((amount * 25) / 100);
+    const rules = `${policies.deposit} ${policies.payment} ${policies.cancellation}`;
+    if (typeof amount !== 'number') return rules;
+    const deposit = Math.round((amount * policies.depositPercent) / 100);
     const dollars = (cents: number) => `$${(cents / 100).toFixed(2)}`;
-    return `A 25% deposit on ${dollars(amount)} is ${dollars(deposit)}. It applies to the service total. Cancel or move inside 72 hours and that deposit is kept.`;
+    return `A 25% deposit on ${dollars(amount)} is ${dollars(deposit)}. ${rules}`;
   }, [quotePrices, serviceId, sizeId]);
 
   return (
@@ -263,6 +263,7 @@ export function BookingWizard({
       <h1 id="step-title" tabIndex={-1} className="mt-6 font-serif text-4xl outline-none">
         {steps[step]}
       </h1>
+      {zipMessage && step > 1 ? <p className="mt-3 text-sm">{zipMessage}</p> : null}
       <TrustStrip compact />
       <div className="mt-3" data-section="social-proof">
         <GoogleRatingLink />
@@ -416,6 +417,17 @@ export function BookingWizard({
           <Field label="Mobile phone" name="phone" type="tel" autoComplete="tel" />
           <Field label="Street address" name="address" autoComplete="street-address" />
           <Field label="City" name="city" autoComplete="address-level2" />
+          <label className="grid gap-1 text-sm font-semibold">
+            Access instructions, optional
+            <textarea
+              name="accessInstructions"
+              maxLength={400}
+              rows={3}
+              autoComplete="off"
+              className="rounded-xl border border-line bg-paper px-3 py-2 font-normal"
+              placeholder="Gate code, where the keys are, or where to park"
+            />
+          </label>
           <label className="flex items-start gap-3 text-sm">
             <input
               type="checkbox"
@@ -423,10 +435,7 @@ export function BookingWizard({
               checked={sms}
               onChange={(event) => setSms(event.target.checked)}
             />
-            <span>
-              Text me about this visit. Message frequency varies. Reply STOP to opt out. This
-              wording is a placeholder until a lawyer reviews it.
-            </span>
+            <span>Text me about this visit. Reply STOP to opt out.</span>
           </label>
           <label className="absolute left-[-9999px]" aria-hidden="true">
             Company website
@@ -449,6 +458,7 @@ export function BookingWizard({
             {depositLabel} The card on this preview is charged $1.00 in test mode. That $1.00 is not
             the 25% deposit. Card numbers stay with Stripe.
           </p>
+          <p className="text-sm">{policies.guarantee}</p>
           {paymentMode === 'refused' ? (
             <p role="alert">A live Stripe key was refused. Use test-mode keys.</p>
           ) : null}

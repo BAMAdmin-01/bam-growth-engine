@@ -106,7 +106,8 @@ export const services: ServiceOffer[] = [
     name: 'BAM Detail',
     kind: 'package',
     group: 'full',
-    summary: 'Deep clean plus a single-step machine polish when the paint needs more than a wash.',
+    summary:
+      'Deep clean plus a single-step machine polish when the paint needs more than a wash. Machine polishing needs dry conditions and temperatures above 40°F.',
     bookable: true,
     pricedOnUrable: true,
     durationMin: 300,
@@ -234,7 +235,8 @@ export const services: ServiceOffer[] = [
     name: 'BAM Exterior',
     kind: 'package',
     group: 'exterior',
-    summary: 'The exterior clean plus one machine-polish step and a six-month sealant.',
+    summary:
+      'The exterior clean plus one machine-polish step and a six-month sealant. Machine polishing needs dry conditions and temperatures above 40°F.',
     bookable: true,
     pricedOnUrable: true,
     durationMin: 180,

@@ -8,6 +8,7 @@ import {
   readJson,
   sameOrigin,
 } from '@/lib/http';
+import { policies } from '@bam/db/catalog';
 import { getRuntime } from '@/lib/runtime';
 
 export async function POST(req: Request) {
@@ -19,8 +20,6 @@ export async function POST(req: Request) {
     now: new Date(),
   });
   if (!result.ok) return errorBody(result.error, 400);
-  const message = result.inArea
-    ? `${result.city} is in the area we are booking. We confirm the address before the visit is held.`
-    : 'That ZIP is not on our list yet. Leave your email and we will tell you if service opens there.';
+  const message = result.needsConfirmation ? policies.zipOutside : policies.zipListed;
   return NextResponse.json({ ...result, message });
 }

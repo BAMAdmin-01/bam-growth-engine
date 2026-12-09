@@ -6,6 +6,7 @@ import {
   cityPages,
   maintenancePlans,
   policies,
+  serviceAreaZipListTodo,
   serviceAreaZips,
   services,
   sizeClasses,
@@ -54,8 +55,12 @@ describe('catalog prices', () => {
       'Berea',
     ]);
     expect(announcement.enabled).toBe(false);
-    expect(policies.deposit).not.toMatch(/booking shop|BAM says/i);
-    expect(policies.home).toMatch(/generally do not need to be home/i);
+    expect(serviceAreaZipListTodo).toBe(true);
+    expect(policies.deposit).toMatch(/25%/);
+    expect(policies.veterans).not.toMatch(/10%|code/i);
+    expect(policies.guarantee).toMatch(/24 hours/);
+    expect(JSON.stringify(policies)).not.toMatch(/late fee|same-day/i);
+    expect(policies.home).toMatch(/do not need to be home/i);
     const deluxe = services.find((service) => service.slug === 'deluxe');
     const bam = services.find((service) => service.slug === 'bam-detail');
     expect(deluxe?.inclusions.join(' ')).not.toMatch(/polish/i);

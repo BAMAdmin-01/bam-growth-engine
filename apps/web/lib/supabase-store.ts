@@ -117,6 +117,7 @@ export function createSupabaseStore(): BookingStore {
           p_address_line1: input.addressLine1,
           p_city: input.city,
           p_zip: input.zip,
+          p_access_instructions: input.accessInstructions,
           p_service_id: input.serviceId,
           p_size_class_id: input.sizeClassId,
           p_addon_ids: input.addonIds,

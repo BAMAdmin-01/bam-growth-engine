@@ -164,7 +164,7 @@ Service URLs that match real work stay: full, interior, exterior, pet hair, head
 
 ### In the repo as of the photo pass
 
-Hero, driveway van, van equipment, four before/after pairs, interior leather, and the white sedan are in `apps/web/public/images`. The polo portrait and the community booth are on staging and are one config entry each (`teamPortrait`, `communityPhoto`) until Bailey consents to the faces. Plates that were readable were blurred in the saved files.
+Hero, driveway van, van equipment, four before/after pairs, interior leather, the white sedan, the polo portrait, and the community booth are in `apps/web/public/images`. Bailey approved the two photos that show faces. Plates that were readable were blurred in the saved files.
 
 Still to shoot:
 
@@ -194,7 +194,7 @@ Still to shoot:
 8. Durations by vehicle size, not one number per service.
 9. Is heated extraction the right name for what Deluxe interior work includes, on both Deluxe Interior and the interior half of Deluxe Full?
 10. Exterior Essentials at $149 and the $99 / $149 maintenance plans: keep them off booking until they exist in Urable?
-11. First responders and veterans, 10% off: still the offer, and how does someone prove it?
+11. First responders and veterans: Bailey confirmed a discount exists. Do not publish an amount or a code. Ask when booking.
 12. Charity or community partners: names and written permission, or leave the section as place only.
 13. Cyberion: does BAM have the right to keep using the file?
 14. Any guarantee. None is advertised until you write one.
