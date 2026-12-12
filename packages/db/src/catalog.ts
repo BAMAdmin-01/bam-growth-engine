@@ -4,6 +4,7 @@ export {
   activeOffer,
   addons,
   formatFromPrice,
+  formatPrice,
   giftCardMenu,
   lowestPriceCents,
   maintenancePlans,
@@ -39,32 +40,16 @@ export const business = {
 } as const;
 
 export const sizeClasses: Array<{ id: SizeClassId; name: string; description: string }> = [
-  {
-    id: 'car',
-    name: 'Car',
-    description: 'The booking shop’s Car size. Deluxe Exterior calls this tier a sedan.',
-  },
-  {
-    id: 'suv',
-    name: 'Compact/Midsize SUV',
-    description: 'The booking shop’s compact and midsize SUV size.',
-  },
+  { id: 'car', name: 'Car', description: 'Sedans and smaller cars.' },
+  { id: 'suv', name: 'Compact/Midsize SUV', description: 'Most crossovers and midsize SUVs.' },
   {
     id: 'truck',
     name: 'Truck',
-    description: 'The booking shop’s truck size. Bed cleaning is a separate add-on.',
+    description: 'Half-ton and midsize trucks. The bed is a separate add-on.',
   },
-  {
-    id: 'large_suv',
-    name: 'Large/XL SUV',
-    description: 'The booking shop’s large and XL SUV size.',
-  },
-  {
-    id: 'large_truck',
-    name: 'Large/XL Truck',
-    description: 'The booking shop’s large and XL truck size.',
-  },
-  { id: 'minivan', name: 'Minivan', description: 'The booking shop’s minivan size.' },
+  { id: 'large_suv', name: 'Large/XL SUV', description: 'Full-size and extra-large SUVs.' },
+  { id: 'large_truck', name: 'Large/XL Truck', description: 'Heavy-duty trucks.' },
+  { id: 'minivan', name: 'Minivan', description: 'Minivans.' },
 ];
 
 export const schedule: Schedule = {
@@ -82,10 +67,11 @@ export const schedule: Schedule = {
 export const scheduleConfirmed = false;
 
 /**
- * ZIP codes below are public postal codes for these cities, copied so the
- * checker can be tried. Bailey has not confirmed the service area (D4).
- * `confirmed` stays false on every row.
+ * TODO: Bailey has not finalized exact ZIP codes (2026-12-09).
+ * This list is a working set for lookup. It is not a hard boundary.
+ * `confirmed` stays false on every row until the ZIP list is final.
  */
+export const serviceAreaZipListTodo = true;
 export const serviceAreaZips: Array<{
   zip: string;
   city: string;
@@ -117,6 +103,17 @@ export const serviceAreaZips: Array<{
   { zip: '40601', city: 'Frankfort', state: 'KY', confirmed: false },
 ];
 
+/** Cities Bailey named on 2026-12-09. Surrounding towns stay on their own pages. */
+export const servedCityNames = [
+  'Lexington',
+  'Richmond',
+  'Nicholasville',
+  'Georgetown',
+  'Versailles',
+  'Winchester',
+  'Mt. Sterling',
+] as const;
+
 export const cityPages: Array<{
   slug: string;
   name: string;
@@ -133,28 +130,43 @@ export const cityPages: Array<{
   { slug: 'wilmore-ky', name: 'Wilmore', namedOnCurrentSite: false },
   { slug: 'midway-ky', name: 'Midway', namedOnCurrentSite: false },
   { slug: 'frankfort-ky', name: 'Frankfort', namedOnCurrentSite: false },
+  { slug: 'mount-sterling-ky', name: 'Mt. Sterling', namedOnCurrentSite: false },
 ];
 
 /** Kept null so staging still charges the $1 test deposit, not 25% of the real total. */
 export const depositBasisPoints: number | null = null;
 
+/** Customer-facing policy. Confirmed by Bailey on 2026-12-09. Reuse these sentences. */
 export const policies = {
   depositPercent: 25,
   noticeHours: 72,
-  deposit:
-    'The booking shop requires a 25% deposit when you reserve. It is applied to the service total and is not refunded. This staging checkout charges $1.00 so Stripe stays in test mode.',
+  deposit: 'A 25% deposit confirms the appointment and is applied toward the total.',
+  payment: 'The remaining balance is invoiced electronically when the service is done.',
   cancellation:
-    'Cancel or move the visit with less than 72 hours’ notice and the deposit is forfeited. That text is on the booking shop.',
-  reschedule:
-    'Rescheduling inside 72 hours forfeits the deposit. A separate late-arrival fee is not published.',
-  late: 'A late-arrival fee is not published on the current site or the booking shop.',
-  rain: 'A rain-day rule is not published. The 72-hour reschedule rule is the only timing policy on the booking shop.',
-  sameDay: 'A same-day fee is not published.',
-  home: 'BAM says the visit can happen while you are home or at work. The site does not say whether someone must stay with the car.',
-  water: 'BAM brings water and power. You do not hook up a hose or an outlet.',
-  travelFee: 'A travel fee by ZIP is not published.',
-  veterans:
-    'The current site offers 10% off any package for first responders and military veterans. Tell them when you book.',
-  headliner:
-    'Headliner cleaning is not in the standard packages. Spot treatment may be available if you ask.',
+    'If you cancel, or ask to move the visit, within 72 hours, the deposit is forfeited.',
+  weather:
+    'We work in light and moderate weather. If the weather would keep us from doing the job safely and well, we reschedule at no extra charge.',
+  polishWeather: 'Machine polishing needs dry conditions and temperatures above 40°F.',
+  home: 'You do not need to be home. We need access to the vehicle, and any instructions for gates, keys, or parking. We bring our own water, power, and equipment.',
+  water: 'We bring our own water, power, and equipment. You do not hook up a hose or an outlet.',
+  serviceArea:
+    'We come to Lexington, Richmond, Nicholasville, Georgetown, Versailles, Winchester, Mt. Sterling, and surrounding Central Kentucky communities.',
+  zipListed: 'We will confirm the address before the visit.',
+  zipOutside:
+    'That ZIP is outside the list we have so far. We will confirm we can reach you before the visit.',
+  veterans: 'Military and first responder discounts are available. Ask when you book.',
+  giftCards:
+    'Gift cards never expire and can be used toward any detailing service. Ask us if you want a presentable gift certificate. Buying a gift card on this site is not available yet.',
+  guarantee:
+    'We stand behind our work. If you have a concern about the quality of your service, contact us within 24 hours of completion and we’ll address it and make it right.',
+  community:
+    'BAM is locally owned and community-focused, and we are committed to creating living-wage jobs in Central Kentucky.',
+  headliner: 'Headliner cleaning is not part of a standard service. Ask if a spot needs attention.',
 } as const;
+
+/** Sitewide bar. Off until a campaign is ready. Never use it for a discount. */
+export const announcement: { enabled: boolean; text: string; href: string } = {
+  enabled: false,
+  text: '',
+  href: '',
+};

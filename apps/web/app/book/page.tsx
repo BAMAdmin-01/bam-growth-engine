@@ -5,21 +5,21 @@ import { BookingWizard } from '@/components/booking/BookingWizard';
 export default async function BookPage({
   searchParams,
 }: {
-  searchParams: Promise<{ service?: string }>;
+  searchParams: Promise<{ service?: string; size?: string }>;
 }) {
-  const { service } = await searchParams;
+  const { service, size } = await searchParams;
   const mode = publishableMode(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY);
-  const initial = services.find((item) => item.slug === service && item.kind === 'package');
+  const bookable = services.filter((item) => item.kind === 'package' && item.bookable);
+  const initial = bookable.find((item) => item.slug === service);
+  const initialSize = sizeClasses.find((item) => item.id === size);
   return (
     <BookingWizard
-      packages={services
-        .filter((item) => item.kind === 'package' && item.bookable)
-        .map((item) => ({
-          id: item.id,
-          name: item.name,
-          summary: item.summary,
-          priceLabel: formatFromPrice(lowestPriceCents(item.prices)),
-        }))}
+      packages={bookable.map((item) => ({
+        id: item.id,
+        name: item.name,
+        summary: item.summary,
+        priceLabel: formatFromPrice(lowestPriceCents(item.prices)),
+      }))}
       addons={services
         .filter((item) => item.kind === 'addon' && item.bookable)
         .map((item) => ({
@@ -30,6 +30,8 @@ export default async function BookPage({
         }))}
       sizes={sizeClasses}
       initialServiceId={initial?.id ?? null}
+      initialSizeId={initialSize?.id ?? null}
+      quotePrices={Object.fromEntries(bookable.map((item) => [item.id, item.prices]))}
       stripeMode={mode}
       publishableKey={
         mode === 'test' ? (process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY ?? null) : null

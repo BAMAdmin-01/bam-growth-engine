@@ -8,6 +8,7 @@ import {
   readJson,
   sameOrigin,
 } from '@/lib/http';
+import { policies } from '@bam/db/catalog';
 import { getRuntime } from '@/lib/runtime';
 
 export async function POST(req: Request) {
@@ -19,10 +20,6 @@ export async function POST(req: Request) {
     now: new Date(),
   });
   if (!result.ok) return errorBody(result.error, 400);
-  const message = result.inArea
-    ? result.confirmed
-      ? `${result.city} is on the service-area list.`
-      : `${result.city} is on the placeholder list only. Bailey has not confirmed this ZIP (D4).`
-    : 'That ZIP is not on the placeholder list. You can leave an email and we will keep it on this staging server only.';
+  const message = result.needsConfirmation ? policies.zipOutside : policies.zipListed;
   return NextResponse.json({ ...result, message });
 }

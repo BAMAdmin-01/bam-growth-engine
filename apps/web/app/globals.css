@@ -28,6 +28,14 @@
     background: var(--color-cream);
     color: var(--color-ink);
   }
+  /*
+    Cyberion’s lowercase i is a short dotted letter. Every other lowercase
+    glyph looks like a capital, so a heading that is not uppercased reads as
+    DETAILiNG. Force capitals on display headings so I is the bar glyph.
+  */
+  :is(h1, h2, h3, h4, dt).font-serif {
+    text-transform: uppercase;
+  }
   :focus-visible {
     outline: 2px solid var(--color-pine);
     outline-offset: 3px;
@@ -35,6 +43,14 @@
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    a,
+    button {
+      transition:
+        background-color 160ms ease,
+        color 160ms ease;
     }
   }
 }

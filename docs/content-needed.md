@@ -1,6 +1,23 @@
 # Still missing or ambiguous
 
-Updated after reading bamdetailingllc.com and the public Urable shop on 2026-12-08. Sources are in [content-sources.md](content-sources.md).
+Updated 2026-12-08 after the redesign audit. The full shot list and the questions for Bailey are in [redesign/00-audit-and-direction.md](redesign/00-audit-and-direction.md). Sources are in [content-sources.md](content-sources.md).
+
+Customer pages now speak as BAM. Unknown policies use a short placeholder here, not a research note on the page.
+
+## Open
+
+Bailey confirmed weather, deposit, balance invoice, 72-hour forfeiture, gift-card rules (no on-site sales), the service-area cities, vehicle access, unnamed military and first-responder discounts, the 24-hour satisfaction guarantee, and the community line on 2026-12-09. Face photos in `teamPortrait` and `communityPhoto` are approved.
+
+- **Exact ZIP codes.** Still a TODO (`serviceAreaZipListTodo`). Booking soft-accepts a ZIP that is not on the working list and says we will confirm.
+- **Heated extraction.** Deluxe interior copy uses that phrase. Confirm it matches the tool on the van.
+- **Legal pages.** Privacy and SMS consent still need a lawyer.
+- **Cyberion license.** Confirm BAM may keep the font file.
+- **Named portraits.** The approved photos are not labeled as Connor, Hayden, or Bailey. Those named portraits are still not in the set.
+- **License plates.** Blurred in the saved files. Do not replace those files with the originals.
+- **Gift card checkout.** Rules are published. Purchase stays off.
+- **Exterior Essentials and maintenance plans.** Still not bookable.
+
+Updated after reading bamdetailingllc.com and the public Urable shop on 2026-12-08.
 
 ## Do not treat these as facts yet
 

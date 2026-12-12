@@ -39,7 +39,7 @@ export const services: ServiceOffer[] = [
     kind: 'package',
     group: 'full',
     summary:
-      'A full reset, inside and out, for a car that needs a proper clean without paint correction.',
+      'Exterior wax protection and a standard interior cleaning, for a car that needs a full reset without paint correction.',
     bookable: true,
     pricedOnUrable: true,
     durationMin: 160,
@@ -48,11 +48,10 @@ export const services: ServiceOffer[] = [
     result:
       'Paint rinsed clean, glass clear, and a cabin you can sit in without wiping the wheel first. Wax is on the paint. The headliner is left alone unless you ask.',
     inclusions: [
-      'Exterior hand wash and wax',
+      'Exterior hand wash',
+      'Exterior wax protection',
       'Wheels and tires cleaned, tires dressed',
-      'Interior vacuum',
-      'Air blowout of cup holders and crevices',
-      'Panels, dashboard, and console cleaned',
+      'Standard interior cleaning: vacuum, surfaces, cup holders, and crevices',
       'Interior and exterior windows',
       'Door jambs cleaned',
     ],
@@ -71,7 +70,8 @@ export const services: ServiceOffer[] = [
     name: 'Deluxe Detail',
     kind: 'package',
     group: 'full',
-    summary: 'The full clean plus cabin treatment and a six-month ceramic sealant on the paint.',
+    summary:
+      'Deeper interior cleaning with shampoo and heated extraction, plus a six-month ceramic sealant. Machine polishing is not included. Pet hair removal is an add-on.',
     bookable: true,
     pricedOnUrable: true,
     popular: true,
@@ -79,7 +79,7 @@ export const services: ServiceOffer[] = [
     durationLabel: 'About 3 hours',
     audience: 'Owners who want the clean to last longer than the next rain.',
     result:
-      'Seats and carpets actually worked, not just vacuumed, and paint that sheds water for months. Gtechniq’s 6-month ceramic sealant is what the booking shop applies.',
+      'Seats and carpets extracted, not just vacuumed, and paint that sheds water for months under a Gtechniq 6-month ceramic sealant.',
     inclusions: [
       'Exterior hand wash',
       'Wheels and tires cleaned, tires dressed',
@@ -88,7 +88,7 @@ export const services: ServiceOffer[] = [
       'Panels, dashboard, and console cleaned, with UV protectant',
       'Interior and exterior windows',
       'Door jambs cleaned',
-      'Cloth seats and carpets dry-shampooed',
+      'Cloth seats and carpets shampooed with heated extraction',
       'Leather seats exfoliated',
     ],
     prices: {
@@ -106,7 +106,8 @@ export const services: ServiceOffer[] = [
     name: 'BAM Detail',
     kind: 'package',
     group: 'full',
-    summary: 'Deep clean plus a single-step machine polish when the paint needs more than a wash.',
+    summary:
+      'Deep clean plus a single-step machine polish when the paint needs more than a wash. Machine polishing needs dry conditions and temperatures above 40°F.',
     bookable: true,
     pricedOnUrable: true,
     durationMin: 300,
@@ -172,7 +173,8 @@ export const services: ServiceOffer[] = [
     name: 'Deluxe Interior',
     kind: 'package',
     group: 'interior',
-    summary: 'The cabin clean plus shampoo on cloth and an exfoliation on leather.',
+    summary:
+      'Deeper cabin cleaning: shampoo and heated extraction on cloth, and an exfoliation on leather. Pet hair removal is an add-on.',
     bookable: true,
     pricedOnUrable: true,
     durationMin: 180,
@@ -185,7 +187,7 @@ export const services: ServiceOffer[] = [
       'Panels, dashboard, and console cleaned, with UV protectant',
       'Interior windows cleaned',
       'Door jambs cleaned',
-      'Cloth seats and carpets shampooed',
+      'Cloth seats and carpets shampooed with heated extraction',
       'Leather seats exfoliated',
     ],
     prices: {
@@ -233,7 +235,8 @@ export const services: ServiceOffer[] = [
     name: 'BAM Exterior',
     kind: 'package',
     group: 'exterior',
-    summary: 'The exterior clean plus one machine-polish step and a six-month sealant.',
+    summary:
+      'The exterior clean plus one machine-polish step and a six-month sealant. Machine polishing needs dry conditions and temperatures above 40°F.',
     bookable: true,
     pricedOnUrable: true,
     durationMin: 180,
@@ -283,7 +286,7 @@ export const services: ServiceOffer[] = [
     'ceramic-sealant',
     'Ceramic sealant',
     4000,
-    'Add-on sealant when it is not already in the package.',
+    'Add-on sealant when the service does not already include it.',
   ),
   addon(
     '20000000-0000-4000-8000-000000000012',
@@ -304,7 +307,7 @@ export const services: ServiceOffer[] = [
     'shampooing',
     'Shampooing',
     6500,
-    'Shampoo when the package does not already include it.',
+    'Shampoo when the service does not already include it.',
   ),
   addon(
     '20000000-0000-4000-8000-000000000015',
@@ -325,7 +328,7 @@ export const services: ServiceOffer[] = [
     'uv-dressing',
     'Interior dressing and UV protectant',
     3500,
-    'Dressing for plastics when the package does not include it.',
+    'Dressing for plastics when the service does not include it.',
   ),
   addon(
     '20000000-0000-4000-8000-000000000018',
@@ -367,11 +370,16 @@ export function lowestPriceCents(prices: Prices): number | null {
   return Math.min(...amounts);
 }
 
-export function formatFromPrice(cents: number | null): string {
-  if (cents === null) return 'Price TBD';
+export function formatPrice(cents: number | null): string {
+  if (cents === null) return 'Price on request';
   const dollars = Math.floor(cents / 100);
   const rest = (cents % 100).toString().padStart(2, '0');
-  return `From $${dollars}.${rest}`;
+  return `$${dollars}.${rest}`;
+}
+
+export function formatFromPrice(cents: number | null): string {
+  if (cents === null) return 'Price on request';
+  return `From ${formatPrice(cents)}`;
 }
 
 export const packages = services.filter((service) => service.kind === 'package');

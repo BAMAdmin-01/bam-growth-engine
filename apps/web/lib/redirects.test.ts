@@ -39,6 +39,12 @@ describe('redirects and indexing', () => {
     expect(robotsPolicy(false).index).toBe(false);
     expect(robotsPolicy(true).index).toBe(true);
     expect(robotsPolicy(true).disallow).toContain('/book');
+    expect(robotsPolicy(true).disallow).toContain('/admin');
+    expect(robotsPolicy(true).disallow).toContain('/api');
+    const robots = readFileSync(path.join(import.meta.dirname, '../app/robots.ts'), 'utf8');
+    expect(robots).toContain('GPTBot');
+    expect(robots).toContain('OAI-SearchBot');
+    expect(robots).toContain("disallow: '/'");
   });
 
   it('documents flags as off and does not include live Stripe keys', () => {

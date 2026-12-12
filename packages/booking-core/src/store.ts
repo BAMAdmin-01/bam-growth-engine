@@ -90,6 +90,8 @@ export interface CreateBookingInput {
   addressLine1: string;
   city: string;
   zip: string;
+  /** Stored for the crew. Do not log, return, or send to analytics. */
+  accessInstructions: string;
   serviceId: string;
   sizeClassId: SizeClassId;
   addonIds: string[];

@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 
 const MESSAGES: Record<string, string> = {
   invalid_zip: 'Enter a 5-digit ZIP code.',
-  out_of_area: 'That ZIP is not on the placeholder service-area list.',
+  out_of_area: 'Enter a 5-digit ZIP. We will confirm we can reach you before the visit.',
   overlap: 'That arrival window was just taken. Please pick another one.',
   hold_expired: 'That hold expired. Please pick a window again.',
   hold_missing: 'That hold is no longer available. Please pick a window again.',

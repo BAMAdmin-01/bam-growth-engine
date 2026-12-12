@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import { policies } from '@bam/db/catalog';
 import { reviewLines } from '@bam/db/reviews';
 import { GoogleRatingLink, ReviewQuote } from '@/components/Reviews';
 import { TrustStrip } from '@/components/TrustStrip';
@@ -42,6 +43,8 @@ export function BookingWizard({
   addons,
   sizes,
   initialServiceId,
+  initialSizeId,
+  quotePrices,
   stripeMode,
   publishableKey,
 }: {
@@ -49,12 +52,14 @@ export function BookingWizard({
   addons: Array<Choice & { priceLabel: string }>;
   sizes: SizeChoice[];
   initialServiceId: string | null;
+  initialSizeId: SizeChoice['id'] | null;
+  quotePrices: Record<string, Partial<Record<SizeChoice['id'], number | null>>>;
   stripeMode: 'mock' | 'test' | 'refused';
   publishableKey: string | null;
 }) {
   const [step, setStep] = useState(0);
   const [serviceId, setServiceId] = useState(initialServiceId);
-  const [sizeId, setSizeId] = useState<SizeChoice['id'] | null>(null);
+  const [sizeId, setSizeId] = useState<SizeChoice['id'] | null>(initialSizeId);
   const [addonIds, setAddonIds] = useState<string[]>([]);
   const [zip, setZip] = useState('');
   const [zipMessage, setZipMessage] = useState<string | null>(null);
@@ -109,12 +114,11 @@ export function BookingWizard({
     setError(null);
     try {
       const payload = await post('/api/availability', { zip });
-      const inArea = payload.inArea === true;
       setZipChecked(true);
-      setZipOk(inArea);
       setZipMessage(typeof payload.message === 'string' ? payload.message : null);
       setDays(Array.isArray(payload.days) ? (payload.days as DayChoice[]) : []);
-      if (inArea) setStep(2);
+      setZipOk(true);
+      setStep(2);
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : 'Could not check that ZIP.');
     } finally {
@@ -176,6 +180,7 @@ export function BookingWizard({
           phone: form.get('phone'),
           addressLine1: form.get('address'),
           city: form.get('city'),
+          accessInstructions: form.get('accessInstructions'),
           smsConsent: sms,
           companyWebsite: form.get('companyWebsite'),
         },
@@ -230,6 +235,14 @@ export function BookingWizard({
     () => [service?.name, size?.name, hold?.label].filter(Boolean).join(' · '),
     [service, size, hold],
   );
+  const depositLabel = useMemo(() => {
+    const amount = serviceId && sizeId ? quotePrices[serviceId]?.[sizeId] : null;
+    const rules = `${policies.deposit} ${policies.payment} ${policies.cancellation}`;
+    if (typeof amount !== 'number') return rules;
+    const deposit = Math.round((amount * policies.depositPercent) / 100);
+    const dollars = (cents: number) => `$${(cents / 100).toFixed(2)}`;
+    return `A 25% deposit on ${dollars(amount)} is ${dollars(deposit)}. ${rules}`;
+  }, [quotePrices, serviceId, sizeId]);
 
   return (
     <main id="content" data-section="ease" className="mx-auto max-w-xl px-4 py-8">
@@ -250,6 +263,7 @@ export function BookingWizard({
       <h1 id="step-title" tabIndex={-1} className="mt-6 font-serif text-4xl outline-none">
         {steps[step]}
       </h1>
+      {zipMessage && step > 1 ? <p className="mt-3 text-sm">{zipMessage}</p> : null}
       <TrustStrip compact />
       <div className="mt-3" data-section="social-proof">
         <GoogleRatingLink />
@@ -403,6 +417,17 @@ export function BookingWizard({
           <Field label="Mobile phone" name="phone" type="tel" autoComplete="tel" />
           <Field label="Street address" name="address" autoComplete="street-address" />
           <Field label="City" name="city" autoComplete="address-level2" />
+          <label className="grid gap-1 text-sm font-semibold">
+            Access instructions, optional
+            <textarea
+              name="accessInstructions"
+              maxLength={400}
+              rows={3}
+              autoComplete="off"
+              className="rounded-xl border border-line bg-paper px-3 py-2 font-normal"
+              placeholder="Gate code, where the keys are, or where to park"
+            />
+          </label>
           <label className="flex items-start gap-3 text-sm">
             <input
               type="checkbox"
@@ -410,10 +435,7 @@ export function BookingWizard({
               checked={sms}
               onChange={(event) => setSms(event.target.checked)}
             />
-            <span>
-              Text me about this visit. Message frequency varies. Reply STOP to opt out. This
-              wording is a placeholder until a lawyer reviews it.
-            </span>
+            <span>Text me about this visit. Reply STOP to opt out.</span>
           </label>
           <label className="absolute left-[-9999px]" aria-hidden="true">
             Company website
@@ -432,11 +454,11 @@ export function BookingWizard({
       {step === 6 ? (
         <div className="mt-4 grid gap-4">
           <p className="rounded-2xl bg-paper p-4 text-sm">{summary}</p>
-          <p className="rounded-2xl border border-clay/40 bg-paper p-4 text-sm">
-            BAM’s shop asks for a 25% deposit, kept if you cancel or move the visit inside 72 hours.
-            This staging button charges $1.00 in test mode instead. It is not 25% of the price
-            above. Card numbers stay with Stripe.
+          <p className="border border-clay/40 bg-paper p-4 text-sm">
+            {depositLabel} The card on this preview is charged $1.00 in test mode. That $1.00 is not
+            the 25% deposit. Card numbers stay with Stripe.
           </p>
+          <p className="text-sm">{policies.guarantee}</p>
           {paymentMode === 'refused' ? (
             <p role="alert">A live Stripe key was refused. Use test-mode keys.</p>
           ) : null}
@@ -549,12 +571,10 @@ function Waitlist({ zip }: { zip: string }) {
           }),
         });
         const body = (await response.json()) as { message?: string };
-        setNote(body.message ?? 'Saved on this staging server only.');
+        setNote(body.message ?? 'Saved. We will use it only if service opens in that ZIP.');
       }}
     >
-      <p className="text-sm">
-        Outside the placeholder list? Leave an email. It is not sent to the CRM.
-      </p>
+      <p className="text-sm">Not on the list yet? Leave an email.</p>
       <input
         className="min-h-11 rounded-xl border border-line px-3"
         type="email"

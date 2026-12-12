@@ -1,6 +1,6 @@
 # BAM Growth Engine
 
-This is the new website and booking system for **BAM Mobile Detailing LLC**, Bailey’s mobile detailing shop in Lexington, Kentucky.
+This is the new website and booking system for **BAM Mobile Detailing LLC**, a mobile detailing company in Lexington, Kentucky.
 
 It is a **staging preview**. It is not the live site. The live site is still [bamdetailingllc.com](https://bamdetailingllc.com), and this project does not change it. Do not point the real domain here, and do not turn on live payments.
 
@@ -10,7 +10,7 @@ If you are new to this kind of project, read this page from the top. You do not 
 
 - A home page, service pages, city pages, FAQ, and the other addresses from the plan in `docs/phase0-audit-architecture.md`.
 - A booking flow on your phone: pick a service, a vehicle size, optional add-ons, check a ZIP, hold a time window, leave contact details, and place a **$1.00 test deposit**.
-- That $1.00 is **not** BAM’s price. Real prices are not filled in yet. Every package says **Price TBD**.
+- That $1.00 is **not** BAM’s price. Service prices on the site are the Urable prices. The deposit shown is 25% of the service. Staging still charges $1.00.
 
 The nine addresses that are on the current site stay the same (`/`, `/car-detailing`, `/interior-detailing`, `/exterior-detailing`, `/maintenance-detailing`, `/reviews`, `/contact-us`, `/privacy-policy`, `/terms-of-service`). `book.bamdetailingllc.com` is set to send people to `/book` later. That DNS change is **not** made by this repo.
 

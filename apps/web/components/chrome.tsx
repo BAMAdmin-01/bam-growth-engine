@@ -2,11 +2,16 @@
 
 import Image from 'next/image';
 import { useState } from 'react';
+import { business } from '@bam/db/catalog';
 import { GoogleRatingLink } from '@/components/Reviews';
 const links = [
-  { href: '/services', label: 'Services' },
+  { href: '/car-detailing', label: 'Full' },
+  { href: '/interior-detailing', label: 'Interior' },
+  { href: '/exterior-detailing', label: 'Exterior' },
+  { href: '/pricing', label: 'Pricing' },
   { href: '/service-areas', label: 'Areas' },
-  { href: '/faq', label: 'FAQ' },
+  { href: '/reviews', label: 'Reviews' },
+  { href: '/gift-cards', label: 'Gift cards' },
   { href: '/about', label: 'About' },
 ];
 
@@ -24,7 +29,10 @@ export function SiteHeader({ phoneDisplay, phoneTel }: { phoneDisplay: string; p
             priority
           />
         </a>
-        <nav className="hidden items-center gap-5 text-sm md:flex" aria-label="Primary">
+        <nav
+          className="hidden flex-wrap items-center justify-end gap-x-4 gap-y-2 text-sm md:flex"
+          aria-label="Primary"
+        >
           {links.map((link) => (
             <a key={link.href} href={link.href} className="text-pine">
               {link.label}
@@ -37,7 +45,7 @@ export function SiteHeader({ phoneDisplay, phoneTel }: { phoneDisplay: string; p
             href="/book"
             className="inline-flex min-h-11 items-center rounded-full bg-pine px-4 text-sm font-semibold text-paper"
           >
-            Book in 60 seconds
+            Book online
           </a>
         </nav>
         <button
@@ -78,7 +86,7 @@ export function SiteHeader({ phoneDisplay, phoneTel }: { phoneDisplay: string; p
                 href="/book"
                 className="mt-1 block rounded-full bg-pine px-4 py-3 text-center font-semibold text-paper"
               >
-                Book in 60 seconds
+                Book online
               </a>
             </li>
           </ul>
@@ -128,8 +136,28 @@ export function SiteFooter({
           <p className="font-semibold">Visit</p>
           <ul className="mt-2 space-y-1 text-paper/80">
             <li>
-              <a className="underline" href="/services">
-                Services
+              <a className="underline" href="/car-detailing">
+                Full detailing
+              </a>
+            </li>
+            <li>
+              <a className="underline" href="/interior-detailing">
+                Interior detailing
+              </a>
+            </li>
+            <li>
+              <a className="underline" href="/exterior-detailing">
+                Exterior detailing
+              </a>
+            </li>
+            <li>
+              <a className="underline" href="/maintenance-detailing">
+                Maintenance
+              </a>
+            </li>
+            <li>
+              <a className="underline" href="/gift-cards">
+                Gift cards
               </a>
             </li>
             <li>
@@ -190,13 +218,20 @@ export function StagingBanner({ show }: { show: boolean }) {
 
 export function MobileBookBar() {
   return (
-    <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-paper/95 p-3 backdrop-blur md:hidden">
+    <div className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-3 border-t border-line bg-paper/95 px-4 py-2 backdrop-blur md:hidden">
+      <a
+        data-cta="call"
+        href={`tel:${business.phoneTel}`}
+        className="text-sm font-semibold text-pine"
+      >
+        Call
+      </a>
       <a
         data-cta="sticky-book"
         href="/book"
-        className="flex min-h-11 items-center justify-center rounded-full bg-pine font-semibold text-paper"
+        className="inline-flex min-h-11 flex-1 items-center justify-center bg-pine text-sm font-semibold text-paper"
       >
-        Book in 60 seconds
+        Book online
       </a>
     </div>
   );

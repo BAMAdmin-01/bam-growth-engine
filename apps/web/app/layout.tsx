@@ -4,6 +4,7 @@ import localFont from 'next/font/local';
 import { business } from '@bam/db/catalog';
 import { Analytics } from '@/components/Analytics';
 import { AttributionCapture } from '@/components/AttributionCapture';
+import { AnnouncementBar } from '@/components/AnnouncementBar';
 import { SiteFooter, SiteHeader, StagingBanner } from '@/components/chrome';
 import { isProduction, siteUrl } from '@/lib/env';
 import './globals.css';
@@ -32,7 +33,7 @@ export const metadata: Metadata = {
     template: '%s · BAM Mobile Detailing',
   },
   description:
-    'BAM Mobile Detailing comes to driveways around Lexington, Kentucky. This staging site is still being filled in.',
+    'Mobile car detailing at your home or workplace in Lexington, Kentucky. Book online. We bring water, power, and the equipment.',
   robots: isProduction()
     ? { index: true, follow: true }
     : { index: false, follow: false, nocache: true },
@@ -55,9 +56,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <StagingBanner show={!isProduction()} />
+        <AnnouncementBar />
         <SiteHeader phoneDisplay={business.phoneDisplay} phoneTel={business.phoneTel} />
         <AttributionCapture />
-        <Analytics />
+        <Analytics
+          enabled={isProduction() && process.env.NEXT_PUBLIC_ANALYTICS_ENABLED === 'true'}
+        />
         {children}
         <SiteFooter
           legalName={business.legalName}

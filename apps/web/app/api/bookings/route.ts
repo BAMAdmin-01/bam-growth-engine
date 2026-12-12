@@ -40,6 +40,7 @@ export async function POST(req: Request) {
       smsConsent: contact.smsConsent === true,
       addressLine1: asString(contact.addressLine1),
       city: asString(contact.city),
+      accessInstructions: asString(contact.accessInstructions),
       companyWebsite: asString(contact.companyWebsite),
     },
     attribution,

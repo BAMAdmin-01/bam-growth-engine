@@ -32,6 +32,8 @@ function isBlocking(status: ReservationRecord['status']): boolean {
 }
 
 export class MemoryStore implements BookingStore {
+  /** Access notes stay off the booking record so they are not returned or logged. */
+  private readonly accessNotes = new Map<string, string>();
   private reservations = new Map<string, ReservationRecord>();
   private bookings = new Map<string, BookingRecord>();
   private bookingsByKey = new Map<string, string>();
@@ -167,6 +169,7 @@ export class MemoryStore implements BookingStore {
     };
     this.bookings.set(booking.id, booking);
     this.bookingsByKey.set(booking.idempotencyKey, booking.id);
+    if (input.accessInstructions) this.accessNotes.set(booking.id, input.accessInstructions);
     return { ok: true, booking, reused: false };
   }
 

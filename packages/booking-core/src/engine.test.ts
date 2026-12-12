@@ -219,7 +219,7 @@ describe('booking engine', () => {
 
     const closed = engine(new MemoryStore(), true);
     const open = await closed.availability({ zip: '90210', now });
-    expect(open.ok && open.inArea === false).toBe(true);
+    expect(open.ok && open.needsConfirmation && open.days.length > 0).toBe(true);
     const lexington = await closed.availability({ zip: '40502', now });
     expect(lexington.ok && lexington.inArea).toBe(true);
     if (!lexington.ok || !lexington.inArea) return;
