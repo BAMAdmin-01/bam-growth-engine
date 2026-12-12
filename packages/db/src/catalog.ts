@@ -165,7 +165,15 @@ export const policies = {
 } as const;
 
 /** Sitewide bar. Off until a campaign is ready. Never use it for a discount. */
-export { travelConfig, travelCopy, travelZones, zipZoneMappings } from './travel';
+export {
+  isPriorityMarketZip,
+  mileagePolicyForZip,
+  priorityMarketZips,
+  travelConfig,
+  travelCopy,
+  travelZones,
+  zipZoneMappings,
+} from './travel';
 
 export const announcement: { enabled: boolean; text: string; href: string } = {
   enabled: false,

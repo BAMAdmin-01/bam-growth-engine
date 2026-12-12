@@ -12,6 +12,7 @@ import {
   sameOrigin,
 } from '@/lib/http';
 import { getRuntime, publicBooking, serviceName } from '@/lib/runtime';
+import { validateTravelFee } from '@/lib/server-travel';
 
 const sizes = new Set<string>(SIZE_CLASS_IDS);
 
@@ -49,9 +50,22 @@ export async function POST(req: Request) {
   if (!result.ok)
     return errorBody(result.error, result.error === 'idempotency_mismatch' ? 409 : 400);
   if (result.ignored) return NextResponse.json({ ok: true, ignored: true });
+  const travel = await validateTravelFee({
+    addressLine1: asString(contact.addressLine1),
+    city: asString(contact.city),
+    zip: asString(body.zip),
+  });
   return NextResponse.json({
     ...publicBooking(result.booking, serviceName(result.booking.serviceId)),
     confirmationToken: result.confirmationToken,
     reused: result.reused,
+    travel: {
+      verificationStatus: travel.verificationStatus,
+      overrideApplied: travel.overrideApplied,
+      travelFeeUsd: travel.travelFeeUsd,
+      travelFeeCents: travel.travelFeeCents,
+      drivingMiles: travel.drivingMiles,
+      message: travel.message,
+    },
   });
 }

@@ -59,7 +59,54 @@ export interface TravelAssessment {
   feeCents: number | null;
   pending: boolean;
   preliminary: boolean;
-  reason: 'estimated' | 'custom_quote' | 'unknown_zip' | 'manual_review';
+  reason: 'estimated' | 'custom_quote' | 'unknown_zip' | 'manual_review' | 'address_required';
+}
+
+/** Complimentary cap differs. The other bands are the same. Miles are not rounded. */
+export interface MileagePolicy {
+  id: 'standard' | 'priority';
+  complimentaryMaxMiles: number;
+  fee35MaxMiles: number;
+  fee50MaxMiles: number;
+}
+
+export const standardMileagePolicy: MileagePolicy = {
+  id: 'standard',
+  complimentaryMaxMiles: 25,
+  fee35MaxMiles: 35,
+  fee50MaxMiles: 45,
+};
+
+export const priorityMileagePolicy: MileagePolicy = {
+  id: 'priority',
+  complimentaryMaxMiles: 30,
+  fee35MaxMiles: 35,
+  fee50MaxMiles: 45,
+};
+
+export interface MileageFee {
+  feeCents: number | null;
+  feeUsd: 0 | 35 | 50 | null;
+  outcome: 'included' | 'fee' | 'custom_quote';
+}
+
+/**
+ * Tier from the exact one-way miles. 25.04 is not treated as 25.
+ * Rounding is only for display, via displayMiles.
+ */
+export function feeForUnroundedMiles(miles: number, policy: MileagePolicy): MileageFee {
+  if (!Number.isFinite(miles) || miles < 0) {
+    return { feeCents: null, feeUsd: null, outcome: 'custom_quote' };
+  }
+  if (miles <= policy.complimentaryMaxMiles) return { feeCents: 0, feeUsd: 0, outcome: 'included' };
+  if (miles <= policy.fee35MaxMiles) return { feeCents: 3500, feeUsd: 35, outcome: 'fee' };
+  if (miles <= policy.fee50MaxMiles) return { feeCents: 5000, feeUsd: 50, outcome: 'fee' };
+  return { feeCents: null, feeUsd: null, outcome: 'custom_quote' };
+}
+
+/** One decimal for a sentence. Never pass this into feeForUnroundedMiles. */
+export function displayMiles(miles: number): string {
+  return (Math.round(miles * 10) / 10).toFixed(1);
 }
 
 export function normalizeTravelZip(value: string): string | null {
@@ -147,6 +194,19 @@ export function assessTravel(zip: string, config: TravelConfig): TravelAssessmen
         pending: true,
         preliminary: true,
         reason: 'manual_review',
+      };
+    }
+    if (row.spansMultipleTiers) {
+      return {
+        zip: normalized,
+        status: 'review_required',
+        zoneId: null,
+        zoneName: null,
+        outcome: 'review_required',
+        feeCents: null,
+        pending: true,
+        preliminary: true,
+        reason: 'address_required',
       };
     }
     const zone = config.zones.find((item) => item.id === `zone_${row.preliminaryTier}`);

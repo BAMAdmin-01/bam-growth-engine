@@ -3,7 +3,7 @@ import { quoteVisit, type CatalogService } from './quote';
 import { resolveTravelFeeForAddress, type RoutingProvider } from './routing';
 import { assessTravel, type TravelZone } from './travel';
 import { serviceAreaZips } from '../../db/src/service-area-zips';
-import { travelConfig, travelZones } from '../../db/src/travel';
+import { mileagePolicyForZip, travelConfig, travelZones } from '../../db/src/travel';
 
 const origin = { lat: 1, lon: 1 };
 const zones: TravelZone[] = travelZones;
@@ -49,25 +49,28 @@ describe('verified ZIP travel table', () => {
       zoneId: 'zone_2',
       feeCents: 3500,
     });
-    expect(assessTravel('40370', travelConfig)).toMatchObject({
-      zoneId: 'zone_3',
-      feeCents: 5000,
+    expect(serviceAreaZips.find((row) => row.zip === '40370')).toMatchObject({
+      preliminaryTier: 3,
+      preliminaryFeeUsd: 50,
+      spansMultipleTiers: true,
     });
-    expect(assessTravel('40334', travelConfig)).toMatchObject({
-      outcome: 'custom_quote',
-      feeCents: null,
-      pending: true,
+    expect(assessTravel('40370', travelConfig)?.reason).toBe('address_required');
+    expect(serviceAreaZips.find((row) => row.zip === '40334')).toMatchObject({
+      preliminaryTier: 4,
+      preliminaryFeeUsd: null,
+      spansMultipleTiers: true,
     });
-    expect(assessTravel('40356', travelConfig)).toMatchObject({
-      feeCents: 0,
-      zoneId: 'zone_1',
+    expect(assessTravel('40334', travelConfig)?.reason).toBe('address_required');
+    expect(serviceAreaZips.find((row) => row.zip === '40356')).toMatchObject({
+      preliminaryFeeUsd: 0,
+      spansMultipleTiers: true,
     });
-    expect(serviceAreaZips.find((row) => row.zip === '40356')?.spansMultipleTiers).toBe(true);
-    expect(assessTravel('40383', travelConfig)).toMatchObject({
-      feeCents: 3500,
-      zoneId: 'zone_2',
+    expect(assessTravel('40356', travelConfig)?.reason).toBe('address_required');
+    expect(serviceAreaZips.find((row) => row.zip === '40383')).toMatchObject({
+      preliminaryFeeUsd: 35,
+      spansMultipleTiers: true,
     });
-    expect(serviceAreaZips.find((row) => row.zip === '40383')?.spansMultipleTiers).toBe(true);
+    expect(assessTravel('40383', travelConfig)?.reason).toBe('address_required');
     expect(assessTravel('40410', travelConfig)).toMatchObject({
       reason: 'manual_review',
       feeCents: null,
@@ -87,6 +90,8 @@ describe('verified ZIP travel table', () => {
 
   it('replaces a multi-tier preliminary fee with the road route, once per visit', async () => {
     const nicholasville = assessTravel('40356', travelConfig);
+    expect(nicholasville?.reason).toBe('address_required');
+    expect(nicholasville?.feeCents).toBeNull();
     const raised = await resolveTravelFeeForAddress({
       addressLine1: '1 Main Street',
       city: 'Nicholasville',
@@ -94,8 +99,9 @@ describe('verified ZIP travel table', () => {
       zip: '40356',
       zones,
       origin,
-      provider: provider(30),
+      provider: provider(30.01),
       preliminary: nicholasville,
+      policy: mileagePolicyForZip('40356'),
       timeoutMs: 50,
     });
     expect(raised.overrideApplied).toBe(true);

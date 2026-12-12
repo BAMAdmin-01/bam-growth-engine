@@ -1,17 +1,6 @@
 import { NextResponse } from 'next/server';
-import { assessTravel } from '@bam/booking-core/travel';
-import { createRoadRoutingProvider, resolveTravelFeeForAddress } from '@bam/booking-core/routing';
-import { travelConfig } from '@bam/db/catalog';
-import { travelOrigin } from '@bam/db/travel-origin';
-import {
-  asRecord,
-  asString,
-  clientKey,
-  errorBody,
-  rateLimit,
-  readJson,
-  sameOrigin,
-} from '@/lib/http';
+import { asRecord, asString, clientKey, errorBody, rateLimit, readJson, sameOrigin } from '@/lib/http';
+import { validateTravelFee } from '@/lib/server-travel';
 
 export async function POST(req: Request) {
   if (!sameOrigin(req)) return errorBody('forbidden', 403);
@@ -21,18 +10,7 @@ export async function POST(req: Request) {
   const city = asString(body?.city);
   const zip = asString(body?.zip);
   if (!addressLine1 || !city || !zip) return errorBody('invalid_contact', 400);
-  const preliminary = assessTravel(zip, travelConfig);
-  const resolution = await resolveTravelFeeForAddress({
-    addressLine1,
-    city,
-    region: 'KY',
-    zip,
-    zones: travelConfig.zones,
-    origin: { lat: travelOrigin.lat, lon: travelOrigin.lon },
-    provider: createRoadRoutingProvider(),
-    preliminary,
-    timeoutMs: 4000,
-  });
+  const resolution = await validateTravelFee({ addressLine1, city, zip });
   return NextResponse.json({
     verificationStatus: resolution.verificationStatus,
     overrideApplied: resolution.overrideApplied,

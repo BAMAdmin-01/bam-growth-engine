@@ -221,6 +221,11 @@ export function BookingWizard({
         setError('We could not start that booking.');
         return;
       }
+      if (payload.travel && typeof payload.travel === 'object') {
+        const travelBody = payload.travel as Record<string, unknown>;
+        setTravel(assessmentFromResolution(zip, travelBody));
+        if (typeof travelBody.message === 'string') setZipMessage(travelBody.message);
+      }
       const created = {
         id: String(payload.bookingId),
         token: String(payload.confirmationToken),
@@ -554,6 +559,9 @@ export function BookingWizard({
       {step === 6 ? (
         <div className="mt-4 grid gap-4">
           <p className="rounded-2xl bg-paper p-4 text-sm">{summary}</p>
+          {zipMessage ? (
+            <p className="rounded-2xl border border-line bg-paper p-4 text-sm">{zipMessage}</p>
+          ) : null}
           <p className="border border-clay/40 bg-paper p-4 text-sm">
             {depositLabel} The card on this preview is charged $1.00 in test mode. That $1.00 is not
             the 25% deposit. Card numbers stay with Stripe.
@@ -699,6 +707,7 @@ function assessmentFromResolution(
 }
 
 function messageForTravel(assessment: TravelAssessment): string {
+  if (assessment.reason === 'address_required') return travelCopy.spanning;
   if (assessment.reason === 'manual_review') return travelCopy.manualReview;
   if (assessment.reason === 'unknown_zip' || assessment.outcome === 'review_required') {
     return travelCopy.review;

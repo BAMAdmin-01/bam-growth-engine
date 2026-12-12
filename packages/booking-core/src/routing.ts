@@ -1,4 +1,10 @@
-import { zoneForOneWayMiles, type TravelAssessment, type TravelZone } from './travel';
+import {
+  feeForUnroundedMiles,
+  standardMileagePolicy,
+  type MileagePolicy,
+  type TravelAssessment,
+  type TravelZone,
+} from './travel';
 
 export interface GeoPoint {
   lat: number;
@@ -45,13 +51,6 @@ function review(preliminary: TravelAssessment | null): TravelFeeResolution {
   };
 }
 
-function feeUsd(cents: number | null): 0 | 35 | 50 | null {
-  if (cents === 0) return 0;
-  if (cents === 3500) return 35;
-  if (cents === 5000) return 50;
-  return null;
-}
-
 function messageFor(zoneName: string, feeCents: number | null, same: boolean): string {
   if (feeCents === null) {
     return 'The driving route is beyond 45 miles. This visit needs a custom travel quote, once for the stop, not per vehicle.';
@@ -76,9 +75,14 @@ export async function resolveTravelFeeForAddress(input: {
   origin: GeoPoint;
   provider: RoutingProvider;
   preliminary: TravelAssessment | null;
+  policy?: MileagePolicy;
+  /** 40410, 40536, and any other row that must not be auto-priced. */
+  forceManualReview?: boolean;
   timeoutMs?: number;
 }): Promise<TravelFeeResolution> {
+  if (input.forceManualReview) return review(input.preliminary);
   const timeoutMs = input.timeoutMs ?? 4000;
+  const policy = input.policy ?? standardMileagePolicy;
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
@@ -91,21 +95,24 @@ export async function resolveTravelFeeForAddress(input: {
     if (miles === null || !Number.isFinite(miles) || miles < 0 || controller.signal.aborted) {
       return review(input.preliminary);
     }
-    const zone = zoneForOneWayMiles(miles, input.zones);
-    if (!zone) return review(input.preliminary);
-    const feeCents = zone.feeCents;
-    const same = feeCents === (input.preliminary?.feeCents ?? null) && feeCents !== null;
+    const priced = feeForUnroundedMiles(miles, policy);
+    const feeCents = priced.feeCents;
+    const same = feeCents !== null && feeCents === (input.preliminary?.feeCents ?? null);
+    const zone = input.zones.find(
+      (item) => item.outcome === priced.outcome && item.feeCents === feeCents,
+    );
+    const zoneName = zone?.name ?? 'Zone 4';
     return {
       verificationStatus: 'verified',
       overrideApplied: true,
-      travelFeeUsd: feeUsd(feeCents),
+      travelFeeUsd: priced.feeUsd,
       travelFeeCents: feeCents,
       drivingMiles: miles,
       preliminaryFeeCents: input.preliminary?.feeCents ?? null,
       feeChange: feeCents === null ? 'adjusted' : same ? 'same' : 'adjusted',
-      zoneId: zone.id,
-      zoneName: zone.name,
-      message: messageFor(zone.name, feeCents, same),
+      zoneId: zone?.id ?? null,
+      zoneName,
+      message: messageFor(zoneName, feeCents, same),
     };
   } finally {
     clearTimeout(timer);

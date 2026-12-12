@@ -1,6 +1,13 @@
 'use client';
 
 import { useEffect } from 'react';
+
+declare global {
+  interface Window {
+    dataLayer?: Array<Record<string, string | number | boolean | null>>;
+  }
+}
+import { pushMarketingToDataLayer } from '@/lib/gtm';
 import { marketingPayload, type MarketingEventName } from '@/lib/marketing-events';
 
 const ctaEvent: Record<string, MarketingEventName> = {
@@ -22,16 +29,20 @@ function utmFromLocation(): Record<string, string | null> {
   };
 }
 
-function track(name: MarketingEventName, properties: Record<string, unknown>) {
-  const body = JSON.stringify(
-    marketingPayload({
-      name,
-      eventId: crypto.randomUUID(),
-      page: window.location.pathname,
-      properties,
-      utm: utmFromLocation(),
-    }),
-  );
+function track(name: MarketingEventName, properties: Record<string, unknown>, gtm: boolean) {
+  const eventId = crypto.randomUUID();
+  const page = window.location.pathname;
+  const utm = utmFromLocation();
+  if (gtm) {
+    const layer = window.dataLayer ?? [];
+    window.dataLayer = layer;
+    pushMarketingToDataLayer(
+      { name, eventId, page, properties, utm },
+      (event) => layer.push(event),
+      true,
+    );
+  }
+  const body = JSON.stringify(marketingPayload({ name, eventId, page, properties, utm }));
   if (navigator.sendBeacon) {
     navigator.sendBeacon('/api/events', new Blob([body], { type: 'application/json' }));
     return;
@@ -44,11 +55,11 @@ function track(name: MarketingEventName, properties: Record<string, unknown>) {
   });
 }
 
-/** Sends nothing unless the server says production analytics are on. */
-export function Analytics({ enabled }: { enabled: boolean }) {
+/** Sends nothing unless the server says production analytics are on. GTM pushes only when the container is allowed. */
+export function Analytics({ enabled, gtm }: { enabled: boolean; gtm: boolean }) {
   useEffect(() => {
     if (!enabled) return;
-    track('page_view', {});
+    track('page_view', {}, gtm);
     const seen = new Set<string>();
     const observer = new IntersectionObserver(
       (entries) => {
@@ -58,7 +69,7 @@ export function Analytics({ enabled }: { enabled: boolean }) {
           const service = node.dataset.service;
           if (service && !seen.has(`service:${service}`)) {
             seen.add(`service:${service}`);
-            track('service_page_view', { service });
+            track('service_page_view', { service }, gtm);
           }
         }
       },
@@ -73,16 +84,20 @@ export function Analytics({ enabled }: { enabled: boolean }) {
       const cta = target.dataset.cta ?? '';
       const name = ctaEvent[cta];
       if (!name) return;
-      track(name, {
-        cta,
-        service: target.dataset.service ?? null,
-      });
+      track(
+        name,
+        {
+          cta,
+          service: target.dataset.service ?? null,
+        },
+        gtm,
+      );
     };
     document.addEventListener('click', onClick);
     return () => {
       observer.disconnect();
       document.removeEventListener('click', onClick);
     };
-  }, [enabled]);
+  }, [enabled, gtm]);
   return null;
 }

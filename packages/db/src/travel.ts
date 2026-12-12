@@ -1,4 +1,8 @@
-import type { TravelConfig } from '@bam/booking-core/travel';
+import {
+  priorityMileagePolicy,
+  standardMileagePolicy,
+  type TravelConfig,
+} from '@bam/booking-core/travel';
 import { serviceAreaZips } from './service-area-zips';
 
 /**
@@ -38,6 +42,29 @@ export const travelConfig: TravelConfig = {
   mappings: zipZoneMappings,
 };
 
+/**
+ * Growth markets Bailey exempted on 2026-12-12.
+ * Complimentary travel runs through 30 miles, not 25.
+ * This list does not change the audited miles in service-area-zips.ts.
+ */
+export const priorityMarketZips = [
+  '40324',
+  '40347',
+  '40361',
+  '40383',
+  '40475',
+  '40356',
+  '40391',
+] as const;
+
+export function isPriorityMarketZip(zip: string): boolean {
+  return (priorityMarketZips as readonly string[]).includes(zip);
+}
+
+export function mileagePolicyForZip(zip: string) {
+  return isPriorityMarketZip(zip) ? priorityMileagePolicy : standardMileagePolicy;
+}
+
 export const travelCopy = {
   preliminary:
     'ZIP classifications are a preliminary estimate. Actual driving mileage determines the final travel fee.',
@@ -48,4 +75,6 @@ export const travelCopy = {
     'This ZIP is not on the preliminary list. It does not qualify for free travel, and it is not turned away. We will confirm the travel fee.',
   manualReview:
     'This ZIP is on the list, but it needs a manual check before we set a travel fee. It is not free, and it is not turned away.',
+  spanning:
+    'This ZIP covers more than one travel zone. The final travel fee, or complimentary travel, is confirmed when you enter the service address. The ZIP alone does not set it.',
 } as const;

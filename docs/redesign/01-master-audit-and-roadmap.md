@@ -59,7 +59,8 @@ Desktop can carry a long nav. Mobile depends on the menu plus a sticky Book onli
 
 ### Marketing, analytics, and SEO gaps
 
-- No GTM container, GA4 property, Search Console, Meta pixel, Clarity, or OpenAI ads pixel is installed. That is correct until Bailey provides IDs and production is on.
+- Production GTM container `GTM-MJ9B24QZ` is the company container (Bailey, 2026-12-12). The tag, the noscript iframe, and any call to googletagmanager.com stay off unless `PRODUCTION=true` and `NEXT_PUBLIC_ANALYTICS_ENABLED=true`. A staging container id is reserved and ignored. No direct GA4, Meta Pixel, or Clarity script is mounted. GA4 property, Search Console, and the OpenAI ads pixel are still not installed.
+- Priority growth markets (Georgetown 40324, Midway 40347, Paris 40361, Versailles 40383, Richmond 40475, Nicholasville 40356, Winchester 40391) get complimentary travel through 30 unrounded road miles. Every other ZIP uses 25. The audited miles in `service-area-zips.ts` stay as measured. A ZIP that spans zones does not show a firm fee until the service address is routed. Before launch, replace the public OSRM demo server with a production routing and geocoding provider after Bailey approves the terms, privacy, cost, rate limits, and uptime. Do not add a paid routing API before that approval.
 - Events were unnamed `section_view` / `cta_click` blobs. There was no event id, no UTM fields, and no PII strip.
 - Staging robots disallow `/` for `*`, `OAI-SearchBot`, `OAI-AdsBot`, and `GPTBot`. Production allows those bots on public pages and blocks `/admin`, `/api`, `/book`, and `/my-booking`. A unit test covers `robotsPolicy` and checks that `robots.ts` names `GPTBot`. It does not render `robots.txt` or the HTML robots tags. That suite is the workstream below.
 - Canonicals and titles exist per path. Heading order on service pages is an `h1` plus section `h2`s. Nothing in CI yet asserts that every public route has a unique title, one `h1`, a canonical, or a non-empty image `alt`.
@@ -109,14 +110,14 @@ Target journey, not built today: ZIP or address, year/make/model, class and pric
 
 ### Phase 3 — Analytics and search
 
-| Work                                                            | Impact | Effort | Urgency   | Depends on                                   | Risk                                                                           |
-| --------------------------------------------------------------- | ------ | ------ | --------- | -------------------------------------------- | ------------------------------------------------------------------------------ |
-| Wire the typed events to GTM and GA4                            | High   | Medium | After IDs | Bailey’s container and property              | High if staging events share the production property.                          |
-| Google Ads and Meta, with one `event_id` for browser and server | High   | High   | After IDs | CAPI token, enhanced conversions policy      | High. PII must stay hashed and off the client payload.                         |
-| Search Console, sitemap on the production host                  | Medium | Low    | At launch | SEO validation gate, then the production URL | Low. Submit only after that gate is green.                                     |
-| OpenAI ads pixel and server events, plus OAI bots in robots     | Medium | Medium | At launch | Vendor docs and an ID                        | Medium. Robots rules ship now. The pixel does not.                             |
-| Clarity                                                         | Low    | Low    | Later     | Project id                                   | Low. Session replay can capture the access-note field. Mask it before install. |
-| Booked versus completed revenue                                 | High   | High   | Later     | Urable or Stripe balance events              | High if the $1.00 test charge is counted as revenue.                           |
+| Work                                                            | Impact | Effort | Urgency         | Depends on                                                            | Risk                                                                           |
+| --------------------------------------------------------------- | ------ | ------ | --------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| Wire the typed events to GTM and GA4                            | High   | Medium | Container ready | `GTM-MJ9B24QZ` stays unloaded until production and the analytics flag | High if staging events share the production property. The loader refuses that. |
+| Google Ads and Meta, with one `event_id` for browser and server | High   | High   | After IDs       | CAPI token, enhanced conversions policy                               | High. PII must stay hashed and off the client payload.                         |
+| Search Console, sitemap on the production host                  | Medium | Low    | At launch       | SEO validation gate, then the production URL                          | Low. Submit only after that gate is green.                                     |
+| OpenAI ads pixel and server events, plus OAI bots in robots     | Medium | Medium | At launch       | Vendor docs and an ID                                                 | Medium. Robots rules ship now. The pixel does not.                             |
+| Clarity                                                         | Low    | Low    | Later           | Project id                                                            | Low. Session replay can capture the access-note field. Mask it before install. |
+| Booked versus completed revenue                                 | High   | High   | Later           | Urable or Stripe balance events                                       | High if the $1.00 test charge is counted as revenue.                           |
 
 Production URL plan: keep this host noindex. When Bailey points the real domain, set `PRODUCTION=true` and `NEXT_PUBLIC_SITE_URL` to `https://www.bamdetailingllc.com`, confirm the automated technical SEO validation gate is green, and submit the sitemap in Search Console. Do not turn analytics on in the same change as the DNS cutover until a test event is checked in a non-production property. Do not deploy from this document. `PRODUCTION` stays false on this branch.
 

@@ -3,10 +3,12 @@ import { Ubuntu } from 'next/font/google';
 import localFont from 'next/font/local';
 import { business } from '@bam/db/catalog';
 import { Analytics } from '@/components/Analytics';
+import { GoogleTagManager } from '@/components/GoogleTagManager';
 import { AttributionCapture } from '@/components/AttributionCapture';
 import { AnnouncementBar } from '@/components/AnnouncementBar';
 import { SiteFooter, SiteHeader, StagingBanner } from '@/components/chrome';
 import { isProduction } from '@/lib/env';
+import { resolveGtm } from '@/lib/gtm';
 import { rootMetadata } from '@/lib/site-metadata';
 import './globals.css';
 
@@ -45,8 +47,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <AnnouncementBar />
         <SiteHeader phoneDisplay={business.phoneDisplay} phoneTel={business.phoneTel} />
         <AttributionCapture />
+        <GoogleTagManager />
         <Analytics
           enabled={isProduction() && process.env.NEXT_PUBLIC_ANALYTICS_ENABLED === 'true'}
+          gtm={
+            resolveGtm({
+              production: process.env.PRODUCTION,
+              analyticsEnabled: process.env.NEXT_PUBLIC_ANALYTICS_ENABLED,
+              containerId: process.env.NEXT_PUBLIC_GTM_CONTAINER_ID,
+            }).load
+          }
         />
         {children}
         <SiteFooter
