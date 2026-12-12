@@ -5,6 +5,7 @@ export const marketingEventNames = [
   'service_page_view',
   'booking_started',
   'vehicle_selected',
+  'condition_assessment_completed',
   'pricing_viewed',
   'service_selected',
   'addon_selected',

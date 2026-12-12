@@ -8,7 +8,8 @@
     "./time": "./src/time.ts",
     "./quote": "./src/quote.ts",
     "./travel": "./src/travel.ts",
-    "./routing": "./src/routing.ts"
+    "./routing": "./src/routing.ts",
+    "./recommend": "./src/recommend.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit"

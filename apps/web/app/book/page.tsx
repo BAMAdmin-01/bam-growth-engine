@@ -1,6 +1,7 @@
 import { formatFromPrice, lowestPriceCents, services, sizeClasses } from '@bam/db/catalog';
 import { publishableMode } from '@bam/integrations';
 import { BookingWizard } from '@/components/booking/BookingWizard';
+import { isProduction } from '@/lib/env';
 
 export default async function BookPage({
   searchParams,
@@ -16,6 +17,7 @@ export default async function BookPage({
     <BookingWizard
       packages={bookable.map((item) => ({
         id: item.id,
+        slug: item.slug,
         name: item.name,
         summary: item.summary,
         priceLabel: formatFromPrice(lowestPriceCents(item.prices)),
@@ -24,6 +26,7 @@ export default async function BookPage({
         .filter((item) => item.kind === 'addon' && item.bookable)
         .map((item) => ({
           id: item.id,
+          slug: item.slug,
           name: item.name,
           summary: item.summary,
           priceLabel: formatFromPrice(item.prices.car).replace('From ', ''),
@@ -36,6 +39,7 @@ export default async function BookPage({
       publishableKey={
         mode === 'test' ? (process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY ?? null) : null
       }
+      analyticsEnabled={isProduction() && process.env.NEXT_PUBLIC_ANALYTICS_ENABLED === 'true'}
     />
   );
 }

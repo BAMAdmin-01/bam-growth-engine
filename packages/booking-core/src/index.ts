@@ -11,3 +11,4 @@ export * from './store';
 export * from './time';
 export * from './travel';
 export * from './routing';
+export * from './recommend';

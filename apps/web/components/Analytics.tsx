@@ -1,14 +1,8 @@
 'use client';
 
 import { useEffect } from 'react';
-
-declare global {
-  interface Window {
-    dataLayer?: Array<Record<string, string | number | boolean | null>>;
-  }
-}
-import { pushMarketingToDataLayer } from '@/lib/gtm';
-import { marketingPayload, type MarketingEventName } from '@/lib/marketing-events';
+import { dispatchMarketingEvent } from '@/lib/dispatch-marketing-event';
+import type { MarketingEventName } from '@/lib/marketing-events';
 
 const ctaEvent: Record<string, MarketingEventName> = {
   book: 'booking_started',
@@ -19,40 +13,8 @@ const ctaEvent: Record<string, MarketingEventName> = {
   text: 'phone_or_text_click',
 };
 
-function utmFromLocation(): Record<string, string | null> {
-  const params = new URLSearchParams(window.location.search);
-  return {
-    utm_source: params.get('utm_source'),
-    utm_medium: params.get('utm_medium'),
-    utm_campaign: params.get('utm_campaign'),
-    utm_content: params.get('utm_content'),
-  };
-}
-
 function track(name: MarketingEventName, properties: Record<string, unknown>, gtm: boolean) {
-  const eventId = crypto.randomUUID();
-  const page = window.location.pathname;
-  const utm = utmFromLocation();
-  if (gtm) {
-    const layer = window.dataLayer ?? [];
-    window.dataLayer = layer;
-    pushMarketingToDataLayer(
-      { name, eventId, page, properties, utm },
-      (event) => layer.push(event),
-      true,
-    );
-  }
-  const body = JSON.stringify(marketingPayload({ name, eventId, page, properties, utm }));
-  if (navigator.sendBeacon) {
-    navigator.sendBeacon('/api/events', new Blob([body], { type: 'application/json' }));
-    return;
-  }
-  void fetch('/api/events', {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
-    body,
-    keepalive: true,
-  });
+  dispatchMarketingEvent(name, properties, { gtm });
 }
 
 /** Sends nothing unless the server says production analytics are on. GTM pushes only when the container is allowed. */

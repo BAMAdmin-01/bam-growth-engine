@@ -1,17 +1,29 @@
 'use client';
 
-import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { policies, services as catalogServices, travelConfig, travelCopy } from '@bam/db/catalog';
 import { formatCents, quoteVisit, type SizeClassId } from '@bam/booking-core/quote';
+import {
+  conditionAssessmentProperties,
+  conditionChoices,
+  conditionPrompt,
+  petHairNote,
+  recommendationIntro,
+  recommendForConditions,
+  whyThisFitsLabel,
+  type ConditionChoiceId,
+} from '@bam/booking-core/recommend';
 import { assessTravel, type TravelAssessment } from '@bam/booking-core/travel';
 import { reviewLines } from '@bam/db/reviews';
 import { GoogleRatingLink, ReviewQuote } from '@/components/Reviews';
 import { TrustStrip } from '@/components/TrustStrip';
 import { BOOKING_STEPS } from '@/lib/booking-steps';
+import { dispatchMarketingEvent, gtmIsLoaded } from '@/lib/dispatch-marketing-event';
 import { StripePay } from './StripePay';
 
 interface Choice {
   id: string;
+  slug: string;
   name: string;
   summary: string;
   priceLabel?: string;
@@ -50,6 +62,7 @@ export function BookingWizard({
   quotePrices: _quotePrices,
   stripeMode,
   publishableKey,
+  analyticsEnabled,
 }: {
   packages: Choice[];
   addons: Array<Choice & { priceLabel: string }>;
@@ -59,6 +72,7 @@ export function BookingWizard({
   quotePrices: Record<string, Partial<Record<SizeChoice['id'], number | null>>>;
   stripeMode: 'mock' | 'test' | 'refused';
   publishableKey: string | null;
+  analyticsEnabled: boolean;
 }) {
   const [step, setStep] = useState(0);
   const [serviceId, setServiceId] = useState(initialServiceId);
@@ -89,10 +103,80 @@ export function BookingWizard({
   const [clientSecret, setClientSecret] = useState<string | null>(null);
   const [paymentMode, setPaymentMode] = useState(stripeMode);
   const [sms, setSms] = useState(false);
+  const [soil, setSoil] = useState<Exclude<ConditionChoiceId, 'petHair'> | null>(null);
+  const [petHair, setPetHair] = useState(false);
+  const petSuggested = useRef(false);
+
+  const conditions = useMemo(
+    () => ({
+      routine: soil === 'routine',
+      heavySoil: soil === 'heavySoil',
+      paint: soil === 'paint',
+      petHair,
+    }),
+    [soil, petHair],
+  );
+  const recommendation = useMemo(
+    () => recommendForConditions(conditions, catalogServices),
+    [conditions],
+  );
+  const fitNotes = useMemo(() => {
+    const notes: Record<string, string> = {};
+    for (const item of packages) {
+      if (recommendation.serviceSlugs.includes(item.slug)) {
+        const why = recommendation.whyBySlug[item.slug];
+        if (why) notes[item.id] = why;
+      }
+    }
+    return notes;
+  }, [packages, recommendation]);
+  const orderedServices = useMemo(
+    () =>
+      [...packages].sort((a, b) => {
+        const ar = fitNotes[a.id] ? 0 : 1;
+        const br = fitNotes[b.id] ? 0 : 1;
+        return ar - br;
+      }),
+    [packages, fitNotes],
+  );
 
   useEffect(() => {
     document.getElementById('step-title')?.focus();
   }, [step]);
+
+  useEffect(() => {
+    const pet = addons.find((item) => item.slug === 'pet-hair');
+    if (!pet) return;
+    if (petHair && step >= 3) {
+      setAddonIds((current) => {
+        if (current.includes(pet.id)) return current;
+        petSuggested.current = true;
+        return [...current, pet.id];
+      });
+      return;
+    }
+    if (!petHair && petSuggested.current) {
+      petSuggested.current = false;
+      setAddonIds((current) => current.filter((id) => id !== pet.id));
+    }
+  }, [step, petHair, addons]);
+
+  function chooseService(id: string) {
+    const chosen = packages.find((item) => item.id === id) ?? null;
+    setServiceId(id);
+    if (analyticsEnabled) {
+      dispatchMarketingEvent(
+        'condition_assessment_completed',
+        conditionAssessmentProperties({
+          conditions,
+          recommendation,
+          selectedServiceSlug: chosen?.slug ?? null,
+        }),
+        { gtm: gtmIsLoaded() },
+      );
+    }
+    setStep(3);
+  }
 
   const service = packages.find((item) => item.id === serviceId) ?? null;
   const size = sizes.find((item) => item.id === sizeId) ?? null;
@@ -350,15 +434,43 @@ export function BookingWizard({
       {step === 2 ? (
         <div className="mt-6 border-t border-line pt-6">
           <p className="text-sm text-ink/70">
-            The service comes after the vehicle. Price still comes from the size you chose.
+            {conditionPrompt} Price still comes from the size you chose.
           </p>
+          <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Vehicle condition">
+            {conditionChoices.map((choice) => {
+              const on = choice.id === 'petHair' ? petHair : soil === choice.id;
+              return (
+                <button
+                  key={choice.id}
+                  type="button"
+                  aria-pressed={on}
+                  className={`min-h-11 border px-4 text-sm font-semibold ${on ? 'border-pine bg-pine text-paper' : 'border-line bg-paper text-ink'}`}
+                  onClick={() => {
+                    if (choice.id === 'petHair') {
+                      setPetHair((current) => !current);
+                      return;
+                    }
+                    setSoil((current) => (current === choice.id ? null : choice.id));
+                  }}
+                >
+                  {choice.label}
+                </button>
+              );
+            })}
+          </div>
+          {recommendation.serviceSlugs.length > 0 ? (
+            <p className="mt-4 text-sm leading-relaxed">{recommendationIntro}</p>
+          ) : null}
+          {petHair && recommendation.addonSlugs.includes('pet-hair') ? (
+            <p className="mt-3 text-sm leading-relaxed">
+              {petHairNote} {addons.find((item) => item.slug === 'pet-hair')?.priceLabel ?? ''}
+            </p>
+          ) : null}
           <ChoiceList
-            items={packages}
+            items={orderedServices}
             selected={serviceId}
-            onSelect={(id) => {
-              setServiceId(id);
-              setStep(3);
-            }}
+            notes={fitNotes}
+            onSelect={chooseService}
           />
         </div>
       ) : null}
@@ -406,12 +518,15 @@ export function BookingWizard({
           <ul className="mt-4 grid gap-3">
             {addons.map((addon) => {
               const on = addonIds.includes(addon.id);
+              const why = recommendation.addonSlugs.includes(addon.slug)
+                ? recommendation.whyBySlug[addon.slug]
+                : undefined;
               return (
                 <li key={addon.id}>
                   <button
                     type="button"
                     aria-pressed={on}
-                    className={`w-full rounded-2xl border p-4 text-left ${on ? 'border-pine bg-pine text-paper' : 'border-line bg-paper'}`}
+                    className={`w-full rounded-2xl border p-4 text-left ${on ? 'border-pine bg-pine text-paper' : why ? 'border-pine bg-paper' : 'border-line bg-paper'}`}
                     onClick={() =>
                       setAddonIds((current) =>
                         current.includes(addon.id)
@@ -421,7 +536,9 @@ export function BookingWizard({
                     }
                   >
                     <span className="block font-semibold">{addon.name}</span>
-                    <span className="mt-1 block text-sm opacity-80">{addon.summary}</span>
+                    <span className="mt-1 block text-sm opacity-80">
+                      {why ? `${whyThisFitsLabel}: ${why}` : addon.summary}
+                    </span>
                     <span className="mt-2 block text-xs font-semibold uppercase tracking-wide">
                       {addon.priceLabel}
                     </span>
@@ -606,32 +723,47 @@ export function BookingWizard({
 function ChoiceList({
   items,
   selected,
+  notes,
   onSelect,
 }: {
   items: Choice[];
   selected: string | null;
+  notes: Record<string, string>;
   onSelect: (id: string) => void;
 }) {
   return (
     <ul className="mt-4 grid gap-3">
-      {items.map((item) => (
-        <li key={item.id}>
-          <button
-            type="button"
-            aria-pressed={selected === item.id}
-            className={`w-full rounded-2xl border p-4 text-left ${selected === item.id ? 'border-pine bg-pine text-paper' : 'border-line bg-paper'}`}
-            onClick={() => onSelect(item.id)}
-          >
-            <span className="block font-semibold">{item.name}</span>
-            <span className="mt-1 block text-sm opacity-80">{item.summary}</span>
-            {item.priceLabel ? (
-              <span className="mt-2 block text-xs font-semibold uppercase tracking-wide">
-                {item.priceLabel}
+      {items.map((item) => {
+        const on = selected === item.id;
+        const why = notes[item.id];
+        return (
+          <li key={item.id}>
+            <button
+              type="button"
+              aria-pressed={on}
+              className={`w-full rounded-2xl border p-4 text-left ${on ? 'border-pine bg-pine text-paper' : why ? 'border-pine bg-paper' : 'border-line bg-paper'}`}
+              onClick={() => onSelect(item.id)}
+            >
+              <span className="block font-semibold">{item.name}</span>
+              {why ? (
+                <span
+                  className={`mt-1 block text-xs font-semibold uppercase tracking-wide ${on ? '' : 'text-pine'}`}
+                >
+                  Fits
+                </span>
+              ) : null}
+              <span className="mt-1 block text-sm opacity-80">
+                {why ? `${whyThisFitsLabel}: ${why}` : item.summary}
               </span>
-            ) : null}
-          </button>
-        </li>
-      ))}
+              {item.priceLabel ? (
+                <span className="mt-2 block text-xs font-semibold uppercase tracking-wide">
+                  {item.priceLabel}
+                </span>
+              ) : null}
+            </button>
+          </li>
+        );
+      })}
     </ul>
   );
 }

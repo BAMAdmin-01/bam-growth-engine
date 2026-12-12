@@ -19,6 +19,10 @@ export default defineConfig({
       '@bam/booking-core/quote': path.resolve(__dirname, 'packages/booking-core/src/quote.ts'),
       '@bam/booking-core/travel': path.resolve(__dirname, 'packages/booking-core/src/travel.ts'),
       '@bam/booking-core/routing': path.resolve(__dirname, 'packages/booking-core/src/routing.ts'),
+      '@bam/booking-core/recommend': path.resolve(
+        __dirname,
+        'packages/booking-core/src/recommend.ts',
+      ),
       '@bam/db/travel-origin': path.resolve(__dirname, 'packages/db/src/travel-origin.ts'),
       '@bam/booking-core': path.resolve(__dirname, 'packages/booking-core/src/index.ts'),
       '@bam/db/catalog': path.resolve(__dirname, 'packages/db/src/catalog.ts'),
