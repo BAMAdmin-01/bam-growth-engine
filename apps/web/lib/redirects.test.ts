@@ -39,6 +39,8 @@ describe('redirects and indexing', () => {
     expect(robotsPolicy(false).index).toBe(false);
     expect(robotsPolicy(true).index).toBe(true);
     expect(robotsPolicy(true).disallow).toContain('/book');
+    expect(robotsPolicy(true).disallow).toContain('/admin');
+    expect(robotsPolicy(true).disallow).toContain('/api');
   });
 
   it('documents flags as off and does not include live Stripe keys', () => {

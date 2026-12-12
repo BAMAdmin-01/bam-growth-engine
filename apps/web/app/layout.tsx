@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     template: '%s · BAM Mobile Detailing',
   },
   description:
-    'BAM Mobile Detailing comes to driveways around Lexington, Kentucky. This staging site is still being filled in.',
+    'Mobile car detailing at your home or workplace in Lexington, Kentucky. Book online. We bring water, power, and the equipment.',
   robots: isProduction()
     ? { index: true, follow: true }
     : { index: false, follow: false, nocache: true },
@@ -59,7 +59,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <AnnouncementBar />
         <SiteHeader phoneDisplay={business.phoneDisplay} phoneTel={business.phoneTel} />
         <AttributionCapture />
-        <Analytics />
+        <Analytics
+          enabled={isProduction() && process.env.NEXT_PUBLIC_ANALYTICS_ENABLED === 'true'}
+        />
         {children}
         <SiteFooter
           legalName={business.legalName}

@@ -103,6 +103,17 @@ export const serviceAreaZips: Array<{
   { zip: '40601', city: 'Frankfort', state: 'KY', confirmed: false },
 ];
 
+/** Cities Bailey named on 2026-12-09. Surrounding towns stay on their own pages. */
+export const servedCityNames = [
+  'Lexington',
+  'Richmond',
+  'Nicholasville',
+  'Georgetown',
+  'Versailles',
+  'Winchester',
+  'Mt. Sterling',
+] as const;
+
 export const cityPages: Array<{
   slug: string;
   name: string;

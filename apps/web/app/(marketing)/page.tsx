@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Image from 'next/image';
 import { business, policies } from '@bam/db/catalog';
 import { JsonLd } from '@/components/JsonLd';
@@ -16,6 +17,13 @@ import {
 import { faqs } from '@/content/faq';
 import { reviewLines } from '@bam/db/reviews';
 import { faqSchema, localBusiness } from '@/lib/schema';
+
+export const metadata: Metadata = {
+  title: 'Mobile detailing in Lexington, Kentucky',
+  description:
+    'Mobile car detailing at your home or workplace in Lexington, Kentucky. Book online. We bring water, power, and the equipment.',
+  alternates: { canonical: '/' },
+};
 
 export default function HomePage() {
   return (
@@ -120,6 +128,23 @@ export default function HomePage() {
         <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink/80">
           Full, interior, or exterior. Each service says who it is for and what is included. Machine
           polishing is only on the BAM service.
+        </p>
+        <p className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm font-semibold">
+          <a className="text-pine underline" href="/car-detailing">
+            Full detailing
+          </a>
+          <a className="text-pine underline" href="/interior-detailing">
+            Interior detailing
+          </a>
+          <a className="text-pine underline" href="/exterior-detailing">
+            Exterior detailing
+          </a>
+          <a className="text-pine underline" href="/maintenance-detailing">
+            Maintenance
+          </a>
+          <a className="text-pine underline" href="/gift-cards">
+            Gift cards
+          </a>
         </p>
         <div className="mt-8">
           <ServiceSelector />

@@ -1,9 +1,16 @@
 import { NextResponse } from 'next/server';
+import { analyticsMaySend } from '@/lib/marketing-events';
+import { isProduction } from '@/lib/env';
 import { clientKey, rateLimit, readJson, sameOrigin } from '@/lib/http';
 
-/** Staging sink. Off unless NEXT_PUBLIC_ANALYTICS_ENABLED=true. Never calls an ad platform. */
+/** Accepts events only in production when the analytics flag is on. Never calls an ad platform. */
 export async function POST(req: Request) {
-  if (process.env.NEXT_PUBLIC_ANALYTICS_ENABLED !== 'true') {
+  if (
+    !analyticsMaySend({
+      analyticsEnabled: process.env.NEXT_PUBLIC_ANALYTICS_ENABLED === 'true',
+      production: isProduction(),
+    })
+  ) {
     return NextResponse.json({ accepted: false });
   }
   if (!sameOrigin(req)) return NextResponse.json({ accepted: false }, { status: 403 });

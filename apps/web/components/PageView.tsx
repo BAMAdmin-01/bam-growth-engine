@@ -14,6 +14,7 @@ import { findPath } from '@/content/paths';
 import { reviewLines } from '@bam/db/reviews';
 import Image from 'next/image';
 import { servicePhotos } from '@/content/photos';
+import { ServiceGroup } from './ServiceGroup';
 import { GoogleRatingLink, MoreReviews, ReviewQuote } from './Reviews';
 import { TrustStrip } from './TrustStrip';
 import { JsonLd } from './JsonLd';
@@ -156,26 +157,12 @@ export function PageView({ path }: { path: string }) {
           ? 'exterior'
           : null;
   if (group) {
-    const listed = services.filter((service) => service.group === group);
     return (
       <Shell kicker="Service" title={meta.title} lede={meta.description}>
         <JsonLd data={serviceSchema(meta.title, meta.description, path)} />
         <JsonLd data={breadcrumb(path, meta.title)} />
         <TrustStrip compact />
-        <ul className="grid gap-3 sm:grid-cols-2">
-          {servicePhotos[group].map((photo) => (
-            <li key={photo.src}>
-              <Image
-                src={photo.src}
-                alt={photo.alt}
-                width={photo.width}
-                height={photo.height}
-                className="h-56 w-full object-cover"
-                sizes="(max-width: 768px) 100vw, 420px"
-              />
-            </li>
-          ))}
-        </ul>
+        <ServiceGroup group={group} />
         <div data-section="social-proof">
           <GoogleRatingLink />
           <ReviewQuote
@@ -183,52 +170,11 @@ export function PageView({ path }: { path: string }) {
             text={group === 'interior' ? reviewLines.stains.text : reviewLines.results.text}
           />
         </div>
-        <div className="grid gap-4" data-section="result">
-          {listed.map((service) => (
-            <article key={service.id} className="rounded-2xl border border-line bg-paper p-4">
-              <h2 className="font-serif text-2xl uppercase">{service.name}</h2>
-              <p className="mt-1 text-lg font-semibold text-clay">
-                {formatFromPrice(lowestPriceCents(service.prices))}
-              </p>
-              <p className="mt-2 text-sm">{service.result}</p>
-              <p className="mt-2 text-sm text-ink/70">
-                {service.durationLabel}. {service.audience}
-              </p>
-              <ul className="mt-3 list-disc pl-5 text-sm">
-                {service.inclusions.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-              <table className="mt-3 w-full text-left text-sm">
-                <tbody>
-                  {sizeClasses.map((size) => (
-                    <tr key={size.id} className="border-t border-line">
-                      <th className="py-2 pr-3 font-medium">{size.name}</th>
-                      <td className="py-2">
-                        {formatFromPrice(service.prices[size.id]).replace('From ', '')}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-              <ReviewQuote author={reviewLines.results.author} text={reviewLines.results.text} />
-              <a
-                data-cta="book-service"
-                className="mt-3 inline-flex min-h-11 items-center font-semibold text-brass underline"
-                href={`/book?service=${service.slug}`}
-              >
-                Book online
-              </a>
-            </article>
-          ))}
-        </div>
         {path === '/exterior-detailing' ? (
           <p className="text-sm">
             Exterior Essentials is not available to book online. Call if that is the visit you want.
           </p>
         ) : null}
-        <p className="text-sm">{policies.headliner}</p>
-        <p className="text-sm">{policies.polishWeather}</p>
       </Shell>
     );
   }
