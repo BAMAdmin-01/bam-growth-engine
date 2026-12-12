@@ -7,10 +7,10 @@ export interface SitePhoto {
 }
 
 export const heroPhoto: SitePhoto = {
-  src: '/images/hero-silverado.webp',
-  alt: 'Black Chevy Silverado after a detail, parked in a driveway.',
-  width: 2000,
-  height: 1500,
+  src: '/images/hero-kia-telluride.webp',
+  alt: 'Dark blue Kia Telluride in the sun after an exterior detail.',
+  width: 1920,
+  height: 1600,
 };
 
 export const drivewayVanPhoto: SitePhoto = {
