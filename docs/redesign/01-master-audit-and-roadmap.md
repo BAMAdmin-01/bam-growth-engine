@@ -61,8 +61,8 @@ Desktop can carry a long nav. Mobile depends on the menu plus a sticky Book onli
 
 - No GTM container, GA4 property, Search Console, Meta pixel, Clarity, or OpenAI ads pixel is installed. That is correct until Bailey provides IDs and production is on.
 - Events were unnamed `section_view` / `cta_click` blobs. There was no event id, no UTM fields, and no PII strip.
-- Staging robots already disallowed `/`. Production rules did not name `OAI-SearchBot` or `OAI-AdsBot`.
-- Canonicals and titles exist per path. Heading order on service pages was an `h1` plus many open `h2`s, with no comparison heading.
+- Staging robots disallow `/` for `*`, `OAI-SearchBot`, `OAI-AdsBot`, and `GPTBot`. Production allows those bots on public pages and blocks `/admin`, `/api`, `/book`, and `/my-booking`. A unit test covers `robotsPolicy` and checks that `robots.ts` names `GPTBot`. It does not render `robots.txt` or the HTML robots tags. That suite is the workstream below.
+- Canonicals and titles exist per path. Heading order on service pages is an `h1` plus section `h2`s. Nothing in CI yet asserts that every public route has a unique title, one `h1`, a canonical, or a non-empty image `alt`.
 
 ### Still needed from Bailey
 
@@ -109,16 +109,40 @@ Target journey, not built today: ZIP or address, year/make/model, class and pric
 
 ### Phase 3 — Analytics and search
 
-| Work                                                            | Impact | Effort | Urgency   | Depends on                              | Risk                                                                           |
-| --------------------------------------------------------------- | ------ | ------ | --------- | --------------------------------------- | ------------------------------------------------------------------------------ |
-| Wire the typed events to GTM and GA4                            | High   | Medium | After IDs | Bailey’s container and property         | High if staging events share the production property.                          |
-| Google Ads and Meta, with one `event_id` for browser and server | High   | High   | After IDs | CAPI token, enhanced conversions policy | High. PII must stay hashed and off the client payload.                         |
-| Search Console, sitemap on the production host                  | Medium | Low    | At launch | Production URL                          | Low.                                                                           |
-| OpenAI ads pixel and server events, plus OAI bots in robots     | Medium | Medium | At launch | Vendor docs and an ID                   | Medium. Robots rules ship now. The pixel does not.                             |
-| Clarity                                                         | Low    | Low    | Later     | Project id                              | Low. Session replay can capture the access-note field. Mask it before install. |
-| Booked versus completed revenue                                 | High   | High   | Later     | Urable or Stripe balance events         | High if the $1.00 test charge is counted as revenue.                           |
+| Work                                                            | Impact | Effort | Urgency   | Depends on                                   | Risk                                                                           |
+| --------------------------------------------------------------- | ------ | ------ | --------- | -------------------------------------------- | ------------------------------------------------------------------------------ |
+| Wire the typed events to GTM and GA4                            | High   | Medium | After IDs | Bailey’s container and property              | High if staging events share the production property.                          |
+| Google Ads and Meta, with one `event_id` for browser and server | High   | High   | After IDs | CAPI token, enhanced conversions policy      | High. PII must stay hashed and off the client payload.                         |
+| Search Console, sitemap on the production host                  | Medium | Low    | At launch | SEO validation gate, then the production URL | Low. Submit only after that gate is green.                                     |
+| OpenAI ads pixel and server events, plus OAI bots in robots     | Medium | Medium | At launch | Vendor docs and an ID                        | Medium. Robots rules ship now. The pixel does not.                             |
+| Clarity                                                         | Low    | Low    | Later     | Project id                                   | Low. Session replay can capture the access-note field. Mask it before install. |
+| Booked versus completed revenue                                 | High   | High   | Later     | Urable or Stripe balance events              | High if the $1.00 test charge is counted as revenue.                           |
 
-Production URL plan: keep this host noindex. When Bailey points the real domain, set `PRODUCTION=true` and `NEXT_PUBLIC_SITE_URL` to the live origin, confirm robots allows OAI-SearchBot and OAI-AdsBot on marketing URLs only, and submit the sitemap in Search Console. Do not turn analytics on in the same change as the DNS cutover until a test event is checked in a non-production property.
+Production URL plan: keep this host noindex. When Bailey points the real domain, set `PRODUCTION=true` and `NEXT_PUBLIC_SITE_URL` to `https://www.bamdetailingllc.com`, confirm the automated technical SEO validation gate is green, and submit the sitemap in Search Console. Do not turn analytics on in the same change as the DNS cutover until a test event is checked in a non-production property. Do not deploy from this document. `PRODUCTION` stays false on this branch.
+
+### Workstream — Automated technical SEO validation
+
+Bailey asked for this on 2026-12-12. It is a CI gate on the redesign branch, not a production deploy and not a change to `main`. The suite runs inside the existing `pnpm test` step of `.github/workflows/ci.yml`. A failure fails verify. No new check, no call to Google, and no live host.
+
+| Work                                     | Impact | Effort | Urgency       | Depends on                                                                 | Risk                                                                                        |
+| ---------------------------------------- | ------ | ------ | ------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| Automated technical SEO validation in CI | High   | Medium | Before launch | `publicPaths`, `robots.ts`, `sitemap.ts`, `localBusiness()`, catalog facts | Medium. A source-string check can pass while the rendered tag is wrong. Render the outputs. |
+
+What already exists, and is not this gate: `robotsPolicy` rejects indexing when production is off and blocks `/book`, `/admin`, and `/api` when it is on. `schema.test.ts` checks the LLC name, both schema types, no `aggregateRating`, and `areaServed` against Frankfort. Those stay. The gate adds the six suites below.
+
+**1. Metadata.** For every public marketing route in `publicPaths` that is not `noindex`: the rendered `<title>` and meta description are non-empty, unique across those routes, and match that route’s `title` and `description`. Exactly one `h1`. Following headings do not skip a level. Every content image has non-empty `alt` text. The before/after slider currently sets `alt=""` and puts the words in the caption. The gate fails until each photo has an `alt`, or the test treats that caption as the alternative and the image is marked decorative on purpose.
+
+**2. Canonical tags.** Each public marketing page renders one self-referencing canonical. With production settings, the host is `https://www.bamdetailingllc.com` and the path is that page’s path (`/` for home). Staging may use the preview origin. It must not advertise the production host as an indexable URL while `PRODUCTION` is false.
+
+**3. XML sitemap.** `sitemap()` returns valid sitemap entries. The set includes every public marketing route and excludes `/admin`, `/api`, `/book`, `/my-booking`, and any `publicPaths` entry with `noindex: true` (the two blog outlines). In the production case, each `<loc>` uses `https://www.bamdetailingllc.com` and matches that page’s canonical. `lastModified` is not a pass/fail field.
+
+**4. robots.txt.** Call `robots()` with the flag toggled, not a string search of the file alone. When `PRODUCTION` is false, `*`, `OAI-SearchBot`, `OAI-AdsBot`, and `GPTBot` each get `Disallow: /`. When `PRODUCTION` is true, those same agents are allowed on `/` and disallowed on `/admin`, `/api`, `/book`, and `/my-booking`, and the sitemap URL is on the production host.
+
+**5. JSON-LD.** Parse the rendered `AutoDetailing` / `LocalBusiness` object. Required: `@context`, `@type` containing both types, `name` equal to `business.legalName`, `url`, `telephone`. `address` has locality, region, and country only. It must not contain `streetAddress`, `2635`, or `Calgary`. `areaServed` is exactly `servedCityNames` (Lexington, Richmond, Nicholasville, Georgetown, Versailles, Winchester, Mt. Sterling). Hours match `business.hours`: Monday–Saturday 08:00–17:00, Sunday closed. No `aggregateRating`, no `reviewCount`, and no rating or car-count string that is not already in the catalog. Description text is compared to the catalog claims, not to a new sentence invented in the test.
+
+**6. Indexing by environment.** With `PRODUCTION` false, every public response carries `noindex, nofollow` in the robots meta tag and in `X-Robots-Tag` (set in `proxy.ts` today). With `PRODUCTION` true, public marketing routes are indexable and followable. `/admin`, `/book`, `/my-booking`, and the `noindex` paths stay `noindex, nofollow` in both environments. `/api` stays out of the sitemap and disallowed in production robots. Tests set the env for one case and reset it so a later test cannot inherit `PRODUCTION=true`.
+
+**CI gate.** The gate passes only when all six suites are green inside `pnpm lint`, `pnpm typecheck`, `pnpm test`, and `pnpm build` on this branch. They are not written yet. The production-shaped assertions use a fixture URL of `https://www.bamdetailingllc.com`. They do not flip the branch default, do not write secrets, and do not deploy. Launch stays blocked until this gate is green.
 
 ### Phase 4 — Admin and retention
 
