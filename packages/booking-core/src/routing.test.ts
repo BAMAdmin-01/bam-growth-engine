@@ -1,0 +1,217 @@
+import { describe, expect, it } from 'vitest';
+import { quoteVisit, type CatalogService } from './quote';
+import { resolveTravelFeeForAddress, type RoutingProvider } from './routing';
+import { assessTravel, type TravelZone } from './travel';
+import { serviceAreaZips } from '../../db/src/service-area-zips';
+import { travelConfig, travelZones } from '../../db/src/travel';
+
+const origin = { lat: 1, lon: 1 };
+const zones: TravelZone[] = travelZones;
+
+function provider(miles: number | null, geocodeFails = false): RoutingProvider {
+  return {
+    async geocode() {
+      if (geocodeFails) return null;
+      return { lat: 2, lon: 2 };
+    },
+    async drivingMiles() {
+      return miles;
+    },
+  };
+}
+
+const vehicle: CatalogService = {
+  id: 'pkg',
+  slug: 'essentials',
+  name: 'Essentials',
+  kind: 'package',
+  summary: '',
+  bookable: true,
+  prices: {
+    car: 24900,
+    suv: 24900,
+    truck: 24900,
+    large_suv: 24900,
+    large_truck: 24900,
+    minivan: 24900,
+  },
+};
+
+describe('verified ZIP travel table', () => {
+  it('loads the audit rows and prices zones 1 through 4 from the preliminary tier', () => {
+    expect(serviceAreaZips).toHaveLength(67);
+    expect(assessTravel('40502', travelConfig)).toMatchObject({
+      outcome: 'included',
+      feeCents: 0,
+      reason: 'estimated',
+    });
+    expect(assessTravel('40357', travelConfig)).toMatchObject({
+      zoneId: 'zone_2',
+      feeCents: 3500,
+    });
+    expect(assessTravel('40370', travelConfig)).toMatchObject({
+      zoneId: 'zone_3',
+      feeCents: 5000,
+    });
+    expect(assessTravel('40334', travelConfig)).toMatchObject({
+      outcome: 'custom_quote',
+      feeCents: null,
+      pending: true,
+    });
+    expect(assessTravel('40356', travelConfig)).toMatchObject({
+      feeCents: 0,
+      zoneId: 'zone_1',
+    });
+    expect(serviceAreaZips.find((row) => row.zip === '40356')?.spansMultipleTiers).toBe(true);
+    expect(assessTravel('40383', travelConfig)).toMatchObject({
+      feeCents: 3500,
+      zoneId: 'zone_2',
+    });
+    expect(serviceAreaZips.find((row) => row.zip === '40383')?.spansMultipleTiers).toBe(true);
+    expect(assessTravel('40410', travelConfig)).toMatchObject({
+      reason: 'manual_review',
+      feeCents: null,
+      pending: true,
+    });
+    expect(assessTravel('40536', travelConfig)).toMatchObject({
+      reason: 'manual_review',
+      feeCents: null,
+      pending: true,
+    });
+    expect(assessTravel('90210', travelConfig)).toMatchObject({
+      reason: 'unknown_zip',
+      feeCents: null,
+    });
+    expect(JSON.stringify(serviceAreaZips)).not.toMatch(/Hays|2635|Calgary|37\.9844227/);
+  });
+
+  it('replaces a multi-tier preliminary fee with the road route, once per visit', async () => {
+    const nicholasville = assessTravel('40356', travelConfig);
+    const raised = await resolveTravelFeeForAddress({
+      addressLine1: '1 Main Street',
+      city: 'Nicholasville',
+      region: 'KY',
+      zip: '40356',
+      zones,
+      origin,
+      provider: provider(30),
+      preliminary: nicholasville,
+      timeoutMs: 50,
+    });
+    expect(raised.overrideApplied).toBe(true);
+    expect(raised.verificationStatus).toBe('verified');
+    expect(raised.travelFeeUsd).toBe(35);
+    expect(raised.feeChange).toBe('adjusted');
+    const up = quoteVisit({
+      vehicles: [
+        { packageService: vehicle, sizeClassId: 'car', addons: [] },
+        { packageService: vehicle, sizeClassId: 'suv', addons: [] },
+      ],
+      travelFeeCents: raised.travelFeeCents,
+      travelPending: false,
+      depositBasisPoints: 2500,
+      placeholder: null,
+    });
+    expect(up.lines.filter((line) => line.serviceId === 'travel')).toHaveLength(1);
+    expect(up.travelFeeCents).toBe(3500);
+    expect(up.subtotalCents).toBe(24900 * 2 + 3500);
+
+    const versailles = assessTravel('40383', travelConfig);
+    const lowered = await resolveTravelFeeForAddress({
+      addressLine1: '10 Main Street',
+      city: 'Versailles',
+      region: 'KY',
+      zip: '40383',
+      zones,
+      origin,
+      provider: provider(10),
+      preliminary: versailles,
+      timeoutMs: 50,
+    });
+    expect(lowered.travelFeeUsd).toBe(0);
+    expect(lowered.feeChange).toBe('adjusted');
+    const down = quoteVisit({
+      vehicles: [
+        { packageService: vehicle, sizeClassId: 'car', addons: [] },
+        { packageService: vehicle, sizeClassId: 'truck', addons: [] },
+        { packageService: vehicle, sizeClassId: 'suv', addons: [] },
+      ],
+      travelFeeCents: lowered.travelFeeCents,
+      travelPending: false,
+      depositBasisPoints: null,
+      placeholder: null,
+    });
+    expect(down.travelFeeCents).toBe(0);
+    expect(down.lines.filter((line) => line.serviceId === 'travel')).toHaveLength(1);
+    expect(down.subtotalCents).toBe(24900 * 3);
+  });
+
+  it('does not invent a straight-line fee when routing fails or times out', async () => {
+    const preliminary = assessTravel('40383', travelConfig);
+    const failed = await resolveTravelFeeForAddress({
+      addressLine1: '1 Main Street',
+      city: 'Versailles',
+      region: 'KY',
+      zip: '40383',
+      zones,
+      origin,
+      provider: provider(null, true),
+      preliminary,
+      timeoutMs: 50,
+    });
+    expect(failed).toMatchObject({
+      verificationStatus: 'manual_review_required',
+      overrideApplied: false,
+      travelFeeUsd: null,
+      travelFeeCents: null,
+      drivingMiles: null,
+    });
+
+    const noRoute = await resolveTravelFeeForAddress({
+      addressLine1: '1 Main Street',
+      city: 'Versailles',
+      region: 'KY',
+      zip: '40383',
+      zones,
+      origin,
+      provider: provider(null),
+      preliminary,
+      timeoutMs: 50,
+    });
+    expect(noRoute.drivingMiles).toBeNull();
+    expect(noRoute.travelFeeUsd).toBeNull();
+    expect(noRoute.overrideApplied).toBe(false);
+
+    const hanging: RoutingProvider = {
+      async geocode(_query, signal) {
+        await new Promise((resolve, reject) => {
+          const timer = setTimeout(resolve, 200);
+          signal.addEventListener('abort', () => {
+            clearTimeout(timer);
+            reject(new Error('aborted'));
+          });
+        });
+        return { lat: 9, lon: 9 };
+      },
+      async drivingMiles() {
+        return 3;
+      },
+    };
+    const timedOut = await resolveTravelFeeForAddress({
+      addressLine1: '1 Main Street',
+      city: 'Versailles',
+      region: 'KY',
+      zip: '40383',
+      zones,
+      origin,
+      provider: hanging,
+      preliminary,
+      timeoutMs: 30,
+    });
+    expect(timedOut.verificationStatus).toBe('manual_review_required');
+    expect(timedOut.overrideApplied).toBe(false);
+    expect(timedOut.travelFeeUsd).toBeNull();
+    expect(timedOut.drivingMiles).toBeNull();
+    expect(timedOut.message).toMatch(/not estimated from a straight line/i);
+  });
+});

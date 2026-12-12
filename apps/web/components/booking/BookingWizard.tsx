@@ -173,9 +173,30 @@ export function BookingWizard({
     event.preventDefault();
     if (!hold || !serviceId || !sizeId) return;
     const form = new FormData(event.currentTarget);
+    const addressLine1 = String(form.get('address') ?? '');
+    const city = String(form.get('city') ?? '');
     setPending(true);
     setError(null);
     try {
+      try {
+        const resolved = await post('/api/travel-fee', { addressLine1, city, zip });
+        const next = assessmentFromResolution(zip, resolved);
+        setTravel(next);
+        if (typeof resolved.message === 'string') setZipMessage(resolved.message);
+      } catch {
+        setTravel({
+          zip,
+          status: 'review_required',
+          zoneId: null,
+          zoneName: null,
+          outcome: 'review_required',
+          feeCents: null,
+          pending: true,
+          preliminary: false,
+          reason: 'manual_review',
+        });
+        setZipMessage(travelCopy.manualReview);
+      }
       const payload = await post('/api/bookings', {
         idempotencyKey,
         holdId: hold.id,
@@ -289,7 +310,9 @@ export function BookingWizard({
             >
               {index + 1}
             </span>
-            <span className={`text-xs font-semibold ${index === step ? 'text-ink' : 'text-ink/45'}`}>
+            <span
+              className={`text-xs font-semibold ${index === step ? 'text-ink' : 'text-ink/45'}`}
+            >
               {label}
             </span>
           </li>
@@ -630,8 +653,56 @@ function Field({
   );
 }
 
+function assessmentFromResolution(
+  zipCode: string,
+  body: Record<string, unknown>,
+): TravelAssessment {
+  const fee = typeof body.travelFeeCents === 'number' ? body.travelFeeCents : null;
+  const override = body.overrideApplied === true && body.verificationStatus === 'verified';
+  if (!override) {
+    return {
+      zip: zipCode,
+      status: 'review_required',
+      zoneId: null,
+      zoneName: null,
+      outcome: 'review_required',
+      feeCents: null,
+      pending: true,
+      preliminary: false,
+      reason: 'manual_review',
+    };
+  }
+  if (fee === null) {
+    return {
+      zip: zipCode,
+      status: 'review_required',
+      zoneId: typeof body.zoneId === 'string' ? body.zoneId : null,
+      zoneName: typeof body.zoneName === 'string' ? body.zoneName : null,
+      outcome: 'custom_quote',
+      feeCents: null,
+      pending: true,
+      preliminary: false,
+      reason: 'custom_quote',
+    };
+  }
+  return {
+    zip: zipCode,
+    status: 'estimated',
+    zoneId: typeof body.zoneId === 'string' ? body.zoneId : null,
+    zoneName: typeof body.zoneName === 'string' ? body.zoneName : null,
+    outcome: fee === 0 ? 'included' : 'fee',
+    feeCents: fee,
+    pending: false,
+    preliminary: false,
+    reason: 'estimated',
+  };
+}
+
 function messageForTravel(assessment: TravelAssessment): string {
-  if (assessment.outcome === 'review_required') return travelCopy.review;
+  if (assessment.reason === 'manual_review') return travelCopy.manualReview;
+  if (assessment.reason === 'unknown_zip' || assessment.outcome === 'review_required') {
+    return travelCopy.review;
+  }
   if (assessment.outcome === 'custom_quote') return travelCopy.custom;
   if (assessment.outcome === 'included') return `${travelCopy.preliminary} ${travelCopy.included}`;
   return `${travelCopy.preliminary} ${assessment.zoneName}. Preliminary travel fee ${formatCents(assessment.feeCents)}, once for this visit, not per vehicle.`;

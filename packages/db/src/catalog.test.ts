@@ -8,12 +8,11 @@ import {
   maintenancePlans,
   policies,
   serviceAreaZipListTodo,
-  serviceAreaZips,
+  serviceAreaZips as legacyServiceAreaZips,
   services,
   sizeClasses,
   travelConfig,
   travelCopy,
-  travelReference,
   travelZones,
 } from './catalog';
 
@@ -49,7 +48,7 @@ describe('catalog prices', () => {
   });
 
   it('marks every demo ZIP unconfirmed', () => {
-    for (const area of serviceAreaZips) {
+    for (const area of legacyServiceAreaZips) {
       expect(area.confirmed).toBe(false);
       expect(sql).toContain(area.zip);
     }
@@ -89,12 +88,13 @@ describe('catalog prices', () => {
       ['zone_3', 5000],
       ['zone_4', null],
     ]);
-    expect(travelConfig.mappings).toEqual([]);
-    expect(travelReference.internalOnly).toBe(true);
-    const publicCopy = JSON.stringify(travelCopy);
-    expect(publicCopy).not.toMatch(/Hays|2635|Calgary/);
-    const unknown = assessTravel('40502', travelConfig);
-    expect(unknown?.outcome).toBe('review_required');
-    expect(unknown?.feeCents).toBeNull();
+    expect(travelConfig.zips).toHaveLength(67);
+    expect(travelZones).toHaveLength(4);
+    const publicCopy = JSON.stringify({ travelCopy, zips: travelConfig.zips });
+    expect(publicCopy).not.toMatch(/Hays|2635|Calgary|37\.9844227/);
+    expect(assessTravel('40502', travelConfig)?.feeCents).toBe(0);
+    expect(assessTravel('90210', travelConfig)?.reason).toBe('unknown_zip');
+    expect(assessTravel('40410', travelConfig)?.feeCents).toBeNull();
+    expect(assessTravel('40536', travelConfig)?.reason).toBe('manual_review');
   });
 });

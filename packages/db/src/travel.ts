@@ -1,11 +1,11 @@
-import type { TravelConfig, TravelZone, ZipZoneMapping } from '@bam/booking-core/travel';
+import type { TravelConfig } from '@bam/booking-core/travel';
+import { serviceAreaZips } from './service-area-zips';
 
 /**
  * Mileage bands Bailey set on 2026-12-12.
- * Fees are once per visit. Zone 4 and any ZIP not in the table need a review.
- * Do not treat a missing ZIP as Zone 1.
+ * Fees are once per visit. Zone 4, manual-review ZIPs, and unknown ZIPs are not free.
  */
-export const travelZones: TravelZone[] = [
+export const travelZones: TravelConfig['zones'] = [
   { id: 'zone_1', name: 'Zone 1', minMiles: 0, maxMiles: 25, feeCents: 0, outcome: 'included' },
   { id: 'zone_2', name: 'Zone 2', minMiles: 25, maxMiles: 35, feeCents: 3500, outcome: 'fee' },
   { id: 'zone_3', name: 'Zone 3', minMiles: 35, maxMiles: 45, feeCents: 5000, outcome: 'fee' },
@@ -19,27 +19,24 @@ export const travelZones: TravelZone[] = [
   },
 ];
 
-/**
- * Bailey is sending the ZIP list. Until a row exists here, that ZIP is review_required.
- * Admin can replace this array without changing the fee function.
- */
-export const zipZoneMappings: ZipZoneMapping[] = [];
+export { serviceAreaZips };
+
+const manualReview = new Set([
+  'manual_review_required',
+  'special_use_no_residential_addresses_review',
+]);
+
+/** Rows an admin can edit. Manual-review ZIPs are omitted so they are not auto-priced. */
+export const zipZoneMappings = serviceAreaZips.flatMap((row) => {
+  if (manualReview.has(row.verificationStatus) || row.preliminaryTier === null) return [];
+  return [{ zip: row.zip, zoneId: `zone_${row.preliminaryTier}` }];
+});
 
 export const travelConfig: TravelConfig = {
   zones: travelZones,
+  zips: serviceAreaZips,
   mappings: zipZoneMappings,
 };
-
-/**
- * Internal yardstick for driving miles. Not a published street address.
- * Do not render `street` on a page, in the footer, or in JSON-LD.
- */
-export const travelReference = {
-  street: 'Hays Boulevard',
-  city: 'Lexington',
-  region: 'KY',
-  internalOnly: true,
-} as const;
 
 export const travelCopy = {
   preliminary:
@@ -49,4 +46,6 @@ export const travelCopy = {
     'This distance needs a custom quote. We will confirm the travel fee. It is charged once for the visit, not per vehicle.',
   review:
     'This ZIP is not on the preliminary list. It does not qualify for free travel, and it is not turned away. We will confirm the travel fee.',
+  manualReview:
+    'This ZIP is on the list, but it needs a manual check before we set a travel fee. It is not free, and it is not turned away.',
 } as const;

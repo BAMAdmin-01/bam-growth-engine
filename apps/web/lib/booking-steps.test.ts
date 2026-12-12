@@ -56,7 +56,8 @@ describe('booking step order', () => {
     expect(quote.travelFeeCents).toBe(3500);
     expect(quote.lines.filter((line) => line.serviceId === 'travel')).toHaveLength(1);
     expect(quote.subtotalCents).toBe(24900 * 2 + 3500);
-    expect(assessTravel('40502', travelConfig)?.outcome).toBe('review_required');
+    expect(assessTravel('40502', travelConfig)?.feeCents).toBe(0);
+    expect(assessTravel('90210', travelConfig)?.reason).toBe('unknown_zip');
     expect(travelCopy.preliminary).toMatch(/preliminary estimate/i);
     expect(travelCopy.review).toMatch(/not qualify for free travel/i);
     expect(JSON.stringify(travelCopy)).not.toMatch(/Hays/);
