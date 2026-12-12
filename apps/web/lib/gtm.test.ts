@@ -1,8 +1,10 @@
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
 import { createElement, Fragment } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it } from 'vitest';
 import { GoogleTagManager } from '@/components/GoogleTagManager';
-import { PRODUCTION_GTM_CONTAINER_ID } from '@bam/integrations';
+import { PRODUCTION_GA4_MEASUREMENT_ID, PRODUCTION_GTM_CONTAINER_ID } from '@bam/integrations';
 import {
   appendGtmMarkupOnce,
   gtmConsentBootstrap,
@@ -63,6 +65,8 @@ describe('Google Tag Manager gate', () => {
     expect(html).toBe('');
     expect(html).not.toContain('GTM-MJ9B24QZ');
     expect(html).not.toContain('googletagmanager.com');
+    expect(html).not.toContain(PRODUCTION_GA4_MEASUREMENT_ID);
+    expect(html).not.toContain('googletagmanager.com/gtag/js');
     expect(html).not.toContain('<noscript>');
     expect(html).not.toContain('GTM-STAGING1');
   });
@@ -98,6 +102,9 @@ describe('Google Tag Manager gate', () => {
     expect(once).not.toContain('facebook.net');
     expect(once).not.toContain('clarity.ms');
     expect(once).not.toContain('gtag/js?id=G-');
+    expect(once).not.toContain('googletagmanager.com/gtag/js');
+    expect(once).not.toContain(PRODUCTION_GA4_MEASUREMENT_ID);
+    expect(PRODUCTION_GA4_MEASUREMENT_ID).toBe('G-KX1PPS0SP0');
     expect(mounted).not.toContain('GTM-STAGING');
   });
 
@@ -139,5 +146,19 @@ describe('Google Tag Manager gate', () => {
     expect(
       renderToStaticMarkup(createElement(Fragment, null, createElement(GoogleTagManager))),
     ).toBe('');
+  });
+
+  it('keeps the GA4 measurement id inside GTM and out of Next.js', () => {
+    const root = path.join(import.meta.dirname, '../../..');
+    for (const file of [
+      'apps/web/app/layout.tsx',
+      'apps/web/components/GoogleTagManager.tsx',
+      'apps/web/lib/gtm.ts',
+      'apps/web/components/Analytics.tsx',
+    ]) {
+      const text = readFileSync(path.join(root, file), 'utf8');
+      expect(text).not.toContain('googletagmanager.com/gtag/js');
+      expect(text).not.toContain(PRODUCTION_GA4_MEASUREMENT_ID);
+    }
   });
 });

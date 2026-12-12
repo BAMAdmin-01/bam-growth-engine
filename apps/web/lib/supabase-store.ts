@@ -40,6 +40,7 @@ function mapBooking(value: unknown): BookingRecord {
   return {
     ...row,
     addonIds: row.addonIds ?? [],
+    vehicles: row.vehicles ?? [],
     windowStart: iso(row.windowStart) ?? row.windowStart,
     windowEnd: iso(row.windowEnd) ?? row.windowEnd,
     depositStatus: row.depositStatus ?? null,
@@ -129,7 +130,13 @@ export function createSupabaseStore(): BookingStore {
         }),
       );
       if (!result.ok) return { ok: false, error: result.error };
-      return { ok: true, reused: result.reused, booking: mapBooking(result.booking) };
+      const vehicles = input.vehicles ?? [];
+      await rpc('set_booking_vehicles', { p_id: input.id, p_vehicles: vehicles });
+      return {
+        ok: true,
+        reused: result.reused,
+        booking: { ...mapBooking(result.booking), vehicles },
+      };
     },
     async recordDeposit(input: RecordDepositInput) {
       const result = asJson<JsonResult<{ payment: unknown; reused: boolean }>>(

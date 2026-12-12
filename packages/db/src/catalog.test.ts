@@ -6,6 +6,7 @@ import {
   announcement,
   cityPages,
   maintenancePlans,
+  multiVehicleDiscount,
   policies,
   serviceAreaZipListTodo,
   serviceAreaZips as legacyServiceAreaZips,
@@ -34,6 +35,22 @@ describe('catalog prices', () => {
         expect(price as number).toBeGreaterThan(0);
       }
     }
+    expect(multiVehicleDiscount.rate).toBe(0.1);
+    expect(multiVehicleDiscount.rateBasisPoints).toBe(1000);
+    expect(multiVehicleDiscount.eligibility).toMatch(/same technician/i);
+    expect(multiVehicleDiscount.eligibility).toMatch(/same day/i);
+    expect(multiVehicleDiscount.eligibility).toMatch(/same location/i);
+    expect(multiVehicleDiscount.eligibility.toLowerCase()).not.toMatch(/\bpackages?\b/);
+    const carPrice = (slug: string) =>
+      services.find((service) => service.slug === slug)?.prices.car;
+    expect(carPrice('interior')).toBe(17900);
+    expect(carPrice('exterior')).toBe(19900);
+    expect(carPrice('essentials')).toBe(24900);
+    expect(carPrice('interior-deluxe')).toBe(24900);
+    expect(carPrice('deluxe')).toBe(31900);
+    expect(carPrice('bam-exterior')).toBe(39900);
+    expect(carPrice('bam-detail')).toBe(44900);
+    expect(carPrice('pet-hair')).toBe(5000);
     const essentials = services.find((service) => service.slug === 'essentials');
     expect(essentials?.prices.car).toBe(24900);
     expect(essentials?.prices.minivan).toBe(29900);

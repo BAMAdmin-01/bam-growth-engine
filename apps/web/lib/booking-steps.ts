@@ -4,6 +4,7 @@ export const BOOKING_STEPS = [
   'Vehicle',
   'Service',
   'Add-ons',
+  'Cart',
   'Time',
   'Contact',
   'Deposit',

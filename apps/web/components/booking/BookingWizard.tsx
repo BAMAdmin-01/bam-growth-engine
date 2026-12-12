@@ -1,15 +1,28 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
-import { policies, services as catalogServices, travelConfig, travelCopy } from '@bam/db/catalog';
-import { formatCents, quoteVisit, type SizeClassId } from '@bam/booking-core/quote';
+import {
+  multiVehicleDiscount,
+  policies,
+  services as catalogServices,
+  travelConfig,
+  travelCopy,
+} from '@bam/db/catalog';
+import {
+  formatCents,
+  quoteVisit,
+  type SizeClassId,
+  type VisitQuote,
+} from '@bam/booking-core/quote';
 import {
   conditionAssessmentProperties,
   conditionChoices,
   conditionPrompt,
+  petHairDeclineNotice,
   petHairNote,
   recommendationIntro,
   recommendForConditions,
+  showPetHairDecline,
   whyThisFitsLabel,
   type ConditionChoiceId,
 } from '@bam/booking-core/recommend';
@@ -45,6 +58,26 @@ interface WindowChoice {
 interface DayChoice {
   date: string;
   windows: WindowChoice[];
+}
+
+interface CartVehicle {
+  key: string;
+  sizeId: SizeClassId;
+  serviceId: string;
+  addonIds: string[];
+  soil: Exclude<ConditionChoiceId, 'petHair'> | null;
+  petHair: boolean;
+  petDeclined: boolean;
+}
+
+interface ServerQuote {
+  subtotalCents: number | null;
+  totalCents: number | null;
+  discountCents: number;
+  calculatedDepositCents: number | null;
+  depositCents: number | null;
+  placeholderDeposit: boolean;
+  travelFeeCents: number | null;
 }
 
 const steps = BOOKING_STEPS;
@@ -105,6 +138,11 @@ export function BookingWizard({
   const [sms, setSms] = useState(false);
   const [soil, setSoil] = useState<Exclude<ConditionChoiceId, 'petHair'> | null>(null);
   const [petHair, setPetHair] = useState(false);
+  const [petDeclined, setPetDeclined] = useState(false);
+  const [cart, setCart] = useState<CartVehicle[]>([]);
+  const [draftKey, setDraftKey] = useState(uuid);
+  const [addingAnother, setAddingAnother] = useState(false);
+  const [serverQuote, setServerQuote] = useState<ServerQuote | null>(null);
   const petSuggested = useRef(false);
 
   const conditions = useMemo(
@@ -147,7 +185,7 @@ export function BookingWizard({
   useEffect(() => {
     const pet = addons.find((item) => item.slug === 'pet-hair');
     if (!pet) return;
-    if (petHair && step >= 3) {
+    if (petHair && !petDeclined && step >= 3) {
       setAddonIds((current) => {
         if (current.includes(pet.id)) return current;
         petSuggested.current = true;
@@ -159,7 +197,7 @@ export function BookingWizard({
       petSuggested.current = false;
       setAddonIds((current) => current.filter((id) => id !== pet.id));
     }
-  }, [step, petHair, addons]);
+  }, [step, petHair, petDeclined, addons]);
 
   function chooseService(id: string) {
     const chosen = packages.find((item) => item.id === id) ?? null;
@@ -178,8 +216,55 @@ export function BookingWizard({
     setStep(3);
   }
 
-  const service = packages.find((item) => item.id === serviceId) ?? null;
-  const size = sizes.find((item) => item.id === sizeId) ?? null;
+  function commitVehicle() {
+    if (!sizeId || !serviceId) return;
+    const vehicle: CartVehicle = {
+      key: draftKey,
+      sizeId,
+      serviceId,
+      addonIds: [...addonIds],
+      soil,
+      petHair,
+      petDeclined,
+    };
+    setCart((current) => {
+      const index = current.findIndex((item) => item.key === vehicle.key);
+      if (index === -1) return [...current, vehicle];
+      const next = [...current];
+      next[index] = vehicle;
+      return next;
+    });
+    setAddingAnother(false);
+    setStep(4);
+  }
+
+  function addAnotherVehicle() {
+    setDraftKey(uuid());
+    setSizeId(null);
+    setServiceId(null);
+    setAddonIds([]);
+    setSoil(null);
+    setPetHair(false);
+    setPetDeclined(false);
+    setAddingAnother(true);
+    setStep(1);
+  }
+
+  function editVehicle(vehicle: CartVehicle) {
+    setDraftKey(vehicle.key);
+    setSizeId(vehicle.sizeId);
+    setServiceId(vehicle.serviceId);
+    setAddonIds(vehicle.addonIds);
+    setSoil(vehicle.soil);
+    setPetHair(vehicle.petHair);
+    setPetDeclined(vehicle.petDeclined);
+    setAddingAnother(false);
+    setStep(1);
+  }
+
+  function removeVehicle(key: string) {
+    setCart((current) => current.filter((item) => item.key !== key));
+  }
 
   const secondsLeft = useHoldCountdown(hold?.expiresAt ?? null);
 
@@ -222,7 +307,8 @@ export function BookingWizard({
   }
 
   async function pickWindow(window: WindowChoice) {
-    if (!serviceId || !sizeId) return;
+    const lead = cart[0];
+    if (!lead) return;
     setPending(true);
     setError(null);
     try {
@@ -232,9 +318,9 @@ export function BookingWizard({
       const payload = await post('/api/holds', {
         sessionId,
         zip,
-        serviceId,
-        sizeClassId: sizeId,
-        addonIds,
+        serviceId: lead.serviceId,
+        sizeClassId: lead.sizeId,
+        addonIds: lead.addonIds,
         start: window.start,
         end: window.end,
       });
@@ -245,7 +331,7 @@ export function BookingWizard({
         end: String(payload.end),
         label: String(payload.label),
       });
-      setStep(5);
+      setStep(6);
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : 'That window is gone.');
     } finally {
@@ -255,7 +341,7 @@ export function BookingWizard({
 
   async function submitContact(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!hold || !serviceId || !sizeId) return;
+    if (!hold || cart.length === 0) return;
     const form = new FormData(event.currentTarget);
     const addressLine1 = String(form.get('address') ?? '');
     const city = String(form.get('city') ?? '');
@@ -281,13 +367,22 @@ export function BookingWizard({
         });
         setZipMessage(travelCopy.manualReview);
       }
+      const lead = cart[0];
+      if (!lead) return;
       const payload = await post('/api/bookings', {
         idempotencyKey,
         holdId: hold.id,
         sessionId,
-        serviceId,
-        sizeClassId: sizeId,
-        addonIds,
+        serviceId: lead.serviceId,
+        sizeClassId: lead.sizeId,
+        addonIds: lead.addonIds,
+        vehicles: cart.map((item) => ({
+          serviceId: item.serviceId,
+          sizeClassId: item.sizeId,
+          addonIds: item.addonIds,
+          petHairReported: item.petHair,
+          petHairDeclined: item.petDeclined,
+        })),
         zip,
         contact: {
           firstName: form.get('firstName'),
@@ -328,7 +423,21 @@ export function BookingWizard({
       if (intent.mode === 'test' || intent.mode === 'mock' || intent.mode === 'refused') {
         setPaymentMode(intent.mode);
       }
-      setStep(6);
+      const quoted = payload.quote;
+      if (quoted && typeof quoted === 'object') {
+        const row = quoted as Record<string, unknown>;
+        setServerQuote({
+          subtotalCents: typeof row.subtotalCents === 'number' ? row.subtotalCents : null,
+          totalCents: typeof row.totalCents === 'number' ? row.totalCents : null,
+          discountCents: typeof row.discountCents === 'number' ? row.discountCents : 0,
+          calculatedDepositCents:
+            typeof row.calculatedDepositCents === 'number' ? row.calculatedDepositCents : null,
+          depositCents: typeof row.depositCents === 'number' ? row.depositCents : null,
+          placeholderDeposit: row.placeholderDeposit === true,
+          travelFeeCents: typeof row.travelFeeCents === 'number' ? row.travelFeeCents : null,
+        });
+      }
+      setStep(7);
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : 'Could not save those details.');
     } finally {
@@ -352,35 +461,29 @@ export function BookingWizard({
     }
   }
 
-  const summary = useMemo(
-    () => [service?.name, size?.name, hold?.label].filter(Boolean).join(' · '),
-    [service, size, hold],
-  );
-  const depositLabel = useMemo(() => {
-    const rules = `${policies.deposit} ${policies.payment} ${policies.cancellation}`;
-    const selected = catalogServices.find((item) => item.id === serviceId);
-    if (!selected || !sizeId) return `${travelCopy.preliminary} ${rules}`;
-    const quote = quoteVisit({
-      vehicles: [
+  const visitQuote = useMemo(() => {
+    const vehicles = cart.flatMap((item) => {
+      const selected = catalogServices.find((service) => service.id === item.serviceId);
+      if (!selected) return [];
+      return [
         {
           packageService: selected,
-          sizeClassId: sizeId,
-          addons: catalogServices.filter((item) => addonIds.includes(item.id)),
+          sizeClassId: item.sizeId,
+          addons: catalogServices.filter((service) => item.addonIds.includes(service.id)),
         },
-      ],
+      ];
+    });
+    if (vehicles.length === 0) return null;
+    return quoteVisit({
+      vehicles,
       travelFeeCents: travel?.feeCents ?? null,
       travelPending: travel?.pending ?? true,
-      depositBasisPoints: policies.depositPercent * 100,
+      depositBasisPoints: null,
+      displayDepositBasisPoints: policies.depositPercent * 100,
+      multiVehicleDiscountBasisPoints: multiVehicleDiscount.rateBasisPoints,
       placeholder: null,
     });
-    const travelLine = travel?.pending
-      ? 'Travel fee is not in this figure yet. We confirm it from driving mileage, once for the visit.'
-      : `Travel ${formatCents(quote.travelFeeCents)} is included once for the visit, not per vehicle.`;
-    if (quote.depositCents === null || quote.subtotalCents === null) {
-      return `${travelCopy.preliminary} ${travelLine} ${rules}`;
-    }
-    return `A 25% deposit on ${formatCents(quote.subtotalCents)} is ${formatCents(quote.depositCents)}. ${travelLine} ${travelCopy.preliminary} ${rules}`;
-  }, [addonIds, serviceId, sizeId, travel]);
+  }, [cart, travel]);
 
   return (
     <main id="content" data-section="ease" className="mx-auto max-w-xl px-4 py-10">
@@ -425,7 +528,7 @@ export function BookingWizard({
           {error}
         </p>
       ) : null}
-      {hold && step < 6 ? (
+      {hold && step < 7 ? (
         <p className="mt-4 text-sm">
           Window held{secondsLeft !== null ? ` for ${secondsLeft}` : ''}: {hold.label}
         </p>
@@ -527,13 +630,15 @@ export function BookingWizard({
                     type="button"
                     aria-pressed={on}
                     className={`w-full rounded-2xl border p-4 text-left ${on ? 'border-pine bg-pine text-paper' : why ? 'border-pine bg-paper' : 'border-line bg-paper'}`}
-                    onClick={() =>
+                    onClick={() => {
+                      const turningOff = addonIds.includes(addon.id);
+                      if (addon.slug === 'pet-hair' && petHair) setPetDeclined(turningOff);
                       setAddonIds((current) =>
                         current.includes(addon.id)
                           ? current.filter((id) => id !== addon.id)
                           : [...current, addon.id],
-                      )
-                    }
+                      );
+                    }}
                   >
                     <span className="block font-semibold">{addon.name}</span>
                     <span className="mt-1 block text-sm opacity-80">
@@ -547,13 +652,18 @@ export function BookingWizard({
               );
             })}
           </ul>
+          {showPetHairDecline({ reported: petHair, declined: petDeclined }) ? (
+            <p className="mt-4 border border-line bg-paper p-4 text-sm leading-relaxed" role="note">
+              {petHairDeclineNotice}
+            </p>
+          ) : null}
           <button
             type="button"
             className="mt-4 min-h-12 w-full rounded-full bg-pine font-semibold text-paper"
-            onClick={() => setStep(4)}
+            onClick={commitVehicle}
             data-cta="continue-addons"
           >
-            Continue
+            Add this vehicle
           </button>
         </div>
       ) : null}
@@ -605,6 +715,39 @@ export function BookingWizard({
       ) : null}
 
       {step === 4 ? (
+        <div className="mt-6">
+          {cart.length === 0 ? (
+            <p className="mt-4 text-sm">Add a vehicle before choosing a time.</p>
+          ) : (
+            <VisitSummary
+              cart={cart}
+              quote={visitQuote}
+              sizes={sizes}
+              onEdit={editVehicle}
+              onRemove={removeVehicle}
+            />
+          )}
+          <div className="mt-4 grid gap-3">
+            <button
+              type="button"
+              className="min-h-12 border border-pine font-semibold text-pine"
+              onClick={addAnotherVehicle}
+            >
+              Add another vehicle
+            </button>
+            <button
+              type="button"
+              className="min-h-12 bg-pine font-semibold text-paper disabled:opacity-40"
+              disabled={cart.length === 0}
+              onClick={() => setStep(5)}
+            >
+              Continue to time
+            </button>
+          </div>
+        </div>
+      ) : null}
+
+      {step === 5 ? (
         <div className="mt-4 grid gap-4">
           {days.length === 0 ? <p>No open windows in the next two weeks.</p> : null}
           {days.map((day) => (
@@ -629,7 +772,7 @@ export function BookingWizard({
         </div>
       ) : null}
 
-      {step === 5 ? (
+      {step === 6 ? (
         <form className="mt-4 grid gap-3" onSubmit={submitContact}>
           <div className="grid gap-3 sm:grid-cols-2">
             <Field label="First name" name="firstName" autoComplete="given-name" />
@@ -673,15 +816,16 @@ export function BookingWizard({
         </form>
       ) : null}
 
-      {step === 6 ? (
+      {step === 7 ? (
         <div className="mt-4 grid gap-4">
-          <p className="rounded-2xl bg-paper p-4 text-sm">{summary}</p>
+          <VisitSummary cart={cart} quote={visitQuote} sizes={sizes} confirmed={serverQuote} />
           {zipMessage ? (
             <p className="rounded-2xl border border-line bg-paper p-4 text-sm">{zipMessage}</p>
           ) : null}
           <p className="border border-clay/40 bg-paper p-4 text-sm">
-            {depositLabel} The card on this preview is charged $1.00 in test mode. That $1.00 is not
-            the 25% deposit. Card numbers stay with Stripe.
+            {policies.deposit} {policies.payment} {policies.cancellation} {travelCopy.preliminary}{' '}
+            The card on this preview is charged $1.00 in test mode. That $1.00 is not the 25%
+            deposit. Card numbers stay with Stripe.
           </p>
           <p className="text-sm">{policies.guarantee}</p>
           {paymentMode === 'refused' ? (
@@ -707,16 +851,110 @@ export function BookingWizard({
         </div>
       ) : null}
 
-      {step > 0 && step < 6 ? (
+      {step > 0 && step < 7 ? (
         <button
           type="button"
           className="mt-6 text-sm font-semibold text-pine underline"
-          onClick={() => setStep((value) => value - 1)}
+          onClick={() => {
+            if (step === 1 && addingAnother && cart.length > 0) {
+              setAddingAnother(false);
+              setStep(4);
+              return;
+            }
+            setStep((value) => value - 1);
+          }}
         >
           Back
         </button>
       ) : null}
     </main>
+  );
+}
+
+function VisitSummary({
+  cart,
+  quote,
+  sizes,
+  confirmed,
+  onEdit,
+  onRemove,
+}: {
+  cart: CartVehicle[];
+  quote: VisitQuote | null;
+  sizes: SizeChoice[];
+  confirmed?: ServerQuote | null;
+  onEdit?: (vehicle: CartVehicle) => void;
+  onRemove?: (key: string) => void;
+}) {
+  const total = confirmed?.totalCents ?? quote?.subtotalCents ?? null;
+  const deposit = confirmed?.calculatedDepositCents ?? quote?.calculatedDepositCents ?? null;
+  return (
+    <div className="mt-4 border border-line bg-paper p-4 text-sm leading-relaxed">
+      <ul className="grid gap-4">
+        {cart.map((item, index) => {
+          const priced = quote?.vehicles[index];
+          const service = catalogServices.find((choice) => choice.id === item.serviceId);
+          const size = sizes.find((choice) => choice.id === item.sizeId);
+          const addonNames = item.addonIds
+            .map((id) => catalogServices.find((choice) => choice.id === id)?.name)
+            .filter((name): name is string => Boolean(name));
+          return (
+            <li key={item.key} className="border-b border-line pb-4 last:border-b-0 last:pb-0">
+              <p className="font-semibold">
+                Vehicle {index + 1}
+                {size ? ` · ${size.name}` : ''}
+                {service ? ` · ${service.name}` : ''}
+              </p>
+              {addonNames.length > 0 ? (
+                <p className="mt-1 text-ink/75">{addonNames.join(', ')}</p>
+              ) : null}
+              <p className="mt-1">
+                {priced?.fullPrice ? 'Full price' : 'Additional vehicle'}{' '}
+                {formatCents(priced?.subtotalCents ?? null)}
+              </p>
+              {priced && priced.discountCents > 0 ? (
+                <p>10% multi-vehicle discount −{formatCents(priced.discountCents)}</p>
+              ) : null}
+              {showPetHairDecline({ reported: item.petHair, declined: item.petDeclined }) ? (
+                <p className="mt-2" role="note">
+                  {petHairDeclineNotice}
+                </p>
+              ) : null}
+              {onEdit || onRemove ? (
+                <p className="mt-2 flex gap-4">
+                  {onEdit ? (
+                    <button
+                      type="button"
+                      className="font-semibold text-pine underline"
+                      onClick={() => onEdit(item)}
+                    >
+                      Change
+                    </button>
+                  ) : null}
+                  {onRemove ? (
+                    <button
+                      type="button"
+                      className="font-semibold text-pine underline"
+                      onClick={() => onRemove(item.key)}
+                    >
+                      Remove
+                    </button>
+                  ) : null}
+                </p>
+              ) : null}
+            </li>
+          );
+        })}
+      </ul>
+      <p className="mt-4">{multiVehicleDiscount.eligibility}</p>
+      <p className="mt-2">
+        Travel {formatCents(confirmed?.travelFeeCents ?? quote?.travelFeeCents ?? null)} once for
+        the visit, not once per vehicle.
+        {quote?.travelPending ? ' The driving mileage is still being confirmed.' : ''}
+      </p>
+      <p className="mt-2 font-semibold">Visit total {formatCents(total)}</p>
+      <p>A 25% deposit on that total is {formatCents(deposit)}.</p>
+    </div>
   );
 }
 

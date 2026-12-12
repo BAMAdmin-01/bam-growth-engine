@@ -15,6 +15,7 @@ const MESSAGES: Record<string, string> = {
   idempotency_mismatch: 'This booking was already started with different details.',
   not_found: 'We could not find that booking.',
   amount_mismatch: 'The deposit amount did not match. Nothing extra was charged.',
+  total_mismatch: 'The total did not match the catalog. The booking was not saved.',
   invalid: 'That request could not be read.',
   forbidden: 'This action is not available.',
   rate_limited: 'Too many tries. Wait a few minutes and try again.',

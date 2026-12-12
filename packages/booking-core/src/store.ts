@@ -17,6 +17,17 @@ export interface ReservationRecord {
   bookingId: string | null;
 }
 
+export interface BookedVehicle {
+  serviceId: string;
+  sizeClassId: SizeClassId;
+  addonIds: string[];
+  petHairReported: boolean;
+  petHairDeclined: boolean;
+  subtotalCents: number | null;
+  discountCents: number;
+  totalCents: number | null;
+}
+
 export interface BookingRecord {
   id: string;
   idempotencyKey: string;
@@ -27,6 +38,7 @@ export interface BookingRecord {
   serviceId: string;
   sizeClassId: SizeClassId;
   addonIds: string[];
+  vehicles: BookedVehicle[];
   zip: string;
   subtotalCents: number | null;
   depositCents: number | null;
@@ -95,6 +107,7 @@ export interface CreateBookingInput {
   serviceId: string;
   sizeClassId: SizeClassId;
   addonIds: string[];
+  vehicles?: BookedVehicle[];
   subtotalCents: number | null;
   depositCents: number | null;
   totalCents: number | null;

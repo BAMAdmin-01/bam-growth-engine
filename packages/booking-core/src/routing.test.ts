@@ -115,6 +115,7 @@ describe('verified ZIP travel table', () => {
       ],
       travelFeeCents: raised.travelFeeCents,
       travelPending: false,
+      multiVehicleDiscountBasisPoints: 0,
       depositBasisPoints: 2500,
       placeholder: null,
     });
@@ -144,6 +145,7 @@ describe('verified ZIP travel table', () => {
       ],
       travelFeeCents: lowered.travelFeeCents,
       travelPending: false,
+      multiVehicleDiscountBasisPoints: 0,
       depositBasisPoints: null,
       placeholder: null,
     });

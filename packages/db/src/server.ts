@@ -42,6 +42,7 @@ function mapBooking(value: unknown): BookingRecord {
   return {
     ...row,
     addonIds: row.addonIds ?? [],
+    vehicles: row.vehicles ?? [],
     windowStart: iso(row.windowStart) ?? row.windowStart,
     windowEnd: iso(row.windowEnd) ?? row.windowEnd,
     depositStatus: row.depositStatus ?? null,
@@ -134,7 +135,16 @@ export function createPgStore(pool: PgPool): BookingStore {
       );
       const result = asJson<JsonResult<{ booking: unknown; reused: boolean }>>(row.create_booking);
       if (!result.ok) return { ok: false, error: result.error };
-      return { ok: true, reused: result.reused, booking: mapBooking(result.booking) };
+      const vehicles = input.vehicles ?? [];
+      await pool.query('SELECT set_booking_vehicles($1::uuid, $2::jsonb)', [
+        input.id,
+        JSON.stringify(vehicles),
+      ]);
+      return {
+        ok: true,
+        reused: result.reused,
+        booking: { ...mapBooking(result.booking), vehicles },
+      };
     },
     async recordDeposit(input: RecordDepositInput) {
       const row = await one<{ record_deposit: unknown }>(

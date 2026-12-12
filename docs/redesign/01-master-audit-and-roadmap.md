@@ -59,7 +59,7 @@ Desktop can carry a long nav. Mobile depends on the menu plus a sticky Book onli
 
 ### Marketing, analytics, and SEO gaps
 
-- Production GTM container `GTM-MJ9B24QZ` is the company container (Bailey, 2026-12-12). The tag, the noscript iframe, and any call to googletagmanager.com stay off unless `PRODUCTION=true` and `NEXT_PUBLIC_ANALYTICS_ENABLED=true`. A staging container id is reserved and ignored. No direct GA4, Meta Pixel, or Clarity script is mounted. GA4 property, Search Console, and the OpenAI ads pixel are still not installed.
+- Production GTM container `GTM-MJ9B24QZ` is the company container (Bailey, 2026-12-12). It is unpublished. The tag, the noscript iframe, and any call to googletagmanager.com stay off unless `PRODUCTION=true` and `NEXT_PUBLIC_ANALYTICS_ENABLED=true`. A staging container id is reserved and ignored. GA4 measurement ID `G-KX1PPS0SP0` is managed inside that container on the Initialization - All Pages trigger. Google Ads and GA4 are linked, with auto-tagging on, and Search Console ownership is verified. The Next.js app does not load `googletagmanager.com/gtag/js`, a second GA4 snippet, a Meta Pixel, or Clarity.
 - Priority growth markets (Georgetown 40324, Midway 40347, Paris 40361, Versailles 40383, Richmond 40475, Nicholasville 40356, Winchester 40391) get complimentary travel through 30 unrounded road miles. Every other ZIP uses 25. The audited miles in `service-area-zips.ts` stay as measured. A ZIP that spans zones does not show a firm fee until the service address is routed. Before launch, replace the public OSRM demo server with a production routing and geocoding provider after Bailey approves the terms, privacy, cost, rate limits, and uptime. Do not add a paid routing API before that approval.
 - Events were unnamed `section_view` / `cta_click` blobs. There was no event id, no UTM fields, and no PII strip.
 - Staging robots disallow `/` for `*`, `OAI-SearchBot`, `OAI-AdsBot`, and `GPTBot`. Production allows those bots on public pages and blocks `/admin`, `/api`, `/book`, and `/my-booking`. A unit test covers `robotsPolicy` and checks that `robots.ts` names `GPTBot`. It does not render `robots.txt` or the HTML robots tags. That suite is the workstream below.
@@ -72,13 +72,13 @@ Desktop can carry a long nav. Mobile depends on the menu plus a sticky Book onli
 - Lawyer review of privacy and SMS.
 - Cyberion license.
 - Named photos of Connor, Hayden, and Bailey if those names should sit on portraits.
-- Analytics property IDs, only when production tracking is wanted.
+- GA4 `G-KX1PPS0SP0` stays inside GTM. Do not mount it in Next.js.
 - Duration by vehicle size, before the calendar can block the real job length.
 - Gift-card amounts if this site should sell them. Rules are known. Checkout stays off.
 
 ### Safe to ship now
 
-Service-page structure, nav links, heading and schema cleanup, robots rules, and a typed event layer that refuses to send unless production and the analytics flag are both on. Not safe to ship: live payments, Urable or GHL writes, a made-up duration model, discount amounts, or new review counts.
+Service-page structure, nav links, heading and schema cleanup, robots rules, and a typed event layer that refuses to send unless production and the analytics flag are both on. Not safe to ship: live payments, Urable or GHL writes, a made-up duration model, or new review counts. The confirmed 10% multi-vehicle discount is in the catalog.
 
 ## Roadmap
 

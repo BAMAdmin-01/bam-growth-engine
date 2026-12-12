@@ -140,6 +140,7 @@ describe('quote', () => {
       vehicles: [vehicle, vehicle, vehicle],
       travelFeeCents: zone2?.feeCents ?? null,
       travelPending: zone2?.pending ?? true,
+      multiVehicleDiscountBasisPoints: 0,
       depositBasisPoints: 2500,
       placeholder: null,
     });
@@ -154,6 +155,7 @@ describe('quote', () => {
       vehicles: [vehicle, vehicle],
       travelFeeCents: zone1?.feeCents ?? null,
       travelPending: false,
+      multiVehicleDiscountBasisPoints: 0,
       depositBasisPoints: null,
       placeholder: null,
     });
@@ -175,6 +177,7 @@ describe('quote', () => {
       vehicles: [vehicle, vehicle],
       travelFeeCents: unknown?.feeCents ?? null,
       travelPending: true,
+      multiVehicleDiscountBasisPoints: 0,
       depositBasisPoints: 2500,
       placeholder: null,
     });

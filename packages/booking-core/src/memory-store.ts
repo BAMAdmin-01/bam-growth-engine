@@ -154,6 +154,7 @@ export class MemoryStore implements BookingStore {
       serviceId: input.serviceId,
       sizeClassId: input.sizeClassId,
       addonIds: input.addonIds,
+      vehicles: input.vehicles ?? [],
       zip: input.zip,
       subtotalCents: input.subtotalCents,
       depositCents: input.depositCents,

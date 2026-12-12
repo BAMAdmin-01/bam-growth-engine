@@ -5,9 +5,11 @@ import {
   conditionAssessmentProperties,
   conditionChoices,
   conditionPrompt,
+  petHairDeclineNotice,
   petHairNote,
   recommendationIntro,
   recommendForConditions,
+  showPetHairDecline,
   whyThisFitsLabel,
   type VehicleConditions,
 } from './recommend';
@@ -134,7 +136,14 @@ describe('condition recommendations', () => {
       ...conditionChoices.flatMap((choice) => [choice.label, choice.detail]),
       ...services.map((item) => item.summary),
     ].join(' ');
+    expect(petHairDeclineNotice).toBe(
+      'Specialized pet hair removal is not included and residual pet hair may remain.',
+    );
+    expect(showPetHairDecline({ reported: true, declined: true })).toBe(true);
+    expect(showPetHairDecline({ reported: true, declined: false })).toBe(false);
+    expect(showPetHairDecline({ reported: false, declined: true })).toBe(false);
     expect(customer.toLowerCase()).not.toMatch(/\bpackages?\b/);
+    expect(petHairDeclineNotice.toLowerCase()).not.toMatch(/\bpackages?\b/);
     const source = readFileSync(new URL('./recommend.ts', import.meta.url), 'utf8');
     expect(source.toLowerCase()).not.toMatch(/\bpackages?\b/);
     expect(source).not.toMatch(/\$\d/);

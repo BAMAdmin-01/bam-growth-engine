@@ -11,6 +11,7 @@ describe('booking step order', () => {
       'Vehicle',
       'Service',
       'Add-ons',
+      'Cart',
       'Time',
       'Contact',
       'Deposit',
@@ -50,6 +51,7 @@ describe('booking step order', () => {
       ],
       travelFeeCents: assessment?.feeCents ?? null,
       travelPending: assessment?.pending ?? true,
+      multiVehicleDiscountBasisPoints: 0,
       depositBasisPoints: 2500,
       placeholder: { enabled: true, amountCents: 100 },
     });

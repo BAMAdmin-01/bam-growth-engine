@@ -60,6 +60,8 @@ function engine(store = new MemoryStore(), production = false) {
     schedule,
     crewId: '11111111-1111-4111-8111-111111111111',
     depositBasisPoints: null,
+    displayDepositBasisPoints: 2500,
+    multiVehicleDiscountBasisPoints: 1000,
     production,
     allowPlaceholderCheckout: true,
     tokenSecret: 'local-dev-only-change-me',

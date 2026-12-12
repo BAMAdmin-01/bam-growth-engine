@@ -136,6 +136,18 @@ export const cityPages: Array<{
 /** Kept null so staging still charges the $1 test deposit, not 25% of the real total. */
 export const depositBasisPoints: number | null = null;
 
+/**
+ * Additional vehicles on one visit. The highest pre-discount vehicle total
+ * stays full price. Every other vehicle is discounted. Travel is not discounted.
+ * Same technician, same day, same location — one booking is one visit.
+ */
+export const multiVehicleDiscount = {
+  rate: 0.1,
+  rateBasisPoints: 1000,
+  eligibility:
+    'The 10% discount applies to each additional vehicle when the same technician services them on the same day at the same location. The highest-priced vehicle stays at full price.',
+} as const;
+
 /** Customer-facing policy. Confirmed by Bailey on 2026-12-09. Reuse these sentences. */
 export const policies = {
   depositPercent: 25,

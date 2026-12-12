@@ -17,6 +17,12 @@ export const recommendationIntro =
   'These services fit what you described. Any other service is still available.';
 export const petHairNote = 'Pet hair removal is an add-on on the next step.';
 export const whyThisFitsLabel = 'Why this fits';
+export const petHairDeclineNotice =
+  'Specialized pet hair removal is not included and residual pet hair may remain.';
+
+export function showPetHairDecline(input: { reported: boolean; declined: boolean }): boolean {
+  return input.reported && input.declined;
+}
 
 export interface VehicleConditions {
   routine: boolean;

@@ -106,6 +106,7 @@ describe('priority growth markets', () => {
       ],
       travelFeeCents: verified.travelFeeCents,
       travelPending: false,
+      multiVehicleDiscountBasisPoints: 0,
       depositBasisPoints: null,
       placeholder: { enabled: true, amountCents: 100 },
     });

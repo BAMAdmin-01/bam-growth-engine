@@ -4,11 +4,13 @@ import { normalizeEmail, normalizePersonName, normalizePhone, normalizeZip } fro
 import {
   placeholderCheckoutAllowed,
   quoteSelection,
+  quoteVisit,
   type CatalogService,
   type Quote,
   type SizeClassId,
+  type VisitQuote,
 } from './quote';
-import type { BookingRecord, BookingStore } from './store';
+import type { BookedVehicle, BookingRecord, BookingStore } from './store';
 import { generateWindows, rangesOverlap, type Schedule } from './time';
 
 export const HOLD_TTL_MINUTES = 10;
@@ -42,6 +44,10 @@ export interface EngineDeps {
   schedule: Schedule;
   crewId: string;
   depositBasisPoints: number | null;
+  /** Real deposit percent for display and tamper checks. 2500 = 25%. */
+  displayDepositBasisPoints: number | null;
+  /** 1000 = 10% off each vehicle after the highest-priced one. */
+  multiVehicleDiscountBasisPoints: number;
   production: boolean;
   allowPlaceholderCheckout: boolean;
   tokenSecret: string;
@@ -64,17 +70,24 @@ function hashPayload(input: {
   serviceId: string;
   sizeClassId: string;
   addonIds: string[];
+  vehicles: BookedVehicle[];
   zip: string;
   holdId: string;
   email: string;
   phone: string;
   accessNoteHash: string;
+  travelFeeCents: number | null;
+  travelPending: boolean;
 }): string {
   return createHash('sha256')
     .update(
       JSON.stringify({
         ...input,
         addonIds: [...input.addonIds].sort(),
+        vehicles: input.vehicles.map((vehicle) => ({
+          ...vehicle,
+          addonIds: [...vehicle.addonIds].sort(),
+        })),
       }),
     )
     .digest('hex');
@@ -225,10 +238,23 @@ export class BookingEngine {
     serviceId: string;
     sizeClassId: SizeClassId;
     addonIds: string[];
+    vehicles?: Array<{
+      serviceId: string;
+      sizeClassId: SizeClassId;
+      addonIds: string[];
+      petHairReported?: boolean;
+      petHairDeclined?: boolean;
+    }>;
     zip: string;
     contact: ContactInput;
     attribution: AttributionState | null;
     now: Date;
+    travelFeeCents?: number | null;
+    travelPending?: boolean;
+    /** Ignored as a price. Rejected when it disagrees with the catalog total. */
+    claimedTotalCents?: number | null;
+    /** Ignored as a charge. Rejected when it disagrees with the 25% calculation. */
+    claimedDepositCents?: number | null;
   }) {
     if (input.contact.companyWebsite && input.contact.companyWebsite.trim() !== '') {
       return { ok: true as const, ignored: true as const };
@@ -236,10 +262,33 @@ export class BookingEngine {
     if (!/^[0-9a-f-]{36}$/i.test(input.idempotencyKey)) {
       return { ok: false as const, error: 'invalid_idempotency_key' as const };
     }
-    const selection = this.selectionQuote(input.serviceId, input.sizeClassId, input.addonIds);
-    if (!selection) return { ok: false as const, error: 'unknown_service' as const };
-    if (!selection.quote.purchasable || selection.quote.depositCents === null) {
-      return { ok: false as const, error: 'not_purchasable' as const, quote: selection.quote };
+    const requested = input.vehicles?.length
+      ? input.vehicles
+      : [
+          {
+            serviceId: input.serviceId,
+            sizeClassId: input.sizeClassId,
+            addonIds: input.addonIds,
+          },
+        ];
+    const quoted = this.visitQuote(
+      requested,
+      input.travelFeeCents ?? null,
+      input.travelPending ?? false,
+    );
+    if (!quoted) return { ok: false as const, error: 'unknown_service' as const };
+    const { quote, vehicles } = quoted;
+    if (!quote.purchasable || quote.depositCents === null) {
+      return { ok: false as const, error: 'not_purchasable' as const, quote };
+    }
+    if (input.claimedTotalCents != null && input.claimedTotalCents !== quote.totalCents) {
+      return { ok: false as const, error: 'total_mismatch' as const, quote };
+    }
+    if (
+      input.claimedDepositCents != null &&
+      input.claimedDepositCents !== quote.calculatedDepositCents
+    ) {
+      return { ok: false as const, error: 'total_mismatch' as const, quote };
     }
     const area = this.resolveZip(input.zip);
     if (area === 'invalid') return { ok: false as const, error: 'invalid_zip' as const };
@@ -272,14 +321,17 @@ export class BookingEngine {
       id: bookingId,
       idempotencyKey: input.idempotencyKey,
       payloadHash: hashPayload({
-        serviceId: input.serviceId,
-        sizeClassId: input.sizeClassId,
-        addonIds: input.addonIds,
+        serviceId: vehicles[0]?.serviceId ?? input.serviceId,
+        sizeClassId: vehicles[0]?.sizeClassId ?? input.sizeClassId,
+        addonIds: vehicles[0]?.addonIds ?? input.addonIds,
+        vehicles,
         zip: area.zip,
         holdId: input.holdId,
         email,
         phone,
         accessNoteHash: createHash('sha256').update(accessInstructions).digest('hex'),
+        travelFeeCents: quote.travelFeeCents,
+        travelPending: quote.travelPending,
       }),
       holdId: input.holdId,
       sessionId: input.sessionId,
@@ -295,13 +347,14 @@ export class BookingEngine {
       city,
       zip: area.zip,
       accessInstructions,
-      serviceId: input.serviceId,
-      sizeClassId: input.sizeClassId,
-      addonIds: input.addonIds,
-      subtotalCents: selection.quote.subtotalCents,
-      depositCents: selection.quote.depositCents,
-      totalCents: selection.quote.totalCents,
-      placeholderDeposit: selection.quote.placeholderDeposit,
+      serviceId: vehicles[0]?.serviceId ?? input.serviceId,
+      sizeClassId: vehicles[0]?.sizeClassId ?? input.sizeClassId,
+      addonIds: vehicles[0]?.addonIds ?? input.addonIds,
+      vehicles,
+      subtotalCents: quote.subtotalCents,
+      depositCents: quote.depositCents,
+      totalCents: quote.totalCents,
+      placeholderDeposit: quote.placeholderDeposit,
       confirmationTokenHash: tokenHash(token),
       firstTouch: input.attribution?.first ?? null,
       lastTouch: input.attribution?.last ?? null,
@@ -314,7 +367,7 @@ export class BookingEngine {
       reused: created.reused,
       booking: toSafeBooking(created.booking),
       confirmationToken: returnedToken,
-      quote: selection.quote,
+      quote,
     };
   }
 
@@ -394,6 +447,65 @@ export class BookingEngine {
       now: input.now.toISOString(),
     });
     return { ok: true as const, ignored: false as const };
+  }
+
+  private visitQuote(
+    requested: Array<{
+      serviceId: string;
+      sizeClassId: SizeClassId;
+      addonIds: string[];
+      petHairReported?: boolean;
+      petHairDeclined?: boolean;
+    }>,
+    travelFeeCents: number | null,
+    travelPending: boolean,
+  ): { quote: VisitQuote; vehicles: BookedVehicle[] } | null {
+    const priced: Array<{
+      packageService: CatalogService;
+      sizeClassId: SizeClassId;
+      addons: CatalogService[];
+    }> = [];
+    for (const vehicle of requested) {
+      const packageService = this.deps.services.find((service) => service.id === vehicle.serviceId);
+      if (!packageService) return null;
+      const addons = vehicle.addonIds.map((id) =>
+        this.deps.services.find((service) => service.id === id),
+      );
+      if (addons.some((addon) => !addon)) return null;
+      priced.push({
+        packageService,
+        sizeClassId: vehicle.sizeClassId,
+        addons: addons.filter((addon): addon is CatalogService => Boolean(addon)),
+      });
+    }
+    const quote = quoteVisit({
+      vehicles: priced,
+      travelFeeCents,
+      travelPending,
+      depositBasisPoints: this.deps.depositBasisPoints,
+      displayDepositBasisPoints: this.deps.displayDepositBasisPoints,
+      multiVehicleDiscountBasisPoints: this.deps.multiVehicleDiscountBasisPoints,
+      placeholder: placeholderCheckoutAllowed({
+        production: this.deps.production,
+        allowFlag: this.deps.allowPlaceholderCheckout,
+      })
+        ? { enabled: true, amountCents: PLACEHOLDER_TEST_DEPOSIT_CENTS }
+        : null,
+    });
+    const vehicles: BookedVehicle[] = requested.map((vehicle, index) => {
+      const pricedVehicle = quote.vehicles[index];
+      return {
+        serviceId: vehicle.serviceId,
+        sizeClassId: vehicle.sizeClassId,
+        addonIds: vehicle.addonIds,
+        petHairReported: vehicle.petHairReported === true,
+        petHairDeclined: vehicle.petHairDeclined === true,
+        subtotalCents: pricedVehicle?.subtotalCents ?? null,
+        discountCents: pricedVehicle?.discountCents ?? 0,
+        totalCents: pricedVehicle?.totalCents ?? null,
+      };
+    });
+    return { quote, vehicles };
   }
 
   private selectionQuote(
