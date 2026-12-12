@@ -27,6 +27,7 @@ Date: 2026-12-12. Branch `cursor/bam-site-redesign-cde0`. Staging only. `PRODUCT
 - City pages exist for towns beyond the named list (Berea, Paris, Wilmore, Midway, Frankfort). Copy treats them as surrounding communities. Exact ZIPs are not final.
 - Legal pages (privacy, SMS) still need a lawyer. The customer text no longer says “draft.”
 - Named portraits of Connor, Hayden, and Bailey are not in the photo set. The approved photos are unlabeled.
+- Bailey confirmed on 2026-12-12 that the street address `2635 Calgary` must not appear on the site. A search of the repo found no street address in the footer, contact page, or LocalBusiness JSON-LD. Do not add one. The business record stays city and region only.
 
 ### Architecture and dependencies
 

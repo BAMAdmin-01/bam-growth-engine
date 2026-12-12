@@ -7,10 +7,10 @@ export interface SitePhoto {
 }
 
 export const heroPhoto: SitePhoto = {
-  src: '/images/hero-kia-telluride.webp',
-  alt: 'Dark blue Kia Telluride in the sun after an exterior detail.',
-  width: 1920,
-  height: 1600,
+  src: '/images/hero-silverado.webp',
+  alt: 'Black Chevy Silverado after a detail, parked in a driveway.',
+  width: 2000,
+  height: 1500,
 };
 
 export const drivewayVanPhoto: SitePhoto = {
@@ -39,6 +39,55 @@ export const communityPhoto: SitePhoto = {
   alt: 'Three BAM team members at a branded booth during a fall community event.',
   width: 1800,
   height: 2152,
+};
+
+export const landCruiserPhoto: SitePhoto = {
+  src: '/images/land-cruiser-trailer.webp',
+  alt: 'Black Toyota Land Cruiser with a BAM trailer and products behind it.',
+  width: 1800,
+  height: 1350,
+};
+
+export const runnerVanPhoto: SitePhoto = {
+  src: '/images/4runner-van-equipment.webp',
+  alt: 'White Toyota 4Runner with a BAM van open and products staged behind it.',
+  width: 1800,
+  height: 1350,
+};
+
+export const tacomaPhoto: SitePhoto = {
+  src: '/images/tacoma-front.webp',
+  alt: 'White Toyota Tacoma after an exterior detail.',
+  width: 1800,
+  height: 1350,
+};
+
+export const rav4Photo: SitePhoto = {
+  src: '/images/rav4-reflections.webp',
+  alt: 'Dark blue Toyota RAV4 with reflections in the paint after a detail.',
+  width: 1800,
+  height: 1350,
+};
+
+export const bmwProfilePhoto: SitePhoto = {
+  src: '/images/bmw-750-profile.webp',
+  alt: 'Black BMW sedan in profile, with a BAM technician beside the rear of the car.',
+  width: 1800,
+  height: 1350,
+};
+
+export const camryCockpitPhoto: SitePhoto = {
+  src: '/images/camry-cockpit.webp',
+  alt: 'Clean Toyota Camry driver’s cockpit and steering wheel.',
+  width: 1600,
+  height: 1200,
+};
+
+export const camryRearPhoto: SitePhoto = {
+  src: '/images/camry-rear-seats.webp',
+  alt: 'Clean rear seats in a Toyota Camry after an interior detail.',
+  width: 1400,
+  height: 1867,
 };
 
 export const exteriorVwPhoto: SitePhoto = {
@@ -93,6 +142,18 @@ export const comparisons: ComparisonPair[] = [
     'The same Chevy back seat after the pet hair was removed.',
   ),
   pair(
+    'ba-05-traverse',
+    'Chevy Traverse cargo area.',
+    'Chevy Traverse cargo area before detailing.',
+    'The same Chevy Traverse cargo area after detailing.',
+  ),
+  pair(
+    'ba-06-rogue-seats',
+    'Nissan Rogue rear seats.',
+    'Nissan Rogue rear seats before detailing.',
+    'The same Nissan Rogue rear seats after detailing.',
+  ),
+  pair(
     'ba-01-mat',
     'Subaru driver floor mat.',
     'Dirty rubber floor mat from a Subaru driver side, before detailing.',
@@ -113,7 +174,7 @@ export const comparisons: ComparisonPair[] = [
 ];
 
 export const servicePhotos = {
-  full: [drivewayVanPhoto],
-  interior: [interiorRoguePhoto, comparisons[0]!.after],
-  exterior: [exteriorVwPhoto, heroPhoto],
+  full: [landCruiserPhoto, bmwProfilePhoto],
+  interior: [camryCockpitPhoto, camryRearPhoto],
+  exterior: [rav4Photo, tacomaPhoto],
 } as const;

@@ -9,8 +9,8 @@ import { BeforeAfter } from '@/components/BeforeAfter';
 import {
   communityPhoto,
   comparisons,
-  drivewayVanPhoto,
   heroPhoto,
+  runnerVanPhoto,
   teamPortrait,
   vanEquipmentPhoto,
 } from '@/content/photos';
@@ -180,10 +180,10 @@ export default function HomePage() {
               sizes="(max-width: 768px) 100vw, 480px"
             />
             <Image
-              src={drivewayVanPhoto.src}
-              alt={drivewayVanPhoto.alt}
-              width={drivewayVanPhoto.width}
-              height={drivewayVanPhoto.height}
+              src={runnerVanPhoto.src}
+              alt={runnerVanPhoto.alt}
+              width={runnerVanPhoto.width}
+              height={runnerVanPhoto.height}
               className="h-80 w-full object-cover"
               sizes="(max-width: 768px) 100vw, 480px"
             />

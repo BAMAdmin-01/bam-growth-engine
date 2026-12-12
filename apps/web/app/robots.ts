@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { isProduction, robotsPolicy, siteUrl } from '@/lib/env';
 
-const openAiBots = ['OAI-SearchBot', 'OAI-AdsBot'];
+const openAiBots = ['OAI-SearchBot', 'OAI-AdsBot', 'GPTBot'];
 
 export default function robots(): MetadataRoute.Robots {
   const policy = robotsPolicy(isProduction());
