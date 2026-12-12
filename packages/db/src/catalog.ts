@@ -148,6 +148,18 @@ export const multiVehicleDiscount = {
     'The 10% discount applies to each additional vehicle when the same technician services them on the same day at the same location. The highest-priced vehicle stays at full price.',
 } as const;
 
+/** Resume links and abandoned-booking follow-up. The workflow stays off until BAM turns it on. */
+export const bookingDraftPolicy = {
+  resumeTtlDays: 7,
+  retentionDays: 30,
+  followUp: {
+    enabled: false,
+    delayMinutes: 60,
+    workflowId: 'abandoned-booking',
+    tag: 'abandoned-booking',
+  },
+} as const;
+
 /** Customer-facing policy. Confirmed by Bailey on 2026-12-09. Reuse these sentences. */
 export const policies = {
   depositPercent: 25,

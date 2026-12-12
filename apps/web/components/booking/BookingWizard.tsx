@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import {
+  bookingDraftPolicy,
   multiVehicleDiscount,
   policies,
   services as catalogServices,
@@ -70,6 +71,19 @@ interface CartVehicle {
   petDeclined: boolean;
 }
 
+interface SavedContact {
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone: string;
+  addressLine1: string;
+  city: string;
+  smsConsent: boolean;
+  /** Kept in this browser only. Never sent to the saved-booking API. */
+  accessInstructions: string;
+  companyWebsite: string;
+}
+
 interface ServerQuote {
   subtotalCents: number | null;
   totalCents: number | null;
@@ -96,6 +110,7 @@ export function BookingWizard({
   stripeMode,
   publishableKey,
   analyticsEnabled,
+  resumeToken: initialResumeToken,
 }: {
   packages: Choice[];
   addons: Array<Choice & { priceLabel: string }>;
@@ -106,6 +121,7 @@ export function BookingWizard({
   stripeMode: 'mock' | 'test' | 'refused';
   publishableKey: string | null;
   analyticsEnabled: boolean;
+  resumeToken: string | null;
 }) {
   const [step, setStep] = useState(0);
   const [serviceId, setServiceId] = useState(initialServiceId);
@@ -143,6 +159,13 @@ export function BookingWizard({
   const [draftKey, setDraftKey] = useState(uuid);
   const [addingAnother, setAddingAnother] = useState(false);
   const [serverQuote, setServerQuote] = useState<ServerQuote | null>(null);
+  const [savedContact, setSavedContact] = useState<SavedContact | null>(null);
+  const [resumeToken, setResumeToken] = useState<string | null>(initialResumeToken);
+  const [resumeNote, setResumeNote] = useState<string | null>(null);
+  const [savedNotice, setSavedNotice] = useState<string | null>(null);
+  const resumeStarted = useRef(false);
+  const draftIdRef = useRef<string | null>(null);
+  const resumeTokenRef = useRef<string | null>(initialResumeToken);
   const petSuggested = useRef(false);
 
   const conditions = useMemo(
@@ -199,6 +222,163 @@ export function BookingWizard({
     }
   }, [step, petHair, petDeclined, addons]);
 
+  async function persistProgress(
+    nextCart: CartVehicle[],
+    stepName: string,
+    contact: SavedContact | null,
+    submitted: boolean,
+    followUp: boolean,
+  ): Promise<boolean> {
+    const vehicles = nextCart.flatMap((item) => {
+      const selected = catalogServices.find((service) => service.id === item.serviceId);
+      if (!selected) return [];
+      return [
+        {
+          packageService: selected,
+          sizeClassId: item.sizeId,
+          addons: catalogServices.filter((service) => item.addonIds.includes(service.id)),
+        },
+      ];
+    });
+    const quote =
+      vehicles.length === 0
+        ? null
+        : quoteVisit({
+            vehicles,
+            travelFeeCents: travel?.feeCents ?? null,
+            travelPending: travel?.pending ?? true,
+            depositBasisPoints: null,
+            displayDepositBasisPoints: policies.depositPercent * 100,
+            multiVehicleDiscountBasisPoints: multiVehicleDiscount.rateBasisPoints,
+            placeholder: null,
+          });
+    try {
+      const payload = await post('/api/booking-drafts', {
+        draftId: draftIdRef.current,
+        resumeToken: resumeTokenRef.current,
+        sessionId,
+        zip,
+        vehicles: nextCart.map((item) => ({
+          sizeId: item.sizeId,
+          serviceId: item.serviceId,
+          addonIds: item.addonIds,
+          soil: item.soil,
+          petHair: item.petHair,
+          petHairDeclined: item.petDeclined,
+        })),
+        travelFeeCents: travel?.feeCents ?? null,
+        travelPending: travel?.pending ?? true,
+        estimatedValueCents: quote?.subtotalCents ?? null,
+        discountCents: quote?.discountCents ?? 0,
+        lastCompletedStep: stepName,
+        contactSubmitted: submitted,
+        followUpConsent: followUp,
+        contact:
+          submitted && contact
+            ? {
+                firstName: contact.firstName,
+                lastName: contact.lastName,
+                email: contact.email,
+                phone: contact.phone,
+                addressLine1: contact.addressLine1,
+                city: contact.city,
+                smsConsent: contact.smsConsent,
+              }
+            : null,
+      });
+      if (typeof payload.draftId === 'string') draftIdRef.current = payload.draftId;
+      if (typeof payload.resumeToken === 'string') {
+        resumeTokenRef.current = payload.resumeToken;
+        setResumeToken(payload.resumeToken);
+      }
+      return true;
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : 'Could not save this booking.');
+      return false;
+    }
+  }
+
+  useEffect(() => {
+    if (!initialResumeToken || resumeStarted.current) return;
+    resumeStarted.current = true;
+    void (async () => {
+      const response = await fetch(
+        `/api/booking-drafts/resume?token=${encodeURIComponent(initialResumeToken)}`,
+      );
+      const payload = (await response.json()) as Record<string, unknown>;
+      if (!response.ok) {
+        setResumeNote(
+          typeof payload.message === 'string' ? payload.message : 'That resume link is not valid.',
+        );
+        return;
+      }
+      const draft = payload.draft;
+      if (!draft || typeof draft !== 'object') return;
+      const row = draft as Record<string, unknown>;
+      const restored = Array.isArray(row.vehicles)
+        ? row.vehicles.flatMap((item) => {
+            const vehicle = item as Record<string, unknown>;
+            if (typeof vehicle.serviceId !== 'string' || typeof vehicle.sizeId !== 'string') {
+              return [];
+            }
+            return [
+              {
+                key: uuid(),
+                sizeId: vehicle.sizeId as SizeClassId,
+                serviceId: vehicle.serviceId,
+                addonIds: Array.isArray(vehicle.addonIds)
+                  ? vehicle.addonIds.filter((id): id is string => typeof id === 'string')
+                  : [],
+                soil:
+                  vehicle.soil === 'routine' ||
+                  vehicle.soil === 'heavySoil' ||
+                  vehicle.soil === 'paint'
+                    ? vehicle.soil
+                    : null,
+                petHair: vehicle.petHair === true,
+                petDeclined: vehicle.petHairDeclined === true,
+              } satisfies CartVehicle,
+            ];
+          })
+        : [];
+      setCart(restored);
+      if (typeof row.zip === 'string') {
+        setZip(row.zip);
+        setZipOk(true);
+        setZipChecked(true);
+      }
+      const contact = row.contact;
+      if (contact && typeof contact === 'object') {
+        const person = contact as Record<string, unknown>;
+        setSavedContact({
+          firstName: typeof person.firstName === 'string' ? person.firstName : '',
+          lastName: typeof person.lastName === 'string' ? person.lastName : '',
+          email: typeof person.email === 'string' ? person.email : '',
+          phone: typeof person.phone === 'string' ? person.phone : '',
+          addressLine1: typeof person.addressLine1 === 'string' ? person.addressLine1 : '',
+          city: typeof person.city === 'string' ? person.city : '',
+          smsConsent: person.smsConsent === true,
+          accessInstructions: '',
+          companyWebsite: '',
+        });
+      }
+      resumeTokenRef.current = initialResumeToken;
+      setResumeToken(initialResumeToken);
+      setResumeNote('We restored your saved booking.');
+      const stepName = typeof row.lastCompletedStep === 'string' ? row.lastCompletedStep : 'Cart';
+      const next = stepName === 'Contact' ? 6 : 5;
+      setStep(next);
+      if (typeof row.zip === 'string') {
+        try {
+          const open = await post('/api/availability', { zip: row.zip });
+          setDays(Array.isArray(open.days) ? (open.days as DayChoice[]) : []);
+        } catch {
+          setDays([]);
+        }
+      }
+    })();
+  }, [initialResumeToken]);
+
   function chooseService(id: string) {
     const chosen = packages.find((item) => item.id === id) ?? null;
     setServiceId(id);
@@ -227,15 +407,13 @@ export function BookingWizard({
       petHair,
       petDeclined,
     };
-    setCart((current) => {
-      const index = current.findIndex((item) => item.key === vehicle.key);
-      if (index === -1) return [...current, vehicle];
-      const next = [...current];
-      next[index] = vehicle;
-      return next;
-    });
+    const nextCart = cart.some((item) => item.key === vehicle.key)
+      ? cart.map((item) => (item.key === vehicle.key ? vehicle : item))
+      : [...cart, vehicle];
+    setCart(nextCart);
     setAddingAnother(false);
     setStep(4);
+    void persistProgress(nextCart, 'Cart', null, false, false);
   }
 
   function addAnotherVehicle() {
@@ -324,14 +502,15 @@ export function BookingWizard({
         start: window.start,
         end: window.end,
       });
-      setHold({
+      const createdHold = {
         id: String(payload.holdId),
         expiresAt: String(payload.expiresAt),
         start: String(payload.start),
         end: String(payload.end),
         label: String(payload.label),
-      });
-      setStep(6);
+      };
+      setHold(createdHold);
+      await placeBooking(createdHold.id);
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : 'That window is gone.');
     } finally {
@@ -339,13 +518,46 @@ export function BookingWizard({
     }
   }
 
-  async function submitContact(event: FormEvent<HTMLFormElement>) {
+  async function saveProgress(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!hold || cart.length === 0) return;
+    if (cart.length === 0) return;
     const form = new FormData(event.currentTarget);
-    const addressLine1 = String(form.get('address') ?? '');
-    const city = String(form.get('city') ?? '');
+    const contact: SavedContact = {
+      firstName: String(form.get('firstName') ?? ''),
+      lastName: String(form.get('lastName') ?? ''),
+      email: String(form.get('email') ?? ''),
+      phone: String(form.get('phone') ?? ''),
+      addressLine1: String(form.get('address') ?? ''),
+      city: String(form.get('city') ?? ''),
+      smsConsent: sms,
+      accessInstructions: String(form.get('accessInstructions') ?? ''),
+      companyWebsite: String(form.get('companyWebsite') ?? ''),
+    };
+    setSavedContact(contact);
     setPending(true);
+    setError(null);
+    const ok = await persistProgress(
+      cart,
+      'Contact',
+      contact,
+      true,
+      form.get('followUpConsent') === 'on',
+    );
+    setPending(false);
+    if (!ok) return;
+    setSavedNotice(
+      `Saved. You can resume this booking for ${bookingDraftPolicy.resumeTtlDays} days. Card numbers and gate codes are not included.`,
+    );
+    setStep(6);
+  }
+
+  async function placeBooking(holdId: string) {
+    if (!savedContact || cart.length === 0) {
+      setError('Save your contact details before choosing a time.');
+      return;
+    }
+    const addressLine1 = savedContact.addressLine1;
+    const city = savedContact.city;
     setError(null);
     try {
       try {
@@ -371,7 +583,7 @@ export function BookingWizard({
       if (!lead) return;
       const payload = await post('/api/bookings', {
         idempotencyKey,
-        holdId: hold.id,
+        holdId,
         sessionId,
         serviceId: lead.serviceId,
         sizeClassId: lead.sizeId,
@@ -385,15 +597,15 @@ export function BookingWizard({
         })),
         zip,
         contact: {
-          firstName: form.get('firstName'),
-          lastName: form.get('lastName'),
-          email: form.get('email'),
-          phone: form.get('phone'),
-          addressLine1: form.get('address'),
-          city: form.get('city'),
-          accessInstructions: form.get('accessInstructions'),
-          smsConsent: sms,
-          companyWebsite: form.get('companyWebsite'),
+          firstName: savedContact.firstName,
+          lastName: savedContact.lastName,
+          email: savedContact.email,
+          phone: savedContact.phone,
+          addressLine1: savedContact.addressLine1,
+          city: savedContact.city,
+          accessInstructions: savedContact.accessInstructions,
+          smsConsent: savedContact.smsConsent,
+          companyWebsite: savedContact.companyWebsite,
         },
       });
       if (payload.ignored === true) {
@@ -437,11 +649,12 @@ export function BookingWizard({
           travelFeeCents: typeof row.travelFeeCents === 'number' ? row.travelFeeCents : null,
         });
       }
+      if (resumeTokenRef.current) {
+        await post('/api/booking-drafts/complete', { token: resumeTokenRef.current });
+      }
       setStep(7);
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : 'Could not save those details.');
-    } finally {
-      setPending(false);
     }
   }
 
@@ -517,6 +730,7 @@ export function BookingWizard({
       >
         {steps[step]}
       </h1>
+      {resumeNote ? <p className="mt-3 text-sm">{resumeNote}</p> : null}
       {zipMessage && step > 0 ? <p className="mt-3 text-sm">{zipMessage}</p> : null}
       <TrustStrip compact />
       <div className="mt-3" data-section="social-proof">
@@ -739,16 +953,38 @@ export function BookingWizard({
               type="button"
               className="min-h-12 bg-pine font-semibold text-paper disabled:opacity-40"
               disabled={cart.length === 0}
-              onClick={() => setStep(5)}
+              onClick={() => {
+                void persistProgress(cart, 'Cart', null, false, false).then((ok) => {
+                  if (ok) setStep(5);
+                });
+              }}
             >
-              Continue to time
+              Continue
             </button>
           </div>
         </div>
       ) : null}
 
-      {step === 5 ? (
+      {step === 6 ? (
         <div className="mt-4 grid gap-4">
+          {savedNotice ? <p className="text-sm">{savedNotice}</p> : null}
+          {resumeToken ? (
+            <button
+              type="button"
+              className="text-left text-sm font-semibold text-pine underline"
+              onClick={() => {
+                void post('/api/booking-drafts/opt-out', { token: resumeToken }).then(() => {
+                  setSavedContact(null);
+                  setResumeNote('Follow-up is stopped and the saved contact details were removed.');
+                });
+              }}
+            >
+              Don’t contact me about this unfinished booking
+            </button>
+          ) : null}
+          {cart.length > 0 ? (
+            <VisitSummary cart={cart} quote={visitQuote} sizes={sizes} />
+          ) : null}
           {days.length === 0 ? <p>No open windows in the next two weeks.</p> : null}
           {days.map((day) => (
             <div key={day.date}>
@@ -772,16 +1008,21 @@ export function BookingWizard({
         </div>
       ) : null}
 
-      {step === 6 ? (
-        <form className="mt-4 grid gap-3" onSubmit={submitContact}>
+      {step === 5 ? (
+        <form className="mt-4 grid gap-3" onSubmit={saveProgress}>
+          <p className="text-sm leading-relaxed">
+            Saving stores the vehicles, services, and the contact details you submit so you can
+            resume. The link lasts {bookingDraftPolicy.resumeTtlDays} days. Nothing is saved from
+            these fields until you press the button. Card numbers and gate codes are not included.
+          </p>
           <div className="grid gap-3 sm:grid-cols-2">
-            <Field label="First name" name="firstName" autoComplete="given-name" />
-            <Field label="Last name" name="lastName" autoComplete="family-name" />
+            <Field label="First name" name="firstName" autoComplete="given-name" mask />
+            <Field label="Last name" name="lastName" autoComplete="family-name" mask />
           </div>
-          <Field label="Email" name="email" type="email" autoComplete="email" />
-          <Field label="Mobile phone" name="phone" type="tel" autoComplete="tel" />
-          <Field label="Street address" name="address" autoComplete="street-address" />
-          <Field label="City" name="city" autoComplete="address-level2" />
+          <Field label="Email" name="email" type="email" autoComplete="email" mask />
+          <Field label="Mobile phone" name="phone" type="tel" autoComplete="tel" mask />
+          <Field label="Street address" name="address" autoComplete="street-address" mask />
+          <Field label="City" name="city" autoComplete="address-level2" mask />
           <label className="grid gap-1 text-sm font-semibold">
             Access instructions, optional
             <textarea
@@ -789,6 +1030,7 @@ export function BookingWizard({
               maxLength={400}
               rows={3}
               autoComplete="off"
+              data-clarity-mask="true"
               className="rounded-xl border border-line bg-paper px-3 py-2 font-normal"
               placeholder="Gate code, where the keys are, or where to park"
             />
@@ -802,6 +1044,13 @@ export function BookingWizard({
             />
             <span>Text me about this visit. Reply STOP to opt out.</span>
           </label>
+          <label className="flex items-start gap-3 text-sm">
+            <input type="checkbox" name="followUpConsent" className="mt-1" />
+            <span>
+              Email or text me if I leave this booking unfinished. I can opt out, and nothing is
+              sent until I check this and save.
+            </span>
+          </label>
           <label className="absolute left-[-9999px]" aria-hidden="true">
             Company website
             <input name="companyWebsite" tabIndex={-1} autoComplete="off" />
@@ -811,8 +1060,25 @@ export function BookingWizard({
             disabled={pending}
             type="submit"
           >
-            {pending ? 'Saving…' : 'Continue to deposit'}
+            {pending ? 'Saving…' : 'Save and choose a time'}
           </button>
+          {savedNotice ? <p className="text-sm">{savedNotice}</p> : null}
+          {resumeToken ? (
+            <button
+              type="button"
+              className="text-sm font-semibold text-pine underline"
+              onClick={() => {
+                void post('/api/booking-drafts/opt-out', { token: resumeToken }).then(() => {
+                  setSavedContact(null);
+                  setSavedNotice(
+                    'Follow-up is stopped and the saved contact details were removed.',
+                  );
+                });
+              }}
+            >
+              Don’t contact me about this unfinished booking
+            </button>
+          ) : null}
         </form>
       ) : null}
 
@@ -1011,11 +1277,13 @@ function Field({
   name,
   type = 'text',
   autoComplete,
+  mask = false,
 }: {
   label: string;
   name: string;
   type?: string;
   autoComplete?: string;
+  mask?: boolean;
 }) {
   return (
     <label className="grid gap-1 text-sm font-semibold">
@@ -1025,6 +1293,7 @@ function Field({
         name={name}
         type={type}
         autoComplete={autoComplete}
+        data-clarity-mask={mask ? 'true' : undefined}
         required
       />
     </label>

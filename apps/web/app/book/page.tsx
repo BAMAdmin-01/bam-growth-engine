@@ -6,9 +6,9 @@ import { isProduction } from '@/lib/env';
 export default async function BookPage({
   searchParams,
 }: {
-  searchParams: Promise<{ service?: string; size?: string }>;
+  searchParams: Promise<{ service?: string; size?: string; resume?: string }>;
 }) {
-  const { service, size } = await searchParams;
+  const { service, size, resume } = await searchParams;
   const mode = publishableMode(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY);
   const bookable = services.filter((item) => item.kind === 'package' && item.bookable);
   const initial = bookable.find((item) => item.slug === service);
@@ -40,6 +40,7 @@ export default async function BookPage({
         mode === 'test' ? (process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY ?? null) : null
       }
       analyticsEnabled={isProduction() && process.env.NEXT_PUBLIC_ANALYTICS_ENABLED === 'true'}
+      resumeToken={resume ?? null}
     />
   );
 }

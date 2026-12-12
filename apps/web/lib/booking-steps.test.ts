@@ -12,12 +12,14 @@ describe('booking step order', () => {
       'Service',
       'Add-ons',
       'Cart',
-      'Time',
       'Contact',
+      'Time',
       'Deposit',
     ]);
     expect(BOOKING_STEPS.indexOf('ZIP')).toBeLessThan(BOOKING_STEPS.indexOf('Vehicle'));
     expect(BOOKING_STEPS.indexOf('Vehicle')).toBeLessThan(BOOKING_STEPS.indexOf('Service'));
+    expect(BOOKING_STEPS.indexOf('Cart')).toBeLessThan(BOOKING_STEPS.indexOf('Contact'));
+    expect(BOOKING_STEPS.indexOf('Contact')).toBeLessThan(BOOKING_STEPS.indexOf('Time'));
   });
 
   it('quotes the live travel table once per visit', () => {

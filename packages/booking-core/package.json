@@ -9,7 +9,8 @@
     "./quote": "./src/quote.ts",
     "./travel": "./src/travel.ts",
     "./routing": "./src/routing.ts",
-    "./recommend": "./src/recommend.ts"
+    "./recommend": "./src/recommend.ts",
+    "./drafts": "./src/drafts.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit"

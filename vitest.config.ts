@@ -23,6 +23,7 @@ export default defineConfig({
         __dirname,
         'packages/booking-core/src/recommend.ts',
       ),
+      '@bam/booking-core/drafts': path.resolve(__dirname, 'packages/booking-core/src/drafts.ts'),
       '@bam/db/travel-origin': path.resolve(__dirname, 'packages/db/src/travel-origin.ts'),
       '@bam/booking-core': path.resolve(__dirname, 'packages/booking-core/src/index.ts'),
       '@bam/db/catalog': path.resolve(__dirname, 'packages/db/src/catalog.ts'),
