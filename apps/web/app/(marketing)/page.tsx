@@ -98,11 +98,11 @@ export default function HomePage() {
         <h2 className="mt-3 max-w-xl font-serif text-4xl uppercase leading-none text-brand">
           Three steps. Then your day continues.
         </h2>
-        <ol className="mt-8 grid gap-8 md:grid-cols-3">
+        <ol className="mt-10 divide-y divide-line border-y border-line md:grid md:grid-cols-3 md:divide-x md:divide-y-0">
           {[
             [
               'Book online.',
-              'Choose the vehicle, the service, and a time. The price is on the screen before you pay the deposit.',
+              'Start with the ZIP, then the vehicle and the service, then a time. The price is on the screen before you pay the deposit.',
             ],
             [
               'We come to you.',
@@ -110,8 +110,8 @@ export default function HomePage() {
             ],
             ['Enjoy the car.', 'We finish the service and send the invoice electronically.'],
           ].map(([title, body], index) => (
-            <li key={title}>
-              <p className="font-serif text-3xl text-pine">0{index + 1}</p>
+            <li key={title} className="py-6 md:px-6 md:first:pl-0">
+              <p className="font-serif text-5xl leading-none text-pine">0{index + 1}</p>
               <h3 className="mt-2 font-serif text-2xl uppercase">{title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-ink/80">{body}</p>
             </li>

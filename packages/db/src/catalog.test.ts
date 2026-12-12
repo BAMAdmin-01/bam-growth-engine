@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { assessTravel } from '@bam/booking-core/travel';
 import {
   announcement,
   cityPages,
@@ -10,6 +11,10 @@ import {
   serviceAreaZips,
   services,
   sizeClasses,
+  travelConfig,
+  travelCopy,
+  travelReference,
+  travelZones,
 } from './catalog';
 
 const migrationsDir = path.join(import.meta.dirname, '../../../supabase/migrations');
@@ -75,5 +80,21 @@ describe('catalog prices', () => {
       'large_truck',
       'minivan',
     ]);
+  });
+
+  it('keeps travel zones editable and does not publish the yardstick address', () => {
+    expect(travelZones.map((zone) => [zone.id, zone.feeCents])).toEqual([
+      ['zone_1', 0],
+      ['zone_2', 3500],
+      ['zone_3', 5000],
+      ['zone_4', null],
+    ]);
+    expect(travelConfig.mappings).toEqual([]);
+    expect(travelReference.internalOnly).toBe(true);
+    const publicCopy = JSON.stringify(travelCopy);
+    expect(publicCopy).not.toMatch(/Hays|2635|Calgary/);
+    const unknown = assessTravel('40502', travelConfig);
+    expect(unknown?.outcome).toBe('review_required');
+    expect(unknown?.feeCents).toBeNull();
   });
 });

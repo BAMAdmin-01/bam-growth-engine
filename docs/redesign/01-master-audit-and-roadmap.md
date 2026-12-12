@@ -142,7 +142,7 @@ What already exists, and is not this gate: `robotsPolicy` rejects indexing when 
 
 **6. Indexing by environment.** With `PRODUCTION` false, every public response carries `noindex, nofollow` in the robots meta tag and in `X-Robots-Tag` (set in `proxy.ts` today). With `PRODUCTION` true, public marketing routes are indexable and followable. `/admin`, `/book`, `/my-booking`, and the `noindex` paths stay `noindex, nofollow` in both environments. `/api` stays out of the sitemap and disallowed in production robots. Tests set the env for one case and reset it so a later test cannot inherit `PRODUCTION=true`.
 
-**CI gate.** The gate passes only when all six suites are green inside `pnpm lint`, `pnpm typecheck`, `pnpm test`, and `pnpm build` on this branch. They are not written yet. The production-shaped assertions use a fixture URL of `https://www.bamdetailingllc.com`. They do not flip the branch default, do not write secrets, and do not deploy. Launch stays blocked until this gate is green.
+**CI gate.** The six suites live in `apps/web/lib/seo-validation.test.ts` and run inside `pnpm test`. The gate passes only when they are green, along with `pnpm lint`, `pnpm typecheck`, and `pnpm build`, on this branch. The production-shaped assertions use a fixture URL of `https://www.bamdetailingllc.com`. They do not flip the branch default, do not write secrets, and do not deploy. Launch stays blocked until this gate is green.
 
 ### Phase 4 — Admin and retention
 

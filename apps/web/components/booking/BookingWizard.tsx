@@ -1,10 +1,13 @@
 'use client';
 
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
-import { policies } from '@bam/db/catalog';
+import { policies, services as catalogServices, travelConfig, travelCopy } from '@bam/db/catalog';
+import { formatCents, quoteVisit, type SizeClassId } from '@bam/booking-core/quote';
+import { assessTravel, type TravelAssessment } from '@bam/booking-core/travel';
 import { reviewLines } from '@bam/db/reviews';
 import { GoogleRatingLink, ReviewQuote } from '@/components/Reviews';
 import { TrustStrip } from '@/components/TrustStrip';
+import { BOOKING_STEPS } from '@/lib/booking-steps';
 import { StripePay } from './StripePay';
 
 interface Choice {
@@ -15,7 +18,7 @@ interface Choice {
 }
 
 interface SizeChoice {
-  id: string;
+  id: SizeClassId;
   name: string;
   description: string;
 }
@@ -32,7 +35,7 @@ interface DayChoice {
   windows: WindowChoice[];
 }
 
-const steps = ['Service', 'ZIP', 'Vehicle', 'Add-ons', 'Time', 'Contact', 'Deposit'];
+const steps = BOOKING_STEPS;
 
 function uuid(): string {
   return crypto.randomUUID();
@@ -44,7 +47,7 @@ export function BookingWizard({
   sizes,
   initialServiceId,
   initialSizeId,
-  quotePrices,
+  quotePrices: _quotePrices,
   stripeMode,
   publishableKey,
 }: {
@@ -65,6 +68,7 @@ export function BookingWizard({
   const [zipMessage, setZipMessage] = useState<string | null>(null);
   const [zipOk, setZipOk] = useState(false);
   const [zipChecked, setZipChecked] = useState(false);
+  const [travel, setTravel] = useState<TravelAssessment | null>(null);
   const [days, setDays] = useState<DayChoice[]>([]);
   const [hold, setHold] = useState<{
     id: string;
@@ -110,15 +114,22 @@ export function BookingWizard({
 
   async function checkZip(event?: FormEvent) {
     event?.preventDefault();
+    const assessment = assessTravel(zip, travelConfig);
+    if (!assessment) {
+      setTravel(null);
+      setZipOk(false);
+      setError('Enter a 5-digit ZIP code.');
+      return;
+    }
     setPending(true);
     setError(null);
     try {
-      const payload = await post('/api/availability', { zip });
+      const payload = await post('/api/availability', { zip: assessment.zip });
       setZipChecked(true);
-      setZipMessage(typeof payload.message === 'string' ? payload.message : null);
+      setTravel(assessment);
+      setZipMessage(messageForTravel(assessment));
       setDays(Array.isArray(payload.days) ? (payload.days as DayChoice[]) : []);
       setZipOk(true);
-      setStep(2);
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : 'Could not check that ZIP.');
     } finally {
@@ -236,34 +247,62 @@ export function BookingWizard({
     [service, size, hold],
   );
   const depositLabel = useMemo(() => {
-    const amount = serviceId && sizeId ? quotePrices[serviceId]?.[sizeId] : null;
     const rules = `${policies.deposit} ${policies.payment} ${policies.cancellation}`;
-    if (typeof amount !== 'number') return rules;
-    const deposit = Math.round((amount * policies.depositPercent) / 100);
-    const dollars = (cents: number) => `$${(cents / 100).toFixed(2)}`;
-    return `A 25% deposit on ${dollars(amount)} is ${dollars(deposit)}. ${rules}`;
-  }, [quotePrices, serviceId, sizeId]);
+    const selected = catalogServices.find((item) => item.id === serviceId);
+    if (!selected || !sizeId) return `${travelCopy.preliminary} ${rules}`;
+    const quote = quoteVisit({
+      vehicles: [
+        {
+          packageService: selected,
+          sizeClassId: sizeId,
+          addons: catalogServices.filter((item) => addonIds.includes(item.id)),
+        },
+      ],
+      travelFeeCents: travel?.feeCents ?? null,
+      travelPending: travel?.pending ?? true,
+      depositBasisPoints: policies.depositPercent * 100,
+      placeholder: null,
+    });
+    const travelLine = travel?.pending
+      ? 'Travel fee is not in this figure yet. We confirm it from driving mileage, once for the visit.'
+      : `Travel ${formatCents(quote.travelFeeCents)} is included once for the visit, not per vehicle.`;
+    if (quote.depositCents === null || quote.subtotalCents === null) {
+      return `${travelCopy.preliminary} ${travelLine} ${rules}`;
+    }
+    return `A 25% deposit on ${formatCents(quote.subtotalCents)} is ${formatCents(quote.depositCents)}. ${travelLine} ${travelCopy.preliminary} ${rules}`;
+  }, [addonIds, serviceId, sizeId, travel]);
 
   return (
-    <main id="content" data-section="ease" className="mx-auto max-w-xl px-4 py-8">
-      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brass">
+    <main id="content" data-section="ease" className="mx-auto max-w-xl px-4 py-10">
+      <p className="text-xs font-semibold uppercase tracking-[0.22em] text-brass">
         Step {step + 1} of {steps.length}
       </p>
-      <ol className="mt-3 flex flex-wrap gap-2" aria-label="Booking steps">
+      <ol className="mt-4 flex flex-wrap gap-x-4 gap-y-2" aria-label="Booking steps">
         {steps.map((label, index) => (
           <li
             key={label}
             aria-current={index === step ? 'step' : undefined}
-            className={`rounded-full px-3 py-1 text-xs ${index === step ? 'bg-pine text-paper' : 'bg-paper text-ink/60'}`}
+            className="flex items-center gap-2"
           >
-            {label}
+            <span
+              className={`grid h-6 w-6 place-items-center text-xs font-semibold ${index === step ? 'bg-pine text-paper' : 'bg-line text-ink/50'}`}
+            >
+              {index + 1}
+            </span>
+            <span className={`text-xs font-semibold ${index === step ? 'text-ink' : 'text-ink/45'}`}>
+              {label}
+            </span>
           </li>
         ))}
       </ol>
-      <h1 id="step-title" tabIndex={-1} className="mt-6 font-serif text-4xl outline-none">
+      <h1
+        id="step-title"
+        tabIndex={-1}
+        className="mt-8 font-serif text-4xl uppercase leading-none outline-none"
+      >
         {steps[step]}
       </h1>
-      {zipMessage && step > 1 ? <p className="mt-3 text-sm">{zipMessage}</p> : null}
+      {zipMessage && step > 0 ? <p className="mt-3 text-sm">{zipMessage}</p> : null}
       <TrustStrip compact />
       <div className="mt-3" data-section="social-proof">
         <GoogleRatingLink />
@@ -280,34 +319,54 @@ export function BookingWizard({
         </p>
       ) : null}
 
-      {step === 0 ? (
-        <ChoiceList
-          items={packages}
-          selected={serviceId}
-          onSelect={(id) => {
-            setServiceId(id);
-            setStep(1);
-          }}
-        />
-      ) : null}
-
       {step === 2 ? (
-        <div>
-          <p className="mt-2 text-sm text-ink/70">
-            Price changes with the size. A truck is not always the same as an SUV.
+        <div className="mt-6 border-t border-line pt-6">
+          <p className="text-sm text-ink/70">
+            The service comes after the vehicle. Price still comes from the size you chose.
           </p>
           <ChoiceList
-            items={sizes.map((item) => ({
-              id: item.id,
-              name: item.name,
-              summary: item.description,
-            }))}
-            selected={sizeId}
+            items={packages}
+            selected={serviceId}
             onSelect={(id) => {
-              setSizeId(id);
+              setServiceId(id);
               setStep(3);
             }}
           />
+        </div>
+      ) : null}
+
+      {step === 1 ? (
+        <div className="mt-6">
+          <p className="text-sm leading-relaxed text-ink/75">
+            Choose the size. That is what sets the service price. A truck is not always the same as
+            an SUV.
+          </p>
+          <ul className="mt-4 divide-y divide-line border-y border-line">
+            {sizes.map((item) => {
+              const on = sizeId === item.id;
+              return (
+                <li key={item.id}>
+                  <button
+                    type="button"
+                    aria-pressed={on}
+                    className={`flex min-h-14 w-full items-baseline justify-between gap-4 py-3 text-left ${on ? 'text-pine' : ''}`}
+                    onClick={() => {
+                      setSizeId(item.id);
+                      setStep(2);
+                    }}
+                  >
+                    <span>
+                      <span className="block font-serif text-2xl uppercase">{item.name}</span>
+                      <span className="mt-1 block text-sm text-ink/70">{item.description}</span>
+                    </span>
+                    <span className="text-xs font-semibold uppercase tracking-wide">
+                      {on ? 'Selected' : 'Choose'}
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       ) : null}
 
@@ -354,15 +413,17 @@ export function BookingWizard({
         </div>
       ) : null}
 
-      {step === 1 ? (
-        <form className="mt-4 grid gap-3" onSubmit={checkZip}>
+      {step === 0 ? (
+        <form className="mt-6 grid gap-4 border-t-4 border-pine bg-paper p-5" onSubmit={checkZip}>
+          <p className="text-sm leading-relaxed">{travelCopy.preliminary}</p>
           <p className="text-sm text-ink/75">
-            We come to the driveway and bring water and power. You do not hook up a hose.
+            We come to the driveway and bring water and power. You do not hook up a hose. The travel
+            fee is once for the visit, not once per vehicle.
           </p>
           <label className="grid gap-1 text-sm font-semibold">
             ZIP code
             <input
-              className="min-h-12 rounded-xl border border-line bg-paper px-3 font-normal"
+              className="min-h-12 border border-line bg-cream px-3 font-normal"
               inputMode="numeric"
               autoComplete="postal-code"
               value={zip}
@@ -371,13 +432,29 @@ export function BookingWizard({
             />
           </label>
           <button
-            className="min-h-12 rounded-full bg-pine font-semibold text-paper"
+            className="min-h-12 bg-pine font-semibold text-paper"
             type="submit"
             disabled={pending}
           >
             {pending ? 'Checking…' : 'Check this ZIP'}
           </button>
-          {zipMessage ? <p className="text-sm">{zipMessage}</p> : null}
+          {travel && zipMessage ? (
+            <div className="border border-line p-4 text-sm leading-relaxed">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-pine">
+                {travel.zoneName ?? 'Review'}
+              </p>
+              <p className="mt-2">{zipMessage}</p>
+            </div>
+          ) : null}
+          {zipOk ? (
+            <button
+              type="button"
+              className="min-h-12 border border-pine font-semibold text-pine"
+              onClick={() => setStep(1)}
+            >
+              Continue to vehicle
+            </button>
+          ) : null}
           {zipChecked && !zipOk ? <Waitlist zip={zip} /> : null}
         </form>
       ) : null}
@@ -551,6 +628,13 @@ function Field({
       />
     </label>
   );
+}
+
+function messageForTravel(assessment: TravelAssessment): string {
+  if (assessment.outcome === 'review_required') return travelCopy.review;
+  if (assessment.outcome === 'custom_quote') return travelCopy.custom;
+  if (assessment.outcome === 'included') return `${travelCopy.preliminary} ${travelCopy.included}`;
+  return `${travelCopy.preliminary} ${assessment.zoneName}. Preliminary travel fee ${formatCents(assessment.feeCents)}, once for this visit, not per vehicle.`;
 }
 
 function Waitlist({ zip }: { zip: string }) {

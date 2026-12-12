@@ -9,3 +9,4 @@ export * from './quote';
 export * from './redact';
 export * from './store';
 export * from './time';
+export * from './travel';

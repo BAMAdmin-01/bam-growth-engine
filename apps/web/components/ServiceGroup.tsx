@@ -88,14 +88,14 @@ export function ServiceGroup({ group }: { group: 'full' | 'interior' | 'exterior
 function ServiceBlock({ service }: { service: ServiceOffer }) {
   const polish = service.slug === 'bam-detail' || service.slug === 'bam-exterior';
   return (
-    <article className="border border-line bg-paper p-4" data-section="result">
-      <h3 className="font-serif text-2xl uppercase">{service.name}</h3>
+    <article className="border-t-2 border-pine pt-6" data-section="result">
+      <h3 className="font-serif text-3xl uppercase leading-none">{service.name}</h3>
       <p className="mt-1 text-lg font-semibold text-clay">
         {formatFromPrice(lowestPriceCents(service.prices))}
       </p>
       <p className="mt-2 text-sm">{service.summary}</p>
-      <details className="mt-3 border-t border-line pt-3">
-        <summary className="flex min-h-11 cursor-pointer items-center font-semibold">
+      <details className="group mt-3 border-t border-line pt-3">
+        <summary className="flex min-h-12 cursor-pointer items-center justify-between font-semibold marker:content-none after:text-pine after:content-['+'] group-open:after:content-['–'] [&::-webkit-details-marker]:hidden">
           What’s included
         </summary>
         <ul className="mt-2 list-disc pl-5 text-sm">
@@ -104,14 +104,14 @@ function ServiceBlock({ service }: { service: ServiceOffer }) {
           ))}
         </ul>
       </details>
-      <details className="border-t border-line">
-        <summary className="flex min-h-11 cursor-pointer items-center font-semibold">
+      <details className="group border-t border-line">
+        <summary className="flex min-h-12 cursor-pointer items-center justify-between font-semibold marker:content-none after:text-pine after:content-['+'] group-open:after:content-['–'] [&::-webkit-details-marker]:hidden">
           Best for
         </summary>
         <p className="mt-1 text-sm">{service.audience}</p>
       </details>
-      <details className="border-t border-line">
-        <summary className="flex min-h-11 cursor-pointer items-center font-semibold">
+      <details className="group border-t border-line">
+        <summary className="flex min-h-12 cursor-pointer items-center justify-between font-semibold marker:content-none after:text-pine after:content-['+'] group-open:after:content-['–'] [&::-webkit-details-marker]:hidden">
           How it works
         </summary>
         <p className="mt-1 text-sm">
@@ -119,8 +119,8 @@ function ServiceBlock({ service }: { service: ServiceOffer }) {
           {polish ? ` ${policies.polishWeather}` : ''}
         </p>
       </details>
-      <details className="border-t border-line">
-        <summary className="flex min-h-11 cursor-pointer items-center font-semibold">
+      <details className="group border-t border-line">
+        <summary className="flex min-h-12 cursor-pointer items-center justify-between font-semibold marker:content-none after:text-pine after:content-['+'] group-open:after:content-['–'] [&::-webkit-details-marker]:hidden">
           Price by vehicle
         </summary>
         <table className="mt-2 w-full text-left text-sm">

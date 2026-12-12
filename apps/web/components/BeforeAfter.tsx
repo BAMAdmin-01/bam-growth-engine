@@ -15,7 +15,7 @@ export function BeforeAfter({ pairs }: { pairs: ComparisonPair[] }) {
       <div className="relative aspect-[4/3] overflow-hidden bg-ink">
         <Image
           src={pair.after.src}
-          alt=""
+          alt={pair.after.alt}
           width={pair.after.width}
           height={pair.after.height}
           className="absolute inset-0 h-full w-full object-cover"
@@ -24,7 +24,7 @@ export function BeforeAfter({ pairs }: { pairs: ComparisonPair[] }) {
         <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}>
           <Image
             src={pair.before.src}
-            alt=""
+            alt={pair.before.alt}
             width={pair.before.width}
             height={pair.before.height}
             className="absolute inset-0 h-full w-full object-cover"

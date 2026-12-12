@@ -6,7 +6,8 @@ import { Analytics } from '@/components/Analytics';
 import { AttributionCapture } from '@/components/AttributionCapture';
 import { AnnouncementBar } from '@/components/AnnouncementBar';
 import { SiteFooter, SiteHeader, StagingBanner } from '@/components/chrome';
-import { isProduction, siteUrl } from '@/lib/env';
+import { isProduction } from '@/lib/env';
+import { rootMetadata } from '@/lib/site-metadata';
 import './globals.css';
 
 const ubuntu = Ubuntu({
@@ -26,24 +27,9 @@ export const viewport: Viewport = {
   themeColor: '#364E9B',
 };
 
-export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl()),
-  title: {
-    default: 'BAM Mobile Detailing',
-    template: '%s · BAM Mobile Detailing',
-  },
-  description:
-    'Mobile car detailing at your home or workplace in Lexington, Kentucky. Book online. We bring water, power, and the equipment.',
-  robots: isProduction()
-    ? { index: true, follow: true }
-    : { index: false, follow: false, nocache: true },
-  openGraph: {
-    title: 'BAM Mobile Detailing',
-    description: 'Detailing that meets you outside. Lexington, Kentucky.',
-    locale: 'en_US',
-    type: 'website',
-  },
-};
+export function generateMetadata(): Metadata {
+  return rootMetadata();
+}
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
