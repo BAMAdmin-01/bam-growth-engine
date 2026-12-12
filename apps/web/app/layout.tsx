@@ -3,6 +3,7 @@ import { Ubuntu } from 'next/font/google';
 import localFont from 'next/font/local';
 import { business } from '@bam/db/catalog';
 import { Analytics } from '@/components/Analytics';
+import { ClarityRouteGuard } from '@/components/ClarityRouteGuard';
 import { GoogleTagManager } from '@/components/GoogleTagManager';
 import { AttributionCapture } from '@/components/AttributionCapture';
 import { AnnouncementBar } from '@/components/AnnouncementBar';
@@ -51,6 +52,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Analytics
           enabled={isProduction() && process.env.NEXT_PUBLIC_ANALYTICS_ENABLED === 'true'}
           gtm={
+            resolveGtm({
+              production: process.env.PRODUCTION,
+              analyticsEnabled: process.env.NEXT_PUBLIC_ANALYTICS_ENABLED,
+              containerId: process.env.NEXT_PUBLIC_GTM_CONTAINER_ID,
+            }).load
+          }
+        />
+        <ClarityRouteGuard
+          production={isProduction()}
+          analyticsEnabled={process.env.NEXT_PUBLIC_ANALYTICS_ENABLED === 'true'}
+          gtmActive={
             resolveGtm({
               production: process.env.PRODUCTION,
               analyticsEnabled: process.env.NEXT_PUBLIC_ANALYTICS_ENABLED,

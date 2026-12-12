@@ -81,11 +81,25 @@ export function resetGtmEventDedup(): void {
   seenEventIds.clear();
 }
 
+let analyticsStorage: ConsentChoice = 'denied';
+
+export function getAnalyticsStorage(): ConsentChoice {
+  return analyticsStorage;
+}
+
+export function resetAnalyticsStorage(): void {
+  analyticsStorage = 'denied';
+}
+
 export function updateConsent(
   next: Partial<Record<keyof Omit<typeof gtmConsentDefault, 'wait_for_update'>, ConsentChoice>>,
   push: (command: unknown[]) => void,
 ): void {
+  if (next.analytics_storage) analyticsStorage = next.analytics_storage;
   push(['consent', 'update', next]);
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new Event('bam-consent'));
+  }
 }
 
 /** One dataLayer push per event_id. Drops the event when GTM is not allowed. */
