@@ -11,7 +11,7 @@ import {
   type VisitQuote,
 } from './quote';
 import type { BookedVehicle, BookingRecord, BookingStore } from './store';
-import { resolveVehicleSize } from './model-size';
+import { modelRequiresQuote, resolveVehicleSize } from './model-size';
 import { yearMakeModelTrim } from './vehicle-line';
 import { generateWindows, rangesOverlap, type Schedule } from './time';
 
@@ -287,6 +287,13 @@ export class BookingEngine {
     const vehicleCap = this.deps.maxOnlineVehicles ?? 2;
     if (requested.length > vehicleCap) {
       return { ok: false as const, error: 'too_many_vehicles' as const };
+    }
+    if (
+      requested.some((vehicle) =>
+        modelRequiresQuote(vehicle.make ?? '', vehicle.model ?? '', vehicle.year ?? null),
+      )
+    ) {
+      return { ok: false as const, error: 'quote_required' as const };
     }
     const quoted = this.visitQuote(
       requested,

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { lookupModelSize, resolveVehicleSize } from './model-size';
+import { lookupModelSize, modelRequiresQuote, resolveVehicleSize } from './model-size';
 import { MODEL_SIZE_ROWS } from './model-size-rows';
 import { classifyModel } from './model-size-rules';
 
@@ -58,6 +58,24 @@ describe('model size map', () => {
     expect(classifyModel('F-250', 'Truck', 'Ford', 2024).source).toBe('hd-truck-rule');
   });
 
+  it('matches Grand Cherokee and Grand Cherokee L exactly', () => {
+    expect(lookupModelSize('Jeep', 'Grand Cherokee', 2024)?.sizeId).toBe('suv');
+    expect(lookupModelSize('Jeep', 'Grand Cherokee L', 2024)?.sizeId).toBe('large_suv');
+    expect(lookupModelSize('Jeep', 'Grand Cherokee Limited', 2024)).toBeNull();
+    expect(classifyModel('Grand Cherokee L', 'MPV', 'Jeep', 2024).sizeId).toBe('large_suv');
+    expect(classifyModel('Grand Cherokee', 'MPV', 'Jeep', 2024).sizeId).toBe('suv');
+  });
+
+  it('quotes vans even when the submitted class is a car', () => {
+    expect(modelRequiresQuote('Ford', 'Transit', 2024)).toBe(true);
+    expect(modelRequiresQuote('Ford', 'Transit Connect', 2020)).toBe(true);
+    expect(modelRequiresQuote('RAM', 'Promaster City', 2019)).toBe(true);
+    expect(
+      resolveVehicleSize({ make: 'Ford', model: 'Transit', year: 2024, sizeClassId: 'car' }),
+    ).toMatchObject({ quoteOnly: true, sizeClassId: 'car' });
+    expect(modelRequiresQuote('Ford', 'F-150', 2024)).toBe(false);
+  });
+
   it('keeps the Pacifica crossover and minivan generations apart', () => {
     expect(lookupModelSize('Chrysler', 'Pacifica', 2006)?.sizeId).toBe('suv');
     expect(lookupModelSize('Chrysler', 'Pacifica', 2024)?.sizeId).toBe('minivan');
@@ -81,8 +99,12 @@ describe('model size map', () => {
     const models = new Set(MODEL_SIZE_ROWS.map((row) => `${row.make}\t${row.model}`));
     expect(models.size).toBe(1304);
     expect(MODEL_SIZE_ROWS.every((row) => row.sizeId && row.source && row.confidence)).toBe(true);
-    const judgment = MODEL_SIZE_ROWS.filter((row) => row.confidence === 'judgment');
-    expect(judgment.some((row) => row.model === 'Telluride')).toBe(true);
-    expect(judgment.some((row) => row.model === 'Grand Highlander')).toBe(true);
+    const confirmed = MODEL_SIZE_ROWS.filter((row) => row.confidence === 'confirmed');
+    expect(confirmed.some((row) => row.model === 'Telluride' && row.sizeId === 'large_suv')).toBe(
+      true,
+    );
+    expect(confirmed.every((row) => row.note.includes('Confirmed by Bailey 2026-12-15'))).toBe(
+      true,
+    );
   });
 });

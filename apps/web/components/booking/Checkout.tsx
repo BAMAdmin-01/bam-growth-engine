@@ -12,7 +12,7 @@ import {
   zipFeeSentence,
 } from '@bam/db/catalog';
 import { assessTravel, type TravelAssessment } from '@bam/booking-core/travel';
-import { lookupModelSize } from '@bam/booking-core';
+import { lookupModelSize, modelRequiresQuote } from '@bam/booking-core';
 import { formatCents, quoteVisit, type SizeClassId } from '@bam/booking-core/quote';
 import {
   conditionChoices,
@@ -181,6 +181,7 @@ export function Checkout({
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
   const [resumeNote, setResumeNote] = useState<string | null>(null);
+  const [quoteSaved, setQuoteSaved] = useState(false);
   const [draftToken, setDraftToken] = useState<string | null>(initialResume);
   const [resumePath, setResumePath] = useState<string | null>(null);
   const [sessionId] = useState(() => crypto.randomUUID());
@@ -352,8 +353,14 @@ export function Checkout({
     );
   }
 
+  function vehicleNeedsQuote(item: { make: string; model: string; year: number | null }) {
+    return modelRequiresQuote(item.make, item.model, item.year);
+  }
+
   function sizeFor(model: string, other: boolean) {
-    if (other) return { sizeId: null as SizeClassId | null, showSizes: true, sizeTouched: false };
+    if (other || modelRequiresQuote(vehicle.make, model, vehicle.year)) {
+      return { sizeId: null as SizeClassId | null, showSizes: false, sizeTouched: false };
+    }
     const mapped = lookupModelSize(vehicle.make, model, vehicle.year);
     return {
       sizeId: (mapped?.sizeId ?? null) as SizeClassId | null,
@@ -406,6 +413,9 @@ export function Checkout({
             if (item.make !== make || item.year !== year || item.makeIsOther) return item;
             const kept = reconcileLoadedModels(item, names);
             if (kept !== item || !kept.model || kept.modelIsOther || kept.sizeTouched) return kept;
+            if (modelRequiresQuote(kept.make, kept.model, kept.year)) {
+              return { ...kept, sizeId: null, showSizes: false };
+            }
             const mapped = lookupModelSize(kept.make, kept.model, kept.year);
             if (!mapped) return { ...kept, sizeId: null, showSizes: true };
             if (kept.sizeId === mapped.sizeId && !kept.showSizes) return kept;
@@ -529,6 +539,10 @@ export function Checkout({
       if (payload.resumeToken) setDraftToken(payload.resumeToken);
       if (payload.resumePath) setResumePath(payload.resumePath);
       track('contact_submitted', { follow_up: follow, marketing: ads, vehicles: vehicles.length });
+      if (vehicles.some((item) => vehicleNeedsQuote(item))) {
+        setQuoteSaved(true);
+        return;
+      }
       setStep(2);
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : 'Could not save this booking.');
@@ -553,7 +567,14 @@ export function Checkout({
 
   async function pickWindow(window: { start: string; end: string; label: string }) {
     const lead = vehicles[0];
-    if (!lead?.serviceId || !lead.sizeId || !savedContact) return;
+    if (
+      !lead?.serviceId ||
+      !lead.sizeId ||
+      !savedContact ||
+      vehicles.some((item) => vehicleNeedsQuote(item))
+    ) {
+      return;
+    }
     setPending(true);
     setError(null);
     try {
@@ -570,6 +591,9 @@ export function Checkout({
             serviceId: item.serviceId,
             sizeClassId: item.sizeId,
             addonIds: item.addonIds,
+            year: item.year,
+            make: item.make,
+            model: item.model,
           })),
           start: window.start,
           end: window.end,
@@ -811,7 +835,22 @@ export function Checkout({
           </p>
         ) : null}
 
-        {steps[step]?.id === 'vehicle' ? (
+        {quoteSaved ? (
+          <div className="mt-6 grid gap-4">
+            <p className="rounded-2xl border border-line p-4 text-sm leading-relaxed" role="status">
+              Your request is saved. We will quote this van. There is no deposit.
+            </p>
+            <button
+              type="button"
+              className="text-sm font-semibold text-pine underline"
+              onClick={() => setQuoteSaved(false)}
+            >
+              Back
+            </button>
+          </div>
+        ) : null}
+
+        {!quoteSaved && steps[step]?.id === 'vehicle' ? (
           <div className="mt-6 grid gap-6">
             <label className="grid gap-1 text-sm font-semibold">
               ZIP code
@@ -1169,7 +1208,16 @@ export function Checkout({
                 />
               </label>
             ) : null}
-            {vehicle.model ? (
+            {vehicle.model && vehicleNeedsQuote(vehicle) ? (
+              <p
+                className="rounded-2xl border border-line p-4 text-sm leading-relaxed"
+                role="status"
+              >
+                Vans are quoted, not booked online. There is no deposit. Continue and we will save
+                your request. Follow-up and news stay off unless you check them.
+              </p>
+            ) : null}
+            {vehicle.model && !vehicleNeedsQuote(vehicle) ? (
               <p className="text-sm">
                 {vehicle.sizeId
                   ? `Priced as ${sizes.find((item) => item.id === vehicle.sizeId)?.name}.`
@@ -1209,7 +1257,7 @@ export function Checkout({
                 !zipOk ||
                 vehicles.some(
                   (item) =>
-                    !item.sizeId ||
+                    (!item.sizeId && !vehicleNeedsQuote(item)) ||
                     (!item.restored && (!item.year || !item.make.trim() || !item.model.trim())),
                 )
               }
@@ -1218,12 +1266,14 @@ export function Checkout({
                 setStep(1);
               }}
             >
-              {areaWelcome?.requestQuote ? 'Request a quote' : 'Continue'}
+              {vehicles.some((item) => vehicleNeedsQuote(item)) || areaWelcome?.requestQuote
+                ? 'Request a quote'
+                : 'Continue'}
             </button>
           </div>
         ) : null}
 
-        {steps[step]?.id === 'contact' ? (
+        {!quoteSaved && steps[step]?.id === 'contact' ? (
           <form className="mt-6 grid gap-4" onSubmit={saveContact}>
             <div className="rounded-2xl border border-line bg-paper p-4 text-sm leading-relaxed">
               <p className="font-semibold">Saved when you submit</p>
@@ -1283,7 +1333,7 @@ export function Checkout({
           </form>
         ) : null}
 
-        {steps[step]?.id === 'service' ? (
+        {!quoteSaved && steps[step]?.id === 'service' ? (
           <div className="mt-6 grid gap-4">
             {vehicleTabs}
             <p className="text-sm">{conditionPrompt}</p>
@@ -1404,7 +1454,7 @@ export function Checkout({
           </div>
         ) : null}
 
-        {steps[step]?.id === 'addons' ? (
+        {!quoteSaved && steps[step]?.id === 'addons' ? (
           <div className="mt-6 grid gap-3">
             {vehicleTabs}
             <p className="text-sm">
@@ -1465,7 +1515,7 @@ export function Checkout({
           </div>
         ) : null}
 
-        {steps[step]?.id === 'address' ? (
+        {!quoteSaved && steps[step]?.id === 'address' ? (
           <form
             className="mt-6 grid gap-4"
             onSubmit={(event) => {
@@ -1542,7 +1592,7 @@ export function Checkout({
           </form>
         ) : null}
 
-        {steps[step]?.id === 'time' ? (
+        {!quoteSaved && steps[step]?.id === 'time' ? (
           <div className="mt-6 grid gap-4">
             <p className="text-sm">{demoAvailabilityLabel}</p>
             <label className="flex min-h-11 items-start gap-3 text-sm">
@@ -1620,7 +1670,7 @@ export function Checkout({
           </div>
         ) : null}
 
-        {steps[step]?.id === 'review' ? (
+        {!quoteSaved && steps[step]?.id === 'review' ? (
           <div className="mt-6 grid gap-4">
             <Summary
               quote={quote}
@@ -1692,7 +1742,7 @@ export function Checkout({
           </div>
         ) : null}
 
-        {step > 0 && step < 6 ? (
+        {!quoteSaved && step > 0 && step < 6 ? (
           <button
             type="button"
             className="mt-6 text-sm font-semibold text-pine underline"

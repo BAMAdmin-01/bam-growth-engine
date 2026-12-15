@@ -46,3 +46,20 @@ test('year, make, model, and size stay selected on touch', async ({ page }) => {
   await page.getByRole('radio', { name: /^Car/ }).click();
   await expect(page.getByText('Priced as Car')).toBeVisible();
 });
+
+test('a van is quoted and does not offer a deposit', async ({ page }) => {
+  await page.route('**/api/vehicle-models**', async (route) => {
+    await route.fulfill({ json: { models: ['Transit'], unavailable: false } });
+  });
+  await page.goto('/book');
+  await page.getByRole('radio', { name: '2026' }).click();
+  await page.getByRole('button', { name: 'Ford', exact: true }).click();
+  const modelSearch = page.getByRole('combobox', { name: 'Search models' });
+  await modelSearch.click();
+  await modelSearch.fill('Transit');
+  await page.getByRole('button', { name: 'Transit', exact: true }).click();
+  await expect(page.getByText('Vans are quoted, not booked online.')).toBeVisible();
+  await expect(page.getByText('Priced as')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Request a quote' })).toBeVisible();
+  await expect(page.getByText('$1.00')).toHaveCount(0);
+});

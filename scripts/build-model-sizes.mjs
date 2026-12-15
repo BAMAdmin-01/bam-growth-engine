@@ -89,6 +89,7 @@ for (const row of smoothed.sort(
     prev.make === row.make &&
     prev.model === row.model &&
     prev.decision.sizeId === row.decision.sizeId &&
+    prev.decision.quoteOnly === row.decision.quoteOnly &&
     prev.yearTo + 1 === row.yearFrom
   ) {
     prev.yearTo = row.yearTo;
@@ -110,6 +111,7 @@ export interface ModelSizeRow {
   source: string;
   confidence: ModelSizeConfidence;
   note: string;
+  quoteOnly: boolean;
 }
 
 /** Built from NHTSA passenger models, 1990-2027, and model-size-rules.ts. */
@@ -123,6 +125,7 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = ${JSON.stringify(
     source: row.decision.source,
     confidence: row.decision.confidence,
     note: row.decision.note,
+    quoteOnly: row.decision.quoteOnly === true,
   })),
   null,
   2,
@@ -139,7 +142,7 @@ const csv = rows
       row.make,
       row.model,
       years,
-      row.decision.sizeId,
+      row.decision.quoteOnly ? 'quote' : row.decision.sizeId,
       row.decision.source,
       row.decision.confidence,
       row.decision.note,

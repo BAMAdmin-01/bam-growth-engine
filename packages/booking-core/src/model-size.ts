@@ -12,6 +12,10 @@ for (const row of MODEL_SIZE_ROWS) {
 }
 
 /** Exact NHTSA make and model. The narrowest matching year range wins. */
+export function modelRequiresQuote(make: string, model: string, year: number | null): boolean {
+  return lookupModelSize(make, model, year)?.quoteOnly === true;
+}
+
 export function lookupModelSize(
   make: string,
   model: string,
@@ -34,13 +38,41 @@ export function resolveVehicleSize(input: {
   model?: string | null;
   year?: number | null;
   sizeClassId: SizeClassId;
-}): { sizeClassId: SizeClassId; sizeReview: boolean; mappedSizeClassId: SizeClassId | null } {
+}): {
+  sizeClassId: SizeClassId;
+  sizeReview: boolean;
+  mappedSizeClassId: SizeClassId | null;
+  quoteOnly: boolean;
+} {
   const mapped = lookupModelSize(input.make ?? '', input.model ?? '', input.year ?? null);
   if (!mapped) {
-    return { sizeClassId: input.sizeClassId, sizeReview: false, mappedSizeClassId: null };
+    return {
+      sizeClassId: input.sizeClassId,
+      sizeReview: false,
+      mappedSizeClassId: null,
+      quoteOnly: false,
+    };
+  }
+  if (mapped.quoteOnly) {
+    return {
+      sizeClassId: input.sizeClassId,
+      sizeReview: input.sizeClassId !== mapped.sizeId,
+      mappedSizeClassId: mapped.sizeId,
+      quoteOnly: true,
+    };
   }
   if (input.sizeClassId === mapped.sizeId) {
-    return { sizeClassId: mapped.sizeId, sizeReview: false, mappedSizeClassId: mapped.sizeId };
+    return {
+      sizeClassId: mapped.sizeId,
+      sizeReview: false,
+      mappedSizeClassId: mapped.sizeId,
+      quoteOnly: false,
+    };
   }
-  return { sizeClassId: input.sizeClassId, sizeReview: true, mappedSizeClassId: mapped.sizeId };
+  return {
+    sizeClassId: input.sizeClassId,
+    sizeReview: true,
+    mappedSizeClassId: mapped.sizeId,
+    quoteOnly: false,
+  };
 }

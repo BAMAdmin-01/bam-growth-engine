@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { SIZE_CLASS_IDS, type SizeClassId } from '@bam/booking-core';
+import { SIZE_CLASS_IDS, modelRequiresQuote, type SizeClassId } from '@bam/booking-core';
 import {
   asRecord,
   asString,
@@ -47,6 +47,13 @@ export async function POST(req: Request) {
       ];
     }),
   );
+  const quoted = listed.some((item) => {
+    const row = asRecord(item);
+    if (!row) return false;
+    const year = typeof row.year === 'number' ? row.year : null;
+    return modelRequiresQuote(asString(row.make), asString(row.model), year);
+  });
+  if (quoted) return errorBody('quote_required', 400);
   const result = await getRuntime().engine.createHold({
     sessionId: asString(body.sessionId),
     zip: asString(body.zip),

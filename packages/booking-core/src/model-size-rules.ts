@@ -5,14 +5,18 @@
  */
 export const sizeClassIds = ['car', 'suv', 'truck', 'large_suv', 'large_truck', 'minivan'] as const;
 export type ModelSizeId = (typeof sizeClassIds)[number];
-export type ModelSizeConfidence = 'rule-derived' | 'judgment';
+export type ModelSizeConfidence = 'rule-derived' | 'judgment' | 'confirmed';
 
 export interface SizeDecision {
   sizeId: ModelSizeId;
   source: string;
   confidence: ModelSizeConfidence;
   note: string;
+  /** Not booked online. A size change cannot clear this. */
+  quoteOnly?: boolean;
 }
+
+export const CONFIRMED_BY_BAILEY = 'Confirmed by Bailey 2026-12-15.';
 
 /** Half-ton and compact pickups. Not the HD trucks below. */
 export const halfTonModels = [
@@ -42,7 +46,10 @@ export const halfTonModels = [
 export const largeTruckPattern =
   /\b(F-2[45]0|F-3[05]0|F-4[05]0|F-550|F-600|F-650|F-750|2500|3500|4500|5500|Super Duty|\bHD\b)\b/i;
 
-/** Full-size truck-based SUVs. Midsize 3-rows are judgment calls, not this list. */
+/**
+ * Full-size and Bailey-confirmed 3-row SUVs.
+ * Names match the whole NHTSA model. "Grand Cherokee" is not in this list.
+ */
 export const largeSuvModels = [
   'Tahoe',
   'Suburban',
@@ -62,6 +69,52 @@ export const largeSuvModels = [
   'QX80',
   'GLS',
   'X7',
+  'Telluride',
+  'Palisade',
+  'Highlander',
+  'Grand Highlander',
+  'Pilot',
+  'Explorer',
+  'Atlas',
+  'Traverse',
+  'Pathfinder',
+  'CX-90',
+  'Ascent',
+  'Enclave',
+  'Grand Cherokee L',
+] as const;
+
+/**
+ * Exact NHTSA model names that are not booked online.
+ * Transit Connect and Promaster City are compact vans. They are still vans,
+ * so they are quoted rather than priced as Compact/Mid SUVs.
+ */
+export const quoteVanModels = [
+  'Transit',
+  'Transit Connect',
+  'Sprinter',
+  'eSprinter',
+  'Express',
+  'Savana',
+  'ProMaster 1500',
+  'ProMaster 2500',
+  'ProMaster 3500',
+  'Promaster City',
+  'E-150',
+  'E-250',
+  'E-350',
+  'E-450',
+  'Ram Van',
+  'Vandura',
+  'Rally',
+  'Safari',
+  'Astro',
+  'Astro Van',
+  'NV',
+  'NV200',
+  'Metris',
+  'City Express',
+  'Cargo Van',
 ] as const;
 
 export const minivanModels = [
@@ -83,8 +136,6 @@ export const minivanModels = [
   'Uplander',
   'Venture',
   'Montana',
-  'Astro',
-  'Safari',
   'Aerostar',
   'Previa',
   'MPV',
@@ -96,162 +147,8 @@ export const minivanModels = [
   'Mazda5',
 ] as const;
 
-/**
- * Proposed class for Bailey to confirm. These are not verified shop rules.
- * Midsize 3-row crossovers stay Compact/Mid SUV until Bailey says otherwise.
- */
-export const judgmentModels: Record<string, SizeDecision> = {
-  Telluride: {
-    sizeId: 'suv',
-    source: 'judgment-3-row',
-    confidence: 'judgment',
-    note: 'Midsize 3-row. Confirm if this should be Large/XL SUV instead of Compact/Mid SUV.',
-  },
-  Palisade: {
-    sizeId: 'suv',
-    source: 'judgment-3-row',
-    confidence: 'judgment',
-    note: 'Midsize 3-row. Confirm if this should be Large/XL SUV instead of Compact/Mid SUV.',
-  },
-  'Grand Highlander': {
-    sizeId: 'suv',
-    source: 'judgment-3-row',
-    confidence: 'judgment',
-    note: 'Midsize 3-row. Confirm if this should be Large/XL SUV instead of Compact/Mid SUV.',
-  },
-  Pilot: {
-    sizeId: 'suv',
-    source: 'judgment-3-row',
-    confidence: 'judgment',
-    note: 'Midsize 3-row. Confirm if this should be Large/XL SUV instead of Compact/Mid SUV.',
-  },
-  Explorer: {
-    sizeId: 'suv',
-    source: 'judgment-3-row',
-    confidence: 'judgment',
-    note: 'Midsize 3-row. Confirm if this should be Large/XL SUV instead of Compact/Mid SUV.',
-  },
-  Atlas: {
-    sizeId: 'suv',
-    source: 'judgment-3-row',
-    confidence: 'judgment',
-    note: 'Midsize 3-row. Confirm if this should be Large/XL SUV instead of Compact/Mid SUV.',
-  },
-  Traverse: {
-    sizeId: 'suv',
-    source: 'judgment-3-row',
-    confidence: 'judgment',
-    note: 'Midsize 3-row. Confirm if this should be Large/XL SUV instead of Compact/Mid SUV.',
-  },
-  Highlander: {
-    sizeId: 'suv',
-    source: 'judgment-3-row',
-    confidence: 'judgment',
-    note: 'Midsize 3-row. Confirm if this should be Large/XL SUV instead of Compact/Mid SUV.',
-  },
-  Pathfinder: {
-    sizeId: 'suv',
-    source: 'judgment-3-row',
-    confidence: 'judgment',
-    note: 'Midsize 3-row. Confirm if this should be Large/XL SUV instead of Compact/Mid SUV.',
-  },
-  'CX-90': {
-    sizeId: 'suv',
-    source: 'judgment-3-row',
-    confidence: 'judgment',
-    note: 'Midsize 3-row. Confirm if this should be Large/XL SUV instead of Compact/Mid SUV.',
-  },
-  'Grand Cherokee': {
-    sizeId: 'suv',
-    source: 'judgment-3-row',
-    confidence: 'judgment',
-    note: 'Midsize SUV. Confirm Compact/Mid SUV versus Large/XL SUV.',
-  },
-  'Grand Cherokee L': {
-    sizeId: 'suv',
-    source: 'judgment-3-row',
-    confidence: 'judgment',
-    note: 'Extended 3-row Grand Cherokee. Confirm Compact/Mid SUV versus Large/XL SUV.',
-  },
-  Ascent: {
-    sizeId: 'suv',
-    source: 'judgment-3-row',
-    confidence: 'judgment',
-    note: 'Midsize 3-row. Confirm if this should be Large/XL SUV instead of Compact/Mid SUV.',
-  },
-  Enclave: {
-    sizeId: 'suv',
-    source: 'judgment-3-row',
-    confidence: 'judgment',
-    note: 'Midsize 3-row. Confirm if this should be Large/XL SUV instead of Compact/Mid SUV.',
-  },
-  'Titan XD': {
-    sizeId: 'large_truck',
-    source: 'judgment-xd',
-    confidence: 'judgment',
-    note: 'Heavier than a half-ton Titan and lighter than a 2500. Confirm Truck versus Large/XL Truck.',
-  },
-  Transit: {
-    sizeId: 'large_truck',
-    source: 'judgment-van',
-    confidence: 'judgment',
-    note: 'Full-size van. No van class. Proposed Large/XL Truck.',
-  },
-  Sprinter: {
-    sizeId: 'large_truck',
-    source: 'judgment-van',
-    confidence: 'judgment',
-    note: 'Full-size van. No van class. Proposed Large/XL Truck.',
-  },
-  Express: {
-    sizeId: 'large_truck',
-    source: 'judgment-van',
-    confidence: 'judgment',
-    note: 'Full-size van. No van class. Proposed Large/XL Truck.',
-  },
-  Savana: {
-    sizeId: 'large_truck',
-    source: 'judgment-van',
-    confidence: 'judgment',
-    note: 'Full-size van. No van class. Proposed Large/XL Truck.',
-  },
-  ProMaster: {
-    sizeId: 'large_truck',
-    source: 'judgment-van',
-    confidence: 'judgment',
-    note: 'Full-size van. No van class. Proposed Large/XL Truck.',
-  },
-  'Transit Connect': {
-    sizeId: 'suv',
-    source: 'judgment-van',
-    confidence: 'judgment',
-    note: 'Compact van. No van class. Proposed Compact/Mid SUV.',
-  },
-  'ProMaster 1500': {
-    sizeId: 'large_truck',
-    source: 'judgment-van',
-    confidence: 'judgment',
-    note: 'Full-size van. No van class. Proposed Large/XL Truck.',
-  },
-  'ProMaster 2500': {
-    sizeId: 'large_truck',
-    source: 'judgment-van',
-    confidence: 'judgment',
-    note: 'Full-size van. No van class. Proposed Large/XL Truck.',
-  },
-  'ProMaster 3500': {
-    sizeId: 'large_truck',
-    source: 'judgment-van',
-    confidence: 'judgment',
-    note: 'Full-size van. No van class. Proposed Large/XL Truck.',
-  },
-  'Promaster City': {
-    sizeId: 'suv',
-    source: 'judgment-van',
-    confidence: 'judgment',
-    note: 'Compact van. No van class. Proposed Compact/Mid SUV.',
-  },
-};
+/** Still unconfirmed. Titan XD is not its own NHTSA model. */
+export const judgmentModels: Record<string, SizeDecision> = {};
 
 /** A model whose class changed. These years win over the lists above. */
 export const yearOverrides: Array<{
@@ -290,6 +187,23 @@ export const yearOverrides: Array<{
 const halfTon = new Set<string>(halfTonModels);
 const largeSuv = new Set<string>(largeSuvModels);
 const minivan = new Set<string>(minivanModels);
+const quoteVans = new Set<string>(quoteVanModels);
+const confirmedLargeSuv = new Set<string>([
+  'Telluride',
+  'Palisade',
+  'Highlander',
+  'Grand Highlander',
+  'Pilot',
+  'Explorer',
+  'Atlas',
+  'Traverse',
+  'Pathfinder',
+  'CX-90',
+  'Ascent',
+  'Enclave',
+  'Grand Cherokee L',
+]);
+const compactQuoteVans = new Set(['Transit Connect', 'Promaster City', 'NV200', 'City Express']);
 
 export function classifyModel(
   model: string,
@@ -297,6 +211,33 @@ export function classifyModel(
   make: string,
   year: number,
 ): SizeDecision {
+  if (quoteVans.has(model)) {
+    return {
+      sizeId: 'large_truck',
+      quoteOnly: true,
+      source: 'van-quote',
+      confidence: 'confirmed',
+      note: compactQuoteVans.has(model)
+        ? `${CONFIRMED_BY_BAILEY} Compact van. Quoted instead of booked. Not priced as a Compact/Mid SUV.`
+        : `${CONFIRMED_BY_BAILEY} Van. Not booked online. Request a quote. No deposit.`,
+    };
+  }
+  if (model === 'Grand Cherokee') {
+    return {
+      sizeId: 'suv',
+      source: 'bailey-grand-cherokee',
+      confidence: 'confirmed',
+      note: `${CONFIRMED_BY_BAILEY} Two-row Grand Cherokee stays Compact/Mid SUV. The name is matched exactly, not as a prefix.`,
+    };
+  }
+  if (confirmedLargeSuv.has(model)) {
+    return {
+      sizeId: 'large_suv',
+      source: 'bailey-large-suv',
+      confidence: 'confirmed',
+      note: `${CONFIRMED_BY_BAILEY} Large/XL SUV.`,
+    };
+  }
   const override = yearOverrides.find(
     (row) => row.make === make && row.model === model && year >= row.yearFrom && year <= row.yearTo,
   );

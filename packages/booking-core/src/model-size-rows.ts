@@ -9,6 +9,7 @@ export interface ModelSizeRow {
   source: string;
   confidence: ModelSizeConfidence;
   note: string;
+  quoteOnly: boolean;
 }
 
 /** Built from NHTSA passenger models, 1990-2027, and model-size-rules.ts. */
@@ -21,7 +22,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Acura",
@@ -31,7 +33,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Acura",
@@ -41,7 +44,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Acura",
@@ -51,7 +55,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Acura",
@@ -61,7 +66,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Acura",
@@ -71,7 +77,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Acura",
@@ -81,7 +88,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Acura",
@@ -91,7 +99,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Acura",
@@ -101,7 +110,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Acura",
@@ -111,7 +121,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Acura",
@@ -121,7 +132,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Acura",
@@ -131,7 +143,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Acura",
@@ -141,7 +154,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Acura",
@@ -151,7 +165,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Acura",
@@ -161,7 +176,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Acura",
@@ -171,7 +187,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Acura",
@@ -181,7 +198,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Acura",
@@ -191,7 +209,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Acura",
@@ -201,7 +220,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Acura",
@@ -211,7 +231,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Acura",
@@ -221,7 +242,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Alfa Romeo",
@@ -231,7 +253,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Alfa Romeo",
@@ -241,7 +264,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Alfa Romeo",
@@ -251,7 +275,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Alfa Romeo",
@@ -261,7 +286,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Alfa Romeo",
@@ -271,7 +297,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Alfa Romeo",
@@ -281,7 +308,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Alfa Romeo",
@@ -291,7 +319,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Alfa Romeo",
@@ -301,7 +330,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Alfa Romeo",
@@ -311,7 +341,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -321,7 +352,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -331,7 +363,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -341,7 +374,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -351,7 +385,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -361,7 +396,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -371,7 +407,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -381,7 +418,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -391,7 +429,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -401,7 +440,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -411,7 +451,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -421,7 +462,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -431,7 +473,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-type-smoothed",
     "confidence": "rule-derived",
-    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years."
+    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -441,7 +484,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -451,7 +495,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -461,7 +506,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -471,7 +517,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -481,7 +528,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -491,7 +539,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -501,7 +550,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -511,7 +561,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -521,7 +572,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -531,7 +583,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -541,7 +594,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -551,7 +605,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -561,7 +616,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-type-smoothed",
     "confidence": "rule-derived",
-    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years."
+    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -571,7 +627,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -581,7 +638,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -591,7 +649,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -601,7 +660,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -611,7 +671,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -621,7 +682,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -631,7 +693,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -641,7 +704,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -651,7 +715,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -661,7 +726,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -671,7 +737,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -681,7 +748,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -691,7 +759,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -701,7 +770,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -711,7 +781,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -721,7 +792,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -731,7 +803,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-type-smoothed",
     "confidence": "rule-derived",
-    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years."
+    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -741,7 +814,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -751,7 +825,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -761,7 +836,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -771,7 +847,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -781,7 +858,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -791,7 +869,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -801,7 +880,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -811,7 +891,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -821,7 +902,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -831,7 +913,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -841,7 +924,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -851,7 +935,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -861,7 +946,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -871,7 +957,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -881,7 +968,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -891,7 +979,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -901,7 +990,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -911,7 +1001,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -921,7 +1012,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -931,7 +1023,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-type-smoothed",
     "confidence": "rule-derived",
-    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years."
+    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -941,7 +1034,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -951,7 +1045,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-type-smoothed",
     "confidence": "rule-derived",
-    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years."
+    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -961,7 +1056,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -971,7 +1067,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-type-smoothed",
     "confidence": "rule-derived",
-    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years."
+    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -981,7 +1078,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-type-smoothed",
     "confidence": "rule-derived",
-    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years."
+    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -991,7 +1089,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -1001,7 +1100,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -1011,7 +1111,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -1021,7 +1122,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -1031,7 +1133,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -1041,7 +1144,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -1051,7 +1155,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-type-smoothed",
     "confidence": "rule-derived",
-    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years."
+    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -1061,7 +1166,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -1071,7 +1177,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -1081,7 +1188,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -1091,7 +1199,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -1101,7 +1210,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -1111,7 +1221,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -1121,7 +1232,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -1131,7 +1243,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -1141,7 +1254,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -1151,7 +1265,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -1161,7 +1276,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-type-smoothed",
     "confidence": "rule-derived",
-    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years."
+    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -1171,7 +1287,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -1181,7 +1298,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -1191,7 +1309,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Audi",
@@ -1201,7 +1320,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1211,7 +1331,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1221,7 +1342,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1231,7 +1353,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1241,7 +1364,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1251,7 +1375,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1261,7 +1386,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1271,7 +1397,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1281,7 +1408,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1291,7 +1419,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1301,7 +1430,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1311,7 +1441,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1321,7 +1452,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1331,7 +1463,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1341,7 +1474,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1351,7 +1485,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1361,7 +1496,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1371,7 +1507,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1381,7 +1518,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1391,7 +1529,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1401,7 +1540,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1411,7 +1551,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1421,7 +1562,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1431,7 +1573,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1441,7 +1584,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1451,7 +1595,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1461,7 +1606,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1471,7 +1617,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1481,7 +1628,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1491,7 +1639,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1501,7 +1650,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1511,7 +1661,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1521,7 +1672,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1531,7 +1683,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1541,7 +1694,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1551,7 +1705,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1561,7 +1716,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1571,7 +1727,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1581,7 +1738,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1591,7 +1749,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1601,7 +1760,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1611,7 +1771,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1621,7 +1782,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1631,7 +1793,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1641,7 +1804,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1651,7 +1815,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1661,7 +1826,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1671,7 +1837,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1681,7 +1848,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1691,7 +1859,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1701,7 +1870,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1711,7 +1881,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1721,7 +1892,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1731,7 +1903,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1741,7 +1914,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1751,7 +1925,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1761,7 +1936,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1771,7 +1947,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1781,7 +1958,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-type-smoothed",
     "confidence": "rule-derived",
-    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years."
+    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1791,7 +1969,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1801,7 +1980,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1811,7 +1991,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1821,7 +2002,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1831,7 +2013,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1841,7 +2024,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1851,7 +2035,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1861,7 +2046,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1871,7 +2057,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1881,7 +2068,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1891,7 +2079,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-type-smoothed",
     "confidence": "rule-derived",
-    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years."
+    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1901,7 +2090,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1911,7 +2101,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1921,7 +2112,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1931,7 +2123,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1941,7 +2134,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1951,7 +2145,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1961,7 +2156,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1971,7 +2167,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1981,7 +2178,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -1991,7 +2189,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2001,7 +2200,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2011,7 +2211,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2021,7 +2222,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2031,7 +2233,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2041,7 +2244,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2051,7 +2255,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2061,7 +2266,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2071,7 +2277,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2081,7 +2288,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2091,7 +2299,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2101,7 +2310,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2111,7 +2321,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2121,7 +2332,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2131,7 +2343,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2141,7 +2354,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2151,7 +2365,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2161,7 +2376,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2171,7 +2387,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2181,7 +2398,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2191,7 +2409,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2201,7 +2420,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2211,7 +2431,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2221,7 +2442,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2231,7 +2453,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2241,7 +2464,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2251,7 +2475,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2261,7 +2486,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2271,7 +2497,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2281,7 +2508,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2291,7 +2519,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2301,7 +2530,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2311,7 +2541,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2321,7 +2552,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2331,7 +2563,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2341,7 +2574,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2351,7 +2585,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2361,7 +2596,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2371,7 +2607,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2381,7 +2618,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2391,7 +2629,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2401,7 +2640,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2411,7 +2651,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-type-smoothed",
     "confidence": "rule-derived",
-    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years."
+    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2421,7 +2662,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2431,7 +2673,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2441,7 +2684,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-type-smoothed",
     "confidence": "rule-derived",
-    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years."
+    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2451,7 +2695,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2461,7 +2706,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2471,7 +2717,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2481,7 +2728,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2491,7 +2739,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2501,7 +2750,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-type-smoothed",
     "confidence": "rule-derived",
-    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years."
+    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2511,7 +2761,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2521,7 +2772,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2531,7 +2783,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2541,7 +2794,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2551,7 +2805,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2561,7 +2816,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2571,7 +2827,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2581,7 +2838,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2591,7 +2849,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2601,7 +2860,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2611,7 +2871,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2621,7 +2882,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2631,7 +2893,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2641,7 +2904,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2651,7 +2915,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2661,7 +2926,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2671,7 +2937,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2681,7 +2948,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2691,7 +2959,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2701,7 +2970,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2711,7 +2981,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2721,7 +2992,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2731,7 +3003,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2741,7 +3014,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2751,7 +3025,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2761,7 +3036,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2771,7 +3047,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2781,7 +3058,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2791,7 +3069,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2801,7 +3080,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2811,7 +3091,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2821,7 +3102,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2831,7 +3113,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2841,7 +3124,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2851,7 +3135,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2861,7 +3146,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2871,7 +3157,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2881,7 +3168,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2891,7 +3179,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2901,7 +3190,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2911,7 +3201,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2921,7 +3212,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2931,7 +3223,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2941,7 +3234,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2951,7 +3245,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2961,7 +3256,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2971,7 +3267,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2981,7 +3278,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -2991,7 +3289,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -3001,7 +3300,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -3011,7 +3311,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -3021,7 +3322,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -3031,7 +3333,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -3041,7 +3344,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -3051,7 +3355,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -3061,7 +3366,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -3071,7 +3377,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -3081,7 +3388,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -3091,7 +3399,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-type-smoothed",
     "confidence": "rule-derived",
-    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years."
+    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -3101,7 +3410,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -3111,7 +3421,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "large_suv",
     "source": "full-size-suv-rule",
     "confidence": "rule-derived",
-    "note": "Full-size SUV name in the size config."
+    "note": "Full-size SUV name in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -3121,7 +3432,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -3131,7 +3443,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -3141,7 +3454,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -3151,7 +3465,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "BMW",
@@ -3161,7 +3476,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Buick",
@@ -3171,7 +3487,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Buick",
@@ -3181,7 +3498,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Buick",
@@ -3191,7 +3509,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Buick",
@@ -3201,7 +3520,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Buick",
@@ -3211,17 +3531,19 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Buick",
     "model": "Enclave",
     "yearFrom": 2007,
     "yearTo": 2027,
-    "sizeId": "suv",
-    "source": "judgment-3-row",
-    "confidence": "judgment",
-    "note": "Midsize 3-row. Confirm if this should be Large/XL SUV instead of Compact/Mid SUV."
+    "sizeId": "large_suv",
+    "source": "bailey-large-suv",
+    "confidence": "confirmed",
+    "note": "Confirmed by Bailey 2026-12-15. Large/XL SUV.",
+    "quoteOnly": false
   },
   {
     "make": "Buick",
@@ -3231,7 +3553,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Buick",
@@ -3241,7 +3564,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Buick",
@@ -3251,7 +3575,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Buick",
@@ -3261,7 +3586,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Buick",
@@ -3271,7 +3597,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Buick",
@@ -3281,7 +3608,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Buick",
@@ -3291,7 +3619,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Buick",
@@ -3301,7 +3630,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Buick",
@@ -3311,7 +3641,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Buick",
@@ -3321,7 +3652,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Buick",
@@ -3331,7 +3663,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Buick",
@@ -3341,7 +3674,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Buick",
@@ -3351,7 +3685,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Buick",
@@ -3361,7 +3696,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Buick",
@@ -3371,7 +3707,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Buick",
@@ -3381,7 +3718,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Buick",
@@ -3391,7 +3729,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Buick",
@@ -3401,7 +3740,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Buick",
@@ -3411,7 +3751,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Buick",
@@ -3421,7 +3762,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Buick",
@@ -3431,7 +3773,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Buick",
@@ -3441,7 +3784,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Cadillac",
@@ -3451,7 +3795,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Cadillac",
@@ -3461,7 +3806,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Cadillac",
@@ -3471,7 +3817,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Cadillac",
@@ -3481,7 +3828,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Cadillac",
@@ -3491,7 +3839,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Cadillac",
@@ -3501,7 +3850,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Cadillac",
@@ -3511,7 +3861,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Cadillac",
@@ -3521,7 +3872,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Cadillac",
@@ -3531,7 +3883,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Cadillac",
@@ -3541,7 +3894,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Cadillac",
@@ -3551,7 +3905,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Cadillac",
@@ -3561,7 +3916,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Cadillac",
@@ -3571,7 +3927,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Cadillac",
@@ -3581,7 +3938,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Cadillac",
@@ -3591,7 +3949,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "large_suv",
     "source": "full-size-suv-rule",
     "confidence": "rule-derived",
-    "note": "Full-size SUV name in the size config."
+    "note": "Full-size SUV name in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Cadillac",
@@ -3601,7 +3960,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "large_suv",
     "source": "full-size-suv-rule",
     "confidence": "rule-derived",
-    "note": "Full-size SUV name in the size config."
+    "note": "Full-size SUV name in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Cadillac",
@@ -3611,7 +3971,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Cadillac",
@@ -3621,7 +3982,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Cadillac",
@@ -3631,7 +3993,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Cadillac",
@@ -3641,7 +4004,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Cadillac",
@@ -3651,7 +4015,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-type-smoothed",
     "confidence": "rule-derived",
-    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years."
+    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years.",
+    "quoteOnly": false
   },
   {
     "make": "Cadillac",
@@ -3661,7 +4026,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Cadillac",
@@ -3671,7 +4037,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-type-smoothed",
     "confidence": "rule-derived",
-    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years."
+    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years.",
+    "quoteOnly": false
   },
   {
     "make": "Cadillac",
@@ -3681,7 +4048,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Cadillac",
@@ -3691,7 +4059,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Cadillac",
@@ -3701,7 +4070,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Cadillac",
@@ -3711,7 +4081,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Cadillac",
@@ -3721,7 +4092,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Cadillac",
@@ -3731,7 +4103,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Cadillac",
@@ -3741,7 +4114,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Cadillac",
@@ -3751,7 +4125,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Cadillac",
@@ -3761,7 +4136,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Cadillac",
@@ -3771,7 +4147,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Cadillac",
@@ -3781,7 +4158,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -3791,7 +4169,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -3801,7 +4180,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -3811,7 +4191,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -3821,107 +4202,19 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
     "model": "Astro Van",
     "yearFrom": 1990,
-    "yearTo": 1992,
-    "sizeId": "truck",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
-  },
-  {
-    "make": "Chevrolet",
-    "model": "Astro Van",
-    "yearFrom": 1993,
-    "yearTo": 1993,
-    "sizeId": "suv",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
-  },
-  {
-    "make": "Chevrolet",
-    "model": "Astro Van",
-    "yearFrom": 1994,
-    "yearTo": 1994,
-    "sizeId": "truck",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
-  },
-  {
-    "make": "Chevrolet",
-    "model": "Astro Van",
-    "yearFrom": 1995,
-    "yearTo": 1996,
-    "sizeId": "suv",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
-  },
-  {
-    "make": "Chevrolet",
-    "model": "Astro Van",
-    "yearFrom": 1997,
-    "yearTo": 1998,
-    "sizeId": "truck",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
-  },
-  {
-    "make": "Chevrolet",
-    "model": "Astro Van",
-    "yearFrom": 1999,
-    "yearTo": 1999,
-    "sizeId": "suv",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
-  },
-  {
-    "make": "Chevrolet",
-    "model": "Astro Van",
-    "yearFrom": 2000,
-    "yearTo": 2000,
-    "sizeId": "truck",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
-  },
-  {
-    "make": "Chevrolet",
-    "model": "Astro Van",
-    "yearFrom": 2001,
-    "yearTo": 2001,
-    "sizeId": "suv",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
-  },
-  {
-    "make": "Chevrolet",
-    "model": "Astro Van",
-    "yearFrom": 2002,
-    "yearTo": 2002,
-    "sizeId": "truck",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
-  },
-  {
-    "make": "Chevrolet",
-    "model": "Astro Van",
-    "yearFrom": 2003,
     "yearTo": 2005,
-    "sizeId": "suv",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "sizeId": "large_truck",
+    "source": "van-quote",
+    "confidence": "confirmed",
+    "note": "Confirmed by Bailey 2026-12-15. Van. Not booked online. Request a quote. No deposit.",
+    "quoteOnly": true
   },
   {
     "make": "Chevrolet",
@@ -3931,7 +4224,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -3941,7 +4235,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -3951,7 +4246,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -3961,7 +4257,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -3971,7 +4268,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-type-smoothed",
     "confidence": "rule-derived",
-    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years."
+    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -3981,7 +4279,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -3991,7 +4290,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4001,7 +4301,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4011,7 +4312,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4021,7 +4323,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4031,7 +4334,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4041,7 +4345,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4051,7 +4356,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4061,7 +4367,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4071,7 +4378,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4081,7 +4389,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4091,7 +4400,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4101,7 +4411,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4111,7 +4422,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4121,17 +4433,19 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
     "model": "City Express",
     "yearFrom": 2015,
     "yearTo": 2018,
-    "sizeId": "truck",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "sizeId": "large_truck",
+    "source": "van-quote",
+    "confidence": "confirmed",
+    "note": "Confirmed by Bailey 2026-12-15. Compact van. Quoted instead of booked. Not priced as a Compact/Mid SUV.",
+    "quoteOnly": true
   },
   {
     "make": "Chevrolet",
@@ -4141,7 +4455,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4151,7 +4466,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "half-ton-rule",
     "confidence": "rule-derived",
-    "note": "Half-ton or compact pickup in the size config."
+    "note": "Half-ton or compact pickup in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4161,7 +4477,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "half-ton-rule",
     "confidence": "rule-derived",
-    "note": "Half-ton or compact pickup in the size config."
+    "note": "Half-ton or compact pickup in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4171,7 +4488,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4181,7 +4499,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4191,7 +4510,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4201,7 +4521,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4211,7 +4532,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4221,7 +4543,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4229,9 +4552,10 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "yearFrom": 1997,
     "yearTo": 2027,
     "sizeId": "large_truck",
-    "source": "judgment-van",
-    "confidence": "judgment",
-    "note": "Full-size van. No van class. Proposed Large/XL Truck."
+    "source": "van-quote",
+    "confidence": "confirmed",
+    "note": "Confirmed by Bailey 2026-12-15. Van. Not booked online. Request a quote. No deposit.",
+    "quoteOnly": true
   },
   {
     "make": "Chevrolet",
@@ -4241,7 +4565,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4251,7 +4576,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4261,7 +4587,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4271,7 +4598,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4281,7 +4609,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4291,7 +4620,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4301,7 +4631,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4311,7 +4642,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4321,7 +4653,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4331,7 +4664,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4341,7 +4675,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4351,7 +4686,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4361,7 +4697,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4371,7 +4708,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4381,7 +4719,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4391,7 +4730,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4401,7 +4741,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4411,7 +4752,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4421,7 +4763,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4431,7 +4774,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4441,7 +4785,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4451,7 +4796,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4461,7 +4807,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4471,7 +4818,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4481,7 +4829,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-type-smoothed",
     "confidence": "rule-derived",
-    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years."
+    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4491,7 +4840,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4501,7 +4851,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4511,7 +4862,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4521,7 +4873,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4531,7 +4884,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4541,7 +4895,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4551,7 +4906,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4561,7 +4917,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4571,7 +4928,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4581,7 +4939,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4591,7 +4950,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4601,7 +4961,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "large_truck",
     "source": "hd-truck-rule",
     "confidence": "rule-derived",
-    "note": "HD, Super Duty, or 2500/3500 pattern in the size config."
+    "note": "HD, Super Duty, or 2500/3500 pattern in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4611,7 +4972,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "large_truck",
     "source": "hd-truck-rule",
     "confidence": "rule-derived",
-    "note": "HD, Super Duty, or 2500/3500 pattern in the size config."
+    "note": "HD, Super Duty, or 2500/3500 pattern in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4621,7 +4983,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4631,7 +4994,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "half-ton-rule",
     "confidence": "rule-derived",
-    "note": "Half-ton or compact pickup in the size config."
+    "note": "Half-ton or compact pickup in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4641,7 +5005,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4651,7 +5016,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4661,7 +5027,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4671,7 +5038,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4681,7 +5049,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4691,7 +5060,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "large_suv",
     "source": "full-size-suv-rule",
     "confidence": "rule-derived",
-    "note": "Full-size SUV name in the size config."
+    "note": "Full-size SUV name in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4701,7 +5071,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "large_truck",
     "source": "hd-truck-rule",
     "confidence": "rule-derived",
-    "note": "HD, Super Duty, or 2500/3500 pattern in the size config."
+    "note": "HD, Super Duty, or 2500/3500 pattern in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4711,7 +5082,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "large_suv",
     "source": "full-size-suv-rule",
     "confidence": "rule-derived",
-    "note": "Full-size SUV name in the size config."
+    "note": "Full-size SUV name in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4721,7 +5093,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4731,7 +5104,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4741,7 +5115,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4751,17 +5126,19 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
     "model": "Traverse",
     "yearFrom": 2009,
     "yearTo": 2027,
-    "sizeId": "suv",
-    "source": "judgment-3-row",
-    "confidence": "judgment",
-    "note": "Midsize 3-row. Confirm if this should be Large/XL SUV instead of Compact/Mid SUV."
+    "sizeId": "large_suv",
+    "source": "bailey-large-suv",
+    "confidence": "confirmed",
+    "note": "Confirmed by Bailey 2026-12-15. Large/XL SUV.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4771,7 +5148,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4781,7 +5159,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4791,7 +5170,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4801,7 +5181,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "minivan",
     "source": "minivan-rule",
     "confidence": "rule-derived",
-    "note": "Minivan name in the size config."
+    "note": "Minivan name in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4811,7 +5192,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4821,7 +5203,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "minivan",
     "source": "minivan-rule",
     "confidence": "rule-derived",
-    "note": "Minivan name in the size config."
+    "note": "Minivan name in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Chevrolet",
@@ -4831,7 +5214,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Chrysler",
@@ -4841,7 +5225,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Chrysler",
@@ -4851,7 +5236,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Chrysler",
@@ -4861,7 +5247,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Chrysler",
@@ -4871,7 +5258,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Chrysler",
@@ -4881,7 +5269,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Chrysler",
@@ -4891,7 +5280,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Chrysler",
@@ -4901,7 +5291,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Chrysler",
@@ -4911,7 +5302,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Chrysler",
@@ -4921,7 +5313,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Chrysler",
@@ -4931,7 +5324,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Chrysler",
@@ -4941,7 +5335,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Chrysler",
@@ -4951,7 +5346,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "minivan",
     "source": "minivan-rule",
     "confidence": "rule-derived",
-    "note": "Minivan name in the size config."
+    "note": "Minivan name in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Chrysler",
@@ -4961,7 +5357,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "minivan",
     "source": "minivan-rule",
     "confidence": "rule-derived",
-    "note": "Minivan name in the size config."
+    "note": "Minivan name in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Chrysler",
@@ -4971,7 +5368,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Chrysler",
@@ -4981,7 +5379,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Chrysler",
@@ -4991,7 +5390,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Chrysler",
@@ -5001,7 +5401,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Chrysler",
@@ -5011,7 +5412,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Chrysler",
@@ -5021,7 +5423,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Chrysler",
@@ -5031,7 +5434,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Chrysler",
@@ -5041,7 +5445,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "year-override",
     "confidence": "rule-derived",
-    "note": "First Pacifica was a crossover, not the later minivan."
+    "note": "First Pacifica was a crossover, not the later minivan.",
+    "quoteOnly": false
   },
   {
     "make": "Chrysler",
@@ -5051,7 +5456,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "minivan",
     "source": "year-override",
     "confidence": "rule-derived",
-    "note": "Minivan generation."
+    "note": "Minivan generation.",
+    "quoteOnly": false
   },
   {
     "make": "Chrysler",
@@ -5061,7 +5467,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Chrysler",
@@ -5071,7 +5478,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Chrysler",
@@ -5081,7 +5489,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Chrysler",
@@ -5091,7 +5500,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Chrysler",
@@ -5101,7 +5511,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Chrysler",
@@ -5111,7 +5522,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Chrysler",
@@ -5121,7 +5533,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Chrysler",
@@ -5131,7 +5544,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "minivan",
     "source": "minivan-rule",
     "confidence": "rule-derived",
-    "note": "Minivan name in the size config."
+    "note": "Minivan name in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Chrysler",
@@ -5141,7 +5555,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Chrysler",
@@ -5151,7 +5566,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Chrysler",
@@ -5161,7 +5577,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "minivan",
     "source": "minivan-rule",
     "confidence": "rule-derived",
-    "note": "Minivan name in the size config."
+    "note": "Minivan name in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Chrysler",
@@ -5171,7 +5588,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "minivan",
     "source": "minivan-rule",
     "confidence": "rule-derived",
-    "note": "Minivan name in the size config."
+    "note": "Minivan name in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Chrysler",
@@ -5181,7 +5599,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "minivan",
     "source": "minivan-rule",
     "confidence": "rule-derived",
-    "note": "Minivan name in the size config."
+    "note": "Minivan name in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Dodge",
@@ -5191,7 +5610,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Dodge",
@@ -5201,7 +5621,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Dodge",
@@ -5211,7 +5632,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Dodge",
@@ -5221,7 +5643,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "minivan",
     "source": "minivan-rule",
     "confidence": "rule-derived",
-    "note": "Minivan name in the size config."
+    "note": "Minivan name in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Dodge",
@@ -5231,7 +5654,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "minivan",
     "source": "minivan-rule",
     "confidence": "rule-derived",
-    "note": "Minivan name in the size config."
+    "note": "Minivan name in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Dodge",
@@ -5241,7 +5665,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "minivan",
     "source": "minivan-rule",
     "confidence": "rule-derived",
-    "note": "Minivan name in the size config."
+    "note": "Minivan name in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Dodge",
@@ -5251,7 +5676,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Dodge",
@@ -5261,7 +5687,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Dodge",
@@ -5271,7 +5698,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Dodge",
@@ -5281,7 +5709,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Dodge",
@@ -5291,7 +5720,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Dodge",
@@ -5301,7 +5731,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Dodge",
@@ -5311,7 +5742,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Dodge",
@@ -5321,7 +5753,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Dodge",
@@ -5331,7 +5764,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Dodge",
@@ -5341,7 +5775,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Dodge",
@@ -5351,7 +5786,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Dodge",
@@ -5361,7 +5797,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Dodge",
@@ -5371,7 +5808,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Dodge",
@@ -5381,7 +5819,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Dodge",
@@ -5391,7 +5830,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Dodge",
@@ -5401,7 +5841,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Dodge",
@@ -5411,7 +5852,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Dodge",
@@ -5421,7 +5863,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Dodge",
@@ -5431,7 +5874,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Dodge",
@@ -5441,7 +5885,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Dodge",
@@ -5451,7 +5896,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Dodge",
@@ -5461,7 +5907,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Dodge",
@@ -5471,7 +5918,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Dodge",
@@ -5481,7 +5929,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Dodge",
@@ -5491,7 +5940,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "minivan",
     "source": "minivan-rule",
     "confidence": "rule-derived",
-    "note": "Minivan name in the size config."
+    "note": "Minivan name in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Dodge",
@@ -5501,7 +5951,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "minivan",
     "source": "minivan-rule",
     "confidence": "rule-derived",
-    "note": "Minivan name in the size config."
+    "note": "Minivan name in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Dodge",
@@ -5511,7 +5962,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "minivan",
     "source": "minivan-rule",
     "confidence": "rule-derived",
-    "note": "Minivan name in the size config."
+    "note": "Minivan name in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Dodge",
@@ -5521,7 +5973,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "minivan",
     "source": "minivan-rule",
     "confidence": "rule-derived",
-    "note": "Minivan name in the size config."
+    "note": "Minivan name in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Dodge",
@@ -5531,7 +5984,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Dodge",
@@ -5541,7 +5995,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Dodge",
@@ -5551,7 +6006,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Dodge",
@@ -5561,7 +6017,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Dodge",
@@ -5571,7 +6028,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Dodge",
@@ -5581,7 +6039,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Dodge",
@@ -5591,7 +6050,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Dodge",
@@ -5601,7 +6061,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Dodge",
@@ -5611,7 +6072,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Dodge",
@@ -5621,7 +6083,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Dodge",
@@ -5631,7 +6094,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Dodge",
@@ -5641,7 +6105,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Dodge",
@@ -5651,7 +6116,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Dodge",
@@ -5661,7 +6127,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Dodge",
@@ -5671,7 +6138,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Dodge",
@@ -5681,7 +6149,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Dodge",
@@ -5691,7 +6160,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Dodge",
@@ -5701,7 +6171,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Dodge",
@@ -5711,7 +6182,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Dodge",
@@ -5721,7 +6193,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Dodge",
@@ -5731,7 +6204,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Dodge",
@@ -5741,7 +6215,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Dodge",
@@ -5751,7 +6226,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Dodge",
@@ -5761,7 +6237,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Dodge",
@@ -5771,7 +6248,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Dodge",
@@ -5781,17 +6259,19 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Dodge",
     "model": "Ram Van",
     "yearFrom": 1990,
     "yearTo": 2003,
-    "sizeId": "suv",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "sizeId": "large_truck",
+    "source": "van-quote",
+    "confidence": "confirmed",
+    "note": "Confirmed by Bailey 2026-12-15. Van. Not booked online. Request a quote. No deposit.",
+    "quoteOnly": true
   },
   {
     "make": "Dodge",
@@ -5801,7 +6281,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Dodge",
@@ -5811,7 +6292,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Dodge",
@@ -5821,7 +6303,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Dodge",
@@ -5831,7 +6314,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Dodge",
@@ -5841,7 +6325,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Dodge",
@@ -5849,9 +6334,10 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "yearFrom": 2003,
     "yearTo": 2009,
     "sizeId": "large_truck",
-    "source": "judgment-van",
-    "confidence": "judgment",
-    "note": "Full-size van. No van class. Proposed Large/XL Truck."
+    "source": "van-quote",
+    "confidence": "confirmed",
+    "note": "Confirmed by Bailey 2026-12-15. Van. Not booked online. Request a quote. No deposit.",
+    "quoteOnly": true
   },
   {
     "make": "Dodge",
@@ -5861,7 +6347,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Dodge",
@@ -5871,7 +6358,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Dodge",
@@ -5881,7 +6369,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Dodge",
@@ -5891,7 +6380,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Dodge",
@@ -5901,7 +6391,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Dodge",
@@ -5911,7 +6402,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Fiat",
@@ -5921,7 +6413,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Fiat",
@@ -5931,7 +6424,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Fiat",
@@ -5941,7 +6435,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Fiat",
@@ -5951,7 +6446,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Fiat",
@@ -5961,7 +6457,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Fiat",
@@ -5971,7 +6468,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Fiat",
@@ -5981,7 +6479,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Fiat",
@@ -5991,7 +6490,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Fiat",
@@ -6001,7 +6501,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Fiat",
@@ -6011,7 +6512,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Fiat",
@@ -6021,7 +6523,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Fiat",
@@ -6031,7 +6534,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Fiat",
@@ -6041,7 +6545,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Fiat",
@@ -6051,7 +6556,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -6061,7 +6567,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -6071,7 +6578,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -6081,7 +6589,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -6091,7 +6600,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -6101,7 +6611,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -6111,7 +6622,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -6121,7 +6633,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -6131,7 +6644,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -6141,7 +6655,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -6151,7 +6666,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -6161,7 +6677,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -6171,7 +6688,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -6181,7 +6699,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -6191,7 +6710,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -6201,7 +6721,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -6211,7 +6732,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -6221,7 +6743,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -6231,7 +6754,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -6241,7 +6765,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -6251,7 +6776,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "minivan",
     "source": "minivan-rule",
     "confidence": "rule-derived",
-    "note": "Minivan name in the size config."
+    "note": "Minivan name in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -6261,7 +6787,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -6271,7 +6798,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -6281,7 +6809,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -6291,7 +6820,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -6301,7 +6831,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -6311,7 +6842,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -6321,7 +6853,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -6331,7 +6864,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -6341,7 +6875,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -6351,7 +6886,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -6361,7 +6897,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -6371,7 +6908,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -6381,7 +6919,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -6391,7 +6930,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -6401,7 +6941,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -6411,7 +6952,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -6421,7 +6963,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -6431,7 +6974,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -6441,7 +6985,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -6451,7 +6996,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -6461,7 +7007,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -6471,7 +7018,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -6481,7 +7029,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -6491,7 +7040,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -6501,7 +7051,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -6511,7 +7062,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -6521,7 +7073,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -6531,7 +7084,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -6541,7 +7095,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -6551,7 +7106,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -6561,7 +7117,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -6571,7 +7128,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -6581,7 +7139,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -6591,7 +7150,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -6601,7 +7161,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -6611,7 +7172,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -6621,7 +7183,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -6631,7 +7194,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -6641,7 +7205,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -6651,7 +7216,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -6661,7 +7227,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -6671,7 +7238,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -6681,7 +7249,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -6691,7 +7260,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -6701,7 +7271,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -6711,7 +7282,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -6721,7 +7293,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -6731,547 +7304,52 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
     "model": "E-150",
     "yearFrom": 1990,
-    "yearTo": 1991,
-    "sizeId": "suv",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
-  },
-  {
-    "make": "Ford",
-    "model": "E-150",
-    "yearFrom": 1992,
-    "yearTo": 1992,
-    "sizeId": "truck",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
-  },
-  {
-    "make": "Ford",
-    "model": "E-150",
-    "yearFrom": 1993,
-    "yearTo": 1993,
-    "sizeId": "suv",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
-  },
-  {
-    "make": "Ford",
-    "model": "E-150",
-    "yearFrom": 1994,
-    "yearTo": 1994,
-    "sizeId": "truck",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
-  },
-  {
-    "make": "Ford",
-    "model": "E-150",
-    "yearFrom": 1995,
-    "yearTo": 1997,
-    "sizeId": "suv",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
-  },
-  {
-    "make": "Ford",
-    "model": "E-150",
-    "yearFrom": 1998,
-    "yearTo": 1999,
-    "sizeId": "truck",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
-  },
-  {
-    "make": "Ford",
-    "model": "E-150",
-    "yearFrom": 2000,
-    "yearTo": 2002,
-    "sizeId": "suv",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
-  },
-  {
-    "make": "Ford",
-    "model": "E-150",
-    "yearFrom": 2003,
-    "yearTo": 2004,
-    "sizeId": "truck",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
-  },
-  {
-    "make": "Ford",
-    "model": "E-150",
-    "yearFrom": 2005,
-    "yearTo": 2005,
-    "sizeId": "suv",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
-  },
-  {
-    "make": "Ford",
-    "model": "E-150",
-    "yearFrom": 2006,
-    "yearTo": 2008,
-    "sizeId": "truck",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
-  },
-  {
-    "make": "Ford",
-    "model": "E-150",
-    "yearFrom": 2009,
-    "yearTo": 2009,
-    "sizeId": "suv",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
-  },
-  {
-    "make": "Ford",
-    "model": "E-150",
-    "yearFrom": 2010,
-    "yearTo": 2010,
-    "sizeId": "truck",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
-  },
-  {
-    "make": "Ford",
-    "model": "E-150",
-    "yearFrom": 2011,
-    "yearTo": 2011,
-    "sizeId": "suv",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
-  },
-  {
-    "make": "Ford",
-    "model": "E-150",
-    "yearFrom": 2012,
-    "yearTo": 2013,
-    "sizeId": "truck",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
-  },
-  {
-    "make": "Ford",
-    "model": "E-150",
-    "yearFrom": 2014,
     "yearTo": 2014,
-    "sizeId": "suv",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "sizeId": "large_truck",
+    "source": "van-quote",
+    "confidence": "confirmed",
+    "note": "Confirmed by Bailey 2026-12-15. Van. Not booked online. Request a quote. No deposit.",
+    "quoteOnly": true
   },
   {
     "make": "Ford",
     "model": "E-250",
     "yearFrom": 1990,
-    "yearTo": 1991,
-    "sizeId": "suv",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
-  },
-  {
-    "make": "Ford",
-    "model": "E-250",
-    "yearFrom": 1992,
-    "yearTo": 1992,
-    "sizeId": "truck",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
-  },
-  {
-    "make": "Ford",
-    "model": "E-250",
-    "yearFrom": 1993,
-    "yearTo": 1993,
-    "sizeId": "suv",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
-  },
-  {
-    "make": "Ford",
-    "model": "E-250",
-    "yearFrom": 1994,
-    "yearTo": 1994,
-    "sizeId": "truck",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
-  },
-  {
-    "make": "Ford",
-    "model": "E-250",
-    "yearFrom": 1995,
-    "yearTo": 1997,
-    "sizeId": "suv",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
-  },
-  {
-    "make": "Ford",
-    "model": "E-250",
-    "yearFrom": 1998,
-    "yearTo": 1999,
-    "sizeId": "truck",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
-  },
-  {
-    "make": "Ford",
-    "model": "E-250",
-    "yearFrom": 2000,
-    "yearTo": 2002,
-    "sizeId": "suv",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
-  },
-  {
-    "make": "Ford",
-    "model": "E-250",
-    "yearFrom": 2003,
-    "yearTo": 2004,
-    "sizeId": "truck",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
-  },
-  {
-    "make": "Ford",
-    "model": "E-250",
-    "yearFrom": 2005,
-    "yearTo": 2005,
-    "sizeId": "suv",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
-  },
-  {
-    "make": "Ford",
-    "model": "E-250",
-    "yearFrom": 2006,
-    "yearTo": 2008,
-    "sizeId": "truck",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
-  },
-  {
-    "make": "Ford",
-    "model": "E-250",
-    "yearFrom": 2009,
-    "yearTo": 2009,
-    "sizeId": "suv",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
-  },
-  {
-    "make": "Ford",
-    "model": "E-250",
-    "yearFrom": 2010,
-    "yearTo": 2010,
-    "sizeId": "truck",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
-  },
-  {
-    "make": "Ford",
-    "model": "E-250",
-    "yearFrom": 2011,
-    "yearTo": 2011,
-    "sizeId": "suv",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
-  },
-  {
-    "make": "Ford",
-    "model": "E-250",
-    "yearFrom": 2012,
-    "yearTo": 2013,
-    "sizeId": "truck",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
-  },
-  {
-    "make": "Ford",
-    "model": "E-250",
-    "yearFrom": 2014,
     "yearTo": 2014,
-    "sizeId": "suv",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "sizeId": "large_truck",
+    "source": "van-quote",
+    "confidence": "confirmed",
+    "note": "Confirmed by Bailey 2026-12-15. Van. Not booked online. Request a quote. No deposit.",
+    "quoteOnly": true
   },
   {
     "make": "Ford",
     "model": "E-350",
     "yearFrom": 1990,
-    "yearTo": 1991,
-    "sizeId": "suv",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
-  },
-  {
-    "make": "Ford",
-    "model": "E-350",
-    "yearFrom": 1992,
-    "yearTo": 1992,
-    "sizeId": "truck",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
-  },
-  {
-    "make": "Ford",
-    "model": "E-350",
-    "yearFrom": 1993,
-    "yearTo": 1993,
-    "sizeId": "suv",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
-  },
-  {
-    "make": "Ford",
-    "model": "E-350",
-    "yearFrom": 1994,
-    "yearTo": 1994,
-    "sizeId": "truck",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
-  },
-  {
-    "make": "Ford",
-    "model": "E-350",
-    "yearFrom": 1995,
-    "yearTo": 1997,
-    "sizeId": "suv",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
-  },
-  {
-    "make": "Ford",
-    "model": "E-350",
-    "yearFrom": 1998,
-    "yearTo": 1999,
-    "sizeId": "truck",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
-  },
-  {
-    "make": "Ford",
-    "model": "E-350",
-    "yearFrom": 2000,
-    "yearTo": 2002,
-    "sizeId": "suv",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
-  },
-  {
-    "make": "Ford",
-    "model": "E-350",
-    "yearFrom": 2003,
-    "yearTo": 2004,
-    "sizeId": "truck",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
-  },
-  {
-    "make": "Ford",
-    "model": "E-350",
-    "yearFrom": 2005,
-    "yearTo": 2005,
-    "sizeId": "suv",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
-  },
-  {
-    "make": "Ford",
-    "model": "E-350",
-    "yearFrom": 2006,
-    "yearTo": 2008,
-    "sizeId": "truck",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
-  },
-  {
-    "make": "Ford",
-    "model": "E-350",
-    "yearFrom": 2009,
-    "yearTo": 2009,
-    "sizeId": "suv",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
-  },
-  {
-    "make": "Ford",
-    "model": "E-350",
-    "yearFrom": 2010,
-    "yearTo": 2010,
-    "sizeId": "truck",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
-  },
-  {
-    "make": "Ford",
-    "model": "E-350",
-    "yearFrom": 2011,
-    "yearTo": 2011,
-    "sizeId": "suv",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
-  },
-  {
-    "make": "Ford",
-    "model": "E-350",
-    "yearFrom": 2012,
-    "yearTo": 2013,
-    "sizeId": "truck",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
-  },
-  {
-    "make": "Ford",
-    "model": "E-350",
-    "yearFrom": 2014,
     "yearTo": 2014,
-    "sizeId": "suv",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "sizeId": "large_truck",
+    "source": "van-quote",
+    "confidence": "confirmed",
+    "note": "Confirmed by Bailey 2026-12-15. Van. Not booked online. Request a quote. No deposit.",
+    "quoteOnly": true
   },
   {
     "make": "Ford",
     "model": "E-450",
     "yearFrom": 1995,
-    "yearTo": 1997,
-    "sizeId": "suv",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
-  },
-  {
-    "make": "Ford",
-    "model": "E-450",
-    "yearFrom": 1998,
-    "yearTo": 2004,
-    "sizeId": "truck",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
-  },
-  {
-    "make": "Ford",
-    "model": "E-450",
-    "yearFrom": 2005,
-    "yearTo": 2005,
-    "sizeId": "suv",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
-  },
-  {
-    "make": "Ford",
-    "model": "E-450",
-    "yearFrom": 2006,
-    "yearTo": 2008,
-    "sizeId": "truck",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
-  },
-  {
-    "make": "Ford",
-    "model": "E-450",
-    "yearFrom": 2009,
-    "yearTo": 2009,
-    "sizeId": "suv",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
-  },
-  {
-    "make": "Ford",
-    "model": "E-450",
-    "yearFrom": 2010,
-    "yearTo": 2010,
-    "sizeId": "truck",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
-  },
-  {
-    "make": "Ford",
-    "model": "E-450",
-    "yearFrom": 2011,
-    "yearTo": 2011,
-    "sizeId": "suv",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
-  },
-  {
-    "make": "Ford",
-    "model": "E-450",
-    "yearFrom": 2012,
-    "yearTo": 2013,
-    "sizeId": "truck",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
-  },
-  {
-    "make": "Ford",
-    "model": "E-450",
-    "yearFrom": 2014,
     "yearTo": 2014,
-    "sizeId": "suv",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "sizeId": "large_truck",
+    "source": "van-quote",
+    "confidence": "confirmed",
+    "note": "Confirmed by Bailey 2026-12-15. Van. Not booked online. Request a quote. No deposit.",
+    "quoteOnly": true
   },
   {
     "make": "Ford",
@@ -7281,7 +7359,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -7291,7 +7370,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -7301,7 +7381,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -7311,7 +7392,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -7321,7 +7403,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -7331,7 +7414,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -7341,7 +7425,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "large_suv",
     "source": "full-size-suv-rule",
     "confidence": "rule-derived",
-    "note": "Full-size SUV name in the size config."
+    "note": "Full-size SUV name in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -7351,7 +7436,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -7361,7 +7447,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "large_suv",
     "source": "full-size-suv-rule",
     "confidence": "rule-derived",
-    "note": "Full-size SUV name in the size config."
+    "note": "Full-size SUV name in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -7371,7 +7458,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "large_suv",
     "source": "full-size-suv-rule",
     "confidence": "rule-derived",
-    "note": "Full-size SUV name in the size config."
+    "note": "Full-size SUV name in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -7381,17 +7469,19 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "large_suv",
     "source": "full-size-suv-rule",
     "confidence": "rule-derived",
-    "note": "Full-size SUV name in the size config."
+    "note": "Full-size SUV name in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
     "model": "Explorer",
     "yearFrom": 1991,
     "yearTo": 2027,
-    "sizeId": "suv",
-    "source": "judgment-3-row",
-    "confidence": "judgment",
-    "note": "Midsize 3-row. Confirm if this should be Large/XL SUV instead of Compact/Mid SUV."
+    "sizeId": "large_suv",
+    "source": "bailey-large-suv",
+    "confidence": "confirmed",
+    "note": "Confirmed by Bailey 2026-12-15. Large/XL SUV.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -7401,7 +7491,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -7411,7 +7502,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -7421,7 +7513,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -7431,7 +7524,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "half-ton-rule",
     "confidence": "rule-derived",
-    "note": "Half-ton or compact pickup in the size config."
+    "note": "Half-ton or compact pickup in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -7441,7 +7535,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -7451,7 +7546,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "large_truck",
     "source": "hd-truck-rule",
     "confidence": "rule-derived",
-    "note": "HD, Super Duty, or 2500/3500 pattern in the size config."
+    "note": "HD, Super Duty, or 2500/3500 pattern in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -7461,7 +7557,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "large_truck",
     "source": "hd-truck-rule",
     "confidence": "rule-derived",
-    "note": "HD, Super Duty, or 2500/3500 pattern in the size config."
+    "note": "HD, Super Duty, or 2500/3500 pattern in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -7471,7 +7568,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "large_truck",
     "source": "hd-truck-rule",
     "confidence": "rule-derived",
-    "note": "HD, Super Duty, or 2500/3500 pattern in the size config."
+    "note": "HD, Super Duty, or 2500/3500 pattern in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -7481,7 +7579,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "large_truck",
     "source": "hd-truck-rule",
     "confidence": "rule-derived",
-    "note": "HD, Super Duty, or 2500/3500 pattern in the size config."
+    "note": "HD, Super Duty, or 2500/3500 pattern in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -7491,7 +7590,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "large_truck",
     "source": "hd-truck-rule",
     "confidence": "rule-derived",
-    "note": "HD, Super Duty, or 2500/3500 pattern in the size config."
+    "note": "HD, Super Duty, or 2500/3500 pattern in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -7501,7 +7601,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -7511,7 +7612,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -7521,7 +7623,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -7531,7 +7634,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -7541,7 +7645,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "large_truck",
     "source": "hd-truck-rule",
     "confidence": "rule-derived",
-    "note": "HD, Super Duty, or 2500/3500 pattern in the size config."
+    "note": "HD, Super Duty, or 2500/3500 pattern in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -7551,7 +7656,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "large_truck",
     "source": "hd-truck-rule",
     "confidence": "rule-derived",
-    "note": "HD, Super Duty, or 2500/3500 pattern in the size config."
+    "note": "HD, Super Duty, or 2500/3500 pattern in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -7561,7 +7667,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "large_truck",
     "source": "hd-truck-rule",
     "confidence": "rule-derived",
-    "note": "HD, Super Duty, or 2500/3500 pattern in the size config."
+    "note": "HD, Super Duty, or 2500/3500 pattern in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -7571,7 +7678,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "large_truck",
     "source": "hd-truck-rule",
     "confidence": "rule-derived",
-    "note": "HD, Super Duty, or 2500/3500 pattern in the size config."
+    "note": "HD, Super Duty, or 2500/3500 pattern in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -7581,7 +7689,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -7591,7 +7700,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -7601,7 +7711,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -7611,7 +7722,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -7621,7 +7733,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -7631,7 +7744,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -7641,7 +7755,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "large_truck",
     "source": "hd-truck-rule",
     "confidence": "rule-derived",
-    "note": "HD, Super Duty, or 2500/3500 pattern in the size config."
+    "note": "HD, Super Duty, or 2500/3500 pattern in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -7651,7 +7766,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "large_truck",
     "source": "hd-truck-rule",
     "confidence": "rule-derived",
-    "note": "HD, Super Duty, or 2500/3500 pattern in the size config."
+    "note": "HD, Super Duty, or 2500/3500 pattern in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -7661,7 +7777,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -7671,7 +7788,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -7681,7 +7799,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -7691,7 +7810,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -7701,7 +7821,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -7711,7 +7832,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -7721,7 +7843,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "large_truck",
     "source": "hd-truck-rule",
     "confidence": "rule-derived",
-    "note": "HD, Super Duty, or 2500/3500 pattern in the size config."
+    "note": "HD, Super Duty, or 2500/3500 pattern in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -7731,7 +7854,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -7741,7 +7865,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -7751,7 +7876,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -7761,7 +7887,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -7771,7 +7898,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -7781,7 +7909,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "minivan",
     "source": "minivan-rule",
     "confidence": "rule-derived",
-    "note": "Minivan name in the size config."
+    "note": "Minivan name in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -7791,7 +7920,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -7801,7 +7931,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -7811,7 +7942,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -7821,7 +7953,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -7831,7 +7964,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -7841,7 +7975,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -7851,7 +7986,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -7861,7 +7997,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -7871,7 +8008,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -7881,7 +8019,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -7891,7 +8030,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -7901,7 +8041,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -7911,7 +8052,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -7921,7 +8063,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -7931,7 +8074,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -7941,7 +8085,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -7951,7 +8096,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -7961,7 +8107,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -7971,7 +8118,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -7981,7 +8129,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -7991,7 +8140,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8001,7 +8151,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8011,7 +8162,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8021,7 +8173,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8031,7 +8184,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8041,7 +8195,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8051,7 +8206,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8061,7 +8217,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8071,7 +8228,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8081,7 +8239,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8091,7 +8250,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8101,7 +8261,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8111,7 +8272,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8121,7 +8283,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8131,7 +8294,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8141,7 +8305,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8151,7 +8316,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8161,7 +8327,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8171,7 +8338,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8181,7 +8349,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8191,7 +8360,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8201,7 +8371,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8211,7 +8382,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8221,7 +8393,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8231,7 +8404,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8241,7 +8415,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8251,7 +8426,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8261,7 +8437,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8271,7 +8448,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8281,7 +8459,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8291,7 +8470,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8301,7 +8481,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8311,7 +8492,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8321,7 +8503,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8331,7 +8514,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8341,7 +8525,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8351,7 +8536,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8361,7 +8547,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8371,7 +8558,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8381,7 +8569,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8391,7 +8580,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8401,7 +8591,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8411,7 +8602,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8421,7 +8613,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8431,7 +8624,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8441,7 +8635,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8451,7 +8646,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8461,7 +8657,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8471,7 +8668,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8481,7 +8679,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8491,7 +8690,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8501,7 +8701,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8511,7 +8712,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8521,7 +8723,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8531,7 +8734,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8541,7 +8745,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8551,7 +8756,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8561,7 +8767,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8571,7 +8778,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8581,7 +8789,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8591,7 +8800,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8601,7 +8811,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8611,7 +8822,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8621,7 +8833,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8631,7 +8844,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8641,7 +8855,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8651,7 +8866,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8661,7 +8877,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "half-ton-rule",
     "confidence": "rule-derived",
-    "note": "Half-ton or compact pickup in the size config."
+    "note": "Half-ton or compact pickup in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8671,7 +8888,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8681,7 +8899,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8691,7 +8910,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8701,7 +8921,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8711,7 +8932,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8721,7 +8943,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8731,7 +8954,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8741,7 +8965,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8751,7 +8976,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8761,7 +8987,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8771,7 +8998,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "half-ton-rule",
     "confidence": "rule-derived",
-    "note": "Half-ton or compact pickup in the size config."
+    "note": "Half-ton or compact pickup in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8781,7 +9009,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "half-ton-rule",
     "confidence": "rule-derived",
-    "note": "Half-ton or compact pickup in the size config."
+    "note": "Half-ton or compact pickup in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8791,7 +9020,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8801,7 +9031,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8811,7 +9042,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8821,7 +9053,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8831,7 +9064,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8841,7 +9075,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8851,7 +9086,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8861,7 +9097,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8871,7 +9108,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8881,7 +9119,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8889,19 +9128,21 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "yearFrom": 2015,
     "yearTo": 2027,
     "sizeId": "large_truck",
-    "source": "judgment-van",
-    "confidence": "judgment",
-    "note": "Full-size van. No van class. Proposed Large/XL Truck."
+    "source": "van-quote",
+    "confidence": "confirmed",
+    "note": "Confirmed by Bailey 2026-12-15. Van. Not booked online. Request a quote. No deposit.",
+    "quoteOnly": true
   },
   {
     "make": "Ford",
     "model": "Transit Connect",
     "yearFrom": 2010,
     "yearTo": 2023,
-    "sizeId": "suv",
-    "source": "judgment-van",
-    "confidence": "judgment",
-    "note": "Compact van. No van class. Proposed Compact/Mid SUV."
+    "sizeId": "large_truck",
+    "source": "van-quote",
+    "confidence": "confirmed",
+    "note": "Confirmed by Bailey 2026-12-15. Compact van. Quoted instead of booked. Not priced as a Compact/Mid SUV.",
+    "quoteOnly": true
   },
   {
     "make": "Ford",
@@ -8911,7 +9152,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "minivan",
     "source": "minivan-rule",
     "confidence": "rule-derived",
-    "note": "Minivan name in the size config."
+    "note": "Minivan name in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Ford",
@@ -8921,7 +9163,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Genesis",
@@ -8931,7 +9174,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Genesis",
@@ -8941,7 +9185,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Genesis",
@@ -8951,7 +9196,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Genesis",
@@ -8961,7 +9207,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Genesis",
@@ -8971,7 +9218,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Genesis",
@@ -8981,7 +9229,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Genesis",
@@ -8991,7 +9240,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "GMC",
@@ -9001,7 +9251,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "GMC",
@@ -9011,7 +9262,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "GMC",
@@ -9021,7 +9273,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "GMC",
@@ -9031,7 +9284,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "GMC",
@@ -9041,7 +9295,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "GMC",
@@ -9051,7 +9306,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "half-ton-rule",
     "confidence": "rule-derived",
-    "note": "Half-ton or compact pickup in the size config."
+    "note": "Half-ton or compact pickup in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "GMC",
@@ -9061,7 +9317,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "GMC",
@@ -9071,7 +9328,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "GMC",
@@ -9081,7 +9339,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "GMC",
@@ -9091,7 +9350,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "GMC",
@@ -9101,7 +9361,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "GMC",
@@ -9111,7 +9372,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "GMC",
@@ -9121,7 +9383,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "GMC",
@@ -9131,7 +9394,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "GMC",
@@ -9141,7 +9405,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "GMC",
@@ -9151,7 +9416,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "GMC",
@@ -9161,7 +9427,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "GMC",
@@ -9171,7 +9438,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "GMC",
@@ -9181,7 +9449,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "GMC",
@@ -9191,7 +9460,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-type-smoothed",
     "confidence": "rule-derived",
-    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years."
+    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years.",
+    "quoteOnly": false
   },
   {
     "make": "GMC",
@@ -9201,7 +9471,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "GMC",
@@ -9211,7 +9482,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "GMC",
@@ -9221,7 +9493,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "GMC",
@@ -9231,7 +9504,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "GMC",
@@ -9241,17 +9515,19 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "GMC",
     "model": "Rally",
     "yearFrom": 1990,
     "yearTo": 1996,
-    "sizeId": "suv",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "sizeId": "large_truck",
+    "source": "van-quote",
+    "confidence": "confirmed",
+    "note": "Confirmed by Bailey 2026-12-15. Van. Not booked online. Request a quote. No deposit.",
+    "quoteOnly": true
   },
   {
     "make": "GMC",
@@ -9261,7 +9537,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "GMC",
@@ -9271,17 +9548,19 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "GMC",
     "model": "Safari",
     "yearFrom": 1990,
     "yearTo": 2005,
-    "sizeId": "minivan",
-    "source": "minivan-rule",
-    "confidence": "rule-derived",
-    "note": "Minivan name in the size config."
+    "sizeId": "large_truck",
+    "source": "van-quote",
+    "confidence": "confirmed",
+    "note": "Confirmed by Bailey 2026-12-15. Van. Not booked online. Request a quote. No deposit.",
+    "quoteOnly": true
   },
   {
     "make": "GMC",
@@ -9289,9 +9568,10 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "yearFrom": 1996,
     "yearTo": 2027,
     "sizeId": "large_truck",
-    "source": "judgment-van",
-    "confidence": "judgment",
-    "note": "Full-size van. No van class. Proposed Large/XL Truck."
+    "source": "van-quote",
+    "confidence": "confirmed",
+    "note": "Confirmed by Bailey 2026-12-15. Van. Not booked online. Request a quote. No deposit.",
+    "quoteOnly": true
   },
   {
     "make": "GMC",
@@ -9301,7 +9581,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "GMC",
@@ -9311,7 +9592,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "GMC",
@@ -9321,7 +9603,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "large_truck",
     "source": "hd-truck-rule",
     "confidence": "rule-derived",
-    "note": "HD, Super Duty, or 2500/3500 pattern in the size config."
+    "note": "HD, Super Duty, or 2500/3500 pattern in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "GMC",
@@ -9331,7 +9614,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "large_truck",
     "source": "hd-truck-rule",
     "confidence": "rule-derived",
-    "note": "HD, Super Duty, or 2500/3500 pattern in the size config."
+    "note": "HD, Super Duty, or 2500/3500 pattern in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "GMC",
@@ -9341,7 +9625,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "GMC",
@@ -9351,7 +9636,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "GMC",
@@ -9361,7 +9647,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-type-smoothed",
     "confidence": "rule-derived",
-    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years."
+    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years.",
+    "quoteOnly": false
   },
   {
     "make": "GMC",
@@ -9371,7 +9658,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "large_suv",
     "source": "full-size-suv-rule",
     "confidence": "rule-derived",
-    "note": "Full-size SUV name in the size config."
+    "note": "Full-size SUV name in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "GMC",
@@ -9381,7 +9669,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "GMC",
@@ -9391,7 +9680,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "GMC",
@@ -9401,17 +9691,19 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "GMC",
     "model": "Vandura",
     "yearFrom": 1990,
     "yearTo": 1996,
-    "sizeId": "truck",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "sizeId": "large_truck",
+    "source": "van-quote",
+    "confidence": "confirmed",
+    "note": "Confirmed by Bailey 2026-12-15. Van. Not booked online. Request a quote. No deposit.",
+    "quoteOnly": true
   },
   {
     "make": "GMC",
@@ -9421,7 +9713,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "GMC",
@@ -9431,7 +9724,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "GMC",
@@ -9441,7 +9735,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "GMC",
@@ -9451,7 +9746,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "GMC",
@@ -9461,7 +9757,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "GMC",
@@ -9471,7 +9768,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "GMC",
@@ -9481,7 +9779,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "GMC",
@@ -9491,7 +9790,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "GMC",
@@ -9501,7 +9801,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "GMC",
@@ -9511,7 +9812,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "GMC",
@@ -9521,7 +9823,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "GMC",
@@ -9531,7 +9834,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "GMC",
@@ -9541,7 +9845,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "GMC",
@@ -9551,7 +9856,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "GMC",
@@ -9561,7 +9867,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "GMC",
@@ -9571,7 +9878,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "large_suv",
     "source": "full-size-suv-rule",
     "confidence": "rule-derived",
-    "note": "Full-size SUV name in the size config."
+    "note": "Full-size SUV name in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "GMC",
@@ -9581,7 +9889,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "large_suv",
     "source": "full-size-suv-rule",
     "confidence": "rule-derived",
-    "note": "Full-size SUV name in the size config."
+    "note": "Full-size SUV name in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "GMC",
@@ -9591,7 +9900,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "large_suv",
     "source": "full-size-suv-rule",
     "confidence": "rule-derived",
-    "note": "Full-size SUV name in the size config."
+    "note": "Full-size SUV name in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "GMC",
@@ -9601,7 +9911,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "large_suv",
     "source": "full-size-suv-rule",
     "confidence": "rule-derived",
-    "note": "Full-size SUV name in the size config."
+    "note": "Full-size SUV name in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Honda",
@@ -9611,7 +9922,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Honda",
@@ -9621,7 +9933,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Honda",
@@ -9631,7 +9944,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Honda",
@@ -9641,7 +9955,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Honda",
@@ -9651,7 +9966,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Honda",
@@ -9661,7 +9977,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Honda",
@@ -9671,7 +9988,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Honda",
@@ -9681,7 +9999,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Honda",
@@ -9691,7 +10010,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Honda",
@@ -9701,7 +10021,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Honda",
@@ -9711,7 +10032,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Honda",
@@ -9721,7 +10043,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Honda",
@@ -9731,7 +10054,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Honda",
@@ -9741,7 +10065,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Honda",
@@ -9751,7 +10076,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Honda",
@@ -9761,7 +10087,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Honda",
@@ -9771,7 +10098,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Honda",
@@ -9781,7 +10109,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Honda",
@@ -9791,7 +10120,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Honda",
@@ -9801,7 +10131,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "minivan",
     "source": "minivan-rule",
     "confidence": "rule-derived",
-    "note": "Minivan name in the size config."
+    "note": "Minivan name in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Honda",
@@ -9811,7 +10142,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Honda",
@@ -9821,17 +10153,19 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Honda",
     "model": "Pilot",
     "yearFrom": 2003,
     "yearTo": 2027,
-    "sizeId": "suv",
-    "source": "judgment-3-row",
-    "confidence": "judgment",
-    "note": "Midsize 3-row. Confirm if this should be Large/XL SUV instead of Compact/Mid SUV."
+    "sizeId": "large_suv",
+    "source": "bailey-large-suv",
+    "confidence": "confirmed",
+    "note": "Confirmed by Bailey 2026-12-15. Large/XL SUV.",
+    "quoteOnly": false
   },
   {
     "make": "Honda",
@@ -9841,7 +10175,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Honda",
@@ -9851,7 +10186,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Honda",
@@ -9861,7 +10197,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Honda",
@@ -9871,7 +10208,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "half-ton-rule",
     "confidence": "rule-derived",
-    "note": "Half-ton or compact pickup in the size config."
+    "note": "Half-ton or compact pickup in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Honda",
@@ -9881,7 +10219,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Hummer",
@@ -9891,7 +10230,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Hummer",
@@ -9901,7 +10241,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Hummer",
@@ -9911,7 +10252,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Hummer",
@@ -9921,7 +10263,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Hyundai",
@@ -9931,7 +10274,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Hyundai",
@@ -9941,7 +10285,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Hyundai",
@@ -9951,7 +10296,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Hyundai",
@@ -9961,7 +10307,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Hyundai",
@@ -9971,7 +10318,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Hyundai",
@@ -9981,7 +10329,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Hyundai",
@@ -9991,7 +10340,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "minivan",
     "source": "minivan-rule",
     "confidence": "rule-derived",
-    "note": "Minivan name in the size config."
+    "note": "Minivan name in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Hyundai",
@@ -10001,7 +10351,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Hyundai",
@@ -10011,7 +10362,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Hyundai",
@@ -10021,7 +10373,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Hyundai",
@@ -10031,7 +10384,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Hyundai",
@@ -10041,7 +10395,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Hyundai",
@@ -10051,7 +10406,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Hyundai",
@@ -10061,7 +10417,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Hyundai",
@@ -10071,7 +10428,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Hyundai",
@@ -10081,7 +10439,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Hyundai",
@@ -10091,7 +10450,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Hyundai",
@@ -10101,7 +10461,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Hyundai",
@@ -10111,7 +10472,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Hyundai",
@@ -10121,17 +10483,19 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Hyundai",
     "model": "Palisade",
     "yearFrom": 2020,
     "yearTo": 2027,
-    "sizeId": "suv",
-    "source": "judgment-3-row",
-    "confidence": "judgment",
-    "note": "Midsize 3-row. Confirm if this should be Large/XL SUV instead of Compact/Mid SUV."
+    "sizeId": "large_suv",
+    "source": "bailey-large-suv",
+    "confidence": "confirmed",
+    "note": "Confirmed by Bailey 2026-12-15. Large/XL SUV.",
+    "quoteOnly": false
   },
   {
     "make": "Hyundai",
@@ -10141,7 +10505,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "half-ton-rule",
     "confidence": "rule-derived",
-    "note": "Half-ton or compact pickup in the size config."
+    "note": "Half-ton or compact pickup in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Hyundai",
@@ -10151,7 +10516,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-type-smoothed",
     "confidence": "rule-derived",
-    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years."
+    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years.",
+    "quoteOnly": false
   },
   {
     "make": "Hyundai",
@@ -10161,7 +10527,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Hyundai",
@@ -10171,7 +10538,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Hyundai",
@@ -10181,7 +10549,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Hyundai",
@@ -10191,7 +10560,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Hyundai",
@@ -10201,7 +10571,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Hyundai",
@@ -10211,7 +10582,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Hyundai",
@@ -10221,7 +10593,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Hyundai",
@@ -10231,7 +10604,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Hyundai",
@@ -10241,7 +10615,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Hyundai",
@@ -10251,7 +10626,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-type-smoothed",
     "confidence": "rule-derived",
-    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years."
+    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years.",
+    "quoteOnly": false
   },
   {
     "make": "Hyundai",
@@ -10261,7 +10637,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Hyundai",
@@ -10271,7 +10648,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Hyundai",
@@ -10281,7 +10659,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Hyundai",
@@ -10291,7 +10670,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Infiniti",
@@ -10301,7 +10681,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Infiniti",
@@ -10311,7 +10692,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Infiniti",
@@ -10321,7 +10703,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Infiniti",
@@ -10331,7 +10714,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Infiniti",
@@ -10341,7 +10725,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Infiniti",
@@ -10351,7 +10736,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Infiniti",
@@ -10361,7 +10747,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Infiniti",
@@ -10371,7 +10758,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Infiniti",
@@ -10381,7 +10769,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Infiniti",
@@ -10391,7 +10780,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Infiniti",
@@ -10401,7 +10791,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Infiniti",
@@ -10411,7 +10802,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Infiniti",
@@ -10421,7 +10813,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Infiniti",
@@ -10431,7 +10824,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Infiniti",
@@ -10441,7 +10835,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Infiniti",
@@ -10451,7 +10846,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Infiniti",
@@ -10461,7 +10857,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Infiniti",
@@ -10471,7 +10868,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Infiniti",
@@ -10481,7 +10879,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Infiniti",
@@ -10491,7 +10890,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Infiniti",
@@ -10501,7 +10901,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Infiniti",
@@ -10511,7 +10912,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Infiniti",
@@ -10521,7 +10923,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Infiniti",
@@ -10531,7 +10934,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Infiniti",
@@ -10541,7 +10945,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Infiniti",
@@ -10551,7 +10956,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Infiniti",
@@ -10561,7 +10967,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Infiniti",
@@ -10571,7 +10978,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Infiniti",
@@ -10581,7 +10989,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Infiniti",
@@ -10591,7 +11000,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Infiniti",
@@ -10601,7 +11011,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Infiniti",
@@ -10611,7 +11022,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Infiniti",
@@ -10621,7 +11033,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Infiniti",
@@ -10631,7 +11044,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Infiniti",
@@ -10641,7 +11055,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Infiniti",
@@ -10651,7 +11066,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Infiniti",
@@ -10661,7 +11077,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Infiniti",
@@ -10671,7 +11088,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Infiniti",
@@ -10681,7 +11099,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "large_suv",
     "source": "full-size-suv-rule",
     "confidence": "rule-derived",
-    "note": "Full-size SUV name in the size config."
+    "note": "Full-size SUV name in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Jaguar",
@@ -10691,7 +11110,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Jaguar",
@@ -10701,7 +11121,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Jaguar",
@@ -10711,7 +11132,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Jaguar",
@@ -10721,7 +11143,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Jaguar",
@@ -10731,7 +11154,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Jaguar",
@@ -10741,7 +11165,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Jaguar",
@@ -10751,7 +11176,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Jaguar",
@@ -10761,7 +11187,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Jaguar",
@@ -10771,7 +11198,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Jaguar",
@@ -10781,7 +11209,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Jaguar",
@@ -10791,7 +11220,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Jaguar",
@@ -10801,7 +11231,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Jaguar",
@@ -10811,7 +11242,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Jaguar",
@@ -10821,7 +11253,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Jaguar",
@@ -10831,7 +11264,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Jaguar",
@@ -10841,7 +11275,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Jaguar",
@@ -10851,7 +11286,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Jeep",
@@ -10861,7 +11297,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Jeep",
@@ -10871,7 +11308,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Jeep",
@@ -10881,7 +11319,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Jeep",
@@ -10891,7 +11330,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Jeep",
@@ -10901,7 +11341,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Jeep",
@@ -10911,7 +11352,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Jeep",
@@ -10921,7 +11363,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Jeep",
@@ -10931,7 +11374,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Jeep",
@@ -10941,7 +11385,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Jeep",
@@ -10951,7 +11396,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Jeep",
@@ -10961,7 +11407,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Jeep",
@@ -10971,7 +11418,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Jeep",
@@ -10981,7 +11429,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Jeep",
@@ -10991,7 +11440,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Jeep",
@@ -11001,7 +11451,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Jeep",
@@ -11011,7 +11462,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Jeep",
@@ -11021,7 +11473,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Jeep",
@@ -11031,7 +11484,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Jeep",
@@ -11041,7 +11495,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Jeep",
@@ -11051,7 +11506,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-type-smoothed",
     "confidence": "rule-derived",
-    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years."
+    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years.",
+    "quoteOnly": false
   },
   {
     "make": "Jeep",
@@ -11061,7 +11517,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "half-ton-rule",
     "confidence": "rule-derived",
-    "note": "Half-ton or compact pickup in the size config."
+    "note": "Half-ton or compact pickup in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Jeep",
@@ -11069,19 +11526,21 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "yearFrom": 1993,
     "yearTo": 2027,
     "sizeId": "suv",
-    "source": "judgment-3-row",
-    "confidence": "judgment",
-    "note": "Midsize SUV. Confirm Compact/Mid SUV versus Large/XL SUV."
+    "source": "bailey-grand-cherokee",
+    "confidence": "confirmed",
+    "note": "Confirmed by Bailey 2026-12-15. Two-row Grand Cherokee stays Compact/Mid SUV. The name is matched exactly, not as a prefix.",
+    "quoteOnly": false
   },
   {
     "make": "Jeep",
     "model": "Grand Cherokee L",
     "yearFrom": 2021,
     "yearTo": 2027,
-    "sizeId": "suv",
-    "source": "judgment-3-row",
-    "confidence": "judgment",
-    "note": "Extended 3-row Grand Cherokee. Confirm Compact/Mid SUV versus Large/XL SUV."
+    "sizeId": "large_suv",
+    "source": "bailey-large-suv",
+    "confidence": "confirmed",
+    "note": "Confirmed by Bailey 2026-12-15. Large/XL SUV.",
+    "quoteOnly": false
   },
   {
     "make": "Jeep",
@@ -11091,7 +11550,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "large_suv",
     "source": "full-size-suv-rule",
     "confidence": "rule-derived",
-    "note": "Full-size SUV name in the size config."
+    "note": "Full-size SUV name in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Jeep",
@@ -11101,7 +11561,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "large_suv",
     "source": "full-size-suv-rule",
     "confidence": "rule-derived",
-    "note": "Full-size SUV name in the size config."
+    "note": "Full-size SUV name in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Jeep",
@@ -11111,7 +11572,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "large_suv",
     "source": "full-size-suv-rule",
     "confidence": "rule-derived",
-    "note": "Full-size SUV name in the size config."
+    "note": "Full-size SUV name in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Jeep",
@@ -11121,7 +11583,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Jeep",
@@ -11131,7 +11594,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Jeep",
@@ -11141,7 +11605,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Jeep",
@@ -11151,7 +11616,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Jeep",
@@ -11161,7 +11627,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Jeep",
@@ -11171,7 +11638,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Jeep",
@@ -11181,7 +11649,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Jeep",
@@ -11191,7 +11660,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Jeep",
@@ -11201,7 +11671,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Jeep",
@@ -11211,7 +11682,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Jeep",
@@ -11221,7 +11693,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Jeep",
@@ -11231,7 +11704,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Jeep",
@@ -11241,7 +11715,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Jeep",
@@ -11251,7 +11726,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Jeep",
@@ -11261,7 +11737,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Jeep",
@@ -11271,7 +11748,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Jeep",
@@ -11281,7 +11759,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Jeep",
@@ -11291,7 +11770,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Jeep",
@@ -11301,7 +11781,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "large_suv",
     "source": "full-size-suv-rule",
     "confidence": "rule-derived",
-    "note": "Full-size SUV name in the size config."
+    "note": "Full-size SUV name in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Jeep",
@@ -11311,7 +11792,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "large_suv",
     "source": "full-size-suv-rule",
     "confidence": "rule-derived",
-    "note": "Full-size SUV name in the size config."
+    "note": "Full-size SUV name in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Jeep",
@@ -11321,7 +11803,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "large_suv",
     "source": "full-size-suv-rule",
     "confidence": "rule-derived",
-    "note": "Full-size SUV name in the size config."
+    "note": "Full-size SUV name in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Jeep",
@@ -11331,7 +11814,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Jeep",
@@ -11341,7 +11825,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Jeep",
@@ -11351,7 +11836,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Jeep",
@@ -11361,7 +11847,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Jeep",
@@ -11371,7 +11858,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Kia",
@@ -11381,7 +11869,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Kia",
@@ -11391,7 +11880,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Kia",
@@ -11401,7 +11891,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Kia",
@@ -11411,7 +11902,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Kia",
@@ -11421,7 +11913,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "minivan",
     "source": "minivan-rule",
     "confidence": "rule-derived",
-    "note": "Minivan name in the size config."
+    "note": "Minivan name in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Kia",
@@ -11431,7 +11924,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Kia",
@@ -11441,7 +11935,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Kia",
@@ -11451,7 +11946,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Kia",
@@ -11461,7 +11957,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Kia",
@@ -11471,7 +11968,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Kia",
@@ -11481,7 +11979,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Kia",
@@ -11491,7 +11990,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Kia",
@@ -11501,7 +12001,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Kia",
@@ -11511,7 +12012,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Kia",
@@ -11521,7 +12023,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Kia",
@@ -11531,7 +12034,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Kia",
@@ -11541,7 +12045,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Kia",
@@ -11551,7 +12056,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "minivan",
     "source": "minivan-rule",
     "confidence": "rule-derived",
-    "note": "Minivan name in the size config."
+    "note": "Minivan name in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Kia",
@@ -11561,7 +12067,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "minivan",
     "source": "minivan-rule",
     "confidence": "rule-derived",
-    "note": "Minivan name in the size config."
+    "note": "Minivan name in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Kia",
@@ -11571,7 +12078,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Kia",
@@ -11581,7 +12089,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Kia",
@@ -11591,7 +12100,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Kia",
@@ -11601,7 +12111,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Kia",
@@ -11611,7 +12122,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Kia",
@@ -11621,7 +12133,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Kia",
@@ -11631,7 +12144,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Kia",
@@ -11641,17 +12155,19 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Kia",
     "model": "Telluride",
     "yearFrom": 2020,
     "yearTo": 2027,
-    "sizeId": "suv",
-    "source": "judgment-3-row",
-    "confidence": "judgment",
-    "note": "Midsize 3-row. Confirm if this should be Large/XL SUV instead of Compact/Mid SUV."
+    "sizeId": "large_suv",
+    "source": "bailey-large-suv",
+    "confidence": "confirmed",
+    "note": "Confirmed by Bailey 2026-12-15. Large/XL SUV.",
+    "quoteOnly": false
   },
   {
     "make": "Land Rover",
@@ -11661,7 +12177,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Land Rover",
@@ -11671,7 +12188,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Land Rover",
@@ -11681,7 +12199,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Land Rover",
@@ -11691,7 +12210,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Land Rover",
@@ -11701,7 +12221,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Land Rover",
@@ -11711,7 +12232,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Land Rover",
@@ -11721,7 +12243,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Land Rover",
@@ -11731,7 +12254,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Land Rover",
@@ -11741,7 +12265,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Land Rover",
@@ -11751,7 +12276,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Land Rover",
@@ -11761,7 +12287,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Land Rover",
@@ -11771,7 +12298,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Land Rover",
@@ -11781,7 +12309,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Land Rover",
@@ -11791,7 +12320,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Land Rover",
@@ -11801,7 +12331,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Land Rover",
@@ -11811,7 +12342,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Land Rover",
@@ -11821,7 +12353,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Land Rover",
@@ -11831,7 +12364,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Lexus",
@@ -11841,7 +12375,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Lexus",
@@ -11851,7 +12386,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Lexus",
@@ -11861,7 +12397,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Lexus",
@@ -11871,7 +12408,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Lexus",
@@ -11881,7 +12419,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Lexus",
@@ -11891,7 +12430,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Lexus",
@@ -11901,7 +12441,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Lexus",
@@ -11911,7 +12452,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Lexus",
@@ -11921,7 +12463,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Lexus",
@@ -11931,7 +12474,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Lexus",
@@ -11941,7 +12485,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Lexus",
@@ -11951,7 +12496,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Lexus",
@@ -11961,7 +12507,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Lexus",
@@ -11971,7 +12518,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Lexus",
@@ -11981,7 +12529,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Lexus",
@@ -11991,7 +12540,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Lexus",
@@ -12001,7 +12551,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Lexus",
@@ -12011,7 +12562,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Lincoln",
@@ -12021,7 +12573,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Lincoln",
@@ -12031,7 +12584,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Lincoln",
@@ -12041,7 +12595,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Lincoln",
@@ -12051,7 +12606,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Lincoln",
@@ -12061,7 +12617,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Lincoln",
@@ -12071,7 +12628,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Lincoln",
@@ -12081,7 +12639,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Lincoln",
@@ -12091,7 +12650,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Lincoln",
@@ -12101,7 +12661,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Lincoln",
@@ -12111,7 +12672,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Lincoln",
@@ -12121,7 +12683,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Lincoln",
@@ -12131,7 +12694,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Lincoln",
@@ -12141,7 +12705,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Lincoln",
@@ -12151,7 +12716,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Lincoln",
@@ -12161,7 +12727,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Lincoln",
@@ -12171,7 +12738,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "large_suv",
     "source": "full-size-suv-rule",
     "confidence": "rule-derived",
-    "note": "Full-size SUV name in the size config."
+    "note": "Full-size SUV name in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Lincoln",
@@ -12181,7 +12749,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Lincoln",
@@ -12191,7 +12760,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Lincoln",
@@ -12201,7 +12771,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mazda",
@@ -12211,7 +12782,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mazda",
@@ -12221,7 +12793,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mazda",
@@ -12231,7 +12804,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mazda",
@@ -12241,7 +12815,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Mazda",
@@ -12251,7 +12826,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mazda",
@@ -12261,7 +12837,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Mazda",
@@ -12271,7 +12848,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Mazda",
@@ -12281,7 +12859,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Mazda",
@@ -12291,7 +12870,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Mazda",
@@ -12301,7 +12881,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Mazda",
@@ -12311,17 +12892,19 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Mazda",
     "model": "CX-90",
     "yearFrom": 2024,
     "yearTo": 2027,
-    "sizeId": "suv",
-    "source": "judgment-3-row",
-    "confidence": "judgment",
-    "note": "Midsize 3-row. Confirm if this should be Large/XL SUV instead of Compact/Mid SUV."
+    "sizeId": "large_suv",
+    "source": "bailey-large-suv",
+    "confidence": "confirmed",
+    "note": "Confirmed by Bailey 2026-12-15. Large/XL SUV.",
+    "quoteOnly": false
   },
   {
     "make": "Mazda",
@@ -12331,7 +12914,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mazda",
@@ -12341,7 +12925,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-type-smoothed",
     "confidence": "rule-derived",
-    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years."
+    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years.",
+    "quoteOnly": false
   },
   {
     "make": "Mazda",
@@ -12351,7 +12936,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "minivan",
     "source": "minivan-rule",
     "confidence": "rule-derived",
-    "note": "Minivan name in the size config."
+    "note": "Minivan name in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Mazda",
@@ -12361,7 +12947,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mazda",
@@ -12371,7 +12958,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mazda",
@@ -12381,7 +12969,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "minivan",
     "source": "minivan-rule",
     "confidence": "rule-derived",
-    "note": "Minivan name in the size config."
+    "note": "Minivan name in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Mazda",
@@ -12391,7 +12980,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mazda",
@@ -12401,7 +12991,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mazda",
@@ -12411,7 +13002,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mazda",
@@ -12421,7 +13013,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mazda",
@@ -12431,7 +13024,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mazda",
@@ -12441,7 +13035,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mazda",
@@ -12451,7 +13046,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Mazda",
@@ -12461,7 +13057,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mazda",
@@ -12471,7 +13068,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mazda",
@@ -12481,7 +13079,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mazda",
@@ -12491,7 +13090,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-type-smoothed",
     "confidence": "rule-derived",
-    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years."
+    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years.",
+    "quoteOnly": false
   },
   {
     "make": "Mazda",
@@ -12501,7 +13101,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Mazda",
@@ -12511,7 +13112,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Mercedes-Benz",
@@ -12521,7 +13123,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mercedes-Benz",
@@ -12531,7 +13134,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mercedes-Benz",
@@ -12541,7 +13145,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mercedes-Benz",
@@ -12551,7 +13156,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mercedes-Benz",
@@ -12561,7 +13167,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mercedes-Benz",
@@ -12571,7 +13178,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mercedes-Benz",
@@ -12581,7 +13189,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mercedes-Benz",
@@ -12591,7 +13200,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mercedes-Benz",
@@ -12601,7 +13211,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mercedes-Benz",
@@ -12611,7 +13222,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mercedes-Benz",
@@ -12621,7 +13233,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mercedes-Benz",
@@ -12631,7 +13244,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mercedes-Benz",
@@ -12641,7 +13255,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mercedes-Benz",
@@ -12651,7 +13266,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Mercedes-Benz",
@@ -12661,7 +13277,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mercedes-Benz",
@@ -12671,7 +13288,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mercedes-Benz",
@@ -12681,7 +13299,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mercedes-Benz",
@@ -12691,7 +13310,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mercedes-Benz",
@@ -12701,7 +13321,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mercedes-Benz",
@@ -12711,7 +13332,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mercedes-Benz",
@@ -12721,7 +13343,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mercedes-Benz",
@@ -12731,7 +13354,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Mercedes-Benz",
@@ -12741,7 +13365,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mercedes-Benz",
@@ -12751,7 +13376,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Mercedes-Benz",
@@ -12761,7 +13387,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mercedes-Benz",
@@ -12771,27 +13398,19 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Mercedes-Benz",
     "model": "eSprinter",
     "yearFrom": 2024,
-    "yearTo": 2025,
-    "sizeId": "truck",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
-  },
-  {
-    "make": "Mercedes-Benz",
-    "model": "eSprinter",
-    "yearFrom": 2026,
     "yearTo": 2027,
-    "sizeId": "suv",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "sizeId": "large_truck",
+    "source": "van-quote",
+    "confidence": "confirmed",
+    "note": "Confirmed by Bailey 2026-12-15. Van. Not booked online. Request a quote. No deposit.",
+    "quoteOnly": true
   },
   {
     "make": "Mercedes-Benz",
@@ -12801,7 +13420,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-type-smoothed",
     "confidence": "rule-derived",
-    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years."
+    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years.",
+    "quoteOnly": false
   },
   {
     "make": "Mercedes-Benz",
@@ -12811,7 +13431,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Mercedes-Benz",
@@ -12821,7 +13442,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Mercedes-Benz",
@@ -12831,7 +13453,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-type-smoothed",
     "confidence": "rule-derived",
-    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years."
+    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years.",
+    "quoteOnly": false
   },
   {
     "make": "Mercedes-Benz",
@@ -12841,7 +13464,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Mercedes-Benz",
@@ -12851,7 +13475,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Mercedes-Benz",
@@ -12861,7 +13486,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Mercedes-Benz",
@@ -12871,7 +13497,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Mercedes-Benz",
@@ -12881,7 +13508,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Mercedes-Benz",
@@ -12891,7 +13519,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Mercedes-Benz",
@@ -12901,7 +13530,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Mercedes-Benz",
@@ -12911,7 +13541,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Mercedes-Benz",
@@ -12921,7 +13552,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Mercedes-Benz",
@@ -12931,7 +13563,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Mercedes-Benz",
@@ -12941,7 +13574,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Mercedes-Benz",
@@ -12951,7 +13585,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Mercedes-Benz",
@@ -12961,7 +13596,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Mercedes-Benz",
@@ -12971,7 +13607,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Mercedes-Benz",
@@ -12981,7 +13618,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Mercedes-Benz",
@@ -12991,7 +13629,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Mercedes-Benz",
@@ -13001,7 +13640,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Mercedes-Benz",
@@ -13011,7 +13651,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Mercedes-Benz",
@@ -13021,17 +13662,19 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Mercedes-Benz",
     "model": "Metris",
     "yearFrom": 2016,
     "yearTo": 2023,
-    "sizeId": "suv",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "sizeId": "large_truck",
+    "source": "van-quote",
+    "confidence": "confirmed",
+    "note": "Confirmed by Bailey 2026-12-15. Van. Not booked online. Request a quote. No deposit.",
+    "quoteOnly": true
   },
   {
     "make": "Mercedes-Benz",
@@ -13041,7 +13684,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Mercedes-Benz",
@@ -13051,7 +13695,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Mercedes-Benz",
@@ -13061,7 +13706,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mercedes-Benz",
@@ -13071,7 +13717,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mercedes-Benz",
@@ -13081,7 +13728,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mercedes-Benz",
@@ -13091,7 +13739,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mercedes-Benz",
@@ -13101,7 +13750,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mercedes-Benz",
@@ -13111,7 +13761,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mercedes-Benz",
@@ -13121,7 +13772,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mercedes-Benz",
@@ -13129,9 +13781,10 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "yearFrom": 2010,
     "yearTo": 2027,
     "sizeId": "large_truck",
-    "source": "judgment-van",
-    "confidence": "judgment",
-    "note": "Full-size van. No van class. Proposed Large/XL Truck."
+    "source": "van-quote",
+    "confidence": "confirmed",
+    "note": "Confirmed by Bailey 2026-12-15. Van. Not booked online. Request a quote. No deposit.",
+    "quoteOnly": true
   },
   {
     "make": "Mercury",
@@ -13141,7 +13794,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mercury",
@@ -13151,7 +13805,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mercury",
@@ -13161,7 +13816,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mercury",
@@ -13171,7 +13827,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mercury",
@@ -13181,7 +13838,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mercury",
@@ -13191,7 +13849,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Mercury",
@@ -13201,7 +13860,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mercury",
@@ -13211,7 +13871,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mercury",
@@ -13221,7 +13882,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Mercury",
@@ -13231,7 +13893,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Mercury",
@@ -13241,7 +13904,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mercury",
@@ -13251,7 +13915,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mercury",
@@ -13261,7 +13926,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mercury",
@@ -13271,7 +13937,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mercury",
@@ -13281,7 +13948,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mercury",
@@ -13291,7 +13959,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "minivan",
     "source": "minivan-rule",
     "confidence": "rule-derived",
-    "note": "Minivan name in the size config."
+    "note": "Minivan name in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Mini",
@@ -13301,7 +13970,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mini",
@@ -13311,7 +13981,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mini",
@@ -13321,7 +13992,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mini",
@@ -13331,7 +14003,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mini",
@@ -13341,7 +14014,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mini",
@@ -13351,7 +14025,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mini",
@@ -13361,7 +14036,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mini",
@@ -13371,7 +14047,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Mini",
@@ -13381,7 +14058,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Mini",
@@ -13391,7 +14069,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mini",
@@ -13401,7 +14080,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Mini",
@@ -13411,7 +14091,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Mini",
@@ -13421,7 +14102,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mini",
@@ -13431,7 +14113,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Mitsubishi",
@@ -13441,7 +14124,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mitsubishi",
@@ -13451,7 +14135,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mitsubishi",
@@ -13461,7 +14146,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mitsubishi",
@@ -13471,7 +14157,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Mitsubishi",
@@ -13481,7 +14168,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Mitsubishi",
@@ -13491,7 +14179,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mitsubishi",
@@ -13501,7 +14190,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Mitsubishi",
@@ -13511,7 +14201,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Mitsubishi",
@@ -13521,7 +14212,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Mitsubishi",
@@ -13531,7 +14223,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Mitsubishi",
@@ -13541,7 +14234,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Mitsubishi",
@@ -13551,7 +14245,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Mitsubishi",
@@ -13561,7 +14256,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Mitsubishi",
@@ -13571,7 +14267,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Mitsubishi",
@@ -13581,7 +14278,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Mitsubishi",
@@ -13591,7 +14289,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Mitsubishi",
@@ -13601,7 +14300,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Mitsubishi",
@@ -13611,7 +14311,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mitsubishi",
@@ -13621,7 +14322,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mitsubishi",
@@ -13631,7 +14333,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mitsubishi",
@@ -13641,7 +14344,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mitsubishi",
@@ -13651,7 +14355,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mitsubishi",
@@ -13661,7 +14366,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mitsubishi",
@@ -13671,7 +14377,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mitsubishi",
@@ -13681,7 +14388,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-type-smoothed",
     "confidence": "rule-derived",
-    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years."
+    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years.",
+    "quoteOnly": false
   },
   {
     "make": "Mitsubishi",
@@ -13691,7 +14399,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mitsubishi",
@@ -13701,7 +14410,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mitsubishi",
@@ -13711,7 +14421,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mitsubishi",
@@ -13721,7 +14432,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Mitsubishi",
@@ -13731,7 +14443,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Mitsubishi",
@@ -13741,7 +14454,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Mitsubishi",
@@ -13751,7 +14465,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Mitsubishi",
@@ -13761,7 +14476,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Mitsubishi",
@@ -13771,7 +14487,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Mitsubishi",
@@ -13781,7 +14498,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mitsubishi",
@@ -13791,7 +14509,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Mitsubishi",
@@ -13801,7 +14520,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Mitsubishi",
@@ -13811,7 +14531,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mitsubishi",
@@ -13821,7 +14542,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Mitsubishi",
@@ -13831,7 +14553,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Mitsubishi",
@@ -13841,7 +14564,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Mitsubishi",
@@ -13851,7 +14575,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Nissan",
@@ -13861,7 +14586,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Nissan",
@@ -13871,7 +14597,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Nissan",
@@ -13881,7 +14608,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Nissan",
@@ -13891,7 +14619,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Nissan",
@@ -13901,7 +14630,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Nissan",
@@ -13911,7 +14641,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Nissan",
@@ -13921,7 +14652,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Nissan",
@@ -13931,7 +14663,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Nissan",
@@ -13941,7 +14674,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Nissan",
@@ -13951,7 +14685,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Nissan",
@@ -13961,7 +14696,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Nissan",
@@ -13971,7 +14707,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "large_suv",
     "source": "full-size-suv-rule",
     "confidence": "rule-derived",
-    "note": "Full-size SUV name in the size config."
+    "note": "Full-size SUV name in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Nissan",
@@ -13981,7 +14718,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "large_suv",
     "source": "full-size-suv-rule",
     "confidence": "rule-derived",
-    "note": "Full-size SUV name in the size config."
+    "note": "Full-size SUV name in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Nissan",
@@ -13991,7 +14729,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Nissan",
@@ -14001,7 +14740,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Nissan",
@@ -14011,7 +14751,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Nissan",
@@ -14021,7 +14762,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Nissan",
@@ -14031,7 +14773,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "half-ton-rule",
     "confidence": "rule-derived",
-    "note": "Half-ton or compact pickup in the size config."
+    "note": "Half-ton or compact pickup in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Nissan",
@@ -14041,7 +14784,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Nissan",
@@ -14051,7 +14795,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Nissan",
@@ -14061,7 +14806,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Nissan",
@@ -14071,7 +14817,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Nissan",
@@ -14081,7 +14828,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Nissan",
@@ -14091,7 +14839,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Nissan",
@@ -14101,7 +14850,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Nissan",
@@ -14111,7 +14861,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Nissan",
@@ -14121,7 +14872,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Nissan",
@@ -14131,7 +14883,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-type-smoothed",
     "confidence": "rule-derived",
-    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years."
+    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years.",
+    "quoteOnly": false
   },
   {
     "make": "Nissan",
@@ -14141,7 +14894,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Nissan",
@@ -14151,57 +14905,30 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Nissan",
     "model": "NV",
     "yearFrom": 2012,
     "yearTo": 2021,
-    "sizeId": "truck",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "sizeId": "large_truck",
+    "source": "van-quote",
+    "confidence": "confirmed",
+    "note": "Confirmed by Bailey 2026-12-15. Van. Not booked online. Request a quote. No deposit.",
+    "quoteOnly": true
   },
   {
     "make": "Nissan",
     "model": "NV200",
     "yearFrom": 2013,
-    "yearTo": 2015,
-    "sizeId": "truck",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
-  },
-  {
-    "make": "Nissan",
-    "model": "NV200",
-    "yearFrom": 2016,
-    "yearTo": 2016,
-    "sizeId": "suv",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
-  },
-  {
-    "make": "Nissan",
-    "model": "NV200",
-    "yearFrom": 2017,
-    "yearTo": 2017,
-    "sizeId": "truck",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
-  },
-  {
-    "make": "Nissan",
-    "model": "NV200",
-    "yearFrom": 2018,
     "yearTo": 2024,
-    "sizeId": "suv",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "sizeId": "large_truck",
+    "source": "van-quote",
+    "confidence": "confirmed",
+    "note": "Confirmed by Bailey 2026-12-15. Compact van. Quoted instead of booked. Not priced as a Compact/Mid SUV.",
+    "quoteOnly": true
   },
   {
     "make": "Nissan",
@@ -14211,17 +14938,19 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Nissan",
     "model": "Pathfinder",
     "yearFrom": 1990,
     "yearTo": 2027,
-    "sizeId": "suv",
-    "source": "judgment-3-row",
-    "confidence": "judgment",
-    "note": "Midsize 3-row. Confirm if this should be Large/XL SUV instead of Compact/Mid SUV."
+    "sizeId": "large_suv",
+    "source": "bailey-large-suv",
+    "confidence": "confirmed",
+    "note": "Confirmed by Bailey 2026-12-15. Large/XL SUV.",
+    "quoteOnly": false
   },
   {
     "make": "Nissan",
@@ -14231,7 +14960,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Nissan",
@@ -14241,7 +14971,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Nissan",
@@ -14251,7 +14982,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "minivan",
     "source": "minivan-rule",
     "confidence": "rule-derived",
-    "note": "Minivan name in the size config."
+    "note": "Minivan name in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Nissan",
@@ -14261,7 +14993,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "minivan",
     "source": "minivan-rule",
     "confidence": "rule-derived",
-    "note": "Minivan name in the size config."
+    "note": "Minivan name in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Nissan",
@@ -14271,7 +15004,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Nissan",
@@ -14281,7 +15015,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Nissan",
@@ -14291,7 +15026,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Nissan",
@@ -14301,7 +15037,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Nissan",
@@ -14311,7 +15048,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Nissan",
@@ -14321,7 +15059,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Nissan",
@@ -14331,7 +15070,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Nissan",
@@ -14341,7 +15081,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "half-ton-rule",
     "confidence": "rule-derived",
-    "note": "Half-ton or compact pickup in the size config."
+    "note": "Half-ton or compact pickup in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Nissan",
@@ -14351,7 +15092,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Nissan",
@@ -14361,7 +15103,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Nissan",
@@ -14371,7 +15114,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Nissan",
@@ -14381,7 +15125,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Nissan",
@@ -14391,7 +15136,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Pontiac",
@@ -14401,7 +15147,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Pontiac",
@@ -14411,7 +15158,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Pontiac",
@@ -14421,7 +15169,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Pontiac",
@@ -14431,7 +15180,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Pontiac",
@@ -14441,7 +15191,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Pontiac",
@@ -14451,7 +15202,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Pontiac",
@@ -14461,7 +15213,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Pontiac",
@@ -14471,7 +15224,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Pontiac",
@@ -14481,7 +15235,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Pontiac",
@@ -14491,7 +15246,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Pontiac",
@@ -14501,7 +15257,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Pontiac",
@@ -14511,7 +15268,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Pontiac",
@@ -14521,7 +15279,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Pontiac",
@@ -14531,7 +15290,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Pontiac",
@@ -14541,7 +15301,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Pontiac",
@@ -14551,7 +15312,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "minivan",
     "source": "minivan-rule",
     "confidence": "rule-derived",
-    "note": "Minivan name in the size config."
+    "note": "Minivan name in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Pontiac",
@@ -14561,7 +15323,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Pontiac",
@@ -14571,7 +15334,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Pontiac",
@@ -14581,7 +15345,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Pontiac",
@@ -14591,7 +15356,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Pontiac",
@@ -14601,7 +15367,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Pontiac",
@@ -14611,7 +15378,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Pontiac",
@@ -14621,7 +15389,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Pontiac",
@@ -14631,7 +15400,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "minivan",
     "source": "minivan-rule",
     "confidence": "rule-derived",
-    "note": "Minivan name in the size config."
+    "note": "Minivan name in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Pontiac",
@@ -14641,7 +15411,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Pontiac",
@@ -14651,7 +15422,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Porsche",
@@ -14661,7 +15433,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Porsche",
@@ -14671,7 +15444,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Porsche",
@@ -14681,7 +15455,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Porsche",
@@ -14691,7 +15466,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Porsche",
@@ -14701,7 +15477,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Porsche",
@@ -14711,7 +15488,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Porsche",
@@ -14721,7 +15499,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Porsche",
@@ -14731,7 +15510,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Porsche",
@@ -14741,7 +15521,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Porsche",
@@ -14751,7 +15532,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Porsche",
@@ -14761,7 +15543,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Porsche",
@@ -14771,7 +15554,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Porsche",
@@ -14781,7 +15565,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Porsche",
@@ -14791,7 +15576,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Porsche",
@@ -14801,7 +15587,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "RAM",
@@ -14811,7 +15598,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "half-ton-rule",
     "confidence": "rule-derived",
-    "note": "Half-ton or compact pickup in the size config."
+    "note": "Half-ton or compact pickup in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "RAM",
@@ -14821,7 +15609,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "large_truck",
     "source": "hd-truck-rule",
     "confidence": "rule-derived",
-    "note": "HD, Super Duty, or 2500/3500 pattern in the size config."
+    "note": "HD, Super Duty, or 2500/3500 pattern in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "RAM",
@@ -14831,7 +15620,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "large_truck",
     "source": "hd-truck-rule",
     "confidence": "rule-derived",
-    "note": "HD, Super Duty, or 2500/3500 pattern in the size config."
+    "note": "HD, Super Duty, or 2500/3500 pattern in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "RAM",
@@ -14841,7 +15631,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-type-smoothed",
     "confidence": "rule-derived",
-    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years."
+    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years.",
+    "quoteOnly": false
   },
   {
     "make": "RAM",
@@ -14851,7 +15642,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "large_truck",
     "source": "hd-truck-rule",
     "confidence": "rule-derived",
-    "note": "HD, Super Duty, or 2500/3500 pattern in the size config."
+    "note": "HD, Super Duty, or 2500/3500 pattern in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "RAM",
@@ -14861,27 +15653,19 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "large_truck",
     "source": "hd-truck-rule",
     "confidence": "rule-derived",
-    "note": "HD, Super Duty, or 2500/3500 pattern in the size config."
+    "note": "HD, Super Duty, or 2500/3500 pattern in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "RAM",
     "model": "Cargo Van",
     "yearFrom": 2013,
-    "yearTo": 2013,
-    "sizeId": "suv",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
-  },
-  {
-    "make": "RAM",
-    "model": "Cargo Van",
-    "yearFrom": 2014,
     "yearTo": 2016,
-    "sizeId": "truck",
-    "source": "nhtsa-vehicle-type",
-    "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "sizeId": "large_truck",
+    "source": "van-quote",
+    "confidence": "confirmed",
+    "note": "Confirmed by Bailey 2026-12-15. Van. Not booked online. Request a quote. No deposit.",
+    "quoteOnly": true
   },
   {
     "make": "RAM",
@@ -14889,9 +15673,10 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "yearFrom": 2014,
     "yearTo": 2027,
     "sizeId": "large_truck",
-    "source": "judgment-van",
-    "confidence": "judgment",
-    "note": "Full-size van. No van class. Proposed Large/XL Truck."
+    "source": "van-quote",
+    "confidence": "confirmed",
+    "note": "Confirmed by Bailey 2026-12-15. Van. Not booked online. Request a quote. No deposit.",
+    "quoteOnly": true
   },
   {
     "make": "RAM",
@@ -14899,9 +15684,10 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "yearFrom": 2014,
     "yearTo": 2027,
     "sizeId": "large_truck",
-    "source": "judgment-van",
-    "confidence": "judgment",
-    "note": "Full-size van. No van class. Proposed Large/XL Truck."
+    "source": "van-quote",
+    "confidence": "confirmed",
+    "note": "Confirmed by Bailey 2026-12-15. Van. Not booked online. Request a quote. No deposit.",
+    "quoteOnly": true
   },
   {
     "make": "RAM",
@@ -14909,29 +15695,32 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "yearFrom": 2014,
     "yearTo": 2027,
     "sizeId": "large_truck",
-    "source": "judgment-van",
-    "confidence": "judgment",
-    "note": "Full-size van. No van class. Proposed Large/XL Truck."
+    "source": "van-quote",
+    "confidence": "confirmed",
+    "note": "Confirmed by Bailey 2026-12-15. Van. Not booked online. Request a quote. No deposit.",
+    "quoteOnly": true
   },
   {
     "make": "RAM",
     "model": "Promaster City",
     "yearFrom": 2015,
     "yearTo": 2022,
-    "sizeId": "suv",
-    "source": "judgment-van",
-    "confidence": "judgment",
-    "note": "Compact van. No van class. Proposed Compact/Mid SUV."
+    "sizeId": "large_truck",
+    "source": "van-quote",
+    "confidence": "confirmed",
+    "note": "Confirmed by Bailey 2026-12-15. Compact van. Quoted instead of booked. Not priced as a Compact/Mid SUV.",
+    "quoteOnly": true
   },
   {
     "make": "RAM",
     "model": "Promaster City",
     "yearFrom": 2027,
     "yearTo": 2027,
-    "sizeId": "suv",
-    "source": "judgment-van",
-    "confidence": "judgment",
-    "note": "Compact van. No van class. Proposed Compact/Mid SUV."
+    "sizeId": "large_truck",
+    "source": "van-quote",
+    "confidence": "confirmed",
+    "note": "Confirmed by Bailey 2026-12-15. Compact van. Quoted instead of booked. Not priced as a Compact/Mid SUV.",
+    "quoteOnly": true
   },
   {
     "make": "Rivian",
@@ -14941,7 +15730,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Rivian",
@@ -14951,7 +15741,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Rivian",
@@ -14961,7 +15752,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Rivian",
@@ -14971,7 +15763,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Rivian",
@@ -14981,7 +15774,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Rivian",
@@ -14991,7 +15785,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Saturn",
@@ -15001,7 +15796,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Saturn",
@@ -15011,7 +15807,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Saturn",
@@ -15021,7 +15818,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Saturn",
@@ -15031,7 +15829,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Saturn",
@@ -15041,7 +15840,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Saturn",
@@ -15051,7 +15851,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Saturn",
@@ -15061,7 +15862,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Saturn",
@@ -15071,7 +15873,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Saturn",
@@ -15081,7 +15884,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Saturn",
@@ -15091,7 +15895,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Saturn",
@@ -15101,7 +15906,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Saturn",
@@ -15111,7 +15917,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Saturn",
@@ -15121,7 +15928,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Saturn",
@@ -15131,7 +15939,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Saturn",
@@ -15141,7 +15950,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Saturn",
@@ -15151,7 +15961,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Saturn",
@@ -15161,7 +15972,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Saturn",
@@ -15171,7 +15983,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Saturn",
@@ -15181,7 +15994,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Saturn",
@@ -15191,7 +16005,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Saturn",
@@ -15201,7 +16016,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Saturn",
@@ -15211,7 +16027,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Saturn",
@@ -15221,7 +16038,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Saturn",
@@ -15231,7 +16049,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Saturn",
@@ -15241,17 +16060,19 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Subaru",
     "model": "Ascent",
     "yearFrom": 2019,
     "yearTo": 2027,
-    "sizeId": "suv",
-    "source": "judgment-3-row",
-    "confidence": "judgment",
-    "note": "Midsize 3-row. Confirm if this should be Large/XL SUV instead of Compact/Mid SUV."
+    "sizeId": "large_suv",
+    "source": "bailey-large-suv",
+    "confidence": "confirmed",
+    "note": "Confirmed by Bailey 2026-12-15. Large/XL SUV.",
+    "quoteOnly": false
   },
   {
     "make": "Subaru",
@@ -15261,7 +16082,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Subaru",
@@ -15271,7 +16093,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Subaru",
@@ -15281,7 +16104,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Subaru",
@@ -15291,7 +16115,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Subaru",
@@ -15301,7 +16126,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Subaru",
@@ -15311,7 +16137,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Subaru",
@@ -15321,7 +16148,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-type-smoothed",
     "confidence": "rule-derived",
-    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years."
+    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years.",
+    "quoteOnly": false
   },
   {
     "make": "Subaru",
@@ -15331,7 +16159,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Subaru",
@@ -15341,7 +16170,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Subaru",
@@ -15351,7 +16181,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Subaru",
@@ -15361,7 +16192,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Subaru",
@@ -15371,7 +16203,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Subaru",
@@ -15381,7 +16214,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Subaru",
@@ -15391,7 +16225,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Subaru",
@@ -15401,7 +16236,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Subaru",
@@ -15411,7 +16247,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Subaru",
@@ -15421,7 +16258,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Subaru",
@@ -15431,7 +16269,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Subaru",
@@ -15441,7 +16280,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Subaru",
@@ -15451,7 +16291,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Subaru",
@@ -15461,7 +16302,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Subaru",
@@ -15471,7 +16313,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Subaru",
@@ -15481,7 +16324,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Subaru",
@@ -15491,7 +16335,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Subaru",
@@ -15501,7 +16346,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Subaru",
@@ -15511,7 +16357,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Subaru",
@@ -15521,7 +16368,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Subaru",
@@ -15531,7 +16379,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Subaru",
@@ -15541,7 +16390,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Suzuki",
@@ -15551,7 +16401,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Suzuki",
@@ -15561,7 +16412,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Suzuki",
@@ -15571,7 +16423,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Suzuki",
@@ -15581,7 +16434,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Suzuki",
@@ -15591,7 +16445,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Suzuki",
@@ -15601,7 +16456,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Suzuki",
@@ -15611,7 +16467,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Suzuki",
@@ -15621,7 +16478,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Suzuki",
@@ -15631,7 +16489,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Suzuki",
@@ -15641,7 +16500,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Suzuki",
@@ -15651,7 +16511,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Suzuki",
@@ -15661,7 +16522,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Suzuki",
@@ -15671,7 +16533,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Suzuki",
@@ -15681,7 +16544,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Suzuki",
@@ -15691,7 +16555,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Suzuki",
@@ -15701,7 +16566,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Suzuki",
@@ -15711,7 +16577,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Suzuki",
@@ -15721,7 +16588,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Suzuki",
@@ -15731,7 +16599,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Suzuki",
@@ -15741,7 +16610,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Tesla",
@@ -15751,7 +16621,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Tesla",
@@ -15761,7 +16632,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Tesla",
@@ -15771,7 +16643,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Tesla",
@@ -15781,7 +16654,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Tesla",
@@ -15791,7 +16665,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Tesla",
@@ -15801,7 +16676,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Tesla",
@@ -15811,7 +16687,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-type-smoothed",
     "confidence": "rule-derived",
-    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years."
+    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years.",
+    "quoteOnly": false
   },
   {
     "make": "Tesla",
@@ -15821,7 +16698,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Tesla",
@@ -15831,7 +16709,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Toyota",
@@ -15841,7 +16720,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-type-smoothed",
     "confidence": "rule-derived",
-    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years."
+    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years.",
+    "quoteOnly": false
   },
   {
     "make": "Toyota",
@@ -15851,7 +16731,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Toyota",
@@ -15861,7 +16742,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Toyota",
@@ -15871,7 +16753,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Toyota",
@@ -15881,7 +16764,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Toyota",
@@ -15891,7 +16775,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Toyota",
@@ -15901,7 +16786,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Toyota",
@@ -15911,7 +16797,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-type-smoothed",
     "confidence": "rule-derived",
-    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years."
+    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years.",
+    "quoteOnly": false
   },
   {
     "make": "Toyota",
@@ -15921,7 +16808,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Toyota",
@@ -15931,7 +16819,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Toyota",
@@ -15941,7 +16830,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Toyota",
@@ -15951,7 +16841,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Toyota",
@@ -15961,7 +16852,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Toyota",
@@ -15971,7 +16863,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Toyota",
@@ -15981,7 +16874,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Toyota",
@@ -15991,7 +16885,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Toyota",
@@ -16001,7 +16896,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Toyota",
@@ -16011,7 +16907,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Toyota",
@@ -16021,7 +16918,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Toyota",
@@ -16031,7 +16929,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Toyota",
@@ -16041,7 +16940,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Toyota",
@@ -16051,7 +16951,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Toyota",
@@ -16061,27 +16962,30 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Toyota",
     "model": "Grand Highlander",
     "yearFrom": 2024,
     "yearTo": 2027,
-    "sizeId": "suv",
-    "source": "judgment-3-row",
-    "confidence": "judgment",
-    "note": "Midsize 3-row. Confirm if this should be Large/XL SUV instead of Compact/Mid SUV."
+    "sizeId": "large_suv",
+    "source": "bailey-large-suv",
+    "confidence": "confirmed",
+    "note": "Confirmed by Bailey 2026-12-15. Large/XL SUV.",
+    "quoteOnly": false
   },
   {
     "make": "Toyota",
     "model": "Highlander",
     "yearFrom": 2001,
     "yearTo": 2027,
-    "sizeId": "suv",
-    "source": "judgment-3-row",
-    "confidence": "judgment",
-    "note": "Midsize 3-row. Confirm if this should be Large/XL SUV instead of Compact/Mid SUV."
+    "sizeId": "large_suv",
+    "source": "bailey-large-suv",
+    "confidence": "confirmed",
+    "note": "Confirmed by Bailey 2026-12-15. Large/XL SUV.",
+    "quoteOnly": false
   },
   {
     "make": "Toyota",
@@ -16091,7 +16995,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Toyota",
@@ -16101,7 +17006,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Toyota",
@@ -16111,7 +17017,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Toyota",
@@ -16121,7 +17028,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Toyota",
@@ -16131,7 +17039,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Toyota",
@@ -16141,7 +17050,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Toyota",
@@ -16151,7 +17061,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Toyota",
@@ -16161,7 +17072,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "minivan",
     "source": "minivan-rule",
     "confidence": "rule-derived",
-    "note": "Minivan name in the size config."
+    "note": "Minivan name in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Toyota",
@@ -16171,7 +17083,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Toyota",
@@ -16181,7 +17094,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Toyota",
@@ -16191,7 +17105,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Toyota",
@@ -16201,7 +17116,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Toyota",
@@ -16211,7 +17127,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Toyota",
@@ -16221,7 +17138,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Toyota",
@@ -16231,7 +17149,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Toyota",
@@ -16241,7 +17160,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Toyota",
@@ -16251,7 +17171,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Toyota",
@@ -16261,7 +17182,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Toyota",
@@ -16271,7 +17193,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Toyota",
@@ -16281,7 +17204,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Toyota",
@@ -16291,7 +17215,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Toyota",
@@ -16301,7 +17226,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Toyota",
@@ -16311,7 +17237,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "large_suv",
     "source": "full-size-suv-rule",
     "confidence": "rule-derived",
-    "note": "Full-size SUV name in the size config."
+    "note": "Full-size SUV name in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Toyota",
@@ -16321,7 +17248,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "minivan",
     "source": "minivan-rule",
     "confidence": "rule-derived",
-    "note": "Minivan name in the size config."
+    "note": "Minivan name in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Toyota",
@@ -16331,7 +17259,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Toyota",
@@ -16341,7 +17270,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Toyota",
@@ -16351,7 +17281,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Toyota",
@@ -16361,7 +17292,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "half-ton-rule",
     "confidence": "rule-derived",
-    "note": "Half-ton or compact pickup in the size config."
+    "note": "Half-ton or compact pickup in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Toyota",
@@ -16371,7 +17303,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Toyota",
@@ -16381,7 +17314,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "half-ton-rule",
     "confidence": "rule-derived",
-    "note": "Half-ton or compact pickup in the size config."
+    "note": "Half-ton or compact pickup in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Toyota",
@@ -16391,7 +17325,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Toyota",
@@ -16401,7 +17336,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Toyota",
@@ -16411,7 +17347,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Toyota",
@@ -16421,7 +17358,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Toyota",
@@ -16431,7 +17369,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Volkswagen",
@@ -16441,17 +17380,19 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Volkswagen",
     "model": "Atlas",
     "yearFrom": 2018,
     "yearTo": 2027,
-    "sizeId": "suv",
-    "source": "judgment-3-row",
-    "confidence": "judgment",
-    "note": "Midsize 3-row. Confirm if this should be Large/XL SUV instead of Compact/Mid SUV."
+    "sizeId": "large_suv",
+    "source": "bailey-large-suv",
+    "confidence": "confirmed",
+    "note": "Confirmed by Bailey 2026-12-15. Large/XL SUV.",
+    "quoteOnly": false
   },
   {
     "make": "Volkswagen",
@@ -16461,7 +17402,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Volkswagen",
@@ -16471,7 +17413,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Volkswagen",
@@ -16481,7 +17424,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Volkswagen",
@@ -16491,7 +17435,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Volkswagen",
@@ -16501,7 +17446,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Volkswagen",
@@ -16511,7 +17457,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Volkswagen",
@@ -16521,7 +17468,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Volkswagen",
@@ -16531,7 +17479,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Volkswagen",
@@ -16541,7 +17490,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Volkswagen",
@@ -16551,7 +17501,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Volkswagen",
@@ -16561,7 +17512,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Volkswagen",
@@ -16571,7 +17523,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-type-smoothed",
     "confidence": "rule-derived",
-    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years."
+    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years.",
+    "quoteOnly": false
   },
   {
     "make": "Volkswagen",
@@ -16581,7 +17534,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Volkswagen",
@@ -16591,7 +17545,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Volkswagen",
@@ -16601,7 +17556,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Volkswagen",
@@ -16611,7 +17567,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Volkswagen",
@@ -16621,7 +17578,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Volkswagen",
@@ -16631,7 +17589,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Volkswagen",
@@ -16641,7 +17600,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Volkswagen",
@@ -16651,7 +17611,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Volkswagen",
@@ -16661,7 +17622,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Volkswagen",
@@ -16671,7 +17633,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Volkswagen",
@@ -16681,7 +17644,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Volkswagen",
@@ -16691,7 +17655,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Volkswagen",
@@ -16701,7 +17666,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Volkswagen",
@@ -16711,7 +17677,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Volkswagen",
@@ -16721,7 +17688,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Volkswagen",
@@ -16731,7 +17699,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Volkswagen",
@@ -16741,7 +17710,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Volkswagen",
@@ -16751,7 +17721,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Volkswagen",
@@ -16761,7 +17732,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Volkswagen",
@@ -16771,7 +17743,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Volkswagen",
@@ -16781,7 +17754,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Volkswagen",
@@ -16791,7 +17765,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-type-smoothed",
     "confidence": "rule-derived",
-    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years."
+    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years.",
+    "quoteOnly": false
   },
   {
     "make": "Volkswagen",
@@ -16801,7 +17776,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Volkswagen",
@@ -16811,7 +17787,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Volkswagen",
@@ -16821,7 +17798,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Volkswagen",
@@ -16831,7 +17809,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Volkswagen",
@@ -16841,7 +17820,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Volkswagen",
@@ -16851,7 +17831,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Volkswagen",
@@ -16861,7 +17842,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Volkswagen",
@@ -16871,7 +17853,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Volkswagen",
@@ -16881,7 +17864,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Volkswagen",
@@ -16891,7 +17875,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Volkswagen",
@@ -16901,7 +17886,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Volkswagen",
@@ -16911,7 +17897,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Volkswagen",
@@ -16921,7 +17908,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Volkswagen",
@@ -16931,7 +17919,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Volkswagen",
@@ -16941,7 +17930,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Volkswagen",
@@ -16951,7 +17941,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Volkswagen",
@@ -16961,7 +17952,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Volkswagen",
@@ -16971,7 +17963,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Volkswagen",
@@ -16981,7 +17974,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Volkswagen",
@@ -16991,7 +17985,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Volkswagen",
@@ -17001,7 +17996,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "minivan",
     "source": "minivan-rule",
     "confidence": "rule-derived",
-    "note": "Minivan name in the size config."
+    "note": "Minivan name in the size config.",
+    "quoteOnly": false
   },
   {
     "make": "Volkswagen",
@@ -17011,7 +18007,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Volkswagen",
@@ -17021,7 +18018,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Volkswagen",
@@ -17031,7 +18029,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Volkswagen",
@@ -17041,7 +18040,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Volkswagen",
@@ -17051,7 +18051,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17061,7 +18062,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17071,7 +18073,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17081,7 +18084,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17091,7 +18095,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17101,7 +18106,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17111,7 +18117,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17121,7 +18128,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17131,7 +18139,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17141,7 +18150,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17151,7 +18161,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17161,7 +18172,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17171,7 +18183,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17181,7 +18194,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17191,7 +18205,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17201,7 +18216,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17211,7 +18227,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17221,7 +18238,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17231,7 +18249,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17241,7 +18260,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17251,7 +18271,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17261,7 +18282,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17271,7 +18293,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17281,7 +18304,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17291,7 +18315,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17301,7 +18326,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17311,7 +18337,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17321,7 +18348,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17331,7 +18359,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17341,7 +18370,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17351,7 +18381,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17361,7 +18392,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17371,7 +18403,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17381,7 +18414,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17391,7 +18425,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17401,7 +18436,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17411,7 +18447,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17421,7 +18458,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17431,7 +18469,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17441,7 +18480,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17451,7 +18491,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17461,7 +18502,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17471,7 +18513,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17481,7 +18524,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17491,7 +18535,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17501,7 +18546,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17511,7 +18557,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17521,7 +18568,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17531,7 +18579,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17541,7 +18590,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17551,7 +18601,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17561,7 +18612,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17571,7 +18623,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17581,7 +18634,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17591,7 +18645,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-type-smoothed",
     "confidence": "rule-derived",
-    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years."
+    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17601,7 +18656,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17611,7 +18667,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-type-smoothed",
     "confidence": "rule-derived",
-    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years."
+    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17621,7 +18678,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17631,7 +18689,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17641,7 +18700,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17651,7 +18711,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17661,7 +18722,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17671,7 +18733,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17681,7 +18744,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17691,7 +18755,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17701,7 +18766,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17711,7 +18777,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17721,7 +18788,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17731,7 +18799,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17741,7 +18810,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17751,7 +18821,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17761,7 +18832,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17771,7 +18843,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17781,7 +18854,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17791,7 +18865,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17801,7 +18876,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17811,7 +18887,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17821,7 +18898,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17831,7 +18909,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17841,7 +18920,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17851,7 +18931,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17861,7 +18942,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17871,7 +18953,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17881,7 +18964,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17891,7 +18975,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17901,7 +18986,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17911,7 +18997,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17921,7 +19008,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17931,7 +19019,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17941,7 +19030,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17951,7 +19041,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17961,7 +19052,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "truck",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck."
+    "note": "NHTSA truck with no HD override. Confirm if this is a heavier truck.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17971,7 +19063,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17981,7 +19074,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -17991,7 +19085,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -18001,7 +19096,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -18011,7 +19107,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "car",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA passenger car with no size override."
+    "note": "NHTSA passenger car with no size override.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -18021,7 +19118,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -18031,7 +19129,8 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-type-smoothed",
     "confidence": "rule-derived",
-    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years."
+    "note": "NHTSA vehicle type disagreed for a short span. Kept the class used in most years.",
+    "quoteOnly": false
   },
   {
     "make": "Volvo",
@@ -18041,6 +19140,7 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
     "sizeId": "suv",
     "source": "nhtsa-vehicle-type",
     "confidence": "rule-derived",
-    "note": "NHTSA multipurpose vehicle with no full-size or minivan override."
+    "note": "NHTSA multipurpose vehicle with no full-size or minivan override.",
+    "quoteOnly": false
   }
 ];
