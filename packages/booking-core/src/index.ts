@@ -12,4 +12,5 @@ export * from './time';
 export * from './travel';
 export * from './routing';
 export * from './recommend';
+export * from './surcharge';
 export * from './drafts';

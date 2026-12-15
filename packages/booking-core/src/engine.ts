@@ -48,6 +48,8 @@ export interface EngineDeps {
   displayDepositBasisPoints: number | null;
   /** 1000 = 10% off each vehicle after the highest-priced one. */
   multiVehicleDiscountBasisPoints: number;
+  /** Online checkout cap. Defaults to 2. */
+  maxOnlineVehicles?: number;
   production: boolean;
   allowPlaceholderCheckout: boolean;
   tokenSecret: string;
@@ -271,6 +273,10 @@ export class BookingEngine {
             addonIds: input.addonIds,
           },
         ];
+    const vehicleCap = this.deps.maxOnlineVehicles ?? 2;
+    if (requested.length > vehicleCap) {
+      return { ok: false as const, error: 'too_many_vehicles' as const };
+    }
     const quoted = this.visitQuote(
       requested,
       input.travelFeeCents ?? null,

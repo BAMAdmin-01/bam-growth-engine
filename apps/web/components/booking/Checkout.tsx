@@ -1,0 +1,1375 @@
+'use client';
+
+import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
+import {
+  multiVehicleDiscount,
+  onlineBooking,
+  policies,
+  preliminaryPriorityMessage,
+  services as catalogServices,
+  travelConfig,
+  travelCopy,
+} from '@bam/db/catalog';
+import { assessTravel, type TravelAssessment } from '@bam/booking-core/travel';
+import { formatCents, quoteVisit, type SizeClassId } from '@bam/booking-core/quote';
+import {
+  conditionChoices,
+  conditionPrompt,
+  petHairDeclineNotice,
+  recommendForConditions,
+  showPetHairDecline,
+  whyThisFitsLabel,
+  type ConditionChoiceId,
+} from '@bam/booking-core/recommend';
+import { checkoutSteps } from '@/lib/checkout-steps';
+import { demoAvailabilityLabel, type DemoDay } from '@/lib/demo-availability';
+import { dispatchMarketingEvent } from '@/lib/dispatch-marketing-event';
+import { inferSize, vehicleMakes, vehicleYears } from '@/lib/vehicle-size';
+import type { MarketingEventName } from '@/lib/marketing-events';
+import { StripePay } from './StripePay';
+
+const steps = checkoutSteps();
+const popularMakes = ['Toyota', 'Honda', 'Ford', 'Chevrolet', 'Kia', 'Nissan', 'Hyundai', 'Jeep'];
+const popularModels: Record<string, string[]> = {
+  Toyota: ['Camry', 'RAV4', 'Tacoma', 'Sienna'],
+  Honda: ['Accord', 'CR-V', 'Pilot', 'Odyssey'],
+  Ford: ['F-150', 'Escape', 'Explorer'],
+  Chevrolet: ['Silverado', 'Equinox', 'Tahoe'],
+  Kia: ['Telluride', 'Sportage'],
+  Nissan: ['Rogue', 'Frontier'],
+  Hyundai: ['Tucson', 'Santa Fe'],
+  Jeep: ['Wrangler', 'Grand Cherokee'],
+};
+const servicePhoto: Record<string, { src: string; alt: string }> = {
+  essentials: { src: '/images/hero-kia-telluride.webp', alt: 'A finished Kia Telluride in a driveway' },
+  deluxe: { src: '/images/bmw-750-profile.webp', alt: 'A finished BMW sedan in profile' },
+  'bam-detail': { src: '/images/rav4-reflections.webp', alt: 'A finished Toyota RAV4 with clear reflections' },
+  interior: { src: '/images/camry-cockpit.webp', alt: 'A cleaned Camry cabin' },
+  'interior-deluxe': { src: '/images/interior-rogue.webp', alt: 'A cleaned Nissan Rogue interior' },
+  exterior: { src: '/images/tacoma-front.webp', alt: 'A finished Toyota Tacoma' },
+  'bam-exterior': { src: '/images/driveway-vw.webp', alt: 'A finished Volkswagen in a driveway' },
+};
+
+interface Choice {
+  id: string;
+  slug: string;
+  name: string;
+  summary: string;
+  priceLabel: string;
+}
+
+interface VehicleDraft {
+  key: string;
+  year: number | null;
+  make: string;
+  model: string;
+  sizeId: SizeClassId | null;
+  soil: Exclude<ConditionChoiceId, 'petHair'> | null;
+  petHair: boolean;
+  petDeclined: boolean;
+  serviceId: string | null;
+  addonIds: string[];
+  showSizes: boolean;
+  restored?: boolean;
+}
+
+function blankVehicle(): VehicleDraft {
+  return {
+    key: crypto.randomUUID(),
+    year: null,
+    make: '',
+    model: '',
+    sizeId: null,
+    soil: null,
+    petHair: false,
+    petDeclined: false,
+    serviceId: null,
+    addonIds: [],
+    showSizes: false,
+  };
+}
+
+export function Checkout({
+  addons,
+  sizes,
+  stripeMode,
+  publishableKey,
+  analyticsEnabled,
+  resumeToken: initialResume,
+  initialServiceId = null,
+  initialSizeId = null,
+}: {
+  addons: Array<Choice & { priceLabel: string }>;
+  sizes: Array<{ id: SizeClassId; name: string; description: string }>;
+  stripeMode: 'mock' | 'test' | 'refused';
+  publishableKey: string | null;
+  analyticsEnabled: boolean;
+  resumeToken: string | null;
+  initialServiceId?: string | null;
+  initialSizeId?: SizeClassId | null;
+}) {
+  const [step, setStep] = useState(0);
+  const [zip, setZip] = useState('');
+  const [zipOk, setZipOk] = useState(false);
+  const [zipMessage, setZipMessage] = useState<string | null>(null);
+  const [vehicles, setVehicles] = useState<VehicleDraft[]>([
+    { ...blankVehicle(), serviceId: initialServiceId, sizeId: initialSizeId },
+  ]);
+  const [active, setActive] = useState(0);
+  const [makeQuery, setMakeQuery] = useState('');
+  const [modelQuery, setModelQuery] = useState('');
+  const [models, setModels] = useState<string[]>([]);
+  const [savedContact, setSavedContact] = useState<{
+    name: string;
+    phone: string;
+    email: string;
+  } | null>(null);
+  const [contactName, setContactName] = useState('');
+  const [contactPhone, setContactPhone] = useState('');
+  const [contactEmail, setContactEmail] = useState('');
+  const [followUp, setFollowUp] = useState(false);
+  const [marketing, setMarketing] = useState(false);
+  const [address, setAddress] = useState('');
+  const [city, setCity] = useState('');
+  const [access, setAccess] = useState('');
+  const [present, setPresent] = useState<'yes' | 'no' | null>(null);
+  const [travel, setTravel] = useState<TravelAssessment | null>(null);
+  const [addressChecked, setAddressChecked] = useState(false);
+  const [days, setDays] = useState<DemoDay[]>([]);
+  const [moreDates, setMoreDates] = useState(false);
+  const [hold, setHold] = useState<{ id: string; label: string; start: string; end: string } | null>(
+    null,
+  );
+  const [booking, setBooking] = useState<{ id: string; token: string } | null>(null);
+  const [clientSecret, setClientSecret] = useState<string | null>(null);
+  const [paymentMode, setPaymentMode] = useState(stripeMode);
+  const [error, setError] = useState<string | null>(null);
+  const [pending, setPending] = useState(false);
+  const [resumeNote, setResumeNote] = useState<string | null>(null);
+  const [draftToken, setDraftToken] = useState<string | null>(initialResume);
+  const [resumePath, setResumePath] = useState<string | null>(null);
+  const [sessionId] = useState(() => crypto.randomUUID());
+  const [idempotencyKey] = useState(() => crypto.randomUUID());
+  const [hydrated, setHydrated] = useState(false);
+  const lastZipLookup = useRef('');
+
+  const vehicle = vehicles[active] ?? vehicles[0];
+  const bookable = catalogServices.filter((item) => item.kind === 'package' && item.bookable);
+
+  function track(name: MarketingEventName, properties: Record<string, string | number | boolean>) {
+    if (!analyticsEnabled) return;
+    dispatchMarketingEvent(name, properties, {
+      gtm: document.querySelector('[data-bam-gtm]') !== null,
+    });
+  }
+
+  useEffect(() => {
+    track('booking_started', { step: 'vehicle' });
+    if (!initialResume) {
+      try {
+        const raw = sessionStorage.getItem('bam-checkout-progress');
+        if (raw) {
+          const saved = JSON.parse(raw) as {
+            step?: number;
+            zip?: string;
+            zipOk?: boolean;
+            vehicles?: VehicleDraft[];
+            savedContact?: { name: string; phone: string; email: string } | null;
+            followUp?: boolean;
+            marketing?: boolean;
+          };
+          if (typeof saved.step === 'number') setStep(saved.step);
+          if (typeof saved.zip === 'string') setZip(saved.zip);
+          if (saved.zipOk) setZipOk(true);
+          if (saved.vehicles?.length) setVehicles(saved.vehicles);
+          if (saved.savedContact) {
+            setSavedContact(saved.savedContact);
+            setContactName(saved.savedContact.name);
+            setContactPhone(saved.savedContact.phone);
+            setContactEmail(saved.savedContact.email);
+          }
+          if (saved.followUp) setFollowUp(true);
+          if (saved.marketing) setMarketing(true);
+        }
+      } catch {
+        sessionStorage.removeItem('bam-checkout-progress');
+      }
+    }
+    setHydrated(true);
+    document.getElementById('step-title')?.focus();
+  }, []);
+
+  useEffect(() => {
+    if (!hydrated || initialResume) return;
+    sessionStorage.setItem(
+      'bam-checkout-progress',
+      JSON.stringify({ step, zip, zipOk, vehicles, savedContact, followUp, marketing }),
+    );
+  }, [hydrated, initialResume, step, zip, zipOk, vehicles, savedContact, followUp, marketing]);
+
+  useEffect(() => {
+    document.getElementById('step-title')?.focus();
+    if (steps[step]?.id === 'contact') track('contact_step_reached', { step: 'contact' });
+    if (steps[step]?.id === 'service') track('service_pricing_viewed', { step: 'service' });
+    if (steps[step]?.id === 'review') track('checkout_started', { step: 'review' });
+  }, [step]);
+
+  useEffect(() => {
+    if (!initialResume) return;
+    void (async () => {
+      const response = await fetch(
+        `/api/booking-drafts/resume?token=${encodeURIComponent(initialResume)}`,
+      );
+      const payload = (await response.json()) as { message?: string; draft?: Record<string, unknown> };
+      if (!response.ok) {
+        setResumeNote(payload.message ?? 'That resume link is not valid.');
+        return;
+      }
+      setResumeNote('We restored your saved booking.');
+      setDraftToken(initialResume);
+      const draft = payload.draft;
+      if (!draft) return;
+      if (typeof draft.zip === 'string') {
+        setZip(draft.zip);
+        setZipOk(true);
+      }
+      if (Array.isArray(draft.vehicles) && draft.vehicles.length > 0) {
+        setVehicles(
+          draft.vehicles.map((item) => {
+            const row = item as Record<string, unknown>;
+            return {
+              ...blankVehicle(),
+              sizeId: (typeof row.sizeId === 'string' ? row.sizeId : null) as SizeClassId | null,
+              soil: (typeof row.soil === 'string' ? row.soil : null) as VehicleDraft['soil'],
+              petHair: row.petHair === true,
+              petDeclined: row.petHairDeclined === true,
+              serviceId: typeof row.serviceId === 'string' && row.serviceId ? row.serviceId : null,
+              addonIds: Array.isArray(row.addonIds) ? row.addonIds.map(String) : [],
+              restored: true,
+            };
+          }),
+        );
+      }
+      if (draft.contact && typeof draft.contact === 'object') {
+        const person = draft.contact as Record<string, unknown>;
+        const restored = {
+          name: `${person.firstName ?? ''} ${person.lastName ?? ''}`.trim(),
+          phone: String(person.phone ?? ''),
+          email: String(person.email ?? ''),
+        };
+        setSavedContact(restored);
+        setContactName(restored.name);
+        setContactPhone(restored.phone);
+        setContactEmail(restored.email);
+        setFollowUp(draft.followUpConsent === true);
+        setStep(steps.findIndex((item) => item.id === 'service'));
+      }
+    })();
+  }, [initialResume]);
+
+  const quote = useMemo(() => {
+    const ready = vehicles.flatMap((item) => {
+      const selected = catalogServices.find((service) => service.id === item.serviceId);
+      if (!selected || !item.sizeId) return [];
+      return [
+        {
+          packageService: selected,
+          sizeClassId: item.sizeId,
+          addons: catalogServices.filter((service) => item.addonIds.includes(service.id)),
+        },
+      ];
+    });
+    if (ready.length !== vehicles.length || ready.length === 0) return null;
+    return quoteVisit({
+      vehicles: ready,
+      travelFeeCents: travel?.feeCents ?? null,
+      travelPending: travel ? travel.pending : true,
+      depositBasisPoints: null,
+      displayDepositBasisPoints: policies.depositPercent * 100,
+      multiVehicleDiscountBasisPoints: multiVehicleDiscount.rateBasisPoints,
+      placeholder: null,
+    });
+  }, [vehicles, travel]);
+
+  function updateVehicle(patch: Partial<VehicleDraft>) {
+    setVehicles((current) =>
+      current.map((item, index) => (index === active ? { ...item, ...patch } : item)),
+    );
+  }
+
+  function chooseModel(model: string) {
+    const size = inferSize(model);
+    updateVehicle({ model, sizeId: size, showSizes: size === null });
+    setModelQuery('');
+  }
+
+  async function searchModels(make: string) {
+    if (!vehicle.year || !make) return;
+    const response = await fetch(
+      `/api/vehicle-models?make=${encodeURIComponent(make)}&year=${vehicle.year}`,
+    );
+    const payload = (await response.json()) as { models?: string[] };
+    setModels(payload.models ?? []);
+  }
+
+  async function lookupZip(value: string) {
+    if (lastZipLookup.current === value) return;
+    lastZipLookup.current = value;
+    const assessment = assessTravel(value, travelConfig);
+    if (!assessment) {
+      lastZipLookup.current = '';
+      setZipOk(false);
+      setError('Enter a 5-digit ZIP code.');
+      return;
+    }
+    setPending(true);
+    setError(null);
+    try {
+      const response = await fetch('/api/availability', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ zip: assessment.zip }),
+      });
+      const payload = (await response.json()) as { message?: string; days?: DemoDay[] };
+      if (!response.ok) throw new Error(payload.message ?? 'Could not check that ZIP.');
+      if (lastZipLookup.current !== value) return;
+      setZip(assessment.zip);
+      setZipOk(true);
+      setZipMessage(zipCopy(assessment));
+      setDays(
+        (payload.days ?? []).map((day) => ({
+          ...day,
+          windows: day.windows.map((window) => ({ ...window, demo: true as const })),
+        })),
+      );
+    } catch (caught) {
+      lastZipLookup.current = '';
+      setZipOk(false);
+      setError(caught instanceof Error ? caught.message : 'Could not check that ZIP.');
+    } finally {
+      setPending(false);
+    }
+  }
+
+  useEffect(() => {
+    if (!hydrated || !/^\d{5}$/.test(zip) || lastZipLookup.current === zip) return;
+    void lookupZip(zip);
+  }, [hydrated, zip]);
+
+  async function saveContact(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const name = contactName.trim();
+    const phone = contactPhone.trim();
+    const email = contactEmail.trim();
+    const follow = followUp;
+    const ads = marketing;
+    const [firstName, ...rest] = name.split(/\s+/);
+    setPending(true);
+    setError(null);
+    try {
+      const response = await fetch('/api/booking-drafts', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          sessionId,
+          zip,
+          vehicles: vehicles.map((item) => ({
+            sizeId: item.sizeId,
+            serviceId: item.serviceId ?? '',
+            addonIds: item.addonIds,
+            soil: item.soil,
+            petHair: item.petHair,
+            petHairDeclined: item.petDeclined,
+          })),
+          travelFeeCents: null,
+          travelPending: true,
+          estimatedValueCents: null,
+          discountCents: 0,
+          lastCompletedStep: 'Contact',
+          contactSubmitted: true,
+          followUpConsent: follow,
+          contact: {
+            firstName,
+            lastName: rest.join(' '),
+            email,
+            phone,
+            addressLine1: '',
+            city: '',
+            smsConsent: false,
+          },
+        }),
+      });
+      const payload = (await response.json()) as {
+        message?: string;
+        resumeToken?: string;
+        resumePath?: string;
+      };
+      if (!response.ok) throw new Error(payload.message ?? 'Could not save this booking.');
+      setSavedContact({ name, phone, email });
+      setFollowUp(follow);
+      setMarketing(ads);
+      if (payload.resumeToken) setDraftToken(payload.resumeToken);
+      if (payload.resumePath) setResumePath(payload.resumePath);
+      track('contact_submitted', { follow_up: follow, marketing: ads, vehicles: vehicles.length });
+      setStep(2);
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : 'Could not save this booking.');
+    } finally {
+      setPending(false);
+    }
+  }
+
+  async function verifyAddress(event: FormEvent) {
+    event.preventDefault();
+    setPending(true);
+    setError(null);
+    try {
+      const response = await fetch('/api/travel-fee', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ addressLine1: address, city, zip }),
+      });
+      const payload = (await response.json()) as Record<string, unknown>;
+      if (!response.ok) throw new Error(String(payload.message ?? 'Could not verify that address.'));
+      const fee = typeof payload.travelFeeCents === 'number' ? payload.travelFeeCents : null;
+      const pendingFee = payload.verificationStatus !== 'verified' || fee === null;
+      setTravel({
+        zip,
+        status: pendingFee ? 'review_required' : 'estimated',
+        zoneId: null,
+        zoneName: null,
+        outcome: pendingFee ? 'review_required' : fee === 0 ? 'included' : 'fee',
+        feeCents: pendingFee ? null : fee,
+        pending: pendingFee,
+        preliminary: false,
+        reason: pendingFee ? 'manual_review' : 'estimated',
+      });
+      setAddressChecked(true);
+      setZipMessage(typeof payload.message === 'string' ? payload.message : null);
+      track('address_verified', { pending: pendingFee });
+    } catch (caught) {
+      setTravel({
+        zip,
+        status: 'review_required',
+        zoneId: null,
+        zoneName: null,
+        outcome: 'review_required',
+        feeCents: null,
+        pending: true,
+        preliminary: false,
+        reason: 'manual_review',
+      });
+      setAddressChecked(true);
+      setZipMessage(travelCopy.manualReview);
+      setError(caught instanceof Error ? caught.message : null);
+    } finally {
+      setPending(false);
+    }
+  }
+
+  async function pickWindow(window: { start: string; end: string; label: string }) {
+    const lead = vehicles[0];
+    if (!lead?.serviceId || !lead.sizeId || !savedContact) return;
+    setPending(true);
+    setError(null);
+    try {
+      const holdResponse = await fetch('/api/holds', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          sessionId,
+          zip,
+          serviceId: lead.serviceId,
+          sizeClassId: lead.sizeId,
+          addonIds: lead.addonIds,
+          start: window.start,
+          end: window.end,
+        }),
+      });
+      const holdPayload = (await holdResponse.json()) as { holdId?: string; message?: string };
+      if (!holdResponse.ok) throw new Error(holdPayload.message ?? 'That window is gone.');
+      const [firstName, ...rest] = savedContact.name.split(/\s+/);
+      const bookResponse = await fetch('/api/bookings', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          idempotencyKey,
+          holdId: holdPayload.holdId,
+          sessionId,
+          serviceId: lead.serviceId,
+          sizeClassId: lead.sizeId,
+          addonIds: lead.addonIds,
+          vehicles: vehicles.map((item) => ({
+            serviceId: item.serviceId,
+            sizeClassId: item.sizeId,
+            addonIds: item.addonIds,
+            petHairReported: item.petHair,
+            petHairDeclined: item.petDeclined,
+          })),
+          zip,
+          travelFeeCents: travel?.feeCents ?? null,
+          travelPending: travel?.pending ?? true,
+          contact: {
+            firstName,
+            lastName: rest.join(' ') || firstName,
+            email: savedContact.email,
+            phone: savedContact.phone,
+            addressLine1: address,
+            city,
+            accessInstructions: `Present: ${present ?? 'unspecified'}. ${access}`.trim(),
+            smsConsent: false,
+            companyWebsite: '',
+          },
+        }),
+      });
+      const booked = (await bookResponse.json()) as {
+        bookingId?: string;
+        confirmationToken?: string;
+        message?: string;
+        clientSecret?: string;
+      };
+      if (!bookResponse.ok) throw new Error(booked.message ?? 'Could not hold that window.');
+      setHold({ id: String(holdPayload.holdId), label: window.label, start: window.start, end: window.end });
+      setBooking({ id: String(booked.bookingId), token: String(booked.confirmationToken) });
+      const intent = await fetch('/api/payments/intent', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          bookingId: booked.bookingId,
+          confirmationToken: booked.confirmationToken,
+        }),
+      });
+      const intentPayload = (await intent.json()) as { clientSecret?: string; mode?: string };
+      setClientSecret(intentPayload.clientSecret ?? null);
+      if (intentPayload.mode === 'test' || intentPayload.mode === 'mock' || intentPayload.mode === 'refused') {
+        setPaymentMode(intentPayload.mode);
+      }
+      track('appointment_selected', { demo: true });
+      if (draftToken) {
+        void fetch('/api/booking-drafts/complete', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ token: draftToken }),
+        });
+      }
+      setStep(6);
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : 'That window is gone.');
+    } finally {
+      setPending(false);
+    }
+  }
+
+  const recommendation = recommendForConditions(
+    {
+      routine: vehicle.soil === 'routine',
+      heavySoil: vehicle.soil === 'heavySoil',
+      paint: vehicle.soil === 'paint',
+      petHair: vehicle.petHair,
+    },
+    catalogServices,
+  );
+  const orderedServices = [...bookable].sort(
+    (a, b) =>
+      Number(recommendation.serviceSlugs.includes(b.slug)) -
+      Number(recommendation.serviceSlugs.includes(a.slug)),
+  );
+  const soonest = days
+    .flatMap((day) =>
+      day.windows
+        .filter((window) => window.available)
+        .map((window) => ({ ...window, when: `${day.date} · ${window.label}` })),
+    )
+    .slice(0, 4);
+  const showSummary = step >= 2 && quote !== null;
+  const vehicleTabs = (
+    <div role="group" aria-label="Vehicles" className="flex flex-wrap gap-2">
+      {vehicles.map((item, index) => (
+        <button
+          key={item.key}
+          type="button"
+          aria-pressed={index === active}
+          className={chip(index === active)}
+          onClick={() => setActive(index)}
+        >
+          {index === active ? <span aria-hidden="true">✓ </span> : null}
+          Vehicle {index + 1}
+          {item.model ? ` · ${item.model}` : ''}
+        </button>
+      ))}
+    </div>
+  );
+  const deposit = quote?.calculatedDepositCents ?? null;
+  const total = quote?.subtotalCents ?? null;
+
+  return (
+    <div className="mx-auto grid max-w-6xl gap-8 px-4 py-8 lg:grid-cols-[minmax(0,40rem)_20rem] lg:px-6">
+      <main id="content" className="pb-36 lg:pb-10">
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-pine">
+          Step {step + 1} of {steps.length}
+        </p>
+        <ol className="mt-3 flex gap-1" aria-label="Checkout steps">
+          {steps.map((item, index) => (
+            <li
+              key={item.id}
+              aria-current={index === step ? 'step' : undefined}
+              className={`h-1.5 flex-1 rounded-full ${index <= step ? 'bg-pine' : 'bg-line'}`}
+            />
+          ))}
+        </ol>
+        <h1 id="step-title" tabIndex={-1} className="mt-6 font-serif text-4xl uppercase leading-none outline-none">
+          {steps[step]?.question}
+        </h1>
+        {resumeNote ? <p className="mt-3 text-sm">{resumeNote}</p> : null}
+        {resumePath ? (
+          <p className="mt-3 text-sm">
+            Saved progress.{' '}
+            <a className="font-semibold text-pine underline" href={resumePath}>
+              Resume this booking
+            </a>
+            .{' '}
+            <button
+              type="button"
+              className="font-semibold text-pine underline"
+              onClick={async () => {
+                if (!draftToken) return;
+                await fetch('/api/booking-drafts/opt-out', {
+                  method: 'POST',
+                  headers: { 'content-type': 'application/json' },
+                  body: JSON.stringify({ token: draftToken }),
+                });
+                setFollowUp(false);
+                setResumeNote('Follow-up is off for this saved booking.');
+              }}
+            >
+              Opt out of follow-up
+            </button>
+          </p>
+        ) : null}
+        {error ? (
+          <p role="alert" className="mt-4 text-sm text-clay">
+            {error}
+          </p>
+        ) : null}
+
+        {steps[step]?.id === 'vehicle' ? (
+          <div className="mt-6 grid gap-6">
+            <label className="grid gap-1 text-sm font-semibold">
+              ZIP code
+              <input
+                className="min-h-12 rounded-2xl border border-line bg-paper px-4 font-normal"
+                inputMode="numeric"
+                autoComplete="postal-code"
+                value={zip}
+                onChange={(event) => {
+                  const next = event.target.value.replace(/\D/g, '').slice(0, 5);
+                  setZip(next);
+                  if (next === lastZipLookup.current) setZipOk(true);
+                  else {
+                    setZipOk(false);
+                    setZipMessage(null);
+                  }
+                }}
+                required
+              />
+            </label>
+            {pending || zipMessage ? (
+              <p className="text-sm leading-relaxed" role="status">
+                {pending ? 'Checking this ZIP…' : zipMessage}
+              </p>
+            ) : null}
+            {error && /^\d{5}$/.test(zip) ? (
+              <button type="button" className="min-h-12 rounded-full border border-pine font-semibold text-pine" onClick={() => void lookupZip(zip)}>
+                Check this ZIP again
+              </button>
+            ) : null}
+            <p className="text-sm leading-relaxed">
+              Online booking covers {onlineBooking.maxVehicles} vehicles. Each additional vehicle is{' '}
+              {Math.round(multiVehicleDiscount.rate * 100)}% off. The highest-priced vehicle stays at full price.
+            </p>
+            <div className="flex flex-wrap gap-2" role="tablist" aria-label="Vehicles">
+              {vehicles.map((item, index) => (
+                <button
+                  key={item.key}
+                  type="button"
+                  className={chip(index === active)}
+                  onClick={() => setActive(index)}
+                >
+                  Vehicle {index + 1}
+                </button>
+              ))}
+              {vehicles.length < onlineBooking.maxVehicles ? (
+                <button
+                  type="button"
+                  className={chip(false)}
+                  onClick={() => {
+                    setVehicles((current) => [...current, blankVehicle()]);
+                    setActive(vehicles.length);
+                  }}
+                >
+                  Add a vehicle
+                </button>
+              ) : null}
+            </div>
+            <div>
+              <p className="text-sm font-semibold">Year</p>
+              <div className="mt-2 flex flex-wrap gap-2" role="radiogroup" aria-label="Year">
+                {vehicleYears().slice(0, 6).map((year) => (
+                  <button
+                    key={year}
+                    type="button"
+                    role="radio"
+                    aria-checked={vehicle.year === year}
+                    className={chip(vehicle.year === year)}
+                    onClick={() => updateVehicle({ year })}
+                  >
+                    {vehicle.year === year ? <span aria-hidden="true">✓ </span> : null}
+                    {year}
+                  </button>
+                ))}
+              </div>
+              <label className="mt-3 grid gap-1 text-sm font-semibold">
+                Earlier year
+                <select
+                  className="min-h-12 rounded-2xl border border-line bg-paper px-4 font-normal"
+                  value={vehicle.year && !vehicleYears().slice(0, 6).includes(vehicle.year) ? vehicle.year : ''}
+                  onChange={(event) => updateVehicle({ year: Number(event.target.value) })}
+                >
+                  <option value="">Choose a year</option>
+                  {vehicleYears().slice(6).map((year) => (
+                    <option key={year} value={year}>
+                      {year}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
+            <div>
+              <p className="text-sm font-semibold">Make</p>
+              <div className="mt-2 flex flex-wrap gap-2">
+                {popularMakes.map((make) => (
+                  <button
+                    key={make}
+                    type="button"
+                    className={chip(vehicle.make === make)}
+                    onClick={() => {
+                      updateVehicle({ make, model: '', sizeId: null });
+                      void searchModels(make);
+                    }}
+                  >
+                    {vehicle.make === make ? <span aria-hidden="true">✓ </span> : null}
+                    {make}
+                  </button>
+                ))}
+              </div>
+              <label className="mt-3 grid gap-1 text-sm font-semibold">
+                Search all makes
+                <input
+                  className="min-h-12 rounded-2xl border border-line px-4 font-normal"
+                  value={makeQuery}
+                  onChange={(event) => setMakeQuery(event.target.value)}
+                  role="combobox"
+                  aria-expanded={makeQuery.length > 0}
+                  aria-controls="make-list"
+                />
+              </label>
+              {makeQuery ? (
+                <ul id="make-list" role="listbox" className="mt-2 rounded-2xl border border-line">
+                  {vehicleMakes
+                    .filter((make) => make.toLowerCase().includes(makeQuery.toLowerCase()))
+                    .slice(0, 8)
+                    .map((make) => (
+                      <li key={make}>
+                        <button
+                          type="button"
+                          className="min-h-11 w-full px-4 text-left"
+                          onClick={() => {
+                            updateVehicle({ make, model: '', sizeId: null });
+                            setMakeQuery('');
+                            void searchModels(make);
+                          }}
+                        >
+                          {make}
+                        </button>
+                      </li>
+                    ))}
+                </ul>
+              ) : null}
+            </div>
+            {vehicle.make ? (
+              <div>
+                <p className="text-sm font-semibold">Model</p>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  {(popularModels[vehicle.make] ?? []).map((model) => (
+                    <button
+                      key={model}
+                      type="button"
+                      className={chip(vehicle.model === model)}
+                      onClick={() => chooseModel(model)}
+                    >
+                      {vehicle.model === model ? <span aria-hidden="true">✓ </span> : null}
+                      {model}
+                    </button>
+                  ))}
+                </div>
+                <label className="mt-3 grid gap-1 text-sm font-semibold">
+                  Search models
+                  <input
+                    className="min-h-12 rounded-2xl border border-line px-4 font-normal"
+                    value={modelQuery}
+                    onChange={(event) => setModelQuery(event.target.value)}
+                    role="combobox"
+                    aria-expanded={modelQuery.length > 0}
+                    aria-controls="model-list"
+                  />
+                </label>
+                {modelQuery ? (
+                  <ul id="model-list" role="listbox" className="mt-2 max-h-48 overflow-auto rounded-2xl border border-line">
+                    {(models.length ? models : popularModels[vehicle.make] ?? [])
+                      .filter((model) => model.toLowerCase().includes(modelQuery.toLowerCase()))
+                      .slice(0, 12)
+                      .map((model) => (
+                        <li key={model}>
+                          <button type="button" className="min-h-11 w-full px-4 text-left" onClick={() => chooseModel(model)}>
+                            {model}
+                          </button>
+                        </li>
+                      ))}
+                  </ul>
+                ) : null}
+              </div>
+            ) : null}
+            {vehicle.model ? (
+              <p className="text-sm">
+                {vehicle.sizeId
+                  ? `Priced as ${sizes.find((item) => item.id === vehicle.sizeId)?.name}.`
+                  : 'Choose the size. This model is not classified yet.'}{' '}
+                <button type="button" className="font-semibold text-pine underline" onClick={() => updateVehicle({ showSizes: true })}>
+                  Change size
+                </button>
+              </p>
+            ) : null}
+            {vehicle.showSizes || (vehicle.model && !vehicle.sizeId) ? (
+              <div role="radiogroup" aria-label="Vehicle size" className="grid gap-2">
+                {sizes.map((size) => (
+                  <button
+                    key={size.id}
+                    type="button"
+                    role="radio"
+                    aria-checked={vehicle.sizeId === size.id}
+                    className={`min-h-14 rounded-2xl border-2 px-4 text-left ${vehicle.sizeId === size.id ? 'border-pine bg-[#364E9B14]' : 'border-line'}`}
+                    onClick={() => updateVehicle({ sizeId: size.id, showSizes: false })}
+                  >
+                    <span className="block font-semibold">{size.name}</span>
+                    <span className="text-sm text-ink/70">{size.description}</span>
+                  </button>
+                ))}
+              </div>
+            ) : null}
+            <button
+              type="button"
+              className="min-h-12 rounded-full bg-pine font-semibold text-paper disabled:opacity-40"
+              disabled={
+                !zipOk ||
+                vehicles.some(
+                  (item) =>
+                    !item.sizeId || (!item.restored && (!item.year || !item.make || !item.model)),
+                )
+              }
+              onClick={() => {
+                track('vehicle_identified', { vehicles: vehicles.length });
+                setStep(1);
+              }}
+            >
+              Continue
+            </button>
+          </div>
+        ) : null}
+
+        {steps[step]?.id === 'contact' ? (
+          <form className="mt-6 grid gap-4" onSubmit={saveContact}>
+            <div className="rounded-2xl border border-line bg-paper p-4 text-sm leading-relaxed">
+              <p className="font-semibold">Saved when you submit</p>
+              <p className="mt-1">
+                Your name, mobile number, and email are stored only after you press the button, so you can
+                resume this booking later. Nothing from these fields is kept before that. Follow-up and news
+                stay off unless you check them. News is not required.
+              </p>
+            </div>
+            <Field label="Name" name="name" autoComplete="name" value={contactName} onChange={setContactName} />
+            <Field label="Mobile number" name="phone" type="tel" autoComplete="tel" value={contactPhone} onChange={setContactPhone} />
+            <Field label="Email" name="email" type="email" autoComplete="email" value={contactEmail} onChange={setContactEmail} />
+            <label className="flex min-h-11 items-start gap-3 text-sm">
+              <input
+                type="checkbox"
+                className="mt-1"
+                checked={followUp}
+                onChange={(event) => setFollowUp(event.target.checked)}
+              />
+              <span>Email or text me if I leave this booking unfinished. I can opt out.</span>
+            </label>
+            <label className="flex min-h-11 items-start gap-3 text-sm">
+              <input
+                type="checkbox"
+                className="mt-1"
+                checked={marketing}
+                onChange={(event) => setMarketing(event.target.checked)}
+              />
+              <span>Send me occasional news from BAM. This is not required to continue.</span>
+            </label>
+            <button className="min-h-12 rounded-full bg-pine font-semibold text-paper" disabled={pending}>
+              {pending ? 'Saving…' : 'Save and see prices'}
+            </button>
+          </form>
+        ) : null}
+
+        {steps[step]?.id === 'service' ? (
+          <div className="mt-6 grid gap-4">
+            {vehicleTabs}
+            <p className="text-sm">{conditionPrompt}</p>
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Vehicle condition">
+              {conditionChoices.map((choice) => {
+                const on = choice.id === 'petHair' ? vehicle.petHair : vehicle.soil === choice.id;
+                return (
+                  <button
+                    key={choice.id}
+                    type="button"
+                    aria-pressed={on}
+                    className={chip(on)}
+                    onClick={() => {
+                      if (choice.id === 'petHair') {
+                        const next = !vehicle.petHair;
+                        updateVehicle({
+                          petHair: next,
+                          petDeclined: false,
+                          addonIds: next
+                            ? vehicle.addonIds
+                            : vehicle.addonIds.filter((id) => addons.find((item) => item.id === id)?.slug !== 'pet-hair'),
+                        });
+                        return;
+                      }
+                      updateVehicle({ soil: vehicle.soil === choice.id ? null : choice.id });
+                    }}
+                  >
+                    {on ? <span aria-hidden="true">✓ </span> : null}
+                    {choice.label}
+                  </button>
+                );
+              })}
+            </div>
+            <div className="grid gap-3">
+              {orderedServices.map((service, serviceIndex) => {
+                const price = vehicle.sizeId ? service.prices[vehicle.sizeId] : null;
+                const recommended = recommendation.serviceSlugs.includes(service.slug);
+                const selected = vehicle.serviceId === service.id;
+                const photo = recommended && serviceIndex === 0 ? servicePhoto[service.slug] : undefined;
+                return (
+                  <button
+                    key={service.id}
+                    type="button"
+                    aria-pressed={selected}
+                    className={`rounded-3xl border-2 p-4 text-left ${selected ? 'border-pine bg-[#364E9B14]' : 'border-line bg-paper'}`}
+                    onClick={() => {
+                      const pet = addons.find((item) => item.slug === 'pet-hair');
+                      const addonIds =
+                        vehicle.petHair && pet && !vehicle.petDeclined
+                          ? [...new Set([...vehicle.addonIds, pet.id])]
+                          : vehicle.addonIds;
+                      updateVehicle({ serviceId: service.id, addonIds });
+                      track('service_selected', { service: service.slug });
+                    }}
+                  >
+                    {recommended && photo ? (
+                      <img src={photo.src} alt={photo.alt} className="mb-3 h-36 w-full rounded-2xl object-cover" />
+                    ) : null}
+                    <span className="flex items-baseline justify-between gap-3">
+                      <span className="font-semibold">
+                        {selected ? <span aria-hidden="true">✓ </span> : null}
+                        {service.name}
+                        {recommended ? ' · Fits' : ''}
+                      </span>
+                      <span className="font-semibold tabular-nums">{price === null || price === undefined ? '' : formatCents(price)}</span>
+                    </span>
+                    <span className="mt-1 block text-sm text-ink/75">
+                      Vehicle {active + 1}
+                      {vehicle.model ? ` · ${vehicle.model}` : ''}
+                    </span>
+                    {recommended ? (
+                      <span className="mt-2 block text-sm">
+                        {whyThisFitsLabel}: {recommendation.whyBySlug[service.slug]}
+                      </span>
+                    ) : null}
+                    <details className="mt-2 text-sm">
+                      <summary>What is included</summary>
+                      <ul className="mt-2 list-disc pl-5">
+                        {service.inclusions.map((line) => (
+                          <li key={line}>{line}</li>
+                        ))}
+                      </ul>
+                    </details>
+                  </button>
+                );
+              })}
+            </div>
+            {vehicles.some((item) => !item.serviceId) ? (
+              <p className="text-sm" role="status">
+                Choose a service for each vehicle.
+              </p>
+            ) : null}
+            <button
+              type="button"
+              className="min-h-12 rounded-full bg-pine font-semibold text-paper disabled:opacity-40"
+              disabled={vehicles.some((item) => !item.serviceId)}
+              onClick={() => setStep(3)}
+            >
+              Continue
+            </button>
+          </div>
+        ) : null}
+
+        {steps[step]?.id === 'addons' ? (
+          <div className="mt-6 grid gap-3">
+            {vehicleTabs}
+            <p className="text-sm">
+              Optional add-ons for {vehicle.model || `vehicle ${active + 1}`}. You can skip these.
+            </p>
+            {addons.map((addon) => {
+              const on = vehicle.addonIds.includes(addon.id);
+              return (
+                <button
+                  key={addon.id}
+                  type="button"
+                  aria-pressed={on}
+                  className={`rounded-3xl border-2 p-4 text-left ${on ? 'border-pine bg-[#364E9B14]' : 'border-line'}`}
+                  onClick={() => {
+                    const next = on
+                      ? vehicle.addonIds.filter((id) => id !== addon.id)
+                      : [...vehicle.addonIds, addon.id];
+                    updateVehicle({
+                      addonIds: next,
+                      petDeclined: addon.slug === 'pet-hair' && vehicle.petHair ? on : vehicle.petDeclined,
+                    });
+                  }}
+                >
+                  <span className="flex justify-between gap-3 font-semibold">
+                    <span>
+                      {on ? <span aria-hidden="true">✓ </span> : null}
+                      {addon.name}
+                    </span>
+                    <span className="tabular-nums">{addon.priceLabel}</span>
+                  </span>
+                  <span className="mt-1 block text-sm text-ink/75">{addon.summary}</span>
+                </button>
+              );
+            })}
+            {showPetHairDecline({ reported: vehicle.petHair, declined: vehicle.petDeclined }) ? (
+              <p role="note" className="rounded-2xl border border-line p-4 text-sm">
+                {petHairDeclineNotice}
+              </p>
+            ) : null}
+            <button
+              type="button"
+              className="min-h-12 rounded-full bg-pine font-semibold text-paper"
+              onClick={() => {
+                track('addons_selected', { count: vehicles.reduce((sum, item) => sum + item.addonIds.length, 0) });
+                setStep(4);
+              }}
+            >
+              Continue
+            </button>
+          </div>
+        ) : null}
+
+        {steps[step]?.id === 'address' ? (
+          <form className="mt-6 grid gap-4" onSubmit={verifyAddress}>
+            <Field label="Street address" name="address" autoComplete="street-address" value={address} onChange={setAddress} />
+            <Field label="City" name="city" autoComplete="address-level2" value={city} onChange={setCity} />
+            <label className="grid gap-1 text-sm font-semibold">
+              Access information, optional
+              <textarea
+                className="rounded-2xl border border-line px-4 py-3 font-normal"
+                data-clarity-mask="true"
+                value={access}
+                onChange={(event) => setAccess(event.target.value)}
+              />
+            </label>
+            <div role="radiogroup" aria-label="Will you be present" className="flex gap-2">
+              {(['yes', 'no'] as const).map((value) => (
+                <button
+                  key={value}
+                  type="button"
+                  role="radio"
+                  aria-checked={present === value}
+                  className={chip(present === value)}
+                  onClick={() => setPresent(value)}
+                >
+                  {value === 'yes' ? 'I will be there' : 'I will not be there'}
+                </button>
+              ))}
+            </div>
+            <button className="min-h-12 rounded-full bg-pine font-semibold text-paper" disabled={pending || !present}>
+              {pending ? 'Verifying…' : 'Verify the address'}
+            </button>
+            {!present ? (
+              <p className="text-sm" role="status">
+                Tell us if you will be there. Access notes are optional.
+              </p>
+            ) : null}
+            {addressChecked ? (
+              <p className="rounded-2xl border border-line p-4 text-sm leading-relaxed" role="status">
+                {travel?.pending
+                  ? travelCopy.manualReview
+                  : `Travel ${formatCents(travel?.feeCents ?? null)} once for this visit.`}{' '}
+                This fee is set before you choose a time.
+              </p>
+            ) : (
+              <p className="text-sm text-ink/70">
+                We verify driving miles from this address. One fee covers every vehicle on the visit.
+              </p>
+            )}
+            <button
+              type="button"
+              className="min-h-12 rounded-full border border-pine font-semibold text-pine disabled:opacity-40"
+              disabled={!addressChecked}
+              onClick={() => setStep(5)}
+            >
+              Continue to times
+            </button>
+          </form>
+        ) : null}
+
+        {steps[step]?.id === 'time' ? (
+          <div className="mt-6 grid gap-4">
+            <p className="text-sm">{demoAvailabilityLabel}</p>
+            {travel ? (
+              <p className="text-sm" role="status">
+                {travel.pending
+                  ? 'Travel fee is still under review.'
+                  : `Travel ${formatCents(travel.feeCents)} for this visit.`}
+              </p>
+            ) : null}
+            {soonest.length === 0 ? (
+              <p className="rounded-2xl border border-line p-4 text-sm" role="status">
+                No open windows in this preview. Go back and check the ZIP, or call BAM to find a time.
+              </p>
+            ) : (
+              <div className="grid gap-2" role="radiogroup" aria-label="Earliest windows">
+                {soonest.map((window) => (
+                  <button
+                    key={window.start}
+                    type="button"
+                    className={`min-h-14 rounded-2xl border-2 px-4 text-left ${hold?.start === window.start ? 'border-pine bg-[#364E9B14]' : 'border-line'}`}
+                    disabled={pending}
+                    onClick={() => pickWindow(window)}
+                  >
+                    {hold?.start === window.start ? <span aria-hidden="true">✓ </span> : null}
+                    {window.when}
+                  </button>
+                ))}
+              </div>
+            )}
+            <button type="button" className="font-semibold text-pine underline" onClick={() => setMoreDates((value) => !value)}>
+              {moreDates ? 'Hide dates' : 'See more dates'}
+            </button>
+            {moreDates ? (
+              <div className="grid gap-4">
+                {days.map((day) => (
+                  <div key={day.date}>
+                    <h2 className="text-sm font-semibold">{day.date}</h2>
+                    <div className="mt-2 grid gap-2">
+                      {day.windows.map((window) => (
+                        <button
+                          key={window.start}
+                          type="button"
+                          disabled={!window.available || pending}
+                          className="min-h-12 rounded-2xl border border-line px-4 text-left disabled:opacity-40"
+                          onClick={() => pickWindow(window)}
+                        >
+                          {window.label}
+                          {window.available ? '' : ' · taken'}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : null}
+          </div>
+        ) : null}
+
+        {steps[step]?.id === 'review' ? (
+          <div className="mt-6 grid gap-4">
+            <Summary quote={quote} vehicles={vehicles} sizes={sizes} travelLabel={zipMessage} hold={hold?.label ?? null} />
+            <ul className="grid gap-2 text-sm">
+              {steps.slice(0, 6).map((item, index) => (
+                <li key={item.id}>
+                  <button type="button" className="font-semibold text-pine underline" onClick={() => setStep(index)}>
+                    Edit {item.label.toLowerCase()}
+                  </button>
+                </li>
+              ))}
+            </ul>
+            <p className="text-sm leading-relaxed">{policies.deposit} {policies.payment} {policies.cancellation} {policies.weather}</p>
+            <p className="text-sm">
+              A 25% deposit on {formatCents(total)} is {formatCents(deposit)}. This preview charges $1.00 in test
+              mode. That $1.00 is not the 25% deposit.
+            </p>
+            <button type="button" className="text-sm font-semibold text-pine underline" onClick={() => setStep(5)}>
+              Back
+            </button>
+            {paymentMode === 'mock' ? (
+              <button
+                type="button"
+                className="min-h-12 rounded-full bg-pine font-semibold text-paper"
+                onClick={async () => {
+                  if (!booking) return;
+                  await fetch('/api/payments/mock-confirm', {
+                    method: 'POST',
+                    headers: { 'content-type': 'application/json' },
+                    body: JSON.stringify({ bookingId: booking.id, confirmationToken: booking.token }),
+                  });
+                  track('deposit_succeeded', { test: true });
+                  track('booking_confirmed', { test: true });
+                  window.location.assign('/book/confirmed');
+                }}
+              >
+                Place the $1.00 test deposit
+              </button>
+            ) : null}
+            {paymentMode === 'test' && publishableKey && clientSecret ? (
+              <StripePay
+                publishableKey={publishableKey}
+                clientSecret={clientSecret}
+                onPaid={() => {
+                  track('deposit_succeeded', { test: true });
+                  track('booking_confirmed', { test: true });
+                  window.location.assign('/book/confirmed');
+                }}
+              />
+            ) : null}
+          </div>
+        ) : null}
+
+        {step > 0 && step < 6 ? (
+          <button type="button" className="mt-6 text-sm font-semibold text-pine underline" onClick={() => setStep((value) => value - 1)}>
+            Back
+          </button>
+        ) : null}
+      </main>
+      <aside className="hidden lg:block">
+        {showSummary ? (
+          <div className="sticky top-6 rounded-3xl border border-line bg-paper p-4">
+            <Summary quote={quote} vehicles={vehicles} sizes={sizes} travelLabel={zipMessage} hold={hold?.label ?? null} />
+          </div>
+        ) : (
+          <p className="sticky top-6 text-sm text-ink/70">Prices for your vehicle appear after you choose a service.</p>
+        )}
+      </aside>
+      {showSummary ? (
+        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-paper p-3 lg:hidden" aria-live="polite">
+          <div className="mx-auto grid max-w-xl grid-cols-2 gap-3 text-sm font-semibold">
+            <span>Total {formatCents(total)}</span>
+            <span className="text-right">Deposit {formatCents(deposit)}</span>
+          </div>
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+function zipCopy(assessment: TravelAssessment): string {
+  if (assessment.reason === 'address_required') {
+    return preliminaryPriorityMessage(assessment.zip) ?? travelCopy.spanning;
+  }
+  if (assessment.reason === 'manual_review') return travelCopy.manualReview;
+  if (assessment.reason === 'unknown_zip') return travelCopy.review;
+  if (assessment.outcome === 'included') return `${travelCopy.preliminary} ${travelCopy.included}`;
+  return `${travelCopy.preliminary} ${assessment.zoneName ?? 'Estimate'}.`;
+}
+
+function chip(on: boolean): string {
+  return `min-h-11 rounded-full border-2 px-4 text-sm font-semibold ${on ? 'border-pine bg-[#364E9B14]' : 'border-line bg-paper'}`;
+}
+
+function Field({
+  label,
+  name,
+  type = 'text',
+  autoComplete,
+  value,
+  onChange,
+}: {
+  label: string;
+  name: string;
+  type?: string;
+  autoComplete?: string;
+  value?: string;
+  onChange?: (value: string) => void;
+}) {
+  return (
+    <label className="grid gap-1 text-sm font-semibold">
+      {label}
+      <input
+        className="min-h-12 rounded-2xl border border-line px-4 font-normal"
+        name={name}
+        type={type}
+        autoComplete={autoComplete}
+        data-clarity-mask="true"
+        required
+        value={value}
+        onChange={onChange ? (event) => onChange(event.target.value) : undefined}
+      />
+    </label>
+  );
+}
+
+function Summary({
+  quote,
+  vehicles,
+  sizes,
+  travelLabel,
+  hold,
+}: {
+  quote: ReturnType<typeof quoteVisit> | null;
+  vehicles: VehicleDraft[];
+  sizes: Array<{ id: SizeClassId; name: string }>;
+  travelLabel: string | null;
+  hold: string | null;
+}) {
+  if (!quote) return <p className="text-sm">Choose a service to see the price.</p>;
+  return (
+    <div className="grid gap-2 text-sm">
+      {vehicles.map((item, index) => {
+        const service = catalogServices.find((entry) => entry.id === item.serviceId);
+        const size = sizes.find((entry) => entry.id === item.sizeId);
+        const priced = quote.vehicles[index];
+        return (
+          <p key={item.key}>
+            Vehicle {index + 1}
+            {item.model ? ` · ${item.model}` : ''}
+            {size ? ` · ${size.name}` : ''}
+            {service ? ` · ${service.name}` : ''} {formatCents(priced?.subtotalCents ?? null)}
+            {priced && priced.discountCents > 0 ? ` · 10% off −${formatCents(priced.discountCents)}` : ''}
+          </p>
+        );
+      })}
+      <p>
+        {quote.travelPending
+          ? 'Travel fee pending until the address is verified. One fee covers the visit.'
+          : `Travel ${formatCents(quote.travelFeeCents)} once for the visit.`}
+      </p>
+      {quote.travelPending && travelLabel ? <p>{travelLabel}</p> : null}
+      {hold ? <p>Window {hold}</p> : null}
+      <p className="font-semibold">Total {formatCents(quote.subtotalCents)}</p>
+      <p className="font-semibold">25% deposit {formatCents(quote.calculatedDepositCents)}</p>
+      <p>
+        Balance{' '}
+        {formatCents(
+          quote.subtotalCents !== null && quote.calculatedDepositCents !== null
+            ? quote.subtotalCents - quote.calculatedDepositCents
+            : null,
+        )}
+      </p>
+    </div>
+  );
+}

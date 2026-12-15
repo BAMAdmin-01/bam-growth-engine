@@ -7,19 +7,17 @@ import { BOOKING_STEPS } from './booking-steps';
 describe('booking step order', () => {
   it('asks for the ZIP, then the vehicle, then the service', () => {
     expect(BOOKING_STEPS).toEqual([
-      'ZIP',
       'Vehicle',
+      'Contact',
       'Service',
       'Add-ons',
-      'Cart',
-      'Contact',
+      'Address',
       'Time',
-      'Deposit',
+      'Review',
     ]);
-    expect(BOOKING_STEPS.indexOf('ZIP')).toBeLessThan(BOOKING_STEPS.indexOf('Vehicle'));
-    expect(BOOKING_STEPS.indexOf('Vehicle')).toBeLessThan(BOOKING_STEPS.indexOf('Service'));
-    expect(BOOKING_STEPS.indexOf('Cart')).toBeLessThan(BOOKING_STEPS.indexOf('Contact'));
-    expect(BOOKING_STEPS.indexOf('Contact')).toBeLessThan(BOOKING_STEPS.indexOf('Time'));
+    expect(BOOKING_STEPS.indexOf('Vehicle')).toBeLessThan(BOOKING_STEPS.indexOf('Contact'));
+    expect(BOOKING_STEPS.indexOf('Contact')).toBeLessThan(BOOKING_STEPS.indexOf('Service'));
+    expect(BOOKING_STEPS.indexOf('Address')).toBeLessThan(BOOKING_STEPS.indexOf('Time'));
   });
 
   it('quotes the live travel table once per visit', () => {

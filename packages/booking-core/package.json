@@ -10,6 +10,7 @@
     "./travel": "./src/travel.ts",
     "./routing": "./src/routing.ts",
     "./recommend": "./src/recommend.ts",
+    "./surcharge": "./src/surcharge.ts",
     "./drafts": "./src/drafts.ts"
   },
   "scripts": {

@@ -69,6 +69,36 @@ function engine(store = new MemoryStore(), production = false) {
 }
 
 describe('booking engine', () => {
+  it('refuses a third vehicle on an online booking', async () => {
+    const result = await engine().createBooking({
+      idempotencyKey: '33333333-3333-4333-8333-333333333333',
+      holdId: 'hold',
+      sessionId: 'session',
+      serviceId: 'svc',
+      sizeClassId: 'car',
+      addonIds: [],
+      vehicles: [
+        { serviceId: 'a', sizeClassId: 'car', addonIds: [] },
+        { serviceId: 'b', sizeClassId: 'suv', addonIds: [] },
+        { serviceId: 'c', sizeClassId: 'truck', addonIds: [] },
+      ],
+      zip: '40502',
+      contact: {
+        firstName: 'Ada',
+        lastName: 'Guest',
+        email: 'ada@example.com',
+        phone: '8595550100',
+        smsConsent: false,
+        addressLine1: '10 Elm Street',
+        city: 'Lexington',
+      },
+      attribution: null,
+      now: new Date('2026-12-16T15:00:00.000Z'),
+    });
+    expect(result.ok).toBe(false);
+    if (!result.ok) expect(result.error).toBe('too_many_vehicles');
+  });
+
   it('enforces hold overlap, booking idempotency, and webhook dedupe in memory', async () => {
     await assertStoreInvariants(new MemoryStore());
   });

@@ -147,6 +147,9 @@ export const depositBasisPoints: number | null = null;
  * stays full price. Every other vehicle is discounted. Travel is not discounted.
  * Same technician, same day, same location — one booking is one visit.
  */
+/** Online checkout cap. More than this is a quote, not a website booking. */
+export const onlineBooking = { maxVehicles: 2 } as const;
+
 export const multiVehicleDiscount = {
   rate: 0.1,
   rateBasisPoints: 1000,
