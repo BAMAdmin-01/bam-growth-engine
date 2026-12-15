@@ -99,7 +99,7 @@ Deluxe Exterior calls the car tier “Sedan” at the same $199.
 
 ### Add-ons (one price, not by size)
 
-Ceramic sealant $40. Hot mess $35. It's wrecked $75. Pet hair $50. Shampooing $65. Headlight restoration (two headlights) $99. Stain removal $99. Interior air purification $99. Leather conditioning $50. Interior dressing and UV protectant $35. Truck bed cleaning $75.
+Ceramic sealant $40, offered only with Essentials Detail. Hot Mess! $40 (Bailey, 2026-12-15; the shop capture was $35). It's Wrecked! is not offered. Pet hair $50. Shampooing $65. Headlight restoration (two headlights) $99. Stain removal $99. Interior air purification $99. Leather conditioning $50. Interior dressing and UV protectant $35. Truck bed cleaning $75.
 
 ### Deposit text on the shop
 

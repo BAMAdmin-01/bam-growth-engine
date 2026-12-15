@@ -8,6 +8,7 @@ import { GoogleTagManager } from '@/components/GoogleTagManager';
 import { AttributionCapture } from '@/components/AttributionCapture';
 import { AnnouncementBar } from '@/components/AnnouncementBar';
 import { SiteFooter, SiteHeader, StagingBanner } from '@/components/chrome';
+import { SiteFrame } from '@/components/SiteFrame';
 import { isProduction } from '@/lib/env';
 import { resolveGtm } from '@/lib/gtm';
 import { rootMetadata } from '@/lib/site-metadata';
@@ -45,41 +46,50 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <StagingBanner show={!isProduction()} />
-        <AnnouncementBar />
-        <SiteHeader phoneDisplay={business.phoneDisplay} phoneTel={business.phoneTel} />
-        <AttributionCapture />
-        <GoogleTagManager />
-        <Analytics
-          enabled={isProduction() && process.env.NEXT_PUBLIC_ANALYTICS_ENABLED === 'true'}
-          gtm={
-            resolveGtm({
-              production: process.env.PRODUCTION,
-              analyticsEnabled: process.env.NEXT_PUBLIC_ANALYTICS_ENABLED,
-              containerId: process.env.NEXT_PUBLIC_GTM_CONTAINER_ID,
-            }).load
+        <SiteFrame
+          header={
+            <>
+              <AnnouncementBar />
+              <SiteHeader phoneDisplay={business.phoneDisplay} phoneTel={business.phoneTel} />
+            </>
           }
-        />
-        <ClarityRouteGuard
-          production={isProduction()}
-          analyticsEnabled={process.env.NEXT_PUBLIC_ANALYTICS_ENABLED === 'true'}
-          gtmActive={
-            resolveGtm({
-              production: process.env.PRODUCTION,
-              analyticsEnabled: process.env.NEXT_PUBLIC_ANALYTICS_ENABLED,
-              containerId: process.env.NEXT_PUBLIC_GTM_CONTAINER_ID,
-            }).load
+          footer={
+            <SiteFooter
+              legalName={business.legalName}
+              city={business.city}
+              region={business.region}
+              phoneSource={business.hours}
+              email={business.email}
+              phoneDisplay={business.phoneDisplay}
+              phoneTel={business.phoneTel}
+            />
           }
-        />
-        {children}
-        <SiteFooter
-          legalName={business.legalName}
-          city={business.city}
-          region={business.region}
-          phoneSource={business.hours}
-          email={business.email}
-          phoneDisplay={business.phoneDisplay}
-          phoneTel={business.phoneTel}
-        />
+        >
+          <AttributionCapture />
+          <GoogleTagManager />
+          <Analytics
+            enabled={isProduction() && process.env.NEXT_PUBLIC_ANALYTICS_ENABLED === 'true'}
+            gtm={
+              resolveGtm({
+                production: process.env.PRODUCTION,
+                analyticsEnabled: process.env.NEXT_PUBLIC_ANALYTICS_ENABLED,
+                containerId: process.env.NEXT_PUBLIC_GTM_CONTAINER_ID,
+              }).load
+            }
+          />
+          <ClarityRouteGuard
+            production={isProduction()}
+            analyticsEnabled={process.env.NEXT_PUBLIC_ANALYTICS_ENABLED === 'true'}
+            gtmActive={
+              resolveGtm({
+                production: process.env.PRODUCTION,
+                analyticsEnabled: process.env.NEXT_PUBLIC_ANALYTICS_ENABLED,
+                containerId: process.env.NEXT_PUBLIC_GTM_CONTAINER_ID,
+              }).load
+            }
+          />
+          {children}
+        </SiteFrame>
       </body>
     </html>
   );

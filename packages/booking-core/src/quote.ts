@@ -1,3 +1,4 @@
+import { addonOfferedWithService } from './addons';
 import { assertCents, formatCents, percentOfCents } from './money';
 
 export { formatCents };
@@ -92,6 +93,11 @@ export function quoteSelection(input: {
   if (input.addons.some((addon) => addon.kind !== 'addon' || !addon.bookable)) {
     reasons.push('addon_not_bookable');
   }
+  if (
+    input.addons.some((addon) => !addonOfferedWithService(addon.slug, input.packageService.slug))
+  ) {
+    reasons.push('addon_not_offered');
+  }
 
   const missing = lines.some((line) => line.amountCents === null);
   let subtotalCents: number | null = null;
@@ -120,9 +126,7 @@ export function quoteSelection(input: {
     reasons.push('placeholder_test_deposit');
   }
 
-  const blocked = reasons.some(
-    (reason) => reason === 'service_not_bookable' || reason === 'addon_not_bookable',
-  );
+  const blocked = reasons.some((reason) => quoteBlocked(reason));
 
   return {
     lines,
@@ -238,9 +242,7 @@ export function quoteVisit(input: {
       ? percentOfCents(subtotalCents, displayRate)
       : depositCents;
 
-  const blocked = reasons.some(
-    (reason) => reason === 'service_not_bookable' || reason === 'addon_not_bookable',
-  );
+  const blocked = reasons.some((reason) => quoteBlocked(reason));
   if (
     depositCents === null &&
     input.placeholder?.enabled &&
@@ -267,6 +269,14 @@ export function quoteVisit(input: {
     travelPending: input.travelPending,
     calculatedDepositCents: blocked ? null : calculatedDepositCents,
   };
+}
+
+function quoteBlocked(reason: string): boolean {
+  return (
+    reason === 'service_not_bookable' ||
+    reason === 'addon_not_bookable' ||
+    reason === 'addon_not_offered'
+  );
 }
 
 export function placeholderCheckoutAllowed(env: {

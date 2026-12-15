@@ -1,0 +1,1481 @@
+'use client';
+
+import Image from 'next/image';
+import { useState, type KeyboardEvent } from 'react';
+import {
+  policies,
+  priceSourceUrl,
+  services as catalogServices,
+  visitDurationMinutes,
+} from '@bam/db/catalog';
+import { googleReviewCountLabel, googleReviewLink } from '@bam/db/reviews';
+import { formatCents, type SizeClassId } from '@bam/booking-core/quote';
+import type { TravelAssessment } from '@bam/booking-core/travel';
+import { normalizeEmail, normalizePersonName, normalizePhone } from '@bam/booking-core';
+import { addonOfferedWithService, sizeMappedModels } from '@bam/booking-core';
+import { addonGroups, addonsInGroup } from '@/lib/addon-groups';
+import { arrivalStartLabel } from '@/lib/arrival-week';
+import type { DemoDay, DemoWindow } from '@/lib/demo-availability';
+import { demoAvailabilityLabel } from '@/lib/demo-availability';
+import {
+  OTHER_MAKE,
+  OTHER_MODEL,
+  makesForQuery,
+  modelBubbles,
+  olderYears,
+  popularMakes,
+  yearBubbles,
+} from '@/lib/vehicle-catalog';
+import { serviceStepLayout, servicesInStepOrder } from '@/lib/service-step';
+import { ArrivalWeek } from './ArrivalWeek';
+import { StripePay } from './StripePay';
+import { showPetHairDecline, petHairDeclineNotice } from '@bam/booking-core/recommend';
+
+const card = 'rounded-3xl bg-paper p-4 shadow-[0_10px_30px_rgba(32,32,32,0.06)]';
+const field =
+  'min-h-12 w-full rounded-2xl bg-paper px-4 text-base shadow-[0_8px_24px_rgba(32,32,32,0.06)] outline-none';
+const makeTiles = popularMakes.slice(0, 15);
+
+export interface BookVehicle {
+  key: string;
+  year: number | null;
+  make: string;
+  makeIsOther: boolean;
+  model: string;
+  modelIsOther: boolean;
+  trim: string;
+  sizeId: SizeClassId | null;
+  showSizes: boolean;
+  petHair: boolean;
+  petDeclined: boolean;
+  serviceId: string | null;
+  addonIds: string[];
+}
+
+const stepCopy: Record<string, { title: string; sub: string }> = {
+  vehicle: {
+    title: 'What are we detailing?',
+    sub: 'Pick your make, model and year. We size and price it for you.',
+  },
+  contact: {
+    title: "Who's the detail for?",
+    sub: 'We save this when you continue, so you can come back to the booking.',
+  },
+  service: {
+    title: 'Pick a service',
+    sub: 'Deluxe is selected for you. Tap another to switch.',
+  },
+  addons: { title: 'Anything else?', sub: 'Totally optional.' },
+  address: {
+    title: 'Where should we come?',
+    sub: 'The travel fee follows the ZIP, not a pin on a map.',
+  },
+  time: { title: 'When works?', sub: 'Next open times. Tap one to pick it.' },
+  review: { title: 'Pay your deposit', sub: 'The rest is charged when the detail is finished.' },
+};
+
+function dollars(cents: number | null | undefined): string {
+  if (cents == null) return '';
+  if (cents % 100 === 0) return `$${cents / 100}`;
+  return formatCents(cents);
+}
+
+function feeLine(travel: TravelAssessment | null): string | null {
+  if (!travel) return null;
+  if (travel.pending || travel.feeCents == null) {
+    return 'This ZIP needs a quote for travel. It is not turned away.';
+  }
+  if (travel.feeCents === 0) return 'No travel fee';
+  return `Travel fee ${dollars(travel.feeCents)} for this area`;
+}
+
+function moveFocus(event: KeyboardEvent<HTMLDivElement>) {
+  if (!['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp'].includes(event.key)) return;
+  const radios = [
+    ...event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="radio"]:not(:disabled)'),
+  ];
+  const index = radios.indexOf(document.activeElement as HTMLButtonElement);
+  if (index < 0) return;
+  event.preventDefault();
+  const forward = event.key === 'ArrowRight' || event.key === 'ArrowDown';
+  radios[(index + (forward ? 1 : radios.length - 1)) % radios.length]?.focus();
+}
+
+export function BookScreen(props: {
+  stepId: string;
+  stepIndex: number;
+  stepCount: number;
+  stepLabel: string;
+  vehicles: BookVehicle[];
+  active: number;
+  setActive: (index: number) => void;
+  patch: (index: number, patch: Partial<BookVehicle>) => void;
+  setSecond: (on: boolean) => void;
+  sizes: Array<{ id: SizeClassId; name: string; description: string }>;
+  quoteVan: boolean;
+  makeQuery: string;
+  setMakeQuery: (value: string) => void;
+  makeFocused: boolean;
+  setMakeFocused: (value: boolean) => void;
+  otherMakeOpen: boolean;
+  setOtherMakeOpen: (value: boolean) => void;
+  modelQuery: string;
+  setModelQuery: (value: string) => void;
+  modelFocused: boolean;
+  setModelFocused: (value: boolean) => void;
+  models: string[];
+  modelsLoading: boolean;
+  modelsUnavailable: boolean;
+  olderOpen: boolean;
+  setOlderOpen: (value: boolean) => void;
+  chooseMake: (make: string) => void;
+  chooseModel: (model: string) => void;
+  chooseYear: (year: number) => void;
+  contactName: string;
+  setContactName: (value: string) => void;
+  contactPhone: string;
+  setContactPhone: (value: string) => void;
+  contactEmail: string;
+  setContactEmail: (value: string) => void;
+  followUp: boolean;
+  setFollowUp: (value: boolean) => void;
+  marketing: boolean;
+  setMarketing: (value: boolean) => void;
+  address: string;
+  setAddress: (value: string) => void;
+  address2: string;
+  setAddress2: (value: string) => void;
+  city: string;
+  setCity: (value: string) => void;
+  region: string;
+  setRegion: (value: string) => void;
+  addressZip: string;
+  onZip: (value: string) => void;
+  away: boolean;
+  setAway: (value: boolean) => void;
+  travel: TravelAssessment | null;
+  areaNote: string | null;
+  days: DemoDay[];
+  picked: DemoWindow | null;
+  setPicked: (window: DemoWindow) => void;
+  addons: Array<{ id: string; slug: string; name: string; summary: string; priceLabel: string }>;
+  selectService: (serviceId: string) => void;
+  toggleAddon: (addonId: string, slug: string) => void;
+  onSkipAddons: () => void;
+  onContinue: () => void;
+  onBack: () => void;
+  continueDisabled: boolean;
+  pending: boolean;
+  error: string | null;
+  showErrors: boolean;
+  quoteSaved: boolean;
+  resumeNote: string | null;
+  totalCents: number | null;
+  depositCents: number | null;
+  lines: Array<{ name: string; amountCents: number | null; kind?: 'charge' | 'discount' }>;
+  paymentMode: 'mock' | 'test' | 'refused';
+  publishableKey: string | null;
+  clientSecret: string | null;
+  onMockPay: () => void;
+  onPaid: () => void;
+}) {
+  const copy = stepCopy[props.stepId] ?? stepCopy.vehicle;
+  const vehicle = props.vehicles[props.active] ?? props.vehicles[0];
+  const service = catalogServices.find((item) => item.id === vehicle?.serviceId);
+  const servicePrice = service && vehicle?.sizeId ? service.prices[vehicle.sizeId] : null;
+  const [details, setDetails] = useState(false);
+  const [moreDates, setMoreDates] = useState(false);
+  const [halfOpen, setHalfOpen] = useState(false);
+  const [promoOpen, setPromoOpen] = useState(false);
+  const [promo, setPromo] = useState('');
+  const [promoMessage, setPromoMessage] = useState<string | null>(null);
+  const continueLabel =
+    props.stepId === 'service' && service
+      ? `Continue with ${service.name}${servicePrice != null ? ` · ${dollars(servicePrice)}` : ''}`
+      : props.quoteVan && props.stepId === 'vehicle'
+        ? 'Request a quote'
+        : 'Continue';
+
+  return (
+    <div className="min-h-screen bg-[#f3efe8] pb-40 text-ink">
+      <p className="border-b border-line bg-paper px-4 py-2 text-center text-xs tracking-wide">
+        24-hour satisfaction guarantee · You don&apos;t need to be home · Free weather reschedules
+      </p>
+      <header className="mx-auto flex w-full max-w-[960px] items-center justify-between gap-3 px-4 py-3">
+        <a href="/" className="shrink-0">
+          <Image
+            src="/brand/logo-mark.webp"
+            alt="BAM Mobile Detailing"
+            width={56}
+            height={48}
+            priority
+          />
+        </a>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            className="min-h-11 px-3 text-sm font-semibold"
+            onClick={props.onBack}
+          >
+            Back
+          </button>
+          <a
+            className="inline-flex min-h-11 items-center rounded-full border border-line bg-paper px-4 text-sm font-semibold shadow-sm"
+            href={priceSourceUrl}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Gift cards
+          </a>
+        </div>
+      </header>
+      <div className="mx-auto w-full max-w-[960px] px-4">
+        <div className="flex items-center gap-3">
+          <ol className="grid flex-1 grid-cols-7 gap-1" aria-label="Checkout steps">
+            {Array.from({ length: props.stepCount }, (_, index) => (
+              <li
+                key={index}
+                aria-current={index === props.stepIndex ? 'step' : undefined}
+                className={`h-2 rounded-full ${index <= props.stepIndex ? 'bg-pine' : 'bg-white'}`}
+              />
+            ))}
+          </ol>
+          <p className="shrink-0 text-xs font-semibold">
+            Step {props.stepIndex + 1} of {props.stepCount} · {props.stepLabel}
+          </p>
+        </div>
+        <main id="content" className="mt-6">
+          {props.resumeNote ? <p className="mb-3 text-sm">{props.resumeNote}</p> : null}
+          {props.error ? (
+            <p role="alert" className="mb-3 text-sm text-clay">
+              {props.error}
+            </p>
+          ) : null}
+          {props.quoteSaved ? (
+            <section className={card}>
+              <h1 className="font-serif text-4xl leading-none">Request saved</h1>
+              <p className="mt-3 text-sm leading-relaxed">
+                Your request is saved. We will quote this van. There is no deposit.
+              </p>
+            </section>
+          ) : (
+            <>
+              <h1 className="font-serif text-4xl leading-none sm:text-6xl">{copy.title}</h1>
+              <p className="mt-3 text-base">{copy.sub}</p>
+              <div className="mt-6 grid gap-4">
+                {props.stepId === 'vehicle' ? <VehicleStep {...props} vehicle={vehicle} /> : null}
+                {props.stepId === 'contact' ? <ContactStep {...props} /> : null}
+                {props.stepId === 'service' && vehicle ? (
+                  <ServiceStep
+                    vehicle={vehicle}
+                    vehicles={props.vehicles}
+                    setActive={props.setActive}
+                    active={props.active}
+                    halfOpen={halfOpen}
+                    setHalfOpen={setHalfOpen}
+                    selectService={props.selectService}
+                    patch={props.patch}
+                    addons={props.addons}
+                  />
+                ) : null}
+                {props.stepId === 'addons' && vehicle ? (
+                  <AddonsStep
+                    vehicle={vehicle}
+                    addons={props.addons}
+                    toggleAddon={props.toggleAddon}
+                    onSkip={props.onSkipAddons}
+                  />
+                ) : null}
+                {props.stepId === 'address' ? <AddressStep {...props} /> : null}
+                {props.stepId === 'time' ? (
+                  <TimeStep
+                    days={props.days}
+                    picked={props.picked}
+                    setPicked={props.setPicked}
+                    moreDates={moreDates}
+                    setMoreDates={setMoreDates}
+                    vehicles={props.vehicles}
+                    pending={props.pending}
+                  />
+                ) : null}
+                {props.stepId === 'review' ? (
+                  <PayStep
+                    props={props}
+                    promoOpen={promoOpen}
+                    setPromoOpen={setPromoOpen}
+                    promo={promo}
+                    setPromo={setPromo}
+                    promoMessage={promoMessage}
+                    setPromoMessage={setPromoMessage}
+                  />
+                ) : null}
+              </div>
+            </>
+          )}
+        </main>
+      </div>
+      {props.quoteSaved ? null : (
+        <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-paper px-4 py-3 shadow-[0_-8px_24px_rgba(32,32,32,0.06)]">
+          <div className="mx-auto flex w-full max-w-[960px] items-center gap-3">
+            <div className="min-w-0 flex-1 text-sm">
+              <p className="font-semibold">
+                {props.stepId === 'service'
+                  ? '25% deposit to reserve'
+                  : props.totalCents != null
+                    ? `Total ${dollars(props.totalCents)}`
+                    : (feeLine(props.travel) ?? 'Price after you pick a service')}
+              </p>
+              {props.depositCents != null ? (
+                <p className="text-ink/70">Due today {dollars(props.depositCents)}</p>
+              ) : null}
+              <button
+                type="button"
+                className="mt-1 text-xs font-semibold text-pine underline"
+                onClick={() => setDetails((value) => !value)}
+              >
+                {details ? 'Hide details' : 'Details'}
+              </button>
+              {details ? (
+                <ul className="mt-2 grid gap-1 text-xs">
+                  {props.lines.map((line) => (
+                    <li key={line.name} className="flex justify-between gap-3">
+                      <span>{line.name}</span>
+                      <span>
+                        {line.kind === 'discount' ? '−' : ''}
+                        {dollars(line.amountCents)}
+                      </span>
+                    </li>
+                  ))}
+                  {props.lines.length === 0 ? <li>Nothing priced yet.</li> : null}
+                </ul>
+              ) : null}
+            </div>
+            {props.stepId === 'review' ? null : (
+              <button
+                type="button"
+                className="min-h-12 shrink-0 rounded-full bg-ink px-5 text-sm font-semibold text-paper disabled:opacity-40"
+                disabled={props.continueDisabled || props.pending}
+                onClick={props.onContinue}
+              >
+                {props.pending ? 'Saving…' : continueLabel}
+              </button>
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function VehicleStep(props: {
+  vehicles: BookVehicle[];
+  active: number;
+  setActive: (index: number) => void;
+  setSecond: (on: boolean) => void;
+  sizes: Array<{ id: SizeClassId; name: string; description: string }>;
+  quoteVan: boolean;
+  makeQuery: string;
+  setMakeQuery: (value: string) => void;
+  makeFocused: boolean;
+  setMakeFocused: (value: boolean) => void;
+  otherMakeOpen: boolean;
+  setOtherMakeOpen: (value: boolean) => void;
+  modelQuery: string;
+  setModelQuery: (value: string) => void;
+  modelFocused: boolean;
+  setModelFocused: (value: boolean) => void;
+  models: string[];
+  modelsLoading: boolean;
+  modelsUnavailable: boolean;
+  olderOpen: boolean;
+  setOlderOpen: (value: boolean) => void;
+  chooseMake: (make: string) => void;
+  chooseModel: (model: string) => void;
+  chooseYear: (year: number) => void;
+  patch: (index: number, patch: Partial<BookVehicle>) => void;
+  showErrors: boolean;
+  vehicle: BookVehicle | undefined;
+}) {
+  const vehicle = props.vehicle;
+  if (!vehicle) return null;
+  const years = yearBubbles().slice(0, 11);
+  const bubbles = modelBubbles(vehicle.make, props.models, sizeMappedModels);
+  const sizeName = props.sizes.find((size) => size.id === vehicle.sizeId)?.name;
+  return (
+    <div className="grid gap-4">
+      <label className="flex items-center justify-between gap-3 rounded-full bg-paper px-4 py-3 text-sm shadow-sm">
+        <span>
+          Add a second vehicle{' '}
+          <span className="ml-2 rounded-full bg-pine px-2 py-1 text-xs font-semibold text-paper">
+            Save 10%
+          </span>
+        </span>
+        <input
+          type="checkbox"
+          checked={props.vehicles.length > 1}
+          onChange={(event) => props.setSecond(event.target.checked)}
+        />
+      </label>
+      {props.vehicles.length > 1 ? (
+        <div className="flex gap-2" role="tablist" aria-label="Vehicles">
+          {props.vehicles.map((item, index) => (
+            <button
+              key={item.key}
+              type="button"
+              className={`min-h-11 rounded-full px-4 text-sm font-semibold ${index === props.active ? 'bg-pine text-paper' : 'bg-paper'}`}
+              onClick={() => props.setActive(index)}
+            >
+              Vehicle {index + 1}
+            </button>
+          ))}
+        </div>
+      ) : null}
+      <section className={card}>
+        <h2 className="text-sm font-semibold">Make</h2>
+        <div
+          role="radiogroup"
+          aria-label="Popular makes"
+          className="mt-3 grid grid-cols-3 gap-2"
+          onKeyDown={moveFocus}
+        >
+          {makeTiles.map((make) => (
+            <button
+              key={make}
+              type="button"
+              role="radio"
+              aria-checked={vehicle.make === make && !vehicle.makeIsOther}
+              className={`min-h-14 rounded-2xl px-2 text-sm font-semibold shadow-sm ${vehicle.make === make && !vehicle.makeIsOther ? 'border-2 border-pine bg-[#364E9B14]' : 'border border-transparent bg-paper'}`}
+              onPointerDown={(event) => event.preventDefault()}
+              onClick={() => {
+                props.setOtherMakeOpen(false);
+                props.chooseMake(make);
+              }}
+            >
+              {make}
+            </button>
+          ))}
+          <button
+            type="button"
+            className="min-h-14 rounded-2xl bg-paper px-2 text-sm font-semibold shadow-sm"
+            onClick={() => props.setOtherMakeOpen(true)}
+          >
+            Other make
+          </button>
+        </div>
+        <div className="mt-3 grid gap-2">
+          <label className="grid gap-1 text-sm font-semibold">
+            Search all makes
+            <input
+              id="make-search"
+              role="combobox"
+              aria-autocomplete="list"
+              aria-expanded={props.makeFocused}
+              className={field}
+              value={props.makeFocused ? props.makeQuery : vehicle.make}
+              onFocus={() => props.setMakeFocused(true)}
+              onBlur={() => props.setMakeFocused(false)}
+              onChange={(event) => props.setMakeQuery(event.target.value)}
+            />
+          </label>
+          {props.makeFocused ? (
+            <ul className="max-h-48 overflow-auto rounded-2xl bg-paper shadow-sm" role="listbox">
+              {makesForQuery(props.makeQuery)
+                .slice(0, 12)
+                .map((make) => (
+                  <li key={make}>
+                    <button
+                      type="button"
+                      className="min-h-11 w-full px-4 text-left text-sm"
+                      onPointerDown={(event) => event.preventDefault()}
+                      onClick={() => props.chooseMake(make)}
+                    >
+                      {make}
+                    </button>
+                  </li>
+                ))}
+            </ul>
+          ) : null}
+          {props.otherMakeOpen || vehicle.makeIsOther ? (
+            <label className="grid gap-1 text-sm font-semibold">
+              Make
+              <input
+                aria-label="Make"
+                className={field}
+                value={vehicle.makeIsOther ? vehicle.make : ''}
+                onChange={(event) =>
+                  props.patch(props.active, {
+                    make: event.target.value,
+                    makeIsOther: true,
+                    model: '',
+                    sizeId: null,
+                  })
+                }
+              />
+            </label>
+          ) : null}
+        </div>
+        {props.showErrors && !vehicle.make.trim() ? (
+          <p className="mt-2 text-sm text-clay">Choose a make.</p>
+        ) : null}
+      </section>
+      {vehicle.make ? (
+        <section className={card}>
+          <h2 className="text-sm font-semibold">Model</h2>
+          <div
+            role="radiogroup"
+            aria-label="Popular models"
+            className="mt-3 flex flex-wrap gap-2"
+            onKeyDown={moveFocus}
+          >
+            {bubbles.map((model) => (
+              <button
+                key={model}
+                type="button"
+                role="radio"
+                aria-checked={vehicle.model === model && !vehicle.modelIsOther}
+                className={`inline-flex min-h-11 items-center rounded-full px-4 text-sm font-semibold ${vehicle.model === model && !vehicle.modelIsOther ? 'border-2 border-pine bg-[#364E9B14]' : 'bg-[#f3efe8]'}`}
+                onPointerDown={(event) => event.preventDefault()}
+                onClick={() => props.chooseModel(model)}
+              >
+                {model}
+              </button>
+            ))}
+          </div>
+          {props.modelsLoading ? <p className="mt-2 text-sm">Loading models…</p> : null}
+          {props.modelsUnavailable ? (
+            <p className="mt-2 text-sm">The model list did not load. Type the model below.</p>
+          ) : null}
+          <label className="mt-3 grid gap-1 text-sm font-semibold">
+            Search models
+            <input
+              id="model-search"
+              role="combobox"
+              aria-autocomplete="list"
+              aria-expanded={props.modelFocused}
+              className={field}
+              value={props.modelFocused && props.modelQuery ? props.modelQuery : vehicle.model}
+              onFocus={() => props.setModelFocused(true)}
+              onBlur={() => props.setModelFocused(false)}
+              onChange={(event) => props.setModelQuery(event.target.value)}
+            />
+          </label>
+          {props.modelFocused ? (
+            <ul
+              className="mt-2 max-h-48 overflow-auto rounded-2xl bg-paper shadow-sm"
+              role="listbox"
+            >
+              {props.models
+                .filter((model) =>
+                  model.toLowerCase().includes(props.modelQuery.trim().toLowerCase()),
+                )
+                .slice(0, 12)
+                .map((model) => (
+                  <li key={model}>
+                    <button
+                      type="button"
+                      className="min-h-11 w-full px-4 text-left text-sm"
+                      onPointerDown={(event) => event.preventDefault()}
+                      onClick={() => props.chooseModel(model)}
+                    >
+                      {model}
+                    </button>
+                  </li>
+                ))}
+            </ul>
+          ) : null}
+          <button
+            type="button"
+            className="mt-3 min-h-11 text-sm font-semibold text-pine"
+            onClick={() =>
+              props.patch(props.active, {
+                modelIsOther: true,
+                model: '',
+                sizeId: null,
+                showSizes: true,
+              })
+            }
+          >
+            {OTHER_MODEL}
+          </button>
+          {vehicle.modelIsOther || vehicle.makeIsOther ? (
+            <label className="mt-2 grid gap-1 text-sm font-semibold">
+              Model
+              <input
+                aria-label="Model"
+                className={field}
+                value={vehicle.model}
+                onChange={(event) =>
+                  props.patch(props.active, {
+                    model: event.target.value,
+                    modelIsOther: true,
+                    showSizes: true,
+                  })
+                }
+              />
+            </label>
+          ) : null}
+          {props.showErrors && !vehicle.model.trim() ? (
+            <p className="mt-2 text-sm text-clay">Choose a model.</p>
+          ) : null}
+        </section>
+      ) : null}
+      {vehicle.model ? (
+        <section className={card}>
+          <h2 className="text-sm font-semibold">Year</h2>
+          <div
+            role="radiogroup"
+            aria-label="Model year"
+            className="mt-3 flex flex-wrap gap-2"
+            onKeyDown={moveFocus}
+          >
+            {years.map((year) => (
+              <button
+                key={year}
+                type="button"
+                role="radio"
+                aria-checked={vehicle.year === year}
+                className={`inline-flex min-h-11 min-w-11 items-center justify-center rounded-full px-3 text-sm font-semibold ${vehicle.year === year ? 'border-2 border-pine bg-[#364E9B14]' : 'bg-[#f3efe8]'}`}
+                onPointerDown={(event) => event.preventDefault()}
+                onClick={() => props.chooseYear(year)}
+              >
+                {year}
+              </button>
+            ))}
+            <button
+              type="button"
+              className="inline-flex min-h-11 items-center rounded-full bg-[#f3efe8] px-4 text-sm font-semibold"
+              aria-expanded={props.olderOpen}
+              onClick={() => props.setOlderOpen(true)}
+            >
+              Older
+            </button>
+          </div>
+          {props.olderOpen || (vehicle.year != null && !years.includes(vehicle.year)) ? (
+            <label className="mt-3 grid gap-1 text-sm font-semibold">
+              Older year
+              <select
+                id="older-year"
+                className={field}
+                value={vehicle.year && !years.includes(vehicle.year) ? vehicle.year : ''}
+                onChange={(event) => props.chooseYear(Number(event.target.value))}
+              >
+                <option value="">Choose a year</option>
+                {olderYears().map((year) => (
+                  <option key={year} value={year}>
+                    {year}
+                  </option>
+                ))}
+              </select>
+            </label>
+          ) : null}
+          {props.showErrors && vehicle.year == null ? (
+            <p className="mt-2 text-sm text-clay">Choose a year.</p>
+          ) : null}
+          <label className="mt-4 grid gap-1 text-sm font-semibold">
+            Trim <span className="font-normal text-ink/70">Optional</span>
+            <input
+              className={field}
+              value={vehicle.trim}
+              maxLength={40}
+              autoComplete="off"
+              onChange={(event) => props.patch(props.active, { trim: event.target.value })}
+            />
+          </label>
+        </section>
+      ) : null}
+      {vehicle.model && vehicle.year && props.quoteVan ? (
+        <p className={card} role="status">
+          Vans are quoted, not booked online. There is no deposit. Continue and we will save your
+          request.
+        </p>
+      ) : null}
+      {vehicle.model && vehicle.year && !props.quoteVan && vehicle.sizeId && !vehicle.showSizes ? (
+        <p className="text-sm">
+          <span className="inline-flex min-h-11 items-center rounded-full bg-paper px-4 font-semibold shadow-sm">
+            Priced as {sizeName}
+          </span>{' '}
+          <button
+            type="button"
+            className="font-semibold text-pine underline"
+            onClick={() => props.patch(props.active, { showSizes: true })}
+          >
+            Change
+          </button>
+        </p>
+      ) : null}
+      {vehicle.model &&
+      vehicle.year &&
+      !props.quoteVan &&
+      (vehicle.showSizes || !vehicle.sizeId) ? (
+        <section className={card}>
+          <h2 className="text-sm font-semibold">
+            We couldn&apos;t size this one. Pick the closest size.
+          </h2>
+          <div role="radiogroup" aria-label="Vehicle size" className="mt-3 grid gap-2">
+            {props.sizes.map((size) => (
+              <button
+                key={size.id}
+                type="button"
+                role="radio"
+                aria-checked={vehicle.sizeId === size.id}
+                className={`min-h-14 rounded-2xl px-4 text-left ${vehicle.sizeId === size.id ? 'border-2 border-pine' : 'bg-[#f3efe8]'}`}
+                onClick={() => props.patch(props.active, { sizeId: size.id, showSizes: false })}
+              >
+                <span className="block font-semibold">{size.name}</span>
+                <span className="text-sm text-ink/70">{size.description}</span>
+              </button>
+            ))}
+          </div>
+        </section>
+      ) : null}
+      <p className="sr-only">{OTHER_MAKE}</p>
+    </div>
+  );
+}
+
+function ContactStep(props: {
+  contactName: string;
+  setContactName: (value: string) => void;
+  contactPhone: string;
+  setContactPhone: (value: string) => void;
+  contactEmail: string;
+  setContactEmail: (value: string) => void;
+  followUp: boolean;
+  setFollowUp: (value: boolean) => void;
+  marketing: boolean;
+  setMarketing: (value: boolean) => void;
+  showErrors: boolean;
+}) {
+  return (
+    <div className={`${card} grid gap-4`}>
+      <BlurField
+        label="Full name"
+        name="name"
+        autoComplete="name"
+        value={props.contactName}
+        onChange={props.setContactName}
+        error={normalizePersonName(props.contactName) ? null : 'Enter the full name.'}
+        force={props.showErrors}
+      />
+      <BlurField
+        label="Mobile"
+        name="phone"
+        type="tel"
+        autoComplete="tel"
+        value={props.contactPhone}
+        onChange={props.setContactPhone}
+        error={normalizePhone(props.contactPhone) ? null : 'Enter a 10-digit mobile number.'}
+        force={props.showErrors}
+      />
+      <BlurField
+        label="Email"
+        name="email"
+        type="email"
+        autoComplete="email"
+        value={props.contactEmail}
+        onChange={props.setContactEmail}
+        error={normalizeEmail(props.contactEmail) ? null : 'Enter a valid email.'}
+        force={props.showErrors}
+      />
+      <label className="flex min-h-11 items-start gap-3 text-sm">
+        <input
+          type="checkbox"
+          className="mt-1"
+          checked={props.followUp}
+          onChange={(event) => props.setFollowUp(event.target.checked)}
+        />
+        <span>Email or text me if I leave this booking unfinished. I can opt out.</span>
+      </label>
+      <label className="flex min-h-11 items-start gap-3 text-sm">
+        <input
+          type="checkbox"
+          className="mt-1"
+          checked={props.marketing}
+          onChange={(event) => props.setMarketing(event.target.checked)}
+        />
+        <span>Send me occasional news from BAM. This is not required.</span>
+      </label>
+    </div>
+  );
+}
+
+function ServiceStep(props: {
+  vehicle: BookVehicle;
+  vehicles: BookVehicle[];
+  active: number;
+  setActive: (index: number) => void;
+  halfOpen: boolean;
+  setHalfOpen: (value: boolean) => void;
+  selectService: (serviceId: string) => void;
+  patch: (index: number, patch: Partial<BookVehicle>) => void;
+  addons: Array<{ id: string; slug: string; name: string; priceLabel: string }>;
+}) {
+  const bookable = catalogServices.filter((item) => item.kind === 'package' && item.bookable);
+  const full = servicesInStepOrder(bookable, serviceStepLayout.full);
+  const selected =
+    full.find((item) => item.id === props.vehicle.serviceId) ??
+    full.find((item) => item.popular) ??
+    full[0];
+  const rest = full.filter((item) => item.id !== selected?.id);
+  const pet = catalogServices.find((item) => item.slug === 'pet-hair');
+  const interior = servicesInStepOrder(bookable, serviceStepLayout.interior);
+  const exterior = servicesInStepOrder(bookable, serviceStepLayout.exterior);
+  return (
+    <div className="grid gap-3">
+      {props.vehicles.length > 1 ? (
+        <div className="flex gap-2">
+          {props.vehicles.map((item, index) => (
+            <button
+              key={item.key}
+              type="button"
+              className={`min-h-11 rounded-full px-4 text-sm font-semibold ${index === props.active ? 'bg-pine text-paper' : 'bg-paper'}`}
+              onClick={() => props.setActive(index)}
+            >
+              Vehicle {index + 1}
+            </button>
+          ))}
+        </div>
+      ) : null}
+      <label className="flex min-h-11 items-center gap-3 text-sm">
+        <input
+          type="checkbox"
+          checked={props.vehicle.petHair}
+          onChange={(event) => {
+            const on = event.target.checked;
+            const addonIds =
+              on && pet
+                ? [...new Set([...props.vehicle.addonIds, pet.id])]
+                : props.vehicle.addonIds.filter((id) => id !== pet?.id);
+            props.patch(props.active, { petHair: on, petDeclined: false, addonIds });
+          }}
+        />
+        Pet hair in the cabin
+      </label>
+      {selected ? (
+        <Hero service={selected} vehicle={props.vehicle} onPick={props.selectService} />
+      ) : null}
+      <div className="grid gap-3 sm:grid-cols-2">
+        {rest.map((service) => (
+          <SmallService
+            key={service.id}
+            service={service}
+            vehicle={props.vehicle}
+            onPick={props.selectService}
+          />
+        ))}
+      </div>
+      <details
+        className={card}
+        open={props.halfOpen}
+        onToggle={(event) => props.setHalfOpen(event.currentTarget.open)}
+      >
+        <summary className="cursor-pointer text-sm font-semibold">
+          Only need half the detail?
+        </summary>
+        <Half
+          heading="Interior only services"
+          list={interior}
+          vehicle={props.vehicle}
+          onPick={props.selectService}
+        />
+        <Half
+          heading="Exterior only services"
+          list={exterior}
+          vehicle={props.vehicle}
+          onPick={props.selectService}
+        />
+      </details>
+      <p className="text-sm leading-relaxed">{policies.headliner}</p>
+    </div>
+  );
+}
+
+function Hero({
+  service,
+  vehicle,
+  onPick,
+}: {
+  service: (typeof catalogServices)[number];
+  vehicle: BookVehicle;
+  onPick: (id: string) => void;
+}) {
+  const price = vehicle.sizeId ? service.prices[vehicle.sizeId] : null;
+  const selected = vehicle.serviceId === service.id;
+  const duration = service.durationLabel.replace('hours', 'hr').replace('hour', 'hr');
+  return (
+    <article className={`${card} ${selected ? 'ring-2 ring-pine' : ''}`}>
+      <button
+        type="button"
+        className="w-full text-left"
+        onClick={() => onPick(service.id)}
+        aria-pressed={selected}
+      >
+        <span className="flex items-start justify-between gap-3">
+          <span className="font-serif text-3xl leading-none">{service.name}</span>
+          {service.popular ? (
+            <span className="rounded-full bg-pine px-2 py-1 text-xs font-semibold text-paper">
+              Most popular
+            </span>
+          ) : null}
+        </span>
+        <span className="mt-2 block text-lg font-semibold">{dollars(price)}</span>
+        <span className="mt-1 block text-sm">{duration} · We come to you</span>
+      </button>
+      <ul className="mt-4 grid gap-2 text-sm">
+        {service.inclusions.map((line) => (
+          <li key={line} className="flex gap-2">
+            <span
+              className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-pine text-xs text-paper"
+              aria-hidden="true"
+            >
+              ✓
+            </span>
+            {line}
+          </li>
+        ))}
+      </ul>
+      <p className="mt-4 font-sans text-sm font-semibold">
+        <a className="text-pine underline" href={googleReviewLink}>
+          {googleReviewCountLabel} Google reviews
+        </a>
+      </p>
+      <div className="mt-4 grid grid-cols-2 gap-2">
+        <figure>
+          <Image
+            src="/images/ba-05-traverse-before.webp"
+            alt="Cabin before a BAM detail"
+            width={480}
+            height={320}
+            className="h-28 w-full rounded-2xl object-cover"
+          />
+          <figcaption className="mt-1 text-xs">Before</figcaption>
+        </figure>
+        <figure>
+          <Image
+            src="/images/ba-05-traverse-after.webp"
+            alt="Cabin after a BAM detail"
+            width={480}
+            height={320}
+            className="h-28 w-full rounded-2xl object-cover"
+          />
+          <figcaption className="mt-1 text-xs">After</figcaption>
+        </figure>
+      </div>
+      <p className="mt-4 text-sm">Pet hair removal isn&apos;t included. Add it for $50.</p>
+    </article>
+  );
+}
+
+function SmallService({
+  service,
+  vehicle,
+  onPick,
+}: {
+  service: (typeof catalogServices)[number];
+  vehicle: BookVehicle;
+  onPick: (id: string) => void;
+}) {
+  const price = vehicle.sizeId ? service.prices[vehicle.sizeId] : null;
+  const selected = vehicle.serviceId === service.id;
+  return (
+    <button
+      type="button"
+      aria-pressed={selected}
+      className={`${card} text-left ${selected ? 'ring-2 ring-pine' : ''}`}
+      onClick={() => onPick(service.id)}
+    >
+      <span className="font-semibold">{service.name}</span>
+      <span className="mt-1 block text-sm">{dollars(price)}</span>
+      <span className="mt-1 block text-sm text-ink/70">{service.summary}</span>
+    </button>
+  );
+}
+
+function Half({
+  heading,
+  list,
+  vehicle,
+  onPick,
+}: {
+  heading: string;
+  list: typeof catalogServices;
+  vehicle: BookVehicle;
+  onPick: (id: string) => void;
+}) {
+  return (
+    <section className="mt-4 grid gap-2">
+      <h2 className="font-serif text-2xl leading-none">{heading}</h2>
+      {list.map((service) => {
+        const price = vehicle.sizeId ? service.prices[vehicle.sizeId] : null;
+        const selected = vehicle.serviceId === service.id;
+        return (
+          <button
+            key={service.id}
+            type="button"
+            aria-pressed={selected}
+            className={`min-h-14 rounded-2xl px-4 py-3 text-left text-sm ${selected ? 'ring-2 ring-pine' : 'bg-[#f3efe8]'}`}
+            onClick={() => onPick(service.id)}
+          >
+            <span className="flex justify-between gap-3 font-semibold">
+              <span>{service.name}</span>
+              <span>{dollars(price)}</span>
+            </span>
+            <span className="mt-1 block text-ink/70">{service.summary}</span>
+          </button>
+        );
+      })}
+    </section>
+  );
+}
+
+function AddonsStep(props: {
+  vehicle: BookVehicle;
+  addons: Array<{ id: string; slug: string; name: string; summary: string; priceLabel: string }>;
+  toggleAddon: (id: string, slug: string) => void;
+  onSkip: () => void;
+}) {
+  const slug =
+    catalogServices.find((service) => service.id === props.vehicle.serviceId)?.slug ?? '';
+  const visible = props.addons.filter(
+    (addon) => !slug || addonOfferedWithService(addon.slug, slug),
+  );
+  return (
+    <div className="grid gap-4">
+      <button
+        type="button"
+        className="min-h-12 rounded-full bg-ink font-semibold text-paper"
+        onClick={props.onSkip}
+      >
+        Skip, no add-ons
+      </button>
+      <Group
+        title="Interior upgrades"
+        list={addonsInGroup(visible, addonGroups.interior)}
+        vehicle={props.vehicle}
+        toggle={props.toggleAddon}
+      />
+      <Group
+        title="Exterior upgrades"
+        list={addonsInGroup(visible, addonGroups.exterior)}
+        vehicle={props.vehicle}
+        toggle={props.toggleAddon}
+      />
+      {showPetHairDecline({
+        reported: props.vehicle.petHair,
+        declined: props.vehicle.petDeclined,
+      }) ? (
+        <p className={card} role="note">
+          {petHairDeclineNotice}
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
+function Group({
+  title,
+  list,
+  vehicle,
+  toggle,
+}: {
+  title: string;
+  list: Array<{ id: string; slug: string; name: string; summary: string; priceLabel: string }>;
+  vehicle: BookVehicle;
+  toggle: (id: string, slug: string) => void;
+}) {
+  if (list.length === 0) return null;
+  return (
+    <section className="grid gap-2">
+      <h2 className="font-serif text-2xl leading-none">{title}</h2>
+      {list.map((addon) => {
+        const on = vehicle.addonIds.includes(addon.id);
+        return (
+          <button
+            key={addon.id}
+            type="button"
+            aria-pressed={on}
+            className={`flex min-h-16 items-start gap-3 rounded-3xl bg-paper p-4 text-left shadow-sm ${on ? 'ring-2 ring-pine' : ''}`}
+            onClick={() => toggle(addon.id, addon.slug)}
+          >
+            <span
+              className={`mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full border-2 ${on ? 'border-pine bg-pine text-paper' : 'border-line'}`}
+              aria-hidden="true"
+            >
+              {on ? '✓' : ''}
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="flex justify-between gap-3 font-semibold">
+                <span>{addon.name}</span>
+                <span>{addon.priceLabel.replace('.00', '')}</span>
+              </span>
+              <span className="mt-1 block text-sm text-ink/70">{addon.summary}</span>
+            </span>
+          </button>
+        );
+      })}
+    </section>
+  );
+}
+
+function AddressStep(props: {
+  address: string;
+  setAddress: (value: string) => void;
+  address2: string;
+  setAddress2: (value: string) => void;
+  city: string;
+  setCity: (value: string) => void;
+  region: string;
+  setRegion: (value: string) => void;
+  addressZip: string;
+  onZip: (value: string) => void;
+  away: boolean;
+  setAway: (value: boolean) => void;
+  travel: TravelAssessment | null;
+  areaNote: string | null;
+  showErrors: boolean;
+}) {
+  const fee = feeLine(props.travel);
+  return (
+    <div className={`${card} grid gap-4`}>
+      <BlurField
+        label="Street address"
+        name="address-line1"
+        autoComplete="address-line1"
+        value={props.address}
+        onChange={props.setAddress}
+        error={props.address.trim() ? null : 'Enter the street address.'}
+        force={props.showErrors}
+      />
+      <BlurField
+        label="Apt or unit"
+        name="address-line2"
+        autoComplete="address-line2"
+        value={props.address2}
+        onChange={props.setAddress2}
+        error={null}
+        force={false}
+        required={false}
+      />
+      <BlurField
+        label="City"
+        name="city"
+        autoComplete="address-level2"
+        value={props.city}
+        onChange={props.setCity}
+        error={props.city.trim() ? null : 'Enter the city.'}
+        force={props.showErrors}
+      />
+      <div className="grid grid-cols-2 gap-3">
+        <BlurField
+          label="State"
+          name="state"
+          autoComplete="address-level1"
+          value={props.region}
+          onChange={props.setRegion}
+          error={props.region.trim() ? null : 'Enter the state.'}
+          force={props.showErrors}
+        />
+        <BlurField
+          label="ZIP code"
+          name="postal-code"
+          autoComplete="postal-code"
+          value={props.addressZip}
+          onChange={props.onZip}
+          error={/^\d{5}$/.test(props.addressZip) ? null : 'Enter a 5-digit ZIP.'}
+          force={props.showErrors}
+        />
+      </div>
+      {props.areaNote ? <p className="text-sm leading-relaxed">{props.areaNote}</p> : null}
+      {fee ? (
+        <p className="text-sm font-semibold" role="status">
+          {fee}
+        </p>
+      ) : null}
+      <label className="flex min-h-11 items-center justify-between gap-3 text-sm">
+        <span>I won&apos;t be home during the detail</span>
+        <input
+          type="checkbox"
+          checked={props.away}
+          onChange={(event) => props.setAway(event.target.checked)}
+        />
+      </label>
+    </div>
+  );
+}
+
+function TimeStep(props: {
+  days: DemoDay[];
+  picked: DemoWindow | null;
+  setPicked: (window: DemoWindow) => void;
+  moreDates: boolean;
+  setMoreDates: (value: boolean) => void;
+  vehicles: BookVehicle[];
+  pending: boolean;
+}) {
+  const soonest = props.days
+    .flatMap((day) =>
+      day.windows
+        .filter((window) => window.available)
+        .map((window) => ({ ...window, date: day.date })),
+    )
+    .slice(0, 4);
+  const minutes = visitMinutes(props.vehicles);
+  return (
+    <div className="grid gap-4">
+      <p className="text-sm">{demoAvailabilityLabel}</p>
+      <div className="grid grid-cols-2 gap-3">
+        {soonest.map((window) => {
+          const on = props.picked?.start === window.start;
+          return (
+            <button
+              key={window.start}
+              type="button"
+              aria-pressed={on}
+              className={`${card} text-left ${on ? 'ring-2 ring-pine' : ''}`}
+              onClick={() => props.setPicked(window)}
+            >
+              <span className="block font-semibold">
+                {arrivalStartLabel(window.start, 'America/New_York')}
+              </span>
+              <span className="mt-1 block text-sm text-ink/70">{window.label}</span>
+              {minutes != null ? (
+                <span className="mt-2 block text-xs">
+                  Estimated finish {finishLabel(window.start, minutes)}
+                </span>
+              ) : null}
+            </button>
+          );
+        })}
+      </div>
+      {soonest.length === 0 ? <p className="text-sm">No open windows in this preview.</p> : null}
+      <button
+        type="button"
+        className="min-h-11 font-semibold text-pine underline"
+        onClick={() => props.setMoreDates(!props.moreDates)}
+      >
+        {props.moreDates ? 'Hide dates' : 'See more dates'}
+      </button>
+      {props.moreDates ? (
+        <ArrivalWeek
+          embedded
+          days={props.days}
+          acknowledged
+          onAcknowledge={() => undefined}
+          pending={props.pending}
+          onBack={() => props.setMoreDates(false)}
+          onContinue={props.setPicked}
+          onPick={props.setPicked}
+          pickedStart={props.picked?.start ?? null}
+        />
+      ) : null}
+    </div>
+  );
+}
+
+function visitMinutes(vehicles: BookVehicle[]): number | null {
+  const items = vehicles.flatMap((vehicle) => {
+    const service = catalogServices.find((item) => item.id === vehicle.serviceId);
+    if (!service || !vehicle.sizeId) return [];
+    const addonSlugs = vehicle.addonIds.flatMap((id) => {
+      const addon = catalogServices.find((item) => item.id === id);
+      return addon ? [addon.slug] : [];
+    });
+    return [{ serviceSlug: service.slug, sizeId: vehicle.sizeId, addonSlugs }];
+  });
+  if (items.length === 0) return null;
+  return visitDurationMinutes(items).minutes;
+}
+
+function finishLabel(start: string, minutes: number): string {
+  const end = new Date(new Date(start).getTime() + minutes * 60_000);
+  return new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/New_York',
+    hour: 'numeric',
+    minute: '2-digit',
+  })
+    .format(end)
+    .replace(' AM', ' am')
+    .replace(' PM', ' pm');
+}
+
+function PayStep({
+  props,
+  promoOpen,
+  setPromoOpen,
+  promo,
+  setPromo,
+  promoMessage,
+  setPromoMessage,
+}: {
+  props: {
+    lines: Array<{ name: string; amountCents: number | null; kind?: 'charge' | 'discount' }>;
+    totalCents: number | null;
+    depositCents: number | null;
+    paymentMode: 'mock' | 'test' | 'refused';
+    publishableKey: string | null;
+    clientSecret: string | null;
+    onMockPay: () => void;
+    onPaid: () => void;
+  };
+  promoOpen: boolean;
+  setPromoOpen: (value: boolean) => void;
+  promo: string;
+  setPromo: (value: string) => void;
+  promoMessage: string | null;
+  setPromoMessage: (value: string | null) => void;
+}) {
+  const [open, setOpen] = useState(true);
+  const balance =
+    props.totalCents != null && props.depositCents != null
+      ? props.totalCents - props.depositCents
+      : null;
+  return (
+    <div className="grid gap-4">
+      <section className={card}>
+        <button
+          type="button"
+          className="text-sm font-semibold text-pine underline"
+          onClick={() => setOpen((value) => !value)}
+        >
+          {open ? 'Hide details' : 'Details'}
+        </button>
+        {open ? (
+          <ul className="mt-3 grid gap-2 text-sm">
+            {props.lines.map((line) => (
+              <li key={line.name} className="flex justify-between gap-3">
+                <span>{line.name}</span>
+                <span>
+                  {line.kind === 'discount' ? '−' : ''}
+                  {dollars(line.amountCents)}
+                </span>
+              </li>
+            ))}
+            <li className="flex justify-between font-semibold">
+              <span>Total</span>
+              <span>{dollars(props.totalCents)}</span>
+            </li>
+            <li className="flex justify-between font-semibold">
+              <span>Due today</span>
+              <span>{dollars(props.depositCents)}</span>
+            </li>
+            <li className="flex justify-between">
+              <span>Balance on completion</span>
+              <span>{dollars(balance)}</span>
+            </li>
+          </ul>
+        ) : null}
+      </section>
+      <p className="text-sm leading-relaxed">
+        The card pays the deposit now. We charge the remaining balance when the detail is finished.{' '}
+        {policies.cancellation}
+      </p>
+      <p className="text-sm">
+        This preview charges $1.00 in test mode. That $1.00 is not the 25% deposit.
+      </p>
+      <button
+        type="button"
+        className="text-left text-sm font-semibold text-pine underline"
+        onClick={() => setPromoOpen(!promoOpen)}
+      >
+        Have a code?
+      </button>
+      {promoOpen ? (
+        <form
+          className="grid gap-2"
+          onSubmit={async (event) => {
+            event.preventDefault();
+            const response = await fetch('/api/promo', {
+              method: 'POST',
+              headers: { 'content-type': 'application/json' },
+              body: JSON.stringify({ code: promo }),
+            });
+            const payload = (await response.json()) as { message?: string };
+            setPromoMessage(payload.message ?? 'That code is not active.');
+          }}
+        >
+          <input
+            className={field}
+            aria-label="Code"
+            value={promo}
+            onChange={(event) => setPromo(event.target.value)}
+            data-clarity-mask="true"
+          />
+          <button
+            className="min-h-11 rounded-full bg-ink px-4 text-sm font-semibold text-paper"
+            type="submit"
+          >
+            Apply
+          </button>
+          {promoMessage ? <p className="text-sm text-clay">{promoMessage}</p> : null}
+        </form>
+      ) : null}
+      <a
+        className="text-sm font-semibold text-pine underline"
+        href={priceSourceUrl}
+        target="_blank"
+        rel="noreferrer"
+      >
+        Have a gift card?
+      </a>
+      {props.paymentMode === 'mock' ? (
+        <button
+          type="button"
+          className="min-h-12 rounded-full bg-ink font-semibold text-paper"
+          onClick={props.onMockPay}
+        >
+          Place the $1.00 test deposit
+        </button>
+      ) : null}
+      {props.paymentMode === 'test' && props.publishableKey && props.clientSecret ? (
+        <StripePay
+          publishableKey={props.publishableKey}
+          clientSecret={props.clientSecret}
+          onPaid={props.onPaid}
+        />
+      ) : null}
+    </div>
+  );
+}
+
+function BlurField({
+  label,
+  name,
+  value,
+  onChange,
+  error,
+  force,
+  autoComplete,
+  type = 'text',
+  required = true,
+}: {
+  label: string;
+  name: string;
+  value: string;
+  onChange: (value: string) => void;
+  error: string | null;
+  force: boolean;
+  autoComplete: string;
+  type?: string;
+  required?: boolean;
+}) {
+  const [blurred, setBlurred] = useState(false);
+  const show = (blurred || force) && error;
+  return (
+    <label className="grid gap-1 text-sm font-semibold">
+      {label}
+      <input
+        className={field}
+        name={name}
+        type={type}
+        autoComplete={autoComplete}
+        required={required}
+        data-clarity-mask="true"
+        aria-invalid={show ? true : undefined}
+        value={value}
+        onBlur={() => setBlurred(true)}
+        onChange={(event) => onChange(event.target.value)}
+      />
+      {show ? <span className="font-normal text-clay">{error}</span> : null}
+    </label>
+  );
+}

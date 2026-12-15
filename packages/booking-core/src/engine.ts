@@ -13,7 +13,7 @@ import {
 import type { BookedVehicle, BookingRecord, BookingStore } from './store';
 import { modelRequiresQuote, resolveVehicleSize } from './model-size';
 import { yearMakeModelTrim } from './vehicle-line';
-import { generateWindows, rangesOverlap, type Schedule } from './time';
+import { generateWindows, rangesOverlap, visitWindows, type Schedule } from './time';
 
 export const HOLD_TTL_MINUTES = 10;
 export const PLACEHOLDER_TEST_DEPOSIT_CENTS = 100;
@@ -165,9 +165,10 @@ export class BookingEngine {
     const to = new Date(now.getTime() + schedule.horizonDays * 86_400_000).toISOString();
     const blocking = await this.deps.store.listBlockingReservations(this.deps.crewId, from, to);
     const capacity = this.deps.concurrentJobs ?? 1;
-    const windows = generateWindows(now, schedule, durationMinutes).map((window) => ({
+    const windows = visitWindows(now, schedule, durationMinutes).map((window) => ({
       ...window,
       available:
+        window.fits &&
         blocking.filter((reservation) => rangesOverlap(reservation, window)).length < capacity,
     }));
     const byDate = new Map<string, typeof windows>();
@@ -206,6 +207,9 @@ export class BookingEngine {
   }) {
     const selection = this.selectionQuote(input.serviceId, input.sizeClassId, input.addonIds);
     if (!selection) return { ok: false as const, error: 'unknown_service' as const };
+    if (selection.quote.reasons.includes('addon_not_offered')) {
+      return { ok: false as const, error: 'addon_not_offered' as const };
+    }
     if (
       selection.quote.reasons.includes('service_not_bookable') ||
       selection.quote.reasons.includes('addon_not_bookable')
@@ -302,6 +306,9 @@ export class BookingEngine {
     );
     if (!quoted) return { ok: false as const, error: 'unknown_service' as const };
     const { quote, vehicles } = quoted;
+    if (quote.reasons.includes('addon_not_offered')) {
+      return { ok: false as const, error: 'addon_not_offered' as const, quote };
+    }
     if (!quote.purchasable || quote.depositCents === null) {
       return { ok: false as const, error: 'not_purchasable' as const, quote };
     }

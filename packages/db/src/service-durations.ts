@@ -81,7 +81,6 @@ const bySlug: Record<string, Record<SizeClassId, ServiceDurationCell>> = {
   exterior: same(120),
   'bam-exterior': same(180),
   'hot-mess': same(30),
-  'its-wrecked': same(60),
   shampooing: same(30),
   'stain-odor': same(60),
   'air-purification': same(60),

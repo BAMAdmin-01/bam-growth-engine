@@ -159,7 +159,8 @@ export const services: ServiceOffer[] = [
     name: 'Essentials Interior',
     kind: 'package',
     group: 'interior',
-    summary: 'A cabin refresh: vacuum, wipe-down, interior glass, and door jambs. Seats are not shampooed.',
+    summary:
+      'A cabin refresh: vacuum, wipe-down, interior glass, and door jambs. Seats are not shampooed.',
     bookable: true,
     pricedOnUrable: true,
     durationMin: 120,
@@ -260,8 +261,7 @@ export const services: ServiceOffer[] = [
     durationMin: 180,
     durationLabel: 'About 3 hours',
     audience: 'Paint that looks dull or lightly marked in daylight.',
-    result:
-      'Clearer paint after a single polish pass, then a Gtechniq 6-month ceramic sealant.',
+    result: 'Clearer paint after a single polish pass, then a Gtechniq 6-month ceramic sealant.',
     inclusions: [
       'Hand wash',
       'Wheels and tires cleaned',
@@ -312,15 +312,8 @@ export const services: ServiceOffer[] = [
     '20000000-0000-4000-8000-000000000012',
     'hot-mess',
     'Hot Mess!',
-    3500,
-    'A smaller extra mess than a full wrecked interior.',
-  ),
-  addon(
-    '20000000-0000-4000-8000-000000000013',
-    'its-wrecked',
-    "It's Wrecked!",
-    7500,
-    'Heavy interior mess beyond a normal detail.',
+    4000,
+    'Extra time for a messy interior.',
   ),
   addon(
     '20000000-0000-4000-8000-000000000014',

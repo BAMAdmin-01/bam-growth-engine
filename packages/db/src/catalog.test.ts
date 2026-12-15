@@ -99,6 +99,9 @@ describe('catalog prices', () => {
     expect(bam?.inclusions.join(' ')).toMatch(/machine polish/i);
     expect(bam?.inclusions.join(' ')).toMatch(/heated extraction/i);
     expect(services.find((service) => service.slug === 'pet-hair')?.group).toBe('addon');
+    expect(services.find((service) => service.slug === 'hot-mess')?.prices.car).toBe(4000);
+    expect(services.find((service) => service.slug === 'its-wrecked')).toBeUndefined();
+    expect(services.find((service) => service.slug === 'ceramic-sealant')?.popular).toBe(true);
     expect(sizeClasses.map((size) => size.id)).toEqual([
       'car',
       'suv',

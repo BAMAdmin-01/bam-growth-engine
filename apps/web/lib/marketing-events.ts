@@ -30,7 +30,7 @@ export const marketingEventNames = [
 export type MarketingEventName = (typeof marketingEventNames)[number];
 
 const blockedKey =
-  /email|phone|address|access|card|token|password|secret|ssn|firstname|lastname|fullname/i;
+  /email|phone|address|street|city|postal|region|access|card|token|password|secret|ssn|firstname|lastname|fullname/i;
 const blockedValue = /@|\b\d{3}[-.\s]?\d{3}[-.\s]?\d{4}\b/;
 
 export function analyticsMaySend(input: {

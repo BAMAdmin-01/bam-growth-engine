@@ -192,6 +192,21 @@ export function generateWindows(
   return offered;
 }
 
+/** Arrival windows for the calendar. A window the job cannot finish stays visible with fits false. */
+export function visitWindows(
+  now: Date,
+  schedule: Schedule,
+  durationMinutes?: number,
+): Array<OfferedWindow & { fits: boolean }> {
+  const fitting = generateWindows(now, schedule, durationMinutes);
+  const byStart = new Map(fitting.map((window) => [window.start, window]));
+  const display = durationMinutes == null ? fitting : generateWindows(now, schedule);
+  return display.map((window) => {
+    const sized = byStart.get(window.start);
+    return { ...(sized ?? window), fits: Boolean(sized) };
+  });
+}
+
 export function formatWindowLabel(startIso: string, endIso: string, timeZone: string): string {
   const start = new Date(startIso);
   const end = new Date(endIso);

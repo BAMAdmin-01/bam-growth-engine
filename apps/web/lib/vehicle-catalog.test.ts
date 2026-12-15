@@ -1,12 +1,17 @@
 import { describe, expect, it } from 'vitest';
 import { yearMakeModelTrim } from '@bam/booking-core';
 import {
+  MODEL_BUBBLE_COUNT,
   OLDEST_VEHICLE_YEAR,
+  YEAR_BUBBLE_COUNT,
   makesForQuery,
+  modelBubbles,
+  olderYears,
   popularMakes,
   selectPassengerModels,
   vehicleMakes,
   vehicleYears,
+  yearBubbles,
 } from './vehicle-catalog';
 
 describe('vehicle lists', () => {
@@ -29,6 +34,28 @@ describe('vehicle lists', () => {
     for (const make of popularMakes) expect(vehicleMakes).toContain(make);
     expect(makesForQuery('land rover')[0]).toBe('Land Rover');
     expect(makesForQuery('to')[0]).toBe('Toyota');
+    expect(popularMakes.length).toBeGreaterThanOrEqual(16);
+    expect(popularMakes.length).toBeLessThanOrEqual(20);
+    expect(popularMakes[0]).toBe('Ford');
+    expect(popularMakes).toContain('RAM');
+  });
+
+  it('shows recent year bubbles and fills model bubbles from the year list', () => {
+    const bubbles = yearBubbles(new Date('2026-12-15T12:00:00.000Z'));
+    expect(bubbles).toHaveLength(YEAR_BUBBLE_COUNT);
+    expect(bubbles[0]).toBe(2027);
+    expect(bubbles.at(-1)).toBe(2016);
+    expect(olderYears(new Date('2026-12-15T12:00:00.000Z'))[0]).toBe(2015);
+    const shown = modelBubbles(
+      'Toyota',
+      ['RAV4', 'Camry', 'Zebra'],
+      new Set(['Toyota\nRAV4', 'Toyota\nCamry', 'Toyota\nZebra']),
+    );
+    expect(shown.slice(0, 2)).toEqual(['RAV4', 'Camry']);
+    expect(shown).toContain('Zebra');
+    expect(shown.length).toBeLessThanOrEqual(MODEL_BUBBLE_COUNT);
+    const filled = modelBubbles('Unknown', ['Zebra', 'Alpha'], new Set(['Unknown\nAlpha']));
+    expect(filled[0]).toBe('Alpha');
   });
 
   it('drops non-passenger models and keeps NHTSA spellings', () => {

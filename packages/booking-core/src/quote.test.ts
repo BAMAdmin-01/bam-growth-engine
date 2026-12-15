@@ -28,6 +28,54 @@ const addon: CatalogService = {
 };
 
 describe('quote', () => {
+  it('rejects ceramic sealant unless the service is Essentials Detail', () => {
+    const priced = {
+      car: 24900,
+      suv: 24900,
+      truck: 24900,
+      large_suv: 24900,
+      large_truck: 24900,
+      minivan: 24900,
+    };
+    const ceramic: CatalogService = {
+      ...addon,
+      id: 'ceramic',
+      slug: 'ceramic-sealant',
+      name: 'Ceramic Sealant',
+      prices: { ...priced, car: 4000 },
+    };
+    const essentials: CatalogService = {
+      ...full,
+      slug: 'essentials',
+      prices: priced,
+    };
+    const allowed = quoteSelection({
+      packageService: essentials,
+      sizeClassId: 'car',
+      addons: [ceramic],
+      depositBasisPoints: 2500,
+      placeholder: null,
+    });
+    expect(allowed.reasons).not.toContain('addon_not_offered');
+    expect(allowed.subtotalCents).toBe(28900);
+    const deluxe: CatalogService = {
+      ...full,
+      id: 'deluxe',
+      slug: 'deluxe',
+      prices: { ...priced, car: 31900 },
+    };
+    const rejected = quoteSelection({
+      packageService: deluxe,
+      sizeClassId: 'car',
+      addons: [ceramic],
+      depositBasisPoints: 2500,
+      placeholder: null,
+    });
+    expect(rejected.reasons).toContain('addon_not_offered');
+    expect(rejected.purchasable).toBe(false);
+    expect(rejected.depositCents).toBeNull();
+  });
+
   it('does not invent a price when the catalog is empty', () => {
     const quote = quoteSelection({
       packageService: full,

@@ -11,6 +11,9 @@ for (const row of MODEL_SIZE_ROWS) {
   else byModel.set(key, [row]);
 }
 
+/** Make and model pairs that have any class or quote row. */
+export const sizeMappedModels: ReadonlySet<string> = new Set(byModel.keys());
+
 /** Exact NHTSA make and model. The narrowest matching year range wins. */
 export function modelRequiresQuote(make: string, model: string, year: number | null): boolean {
   return lookupModelSize(make, model, year)?.quoteOnly === true;

@@ -13,7 +13,7 @@ describe('booking step order', () => {
       'Add-ons',
       'Address',
       'Time',
-      'Review',
+      'Pay',
     ]);
     expect(BOOKING_STEPS.indexOf('Vehicle')).toBeLessThan(BOOKING_STEPS.indexOf('Contact'));
     expect(BOOKING_STEPS.indexOf('Contact')).toBeLessThan(BOOKING_STEPS.indexOf('Service'));

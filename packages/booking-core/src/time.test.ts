@@ -4,6 +4,7 @@ import {
   addCivilDays,
   formatWindowLabel,
   generateWindows,
+  visitWindows,
   rangesOverlap,
   weekdayOfCivilDate,
   zonedPartsToUtc,
@@ -53,6 +54,26 @@ describe('time', () => {
     expect(
       windows.some((window) => window.date === '2026-12-08' && window.label.includes('3:00')),
     ).toBe(true);
+  });
+
+  it('keeps a window that runs past the cutoff, marked so it is not offered', () => {
+    const now = new Date('2026-12-15T15:00:00.000Z');
+    const limited: Schedule = {
+      ...schedule,
+      endOfDayMinute: 16 * 60 + 30,
+      horizonDays: 4,
+      leadTimeDays: 2,
+      windows: [
+        { id: 'morning', label: '8:00–10:00 AM', startMinute: 8 * 60, endMinute: 10 * 60 },
+        { id: 'late', label: '3:00–4:30 PM', startMinute: 15 * 60, endMinute: 16 * 60 + 30 },
+      ],
+    };
+    const windows = visitWindows(now, limited, 180);
+    const thursday = windows.filter((window) => window.date === '2026-12-17');
+    expect(thursday.map((window) => window.fits)).toEqual([true, false]);
+    expect(generateWindows(now, limited, 180).some((window) => window.label.includes('3:00'))).toBe(
+      false,
+    );
   });
 
   it('adds civil days and formats a window in Eastern time', () => {

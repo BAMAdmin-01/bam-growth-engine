@@ -1,4 +1,11 @@
+import { existsSync, mkdirSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
+
+function shot(name: string): string | null {
+  if (!existsSync('/opt/cursor/artifacts')) return null;
+  mkdirSync('/opt/cursor/artifacts/checkout', { recursive: true });
+  return `/opt/cursor/artifacts/checkout/${name}`;
+}
 
 test.beforeEach(async ({ page }) => {
   await page.route('**/api/vehicle-models**', async (route) => {
@@ -11,12 +18,16 @@ test.beforeEach(async ({ page }) => {
 
 test('year, make, model, and size stay selected on touch', async ({ page }) => {
   await page.goto('/book');
-  await page.getByRole('radio', { name: '2026' }).click();
-  await page.getByRole('button', { name: 'Ford', exact: true }).click();
+  await page.getByRole('radio', { name: 'Ford', exact: true }).click();
   await expect(page.getByRole('combobox', { name: 'Search all makes' })).toHaveValue('Ford');
-  await page.getByRole('button', { name: 'F-150', exact: true }).click();
+  await page.getByRole('radio', { name: 'F-150', exact: true }).click();
   await expect(page.getByRole('combobox', { name: 'Search models' })).toHaveValue('F-150');
+  await page.getByRole('radio', { name: '2026' }).click();
   await expect(page.getByText('Priced as Truck')).toBeVisible();
+  if (test.info().project.name === 'iphone') {
+    const bubbles = shot('bubbles-mobile.png');
+    if (bubbles) await page.screenshot({ path: bubbles, fullPage: true });
+  }
   await page.getByRole('textbox', { name: /^Trim/ }).fill('XLT');
 
   await page.getByRole('radio', { name: '2024' }).click();
@@ -52,14 +63,78 @@ test('a van is quoted and does not offer a deposit', async ({ page }) => {
     await route.fulfill({ json: { models: ['Transit'], unavailable: false } });
   });
   await page.goto('/book');
+  await page.getByRole('radio', { name: 'Ford', exact: true }).click();
+  await page.getByRole('radio', { name: 'Transit', exact: true }).click();
   await page.getByRole('radio', { name: '2026' }).click();
-  await page.getByRole('button', { name: 'Ford', exact: true }).click();
-  const modelSearch = page.getByRole('combobox', { name: 'Search models' });
-  await modelSearch.click();
-  await modelSearch.fill('Transit');
-  await page.getByRole('button', { name: 'Transit', exact: true }).click();
   await expect(page.getByText('Vans are quoted, not booked online.')).toBeVisible();
   await expect(page.getByText('Priced as')).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Request a quote' })).toBeVisible();
   await expect(page.getByText('$1.00')).toHaveCount(0);
+});
+
+test('a day tile selects that day’s arrival times', async ({ page }) => {
+  await page.route('**/api/booking-drafts', async (route) => {
+    if (route.request().method() !== 'POST') {
+      await route.continue();
+      return;
+    }
+    await route.fulfill({ json: { resumeToken: 'draft', resumePath: '/book?resume=draft' } });
+  });
+  await page.goto('/book');
+  const project = test.info().project.name === 'iphone' ? 'mobile' : 'desktop';
+  const save = async (name: string) => {
+    const path = shot(`${name}-${project}.png`);
+    if (path) await page.screenshot({ path, fullPage: true });
+  };
+  await save('step-vehicle');
+  await page.getByRole('radio', { name: 'Ford', exact: true }).click();
+  await page.getByRole('radio', { name: 'F-150', exact: true }).click();
+  await page.getByRole('radio', { name: '2026' }).click();
+  await expect(page.getByText('Priced as Truck')).toBeVisible();
+  await save('step-vehicle-filled');
+  await page.getByRole('button', { name: /^Continue$/ }).click();
+  await page.getByRole('textbox', { name: 'Full name' }).fill('Bailey Test');
+  await page.getByRole('textbox', { name: 'Mobile' }).fill('8595550100');
+  await page.getByRole('textbox', { name: 'Email' }).fill('bailey@example.com');
+  await save('step-contact');
+  await page.getByRole('button', { name: /^Continue$/ }).click();
+  await expect(page.getByText('Only need half the detail?')).toBeVisible();
+  await expect(page.getByText('Most popular')).toBeVisible();
+  await save('step-service');
+  await page.getByText('Only need half the detail?').click();
+  await page.getByRole('button', { name: /Essentials Interior/ }).click();
+  await page.getByRole('button', { name: /Essentials Detail/ }).click();
+  await page.getByRole('button', { name: /Continue with Essentials Detail/ }).click();
+  await save('step-addons');
+  await expect(page.getByRole('button', { name: /Ceramic Sealant/ })).toBeVisible();
+  await expect(page.getByText("It's Wrecked")).toHaveCount(0);
+  await expect(page.getByRole('button', { name: /Hot Mess/ })).toContainText('$40');
+  await page.getByRole('button', { name: /^Continue$/ }).click();
+  await page.getByRole('textbox', { name: 'Street address' }).fill('100 East Main Street');
+  await page.getByRole('textbox', { name: 'City' }).fill('Lexington');
+  await page.getByRole('textbox', { name: 'ZIP code' }).fill('40502');
+  await expect(page.getByText('No travel fee')).toBeVisible();
+  await save('step-address');
+  await page.getByRole('button', { name: /^Continue$/ }).click();
+  await save('step-time');
+  await page.getByRole('button', { name: 'See more dates' }).click();
+  const days = page.getByRole('radiogroup', { name: 'Days' });
+  const day = days.getByRole('radio').and(page.locator(':enabled')).first();
+  await day.click();
+  await expect(day).toHaveAttribute('aria-checked', 'true');
+  const times = page.getByRole('radiogroup', { name: 'Arrival time' });
+  await expect(times.getByRole('radio').and(page.locator(':enabled')).first()).toBeVisible();
+  const afternoon = times.getByRole('radio', { name: /2:30 pm|3:00 pm/ });
+  await expect(afternoon).toBeVisible();
+  await expect(afternoon).toBeDisabled();
+  await expect(page.getByRole('button', { name: 'Previous week' })).toBeDisabled();
+  await save('step-time-days');
+  const slot = test.info().project.name === 'iphone' ? 0 : 1;
+  await page
+    .getByRole('button', { name: /Estimated finish/ })
+    .nth(slot)
+    .click();
+  await page.getByRole('button', { name: /^Continue$/ }).click();
+  await expect(page.getByRole('heading', { name: /Pay your deposit/i })).toBeVisible();
+  await save('step-pay');
 });

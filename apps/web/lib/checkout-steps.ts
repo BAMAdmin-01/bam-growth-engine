@@ -5,11 +5,11 @@
 export const checkoutStepDefinitions = {
   vehicle: { label: 'Vehicle', question: 'What are we detailing?' },
   contact: { label: 'Contact', question: "Who's the detail for?" },
-  service: { label: 'Service', question: 'Choose your detail' },
+  service: { label: 'Service', question: 'Pick a service' },
   addons: { label: 'Add-ons', question: 'Anything else?' },
   address: { label: 'Address', question: 'Where should we come?' },
-  time: { label: 'Time', question: 'When works for you?' },
-  review: { label: 'Review', question: 'Secure your detail' },
+  time: { label: 'Time', question: 'When works?' },
+  review: { label: 'Pay', question: 'Pay your deposit' },
 } as const;
 
 export type CheckoutStepId = keyof typeof checkoutStepDefinitions;

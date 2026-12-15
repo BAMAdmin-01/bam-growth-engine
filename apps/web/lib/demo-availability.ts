@@ -3,6 +3,8 @@ export interface DemoWindow {
   end: string;
   label: string;
   available: boolean;
+  /** False when the visit would run past the day's cutoff. */
+  fits?: boolean;
   /** Staging windows are labeled demo and are never written to Urable. */
   demo: true;
 }

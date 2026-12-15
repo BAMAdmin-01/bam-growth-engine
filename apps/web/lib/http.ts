@@ -10,6 +10,7 @@ const MESSAGES: Record<string, string> = {
   window_not_offered: 'That window is not on the schedule.',
   not_purchasable: 'Online payment is off until real prices are set.',
   not_bookable: 'That service cannot be booked on this preview.',
+  addon_not_offered: 'That add-on is not offered with the selected service.',
   quote_required: 'Vans are quoted, not booked online. There is no deposit.',
   too_many_vehicles: 'Online booking covers up to two vehicles. Call us for a larger visit.',
   invalid_contact: 'Check the name, email, phone, and address.',

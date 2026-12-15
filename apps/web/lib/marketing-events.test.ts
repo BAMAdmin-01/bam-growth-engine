@@ -30,6 +30,12 @@ describe('marketing events', () => {
     expect(clean).not.toHaveProperty('accessInstructions');
     expect(JSON.stringify(clean)).not.toContain('person@');
     expect(JSON.stringify(clean)).not.toContain('859');
+    const address = sanitizeEventProperties({
+      street: '10 Elm Street',
+      city: 'Lexington',
+      postalCode: '40502',
+    });
+    expect(address).toEqual({});
   });
 
   it('keeps an event id and campaign fields', () => {

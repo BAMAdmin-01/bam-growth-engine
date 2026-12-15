@@ -1,3 +1,4 @@
+export * from './addons';
 export * from './attribution';
 export * from './contact';
 export * from './contract';
