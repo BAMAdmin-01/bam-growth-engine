@@ -15,3 +15,4 @@ export * from './recommend';
 export * from './surcharge';
 export * from './drafts';
 export * from './vehicle-line';
+export * from './model-size';

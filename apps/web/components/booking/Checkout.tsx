@@ -12,6 +12,7 @@ import {
   zipFeeSentence,
 } from '@bam/db/catalog';
 import { assessTravel, type TravelAssessment } from '@bam/booking-core/travel';
+import { lookupModelSize } from '@bam/booking-core';
 import { formatCents, quoteVisit, type SizeClassId } from '@bam/booking-core/quote';
 import {
   conditionChoices,
@@ -25,8 +26,9 @@ import {
 import { checkoutSteps } from '@/lib/checkout-steps';
 import { demoAvailabilityLabel, type DemoDay } from '@/lib/demo-availability';
 import { dispatchMarketingEvent } from '@/lib/dispatch-marketing-event';
-import { inferSize, vehicleYears } from '@/lib/vehicle-size';
+import { vehicleYears } from '@/lib/vehicle-size';
 import { OTHER_MAKE, OTHER_MODEL, makesForQuery, popularMakes } from '@/lib/vehicle-catalog';
+import { chooseListedMake, chooseYear, reconcileLoadedModels } from '@/lib/vehicle-selection';
 import type { MarketingEventName } from '@/lib/marketing-events';
 import { StripePay } from './StripePay';
 
@@ -58,6 +60,7 @@ interface VehicleDraft {
   modelIsOther: boolean;
   trim: string;
   sizeId: SizeClassId | null;
+  sizeTouched: boolean;
   soil: Exclude<ConditionChoiceId, 'petHair'> | null;
   petHair: boolean;
   petDeclined: boolean;
@@ -96,6 +99,7 @@ function blankVehicle(): VehicleDraft {
     modelIsOther: false,
     trim: '',
     sizeId: null,
+    sizeTouched: false,
     soil: null,
     petHair: false,
     petDeclined: false,
@@ -138,7 +142,9 @@ export function Checkout({
   ]);
   const [active, setActive] = useState(0);
   const [makeQuery, setMakeQuery] = useState('');
+  const [makeFocused, setMakeFocused] = useState(false);
   const [modelQuery, setModelQuery] = useState('');
+  const [modelFocused, setModelFocused] = useState(false);
   const [models, setModels] = useState<string[]>([]);
   const [modelsUnavailable, setModelsUnavailable] = useState(false);
   const [modelsLoading, setModelsLoading] = useState(false);
@@ -218,6 +224,7 @@ export function Checkout({
                 trim: item.trim ?? '',
                 makeIsOther: item.makeIsOther === true,
                 modelIsOther: item.modelIsOther === true,
+                sizeTouched: item.sizeTouched === true,
               })),
             );
           }
@@ -345,19 +352,30 @@ export function Checkout({
     );
   }
 
+  function sizeFor(model: string, other: boolean) {
+    if (other) return { sizeId: null as SizeClassId | null, showSizes: true, sizeTouched: false };
+    const mapped = lookupModelSize(vehicle.make, model, vehicle.year);
+    return {
+      sizeId: (mapped?.sizeId ?? null) as SizeClassId | null,
+      showSizes: mapped == null,
+      sizeTouched: false,
+    };
+  }
+
   function chooseModel(model: string) {
-    const size = inferSize(model);
-    updateVehicle({ model, modelIsOther: false, sizeId: size, showSizes: size === null });
+    updateVehicle({ model, modelIsOther: false, ...sizeFor(model, false) });
     setModelQuery('');
   }
 
   function chooseCustomModel(model: string) {
-    const size = inferSize(model);
-    updateVehicle({ model, modelIsOther: true, sizeId: size, showSizes: size === null });
+    updateVehicle({ model, modelIsOther: true, ...sizeFor(model, true) });
   }
 
   useEffect(() => {
-    if (!vehicle?.year || !vehicle.make || vehicle.makeIsOther) {
+    const make = vehicle?.make ?? '';
+    const year = vehicle?.year ?? null;
+    const other = vehicle?.makeIsOther === true;
+    if (!year || !make || other) {
       setModels([]);
       setModelsUnavailable(false);
       setModelsLoading(false);
@@ -369,18 +387,33 @@ export function Checkout({
     void (async () => {
       try {
         const response = await fetch(
-          `/api/vehicle-models?make=${encodeURIComponent(vehicle.make)}&year=${vehicle.year}`,
+          `/api/vehicle-models?make=${encodeURIComponent(make)}&year=${year}`,
           { signal: controller.signal },
         );
         const payload = (await response.json()) as { models?: string[]; unavailable?: boolean };
+        if (controller.signal.aborted) return;
         if (!response.ok || payload.unavailable) {
           setModels([]);
           setModelsUnavailable(true);
           return;
         }
-        setModels(payload.models ?? []);
+        const names = payload.models ?? [];
+        setModels(names);
         setModelsUnavailable(false);
+        setVehicles((current) =>
+          current.map((item, index) => {
+            if (index !== active) return item;
+            if (item.make !== make || item.year !== year || item.makeIsOther) return item;
+            const kept = reconcileLoadedModels(item, names);
+            if (kept !== item || !kept.model || kept.modelIsOther || kept.sizeTouched) return kept;
+            const mapped = lookupModelSize(kept.make, kept.model, kept.year);
+            if (!mapped) return { ...kept, sizeId: null, showSizes: true };
+            if (kept.sizeId === mapped.sizeId && !kept.showSizes) return kept;
+            return { ...kept, sizeId: mapped.sizeId as SizeClassId, showSizes: false };
+          }),
+        );
       } catch (caught) {
+        if (controller.signal.aborted) return;
         if (caught instanceof DOMException && caught.name === 'AbortError') return;
         setModels([]);
         setModelsUnavailable(true);
@@ -389,7 +422,7 @@ export function Checkout({
       }
     })();
     return () => controller.abort();
-  }, [vehicle?.year, vehicle?.make, vehicle?.makeIsOther]);
+  }, [active, vehicle?.year, vehicle?.make, vehicle?.makeIsOther]);
 
   async function lookupZip(value: string) {
     if (lastZipLookup.current === value) return;
@@ -871,15 +904,7 @@ export function Checkout({
                       role="radio"
                       aria-checked={vehicle.year === year}
                       className={chip(vehicle.year === year)}
-                      onClick={() =>
-                        updateVehicle({
-                          year,
-                          model: '',
-                          modelIsOther: false,
-                          sizeId: null,
-                          showSizes: false,
-                        })
-                      }
+                      onClick={() => updateVehicle(chooseYear(vehicle, year))}
                     >
                       {vehicle.year === year ? <span aria-hidden="true">✓ </span> : null}
                       {year}
@@ -895,15 +920,11 @@ export function Checkout({
                       ? vehicle.year
                       : ''
                   }
-                  onChange={(event) =>
-                    updateVehicle({
-                      year: Number(event.target.value),
-                      model: '',
-                      modelIsOther: false,
-                      sizeId: null,
-                      showSizes: false,
-                    })
-                  }
+                  onChange={(event) => {
+                    const next = Number(event.target.value);
+                    if (!next) return;
+                    updateVehicle(chooseYear(vehicle, next));
+                  }}
                 >
                   <option value="">Choose a year</option>
                   {vehicleYears()
@@ -924,16 +945,11 @@ export function Checkout({
                     key={make}
                     type="button"
                     className={chip(vehicle.make === make && !vehicle.makeIsOther)}
-                    onClick={() => {
-                      updateVehicle({
-                        make,
-                        makeIsOther: false,
-                        model: '',
-                        modelIsOther: false,
-                        sizeId: null,
-                        showSizes: false,
-                      });
+                    onPointerDown={(event) => {
+                      event.preventDefault();
+                      updateVehicle(chooseListedMake(vehicle, make));
                       setMakeQuery('');
+                      setMakeFocused(false);
                     }}
                   >
                     {vehicle.make === make && !vehicle.makeIsOther ? (
@@ -962,7 +978,7 @@ export function Checkout({
               </div>
               {vehicle.makeIsOther ? (
                 <input
-                  className="mt-3 min-h-12 w-full rounded-2xl border border-line px-4 font-normal"
+                  className="mt-3 min-h-12 w-full rounded-2xl border border-line px-4 text-base font-normal"
                   value={vehicle.make}
                   maxLength={80}
                   autoComplete="off"
@@ -982,41 +998,45 @@ export function Checkout({
                   <label className="mt-3 grid gap-1 text-sm font-semibold">
                     Search all makes
                     <input
-                      className="min-h-12 rounded-2xl border border-line px-4 font-normal"
-                      value={makeQuery}
+                      className="min-h-12 rounded-2xl border border-line px-4 text-base font-normal"
+                      value={makeFocused ? makeQuery : vehicle.make}
+                      placeholder={vehicle.make || 'Search all makes'}
+                      onFocus={() => {
+                        setMakeFocused(true);
+                        setMakeQuery('');
+                      }}
+                      onBlur={() => setMakeFocused(false)}
                       onChange={(event) => setMakeQuery(event.target.value)}
                       role="combobox"
-                      aria-expanded={makeQuery.length > 0}
+                      aria-expanded={makeFocused && makeQuery.length > 0}
                       aria-controls="make-list"
+                      aria-autocomplete="list"
                     />
                   </label>
-                  {makeQuery ? (
+                  {makeFocused && makeQuery ? (
                     <ul
                       id="make-list"
                       role="listbox"
                       className="mt-2 max-h-48 overflow-auto rounded-2xl border border-line"
                     >
-                      {makesForQuery(makeQuery).map((make) => (
-                        <li key={make}>
-                          <button
-                            type="button"
-                            className="min-h-11 w-full px-4 text-left"
-                            onClick={() => {
-                              updateVehicle({
-                                make,
-                                makeIsOther: false,
-                                model: '',
-                                modelIsOther: false,
-                                sizeId: null,
-                                showSizes: false,
-                              });
-                              setMakeQuery('');
-                            }}
-                          >
-                            {make}
-                          </button>
-                        </li>
-                      ))}
+                      {makesForQuery(makeQuery)
+                        .slice(0, 40)
+                        .map((make) => (
+                          <li key={make}>
+                            <button
+                              type="button"
+                              className="min-h-11 w-full px-4 text-left"
+                              onPointerDown={(event) => {
+                                event.preventDefault();
+                                updateVehicle(chooseListedMake(vehicle, make));
+                                setMakeQuery('');
+                                setMakeFocused(false);
+                              }}
+                            >
+                              {make}
+                            </button>
+                          </li>
+                        ))}
                     </ul>
                   ) : null}
                 </>
@@ -1033,7 +1053,7 @@ export function Checkout({
                       </p>
                     ) : null}
                     <input
-                      className="mt-3 min-h-12 w-full rounded-2xl border border-line px-4 font-normal"
+                      className="mt-3 min-h-12 w-full rounded-2xl border border-line px-4 text-base font-normal"
                       value={vehicle.model}
                       maxLength={80}
                       autoComplete="off"
@@ -1057,7 +1077,11 @@ export function Checkout({
                             key={model}
                             type="button"
                             className={chip(vehicle.model === model)}
-                            onClick={() => chooseModel(model)}
+                            onPointerDown={(event) => {
+                              event.preventDefault();
+                              chooseModel(model);
+                              setModelFocused(false);
+                            }}
                           >
                             {vehicle.model === model ? <span aria-hidden="true">✓ </span> : null}
                             {model}
@@ -1066,14 +1090,16 @@ export function Checkout({
                       <button
                         type="button"
                         className={chip(false)}
-                        onClick={() =>
+                        onPointerDown={(event) => {
+                          event.preventDefault();
                           updateVehicle({
                             model: '',
                             modelIsOther: true,
                             sizeId: null,
                             showSizes: false,
-                          })
-                        }
+                          });
+                          setModelFocused(false);
+                        }}
                       >
                         {OTHER_MODEL}
                       </button>
@@ -1081,15 +1107,22 @@ export function Checkout({
                     <label className="mt-3 grid gap-1 text-sm font-semibold">
                       Search models
                       <input
-                        className="min-h-12 rounded-2xl border border-line px-4 font-normal"
-                        value={modelQuery}
+                        className="min-h-12 rounded-2xl border border-line px-4 text-base font-normal"
+                        value={modelFocused ? modelQuery : vehicle.model}
+                        placeholder={vehicle.model || 'Search models'}
+                        onFocus={() => {
+                          setModelFocused(true);
+                          setModelQuery('');
+                        }}
+                        onBlur={() => setModelFocused(false)}
                         onChange={(event) => setModelQuery(event.target.value)}
                         role="combobox"
-                        aria-expanded={modelQuery.length > 0}
+                        aria-expanded={modelFocused && modelQuery.length > 0}
                         aria-controls="model-list"
+                        aria-autocomplete="list"
                       />
                     </label>
-                    {modelQuery ? (
+                    {modelFocused && modelQuery ? (
                       <ul
                         id="model-list"
                         role="listbox"
@@ -1102,7 +1135,11 @@ export function Checkout({
                               <button
                                 type="button"
                                 className="min-h-11 w-full px-4 text-left"
-                                onClick={() => chooseModel(model)}
+                                onPointerDown={(event) => {
+                                  event.preventDefault();
+                                  chooseModel(model);
+                                  setModelFocused(false);
+                                }}
                               >
                                 {model}
                               </button>
@@ -1124,7 +1161,7 @@ export function Checkout({
                 Trim
                 <span className="font-normal text-ink/70">Optional</span>
                 <input
-                  className="min-h-12 rounded-2xl border border-line px-4 font-normal"
+                  className="min-h-12 rounded-2xl border border-line px-4 text-base font-normal"
                   value={vehicle.trim}
                   maxLength={40}
                   autoComplete="off"
@@ -1155,7 +1192,9 @@ export function Checkout({
                     role="radio"
                     aria-checked={vehicle.sizeId === size.id}
                     className={`min-h-14 rounded-2xl border-2 px-4 text-left ${vehicle.sizeId === size.id ? 'border-pine bg-[#364E9B14]' : 'border-line'}`}
-                    onClick={() => updateVehicle({ sizeId: size.id, showSizes: false })}
+                    onClick={() =>
+                      updateVehicle({ sizeId: size.id, showSizes: false, sizeTouched: true })
+                    }
                   >
                     <span className="block font-semibold">{size.name}</span>
                     <span className="text-sm text-ink/70">{size.description}</span>

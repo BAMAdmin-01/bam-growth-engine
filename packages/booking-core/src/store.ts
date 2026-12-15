@@ -29,6 +29,9 @@ export interface BookedVehicle {
   trim?: string;
   /** Year, make, model, and trim in one string for the shop's Vehicle field. */
   yearMakeModelTrim?: string;
+  /** The customer chose a different class than the model map. */
+  sizeReview?: boolean;
+  mappedSizeClassId?: SizeClassId | null;
   subtotalCents: number | null;
   discountCents: number;
   totalCents: number | null;

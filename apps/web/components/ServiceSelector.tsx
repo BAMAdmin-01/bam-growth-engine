@@ -10,7 +10,8 @@ import {
   sizeClasses,
 } from '@bam/db/catalog';
 import type { SizeClassId } from '@bam/booking-core/quote';
-import { inferSize, vehicleYears } from '@/lib/vehicle-size';
+import { lookupModelSize } from '@bam/booking-core';
+import { vehicleYears } from '@/lib/vehicle-size';
 import { OTHER_MAKE, OTHER_MODEL, popularMakes, vehicleMakes } from '@/lib/vehicle-catalog';
 import { servicePhotos } from '@/content/photos';
 import Image from 'next/image';
@@ -62,8 +63,8 @@ export function ServiceSelector() {
   function chooseModel(nextModel: string) {
     setModel(nextModel);
     if (!sizeTouched) {
-      const inferred = inferSize(nextModel);
-      setSizeId(inferred ?? '');
+      const mapped = lookupModelSize(make, nextModel, Number(year) || null);
+      setSizeId(mapped?.sizeId ?? '');
     }
   }
 

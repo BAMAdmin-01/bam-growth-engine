@@ -11,6 +11,7 @@ import {
   type VisitQuote,
 } from './quote';
 import type { BookedVehicle, BookingRecord, BookingStore } from './store';
+import { resolveVehicleSize } from './model-size';
 import { yearMakeModelTrim } from './vehicle-line';
 import { generateWindows, rangesOverlap, type Schedule } from './time';
 
@@ -485,7 +486,11 @@ export class BookingEngine {
       sizeClassId: SizeClassId;
       addons: CatalogService[];
     }> = [];
-    for (const vehicle of requested) {
+    const resolved = requested.map((vehicle) => ({
+      vehicle,
+      size: resolveVehicleSize(vehicle),
+    }));
+    for (const { vehicle, size } of resolved) {
       const packageService = this.deps.services.find((service) => service.id === vehicle.serviceId);
       if (!packageService) return null;
       const addons = vehicle.addonIds.map((id) =>
@@ -494,7 +499,7 @@ export class BookingEngine {
       if (addons.some((addon) => !addon)) return null;
       priced.push({
         packageService,
-        sizeClassId: vehicle.sizeClassId,
+        sizeClassId: size.sizeClassId,
         addons: addons.filter((addon): addon is CatalogService => Boolean(addon)),
       });
     }
@@ -512,15 +517,16 @@ export class BookingEngine {
         ? { enabled: true, amountCents: PLACEHOLDER_TEST_DEPOSIT_CENTS }
         : null,
     });
-    const vehicles: BookedVehicle[] = requested.map((vehicle, index) => {
+    const vehicles: BookedVehicle[] = resolved.map(({ vehicle, size }, index) => {
       const pricedVehicle = quote.vehicles[index];
       const line = yearMakeModelTrim(vehicle);
       return {
         serviceId: vehicle.serviceId,
-        sizeClassId: vehicle.sizeClassId,
+        sizeClassId: size.sizeClassId,
         addonIds: vehicle.addonIds,
         petHairReported: vehicle.petHairReported === true,
         petHairDeclined: vehicle.petHairDeclined === true,
+        ...(size.sizeReview ? { sizeReview: true, mappedSizeClassId: size.mappedSizeClassId } : {}),
         ...(vehicle.year != null ? { year: vehicle.year } : {}),
         ...(vehicle.make ? { make: vehicle.make } : {}),
         ...(vehicle.model ? { model: vehicle.model } : {}),
