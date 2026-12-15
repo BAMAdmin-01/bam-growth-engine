@@ -108,7 +108,7 @@ describe('condition recommendations', () => {
     expect(result.serviceSlugs).toEqual([]);
     expect(result.addonSlugs).toEqual(['pet-hair']);
     expect(result.whyBySlug['pet-hair']).toBe(offer('pet-hair').summary);
-    expect(offer('pet-hair').name).toBe('Pet hair removal');
+    expect(offer('pet-hair').name).toBe('Pet Hair Removal');
     expect(offer('pet-hair').prices.car).toBe(5000);
     expect(offer('pet-hair').prices.suv).toBe(5000);
     expect(JSON.stringify(result)).not.toMatch(/\$|5000|25/);

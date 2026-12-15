@@ -10,6 +10,7 @@ import {
   readJson,
   sameOrigin,
 } from '@/lib/http';
+import { services, visitDurationMinutes } from '@bam/db/catalog';
 import { getRuntime } from '@/lib/runtime';
 
 const sizes = new Set<string>(SIZE_CLASS_IDS);
@@ -20,6 +21,32 @@ export async function POST(req: Request) {
   const body = asRecord(await readJson(req));
   const size = asString(body?.sizeClassId);
   if (!body || !sizes.has(size)) return errorBody('invalid', 400);
+  const listed = Array.isArray(body.vehicles)
+    ? body.vehicles
+    : [
+        {
+          serviceId: asString(body.serviceId),
+          sizeClassId: size,
+          addonIds: asStringArray(body.addonIds),
+        },
+      ];
+  const duration = visitDurationMinutes(
+    listed.flatMap((item) => {
+      const row = asRecord(item);
+      const service = services.find((entry) => entry.id === asString(row?.serviceId));
+      if (!row || !service) return [];
+      return [
+        {
+          serviceSlug: service.slug,
+          sizeId: asString(row.sizeClassId) as SizeClassId,
+          addonSlugs: asStringArray(row.addonIds).flatMap((id) => {
+            const addon = services.find((entry) => entry.id === id);
+            return addon ? [addon.slug] : [];
+          }),
+        },
+      ];
+    }),
+  );
   const result = await getRuntime().engine.createHold({
     sessionId: asString(body.sessionId),
     zip: asString(body.zip),
@@ -29,6 +56,7 @@ export async function POST(req: Request) {
     start: asString(body.start),
     end: asString(body.end),
     now: new Date(),
+    durationMinutes: duration.minutes ?? undefined,
   });
   if (!result.ok) return errorBody(result.error, result.error === 'overlap' ? 409 : 400);
   return NextResponse.json({

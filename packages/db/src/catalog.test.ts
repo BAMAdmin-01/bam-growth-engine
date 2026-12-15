@@ -90,11 +90,11 @@ describe('catalog prices', () => {
     const deluxe = services.find((service) => service.slug === 'deluxe');
     const bam = services.find((service) => service.slug === 'bam-detail');
     expect(deluxe?.inclusions.join(' ')).not.toMatch(/polish/i);
-    expect(deluxe?.summary).toMatch(/heated extraction/i);
-    expect(deluxe?.inclusions.join(' ')).toMatch(/heated extraction/i);
+    expect(deluxe?.inclusions.join(' ')).toMatch(/dry shampooed/i);
+    expect(deluxe?.inclusions.join(' ')).not.toMatch(/heated extraction/i);
     const deluxeInterior = services.find((service) => service.slug === 'interior-deluxe');
-    expect(deluxeInterior?.summary).toMatch(/heated extraction/i);
-    expect(deluxeInterior?.inclusions.join(' ')).toMatch(/heated extraction/i);
+    expect(deluxeInterior?.inclusions.join(' ')).toMatch(/Cloth seats & carpets shampooed/);
+    expect(deluxeInterior?.inclusions.join(' ')).not.toMatch(/heated extraction/i);
     expect(deluxe?.summary).toMatch(/not included/i);
     expect(bam?.inclusions.join(' ')).toMatch(/machine polish/i);
     expect(services.find((service) => service.slug === 'pet-hair')?.group).toBe('addon');

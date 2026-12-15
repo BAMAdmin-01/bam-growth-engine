@@ -4,7 +4,10 @@ export interface ArrivalWindowTemplate {
   id: string;
   label: string;
   startMinute: number;
+  /** End of the arrival window shown to the customer, not the job length. */
   endMinute: number;
+  /** When set, the window is offered only on these weekdays. */
+  weekdays?: number[];
 }
 
 export interface Schedule {
@@ -14,6 +17,12 @@ export interface Schedule {
   windows: ArrivalWindowTemplate[];
   /** How many calendar days ahead to offer, including today. */
   horizonDays: number;
+  /** First bookable day is this many calendar days after today. */
+  leadTimeDays?: number;
+  /** A job must finish at or before this minute of the day. Provisional. */
+  endOfDayMinute?: number;
+  /** YYYY-MM-DD dates with no appointments. */
+  blackoutDates?: string[];
 }
 
 export interface OfferedWindow {
@@ -115,16 +124,30 @@ export function civilDateAtMinutes(date: string, minutes: number, timeZone: stri
   });
 }
 
-export function generateWindows(now: Date, schedule: Schedule): OfferedWindow[] {
+export function generateWindows(
+  now: Date,
+  schedule: Schedule,
+  durationMinutes?: number,
+): OfferedWindow[] {
   const startDate = formatCivilDate(now, schedule.timeZone);
+  const lead = schedule.leadTimeDays ?? 0;
+  const cutoff = schedule.endOfDayMinute ?? 24 * 60;
+  const blackouts = new Set(schedule.blackoutDates ?? []);
   const offered: OfferedWindow[] = [];
   for (let offset = 0; offset < schedule.horizonDays; offset += 1) {
+    if (offset < lead) continue;
     const date = addCivilDays(startDate, offset);
+    if (blackouts.has(date)) continue;
     const weekday = weekdayOfCivilDate(date, schedule.timeZone);
     if (!schedule.openWeekdays.includes(weekday)) continue;
     for (const window of schedule.windows) {
+      if (window.weekdays && !window.weekdays.includes(weekday)) continue;
+      const work = durationMinutes ?? window.endMinute - window.startMinute;
+      if (window.startMinute + work > cutoff) continue;
       const start = civilDateAtMinutes(date, window.startMinute, schedule.timeZone);
-      const end = civilDateAtMinutes(date, window.endMinute, schedule.timeZone);
+      const endMinute =
+        durationMinutes == null ? window.endMinute : window.startMinute + durationMinutes;
+      const end = civilDateAtMinutes(date, endMinute, schedule.timeZone);
       if (start.getTime() <= now.getTime()) continue;
       offered.push({
         date,

@@ -153,6 +153,8 @@ export function Checkout({
   const [travel, setTravel] = useState<TravelAssessment | null>(null);
   const [days, setDays] = useState<DemoDay[]>([]);
   const [moreDates, setMoreDates] = useState(false);
+  const [arrivalAcknowledged, setArrivalAcknowledged] = useState(false);
+  const [petHairTimeUnspecified, setPetHairTimeUnspecified] = useState(false);
   const [hold, setHold] = useState<{ id: string; label: string; start: string; end: string } | null>(
     null,
   );
@@ -460,15 +462,20 @@ export function Checkout({
       const holdResponse = await fetch('/api/holds', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({
-          sessionId,
-          zip,
-          serviceId: lead.serviceId,
-          sizeClassId: lead.sizeId,
-          addonIds: lead.addonIds,
-          start: window.start,
-          end: window.end,
-        }),
+          body: JSON.stringify({
+            sessionId,
+            zip,
+            serviceId: lead.serviceId,
+            sizeClassId: lead.sizeId,
+            addonIds: lead.addonIds,
+            vehicles: vehicles.map((item) => ({
+              serviceId: item.serviceId,
+              sizeClassId: item.sizeId,
+              addonIds: item.addonIds,
+            })),
+            start: window.start,
+            end: window.end,
+          }),
       });
       const holdPayload = (await holdResponse.json()) as { holdId?: string; message?: string };
       if (!holdResponse.ok) throw new Error(holdPayload.message ?? 'That window is gone.');
@@ -568,6 +575,36 @@ export function Checkout({
         .map((window) => ({ ...window, when: `${day.date} · ${window.label}` })),
     )
     .slice(0, 4);
+  useEffect(() => {
+    if (steps[step]?.id !== 'time' || !/^\d{5}$/.test(zip)) return;
+    void (async () => {
+      const response = await fetch('/api/availability', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          zip,
+          vehicles: vehicles.map((item) => ({
+            serviceId: item.serviceId,
+            sizeClassId: item.sizeId,
+            addonIds: item.addonIds,
+          })),
+        }),
+      });
+      const payload = (await response.json()) as {
+        days?: DemoDay[];
+        petHairDurationUnspecified?: boolean;
+      };
+      if (!response.ok) return;
+      setDays(
+        (payload.days ?? []).map((day) => ({
+          ...day,
+          windows: day.windows.map((window) => ({ ...window, demo: true as const })),
+        })),
+      );
+      setPetHairTimeUnspecified(payload.petHairDurationUnspecified === true);
+    })();
+  }, [step, zip, vehicles]);
+
   useEffect(() => {
     if (steps[step]?.id !== 'service') return;
     setVehicles((current) => {
@@ -1048,6 +1085,7 @@ export function Checkout({
                 );
               })}
             </div>
+            <p className="text-sm leading-relaxed">{policies.headliner}</p>
             {vehicles.some((item) => !item.serviceId) ? (
               <p className="text-sm" role="status">
                 Choose a service for each vehicle.
@@ -1092,6 +1130,11 @@ export function Checkout({
                     <span>
                       {on ? <span aria-hidden="true">✓ </span> : null}
                       {addon.name}
+                      {catalogServices.find((service) => service.id === addon.id)?.popular ? (
+                        <span className="ml-2 rounded-full bg-pine px-2 py-1 text-xs font-semibold text-paper">
+                          Most popular upgrade
+                        </span>
+                      ) : null}
                     </span>
                     <span className="tabular-nums">{addon.priceLabel}</span>
                   </span>
@@ -1183,6 +1226,20 @@ export function Checkout({
         {steps[step]?.id === 'time' ? (
           <div className="mt-6 grid gap-4">
             <p className="text-sm">{demoAvailabilityLabel}</p>
+            <label className="flex min-h-11 items-start gap-3 text-sm">
+              <input
+                type="checkbox"
+                className="mt-1"
+                checked={arrivalAcknowledged}
+                onChange={(event) => setArrivalAcknowledged(event.target.checked)}
+              />
+              <span>I understand that all appointments have a 2-hour arrival window.</span>
+            </label>
+            {petHairTimeUnspecified ? (
+              <p className="text-sm" role="note">
+                Pet hair removal has no set duration, so it is not added to the fit check.
+              </p>
+            ) : null}
             {travel ? (
               <p className="text-sm" role="status">
                 {travel.pending
@@ -1201,7 +1258,7 @@ export function Checkout({
                     key={window.start}
                     type="button"
                     className={`min-h-14 rounded-2xl border-2 px-4 text-left ${hold?.start === window.start ? 'border-pine bg-[#364E9B14]' : 'border-line'}`}
-                    disabled={pending}
+                    disabled={pending || !arrivalAcknowledged}
                     onClick={() => pickWindow(window)}
                   >
                     {hold?.start === window.start ? <span aria-hidden="true">✓ </span> : null}
@@ -1223,7 +1280,7 @@ export function Checkout({
                         <button
                           key={window.start}
                           type="button"
-                          disabled={!window.available || pending}
+                          disabled={!window.available || pending || !arrivalAcknowledged}
                           className="min-h-12 rounded-2xl border border-line px-4 text-left disabled:opacity-40"
                           onClick={() => pickWindow(window)}
                         >

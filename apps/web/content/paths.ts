@@ -35,7 +35,7 @@ export const publicPaths: PublicPath[] = [
     path: '/interior-detailing',
     title: 'Interior detailing',
     description:
-      'Interior detailing at your home or workplace. Standard cleaning, or shampoo and heated extraction.',
+      'Interior detailing at your home or workplace. A standard clean, or a deeper shampoo.',
   },
   {
     path: '/exterior-detailing',

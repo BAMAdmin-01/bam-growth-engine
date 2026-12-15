@@ -11,7 +11,7 @@ export const faqs: Array<{ question: string; answer: string }> = [
   {
     question: 'Which service should I book?',
     answer:
-      'Essentials is a wash, wax, and a standard interior clean. Deluxe goes deeper inside, with shampoo and heated extraction, and protects the paint with a sealant. It does not include machine polishing. The BAM detail and BAM exterior add that polish. Interior-only and exterior-only are there when you do not need both. Pet hair is an add-on.',
+      'Essentials is a wash, wax, and a standard interior clean. Deluxe goes deeper inside, with a dry shampoo on cloth seats and carpets, and protects the paint with a sealant. It does not include machine polishing. The BAM detail and BAM exterior add that polish. Interior-only and exterior-only are there when you do not need both. Pet hair is an add-on.',
   },
   {
     question: 'What if the weather is bad?',

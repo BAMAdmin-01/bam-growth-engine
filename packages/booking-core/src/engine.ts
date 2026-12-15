@@ -153,7 +153,7 @@ export class BookingEngine {
     return { zip: match.zip, city: match.city, listed: true, confirmed: match.confirmed };
   }
 
-  private async openDays(now: Date, days?: number) {
+  private async openDays(now: Date, days?: number, durationMinutes?: number) {
     const schedule = {
       ...this.deps.schedule,
       horizonDays: days ?? this.deps.schedule.horizonDays,
@@ -163,7 +163,7 @@ export class BookingEngine {
     const to = new Date(now.getTime() + schedule.horizonDays * 86_400_000).toISOString();
     const blocking = await this.deps.store.listBlockingReservations(this.deps.crewId, from, to);
     const capacity = this.deps.concurrentJobs ?? 1;
-    const windows = generateWindows(now, schedule).map((window) => ({
+    const windows = generateWindows(now, schedule, durationMinutes).map((window) => ({
       ...window,
       available: blocking.filter((reservation) => rangesOverlap(reservation, window)).length < capacity,
     }));
@@ -176,7 +176,7 @@ export class BookingEngine {
     return [...byDate.entries()].map(([date, dayWindows]) => ({ date, windows: dayWindows }));
   }
 
-  async availability(input: { zip: string; now: Date; days?: number }) {
+  async availability(input: { zip: string; now: Date; days?: number; durationMinutes?: number }) {
     const match = this.resolveZip(input.zip);
     if (match === 'invalid') return { ok: false as const, error: 'invalid_zip' as const };
     return {
@@ -186,7 +186,7 @@ export class BookingEngine {
       needsConfirmation: !match.listed,
       confirmed: match.confirmed,
       city: match.city,
-      days: await this.openDays(input.now, input.days),
+      days: await this.openDays(input.now, input.days, input.durationMinutes),
     };
   }
 
@@ -199,6 +199,7 @@ export class BookingEngine {
     start: string;
     end: string;
     now: Date;
+    durationMinutes?: number;
   }) {
     const selection = this.selectionQuote(input.serviceId, input.sizeClassId, input.addonIds);
     if (!selection) return { ok: false as const, error: 'unknown_service' as const };
@@ -211,7 +212,7 @@ export class BookingEngine {
     const area = this.resolveZip(input.zip);
     if (area === 'invalid') return { ok: false as const, error: 'invalid_zip' as const };
 
-    const offered = generateWindows(input.now, this.deps.schedule);
+    const offered = generateWindows(input.now, this.deps.schedule, input.durationMinutes);
     const match = offered.find(
       (window) =>
         window.start === new Date(input.start).toISOString() &&

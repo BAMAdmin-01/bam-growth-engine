@@ -19,6 +19,7 @@ export {
   realtimeWindowsForDuration,
   serviceDurationMatrix,
   serviceDurationMatrixCsv,
+  visitDurationMinutes,
 } from './service-durations';
 
 export const CREW_ID = '11111111-1111-4111-8111-111111111111';
@@ -58,15 +59,41 @@ export const sizeClasses: Array<{ id: SizeClassId; name: string; description: st
   { id: 'minivan', name: 'Minivan', description: 'Minivans.' },
 ];
 
+/**
+ * Arrival grid observed on the Urable shop, Dec 15 2026.
+ * End-of-day 4:30 PM is provisional: a 2-hour job can start at 2:30, a 5-hour job cannot.
+ * Lead time of 2 days matches the shortest job that day. Jan 1 was only partly blocked.
+ */
+const weekdays = [1, 2, 3, 4, 5];
 export const schedule: Schedule = {
   timeZone: BUSINESS_TIME_ZONE,
   openWeekdays: [1, 2, 3, 4, 5, 6],
-  horizonDays: 14,
+  horizonDays: 21,
+  leadTimeDays: 2,
+  endOfDayMinute: 16 * 60 + 30,
+  blackoutDates: ['2026-12-25', '2026-12-26', '2027-01-01'],
   windows: [
-    { id: 'morning', label: '8:00–10:00 AM', startMinute: 8 * 60, endMinute: 10 * 60 },
-    { id: 'late-morning', label: '10:00 AM–12:00 PM', startMinute: 10 * 60, endMinute: 12 * 60 },
-    { id: 'afternoon', label: '1:00–3:00 PM', startMinute: 13 * 60, endMinute: 15 * 60 },
-    { id: 'late-afternoon', label: '3:00–5:00 PM', startMinute: 15 * 60, endMinute: 17 * 60 },
+    {
+      id: 'early',
+      label: 'Arrive 7:30–9:30 AM',
+      startMinute: 7 * 60 + 30,
+      endMinute: 9 * 60 + 30,
+      weekdays: [...weekdays, 6],
+    },
+    {
+      id: 'midday',
+      label: 'Arrive 11:00 AM–1:00 PM',
+      startMinute: 11 * 60,
+      endMinute: 13 * 60,
+      weekdays: [...weekdays, 6],
+    },
+    {
+      id: 'afternoon',
+      label: 'Arrive 2:30–4:30 PM',
+      startMinute: 14 * 60 + 30,
+      endMinute: 16 * 60 + 30,
+      weekdays,
+    },
   ],
 };
 
@@ -200,7 +227,8 @@ export const policies = {
     'We stand behind our work. If you have a concern about the quality of your service, contact us within 24 hours of completion and we’ll address it and make it right.',
   community:
     'BAM is locally owned and community-focused, and we are committed to creating living-wage jobs in Central Kentucky.',
-  headliner: 'Headliner cleaning is not part of a standard service. Ask if a spot needs attention.',
+  headliner:
+    'Headliner cleaning is not included in our standard services. Spot treatment may be available upon request.',
 } as const;
 
 /** Sitewide bar. Off until a campaign is ready. Never use it for a discount. */

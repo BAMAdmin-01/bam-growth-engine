@@ -1,19 +1,19 @@
-service_slug,service_name,car,suv,truck,large_suv,large_truck,minivan,technician_count,buffer_minutes,status
-essentials,Essentials Detail,,,,,,,,,needs_owner_input
-deluxe,Deluxe Detail,,,,,,,,,needs_owner_input
-bam-detail,BAM Detail,,,,,,,,,needs_owner_input
-interior,Essentials Interior,,,,,,,,,needs_owner_input
-interior-deluxe,Deluxe Interior,,,,,,,,,needs_owner_input
-exterior,Deluxe Exterior,,,,,,,,,needs_owner_input
-bam-exterior,BAM Exterior,,,,,,,,,needs_owner_input
-pet-hair,Pet hair removal,,,,,,,,,needs_owner_input
-headlight-restoration,Headlight restoration,,,,,,,,,needs_owner_input
-stain-odor,Stain removal,,,,,,,,,needs_owner_input
-ceramic-sealant,Ceramic sealant,,,,,,,,,needs_owner_input
-hot-mess,Hot mess,,,,,,,,,needs_owner_input
-its-wrecked,It's wrecked,,,,,,,,,needs_owner_input
-shampooing,Shampooing,,,,,,,,,needs_owner_input
-air-purification,Interior air purification,,,,,,,,,needs_owner_input
-leather-conditioning,Leather conditioning,,,,,,,,,needs_owner_input
-uv-dressing,Interior dressing and UV protectant,,,,,,,,,needs_owner_input
-truck-bed,Truck bed cleaning,,,,,,,,,needs_owner_input
+service_slug,service_name,car,suv,truck,large_suv,large_truck,minivan,technician_count,buffer_minutes,status,source
+essentials,Essentials Detail,160,180,180,180,180,180,,,working_default,urable-discovery-2026-12-15
+deluxe,Deluxe Detail,180,180,180,180,180,180,,,working_default,urable-discovery-2026-12-15
+bam-detail,BAM Detail,300,300,300,300,300,300,,,working_default,urable-discovery-2026-12-15
+interior,Essentials Interior,120,120,150,180,150,180,,,working_default,urable-discovery-2026-12-15
+interior-deluxe,Deluxe Interior,180,180,210,240,210,240,,,working_default,urable-discovery-2026-12-15
+exterior,Deluxe Exterior,120,120,120,120,120,120,,,working_default,urable-discovery-2026-12-15
+bam-exterior,BAM Exterior,180,180,180,180,180,180,,,working_default,urable-discovery-2026-12-15
+pet-hair,Pet Hair Removal,,,,,,,,,needs_owner_input,none
+headlight-restoration,Headlight Restoration,0,0,0,0,0,0,,,working_default,urable-discovery-2026-12-15
+stain-odor,Stain Removal,60,60,60,60,60,60,,,working_default,urable-discovery-2026-12-15
+ceramic-sealant,Ceramic Sealant,30,30,30,30,30,30,,,working_default,urable-discovery-2026-12-15
+hot-mess,Hot Mess!,30,30,30,30,30,30,,,working_default,urable-discovery-2026-12-15
+its-wrecked,It's Wrecked!,60,60,60,60,60,60,,,working_default,urable-discovery-2026-12-15
+shampooing,Shampooing,30,30,30,30,30,30,,,working_default,urable-discovery-2026-12-15
+air-purification,Interior Air Purification,60,60,60,60,60,60,,,working_default,urable-discovery-2026-12-15
+leather-conditioning,Leather Conditioning,,,,,,,,,needs_owner_input,none
+uv-dressing,Interior Dressing and UV Protectant,30,30,30,30,30,30,,,working_default,urable-discovery-2026-12-15
+truck-bed,Truck Bed Cleaning,45,45,45,45,45,45,,,working_default,urable-discovery-2026-12-15
