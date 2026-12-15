@@ -19,6 +19,10 @@ export interface DraftVehicle {
   soil: string | null;
   petHair: boolean;
   petHairDeclined: boolean;
+  year?: number | null;
+  make?: string;
+  model?: string;
+  trim?: string;
 }
 
 /** Contact saved only after the customer submits the form. No access notes. No payment fields. */

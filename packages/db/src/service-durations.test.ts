@@ -11,7 +11,7 @@ import {
 } from './service-durations';
 
 describe('service duration matrix', () => {
-  it('uses the Urable working defaults and leaves pet hair unset', () => {
+  it('uses the Urable working defaults and Bailey’s 30-minute add-ons', () => {
     expect(Object.keys(serviceDurationMatrix).sort()).toEqual(
       services.map((service) => service.slug).sort(),
     );
@@ -26,10 +26,11 @@ describe('service duration matrix', () => {
     expect(serviceDurationMatrix.interior?.large_suv?.minutes).toBe(180);
     expect(serviceDurationMatrix.interior?.large_truck?.minutes).toBe(150);
     expect(serviceDurationMatrix['pet-hair']?.car).toMatchObject({
-      minutes: null,
-      status: 'needs_owner_input',
+      minutes: 30,
+      status: 'working_default',
+      source: 'bailey-2026-12-15',
     });
-    expect(serviceDurationMatrix['leather-conditioning']?.car?.minutes).toBeNull();
+    expect(serviceDurationMatrix['leather-conditioning']?.suv?.minutes).toBe(30);
     expect(serviceDurationMatrix['headlight-restoration']?.car?.minutes).toBe(0);
     for (const size of SIZE_CLASS_IDS) {
       expect(realtimeWindowsForDuration(serviceDurationMatrix.deluxe?.[size]?.minutes ?? null)).toEqual(
@@ -38,10 +39,10 @@ describe('service duration matrix', () => {
     }
     const visit = visitDurationMinutes([
       { serviceSlug: 'bam-detail', sizeId: 'car', addonSlugs: ['pet-hair', 'ceramic-sealant'] },
-      { serviceSlug: 'interior', sizeId: 'suv', addonSlugs: [] },
+      { serviceSlug: 'interior', sizeId: 'suv', addonSlugs: ['leather-conditioning'] },
     ]);
-    expect(visit.minutes).toBe(300 + 30 + 120);
-    expect(visit.petHairUnspecified).toBe(true);
+    expect(visit.minutes).toBe(300 + 30 + 30 + 120 + 30);
+    expect(visit.petHairUnspecified).toBe(false);
     const csvPath = path.join(
       import.meta.dirname,
       '../../../docs/operations/service-duration-matrix.csv',

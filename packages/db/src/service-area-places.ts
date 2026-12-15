@@ -47,11 +47,16 @@ export function zipAreaWelcome(zip: string): ZipAreaWelcome {
   }
   const needsReview = manualReview.has(row.verificationStatus) || row.preliminaryTier === null;
   const assessment = assessTravel(normalized, travelConfig);
+  const priced =
+    assessment?.reason === 'estimated' &&
+    assessment.feeCents != null &&
+    assessment.pending === false;
   const quote =
-    needsReview ||
-    assessment?.reason === 'custom_quote' ||
-    assessment?.reason === 'manual_review' ||
-    (row.spansMultipleTiers && row.townCenterDrivingMiles == null);
+    !priced &&
+    (needsReview ||
+      assessment?.reason === 'custom_quote' ||
+      assessment?.reason === 'manual_review' ||
+      (row.spansMultipleTiers && row.townCenterDrivingMiles == null));
   return {
     placeName: row.community,
     listed: true,

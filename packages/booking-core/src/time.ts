@@ -1,3 +1,7 @@
+import { sunsetLocalMinute } from './sunset';
+
+export { sunsetAfterThresholdSpan, sunsetLocalMinute } from './sunset';
+
 export const BUSINESS_TIME_ZONE = 'America/New_York';
 
 export interface ArrivalWindowTemplate {
@@ -10,19 +14,32 @@ export interface ArrivalWindowTemplate {
   weekdays?: number[];
 }
 
+export interface DaylightLastSlot {
+  latitude: number;
+  longitude: number;
+  /** Local minute of day. Sunset after this uses `afterThreshold`. */
+  sunsetThresholdMinute: number;
+  /** Weekday slot when sunset is after the threshold. */
+  afterThreshold: ArrivalWindowTemplate;
+  /** Weekday slot when sunset is at or before the threshold. */
+  atOrBeforeThreshold: ArrivalWindowTemplate;
+}
+
 export interface Schedule {
   timeZone: string;
   /** 0 = Sunday … 6 = Saturday, in the business time zone. */
   openWeekdays: number[];
+  /** Morning slots. The last weekday slot is chosen per date from `daylightLastSlot`. */
   windows: ArrivalWindowTemplate[];
   /** How many calendar days ahead to offer, including today. */
   horizonDays: number;
   /** First bookable day is this many calendar days after today. */
   leadTimeDays?: number;
-  /** A job must finish at or before this minute of the day. Provisional. */
+  /** Used only when a date has no daylight last slot. */
   endOfDayMinute?: number;
   /** YYYY-MM-DD dates with no appointments. */
   blackoutDates?: string[];
+  daylightLastSlot?: DaylightLastSlot;
 }
 
 export interface OfferedWindow {
@@ -124,6 +141,15 @@ export function civilDateAtMinutes(date: string, minutes: number, timeZone: stri
   });
 }
 
+export function lastWeekdaySlot(
+  date: string,
+  rule: DaylightLastSlot,
+  timeZone: string,
+): ArrivalWindowTemplate {
+  const sunset = sunsetLocalMinute(date, rule.latitude, rule.longitude, timeZone);
+  return sunset > rule.sunsetThresholdMinute ? rule.afterThreshold : rule.atOrBeforeThreshold;
+}
+
 export function generateWindows(
   now: Date,
   schedule: Schedule,
@@ -131,7 +157,6 @@ export function generateWindows(
 ): OfferedWindow[] {
   const startDate = formatCivilDate(now, schedule.timeZone);
   const lead = schedule.leadTimeDays ?? 0;
-  const cutoff = schedule.endOfDayMinute ?? 24 * 60;
   const blackouts = new Set(schedule.blackoutDates ?? []);
   const offered: OfferedWindow[] = [];
   for (let offset = 0; offset < schedule.horizonDays; offset += 1) {
@@ -140,7 +165,13 @@ export function generateWindows(
     if (blackouts.has(date)) continue;
     const weekday = weekdayOfCivilDate(date, schedule.timeZone);
     if (!schedule.openWeekdays.includes(weekday)) continue;
-    for (const window of schedule.windows) {
+    const last = schedule.daylightLastSlot
+      ? lastWeekdaySlot(date, schedule.daylightLastSlot, schedule.timeZone)
+      : null;
+    const lastApplies = Boolean(last && (!last.weekdays || last.weekdays.includes(weekday)));
+    const dayWindows = lastApplies && last ? [...schedule.windows, last] : schedule.windows;
+    const cutoff = lastApplies && last ? last.endMinute : (schedule.endOfDayMinute ?? 24 * 60);
+    for (const window of dayWindows) {
       if (window.weekdays && !window.weekdays.includes(weekday)) continue;
       const work = durationMinutes ?? window.endMinute - window.startMinute;
       if (window.startMinute + work > cutoff) continue;

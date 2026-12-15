@@ -25,6 +25,10 @@ function vehiclesFrom(value: unknown): DraftVehicle[] {
         soil: typeof row.soil === 'string' ? row.soil : null,
         petHair: row.petHair === true,
         petHairDeclined: row.petHairDeclined === true,
+        ...(typeof row.year === 'number' ? { year: row.year } : {}),
+        ...(typeof row.make === 'string' ? { make: row.make.slice(0, 40) } : {}),
+        ...(typeof row.model === 'string' ? { model: row.model.slice(0, 60) } : {}),
+        ...(typeof row.trim === 'string' ? { trim: row.trim.slice(0, 40) } : {}),
       },
     ];
   });

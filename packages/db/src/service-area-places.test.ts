@@ -50,6 +50,19 @@ describe('service area places', () => {
       feeCents: null,
       pending: true,
     });
-    expect(assessTravel('40403', travelConfig)?.reason).toBe('manual_review');
+    const berea = serviceAreaZips.find((item) => item.zip === '40403');
+    expect(berea?.townCenterDrivingMiles).toBeNull();
+    expect(berea?.preliminaryFeeUsd).toBe(35);
+    expect(assessTravel('40403', travelConfig)).toMatchObject({
+      feeCents: 3500,
+      pending: false,
+      reason: 'estimated',
+    });
+    expect(berea?.townCenterDrivingMiles).toBeNull();
+    expect(zipFeeSentence('40403')).toMatch(/\$35/);
+    expect(zipAreaWelcome('40403')).toMatchObject({
+      placeName: 'Berea',
+      requestQuote: false,
+    });
   });
 });

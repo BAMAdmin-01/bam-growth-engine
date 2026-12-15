@@ -54,6 +54,7 @@ interface VehicleDraft {
   year: number | null;
   make: string;
   model: string;
+  trim: string;
   sizeId: SizeClassId | null;
   soil: Exclude<ConditionChoiceId, 'petHair'> | null;
   petHair: boolean;
@@ -89,6 +90,7 @@ function blankVehicle(): VehicleDraft {
     year: null,
     make: '',
     model: '',
+    trim: '',
     sizeId: null,
     soil: null,
     petHair: false,
@@ -155,9 +157,12 @@ export function Checkout({
   const [moreDates, setMoreDates] = useState(false);
   const [arrivalAcknowledged, setArrivalAcknowledged] = useState(false);
   const [petHairTimeUnspecified, setPetHairTimeUnspecified] = useState(false);
-  const [hold, setHold] = useState<{ id: string; label: string; start: string; end: string } | null>(
-    null,
-  );
+  const [hold, setHold] = useState<{
+    id: string;
+    label: string;
+    start: string;
+    end: string;
+  } | null>(null);
   const [booking, setBooking] = useState<{ id: string; token: string } | null>(null);
   const [clientSecret, setClientSecret] = useState<string | null>(null);
   const [paymentMode, setPaymentMode] = useState(stripeMode);
@@ -199,7 +204,15 @@ export function Checkout({
           if (typeof saved.step === 'number') setStep(saved.step);
           if (typeof saved.zip === 'string') setZip(saved.zip);
           if (saved.zipOk) setZipOk(true);
-          if (saved.vehicles?.length) setVehicles(saved.vehicles);
+          if (saved.vehicles?.length) {
+            setVehicles(
+              saved.vehicles.map((item) => ({
+                ...blankVehicle(),
+                ...item,
+                trim: item.trim ?? '',
+              })),
+            );
+          }
           if (saved.savedContact) {
             setSavedContact(saved.savedContact);
             setContactName(saved.savedContact.name);
@@ -238,7 +251,10 @@ export function Checkout({
       const response = await fetch(
         `/api/booking-drafts/resume?token=${encodeURIComponent(initialResume)}`,
       );
-      const payload = (await response.json()) as { message?: string; draft?: Record<string, unknown> };
+      const payload = (await response.json()) as {
+        message?: string;
+        draft?: Record<string, unknown>;
+      };
       if (!response.ok) {
         setResumeNote(payload.message ?? 'That resume link is not valid.');
         return;
@@ -257,6 +273,10 @@ export function Checkout({
             const row = item as Record<string, unknown>;
             return {
               ...blankVehicle(),
+              year: typeof row.year === 'number' ? row.year : null,
+              make: typeof row.make === 'string' ? row.make : '',
+              model: typeof row.model === 'string' ? row.model : '',
+              trim: typeof row.trim === 'string' ? row.trim : '',
               sizeId: (typeof row.sizeId === 'string' ? row.sizeId : null) as SizeClassId | null,
               soil: (typeof row.soil === 'string' ? row.soil : null) as VehicleDraft['soil'],
               petHair: row.petHair === true,
@@ -400,6 +420,10 @@ export function Checkout({
             soil: item.soil,
             petHair: item.petHair,
             petHairDeclined: item.petDeclined,
+            year: item.year,
+            make: item.make,
+            model: item.model,
+            trim: item.trim,
           })),
           travelFeeCents: null,
           travelPending: true,
@@ -462,20 +486,20 @@ export function Checkout({
       const holdResponse = await fetch('/api/holds', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({
-            sessionId,
-            zip,
-            serviceId: lead.serviceId,
-            sizeClassId: lead.sizeId,
-            addonIds: lead.addonIds,
-            vehicles: vehicles.map((item) => ({
-              serviceId: item.serviceId,
-              sizeClassId: item.sizeId,
-              addonIds: item.addonIds,
-            })),
-            start: window.start,
-            end: window.end,
-          }),
+        body: JSON.stringify({
+          sessionId,
+          zip,
+          serviceId: lead.serviceId,
+          sizeClassId: lead.sizeId,
+          addonIds: lead.addonIds,
+          vehicles: vehicles.map((item) => ({
+            serviceId: item.serviceId,
+            sizeClassId: item.sizeId,
+            addonIds: item.addonIds,
+          })),
+          start: window.start,
+          end: window.end,
+        }),
       });
       const holdPayload = (await holdResponse.json()) as { holdId?: string; message?: string };
       if (!holdResponse.ok) throw new Error(holdPayload.message ?? 'That window is gone.');
@@ -496,6 +520,10 @@ export function Checkout({
             addonIds: item.addonIds,
             petHairReported: item.petHair,
             petHairDeclined: item.petDeclined,
+            year: item.year,
+            make: item.make,
+            model: item.model,
+            trim: item.trim.trim(),
           })),
           zip,
           travelFeeCents: travel?.feeCents ?? null,
@@ -520,7 +548,12 @@ export function Checkout({
         clientSecret?: string;
       };
       if (!bookResponse.ok) throw new Error(booked.message ?? 'Could not hold that window.');
-      setHold({ id: String(holdPayload.holdId), label: window.label, start: window.start, end: window.end });
+      setHold({
+        id: String(holdPayload.holdId),
+        label: window.label,
+        start: window.start,
+        end: window.end,
+      });
       setBooking({ id: String(booked.bookingId), token: String(booked.confirmationToken) });
       const intent = await fetch('/api/payments/intent', {
         method: 'POST',
@@ -532,7 +565,11 @@ export function Checkout({
       });
       const intentPayload = (await intent.json()) as { clientSecret?: string; mode?: string };
       setClientSecret(intentPayload.clientSecret ?? null);
-      if (intentPayload.mode === 'test' || intentPayload.mode === 'mock' || intentPayload.mode === 'refused') {
+      if (
+        intentPayload.mode === 'test' ||
+        intentPayload.mode === 'mock' ||
+        intentPayload.mode === 'refused'
+      ) {
         setPaymentMode(intentPayload.mode);
       }
       track('appointment_selected', { demo: true });
@@ -661,7 +698,11 @@ export function Checkout({
             />
           ))}
         </ol>
-        <h1 id="step-title" tabIndex={-1} className="mt-6 font-serif text-4xl uppercase leading-none outline-none">
+        <h1
+          id="step-title"
+          tabIndex={-1}
+          className="mt-6 font-serif text-4xl uppercase leading-none outline-none"
+        >
           {steps[step]?.question}
         </h1>
         {resumeNote ? <p className="mt-3 text-sm">{resumeNote}</p> : null}
@@ -723,7 +764,11 @@ export function Checkout({
               </p>
             ) : null}
             {error && /^\d{5}$/.test(zip) ? (
-              <button type="button" className="min-h-12 rounded-full border border-pine font-semibold text-pine" onClick={() => void lookupZip(zip)}>
+              <button
+                type="button"
+                className="min-h-12 rounded-full border border-pine font-semibold text-pine"
+                onClick={() => void lookupZip(zip)}
+              >
                 Check this ZIP again
               </button>
             ) : null}
@@ -746,7 +791,8 @@ export function Checkout({
             ) : null}
             <p className="text-sm leading-relaxed">
               Online booking covers {onlineBooking.maxVehicles} vehicles. Each additional vehicle is{' '}
-              {Math.round(multiVehicleDiscount.rate * 100)}% off. The highest-priced vehicle stays at full price.
+              {Math.round(multiVehicleDiscount.rate * 100)}% off. The highest-priced vehicle stays
+              at full price.
             </p>
             <div className="flex flex-wrap gap-2" role="tablist" aria-label="Vehicles">
               {vehicles.map((item, index) => (
@@ -775,33 +821,41 @@ export function Checkout({
             <div>
               <p className="text-sm font-semibold">Year</p>
               <div className="mt-2 flex flex-wrap gap-2" role="radiogroup" aria-label="Year">
-                {vehicleYears().slice(0, 6).map((year) => (
-                  <button
-                    key={year}
-                    type="button"
-                    role="radio"
-                    aria-checked={vehicle.year === year}
-                    className={chip(vehicle.year === year)}
-                    onClick={() => updateVehicle({ year })}
-                  >
-                    {vehicle.year === year ? <span aria-hidden="true">✓ </span> : null}
-                    {year}
-                  </button>
-                ))}
+                {vehicleYears()
+                  .slice(0, 6)
+                  .map((year) => (
+                    <button
+                      key={year}
+                      type="button"
+                      role="radio"
+                      aria-checked={vehicle.year === year}
+                      className={chip(vehicle.year === year)}
+                      onClick={() => updateVehicle({ year })}
+                    >
+                      {vehicle.year === year ? <span aria-hidden="true">✓ </span> : null}
+                      {year}
+                    </button>
+                  ))}
               </div>
               <label className="mt-3 grid gap-1 text-sm font-semibold">
                 Earlier year
                 <select
                   className="min-h-12 rounded-2xl border border-line bg-paper px-4 font-normal"
-                  value={vehicle.year && !vehicleYears().slice(0, 6).includes(vehicle.year) ? vehicle.year : ''}
+                  value={
+                    vehicle.year && !vehicleYears().slice(0, 6).includes(vehicle.year)
+                      ? vehicle.year
+                      : ''
+                  }
                   onChange={(event) => updateVehicle({ year: Number(event.target.value) })}
                 >
                   <option value="">Choose a year</option>
-                  {vehicleYears().slice(6).map((year) => (
-                    <option key={year} value={year}>
-                      {year}
-                    </option>
-                  ))}
+                  {vehicleYears()
+                    .slice(6)
+                    .map((year) => (
+                      <option key={year} value={year}>
+                        {year}
+                      </option>
+                    ))}
                 </select>
               </label>
             </div>
@@ -885,13 +939,21 @@ export function Checkout({
                   />
                 </label>
                 {modelQuery ? (
-                  <ul id="model-list" role="listbox" className="mt-2 max-h-48 overflow-auto rounded-2xl border border-line">
-                    {(models.length ? models : popularModels[vehicle.make] ?? [])
+                  <ul
+                    id="model-list"
+                    role="listbox"
+                    className="mt-2 max-h-48 overflow-auto rounded-2xl border border-line"
+                  >
+                    {(models.length ? models : (popularModels[vehicle.make] ?? []))
                       .filter((model) => model.toLowerCase().includes(modelQuery.toLowerCase()))
                       .slice(0, 12)
                       .map((model) => (
                         <li key={model}>
-                          <button type="button" className="min-h-11 w-full px-4 text-left" onClick={() => chooseModel(model)}>
+                          <button
+                            type="button"
+                            className="min-h-11 w-full px-4 text-left"
+                            onClick={() => chooseModel(model)}
+                          >
                             {model}
                           </button>
                         </li>
@@ -901,11 +963,28 @@ export function Checkout({
               </div>
             ) : null}
             {vehicle.model ? (
+              <label className="grid gap-1 text-sm font-semibold">
+                Trim
+                <span className="font-normal text-ink/70">Optional</span>
+                <input
+                  className="min-h-12 rounded-2xl border border-line px-4 font-normal"
+                  value={vehicle.trim}
+                  maxLength={40}
+                  autoComplete="off"
+                  onChange={(event) => updateVehicle({ trim: event.target.value })}
+                />
+              </label>
+            ) : null}
+            {vehicle.model ? (
               <p className="text-sm">
                 {vehicle.sizeId
                   ? `Priced as ${sizes.find((item) => item.id === vehicle.sizeId)?.name}.`
                   : 'Choose the size. This model is not classified yet.'}{' '}
-                <button type="button" className="font-semibold text-pine underline" onClick={() => updateVehicle({ showSizes: true })}>
+                <button
+                  type="button"
+                  className="font-semibold text-pine underline"
+                  onClick={() => updateVehicle({ showSizes: true })}
+                >
                   Change size
                 </button>
               </p>
@@ -952,14 +1031,34 @@ export function Checkout({
             <div className="rounded-2xl border border-line bg-paper p-4 text-sm leading-relaxed">
               <p className="font-semibold">Saved when you submit</p>
               <p className="mt-1">
-                Your name, mobile number, and email are stored only after you press the button, so you can
-                resume this booking later. Nothing from these fields is kept before that. Follow-up and news
-                stay off unless you check them. News is not required.
+                Your name, mobile number, and email are stored only after you press the button, so
+                you can resume this booking later. Nothing from these fields is kept before that.
+                Follow-up and news stay off unless you check them. News is not required.
               </p>
             </div>
-            <Field label="Name" name="name" autoComplete="name" value={contactName} onChange={setContactName} />
-            <Field label="Mobile number" name="phone" type="tel" autoComplete="tel" value={contactPhone} onChange={setContactPhone} />
-            <Field label="Email" name="email" type="email" autoComplete="email" value={contactEmail} onChange={setContactEmail} />
+            <Field
+              label="Name"
+              name="name"
+              autoComplete="name"
+              value={contactName}
+              onChange={setContactName}
+            />
+            <Field
+              label="Mobile number"
+              name="phone"
+              type="tel"
+              autoComplete="tel"
+              value={contactPhone}
+              onChange={setContactPhone}
+            />
+            <Field
+              label="Email"
+              name="email"
+              type="email"
+              autoComplete="email"
+              value={contactEmail}
+              onChange={setContactEmail}
+            />
             <label className="flex min-h-11 items-start gap-3 text-sm">
               <input
                 type="checkbox"
@@ -978,7 +1077,10 @@ export function Checkout({
               />
               <span>Send me occasional news from BAM. This is not required to continue.</span>
             </label>
-            <button className="min-h-12 rounded-full bg-pine font-semibold text-paper" disabled={pending}>
+            <button
+              className="min-h-12 rounded-full bg-pine font-semibold text-paper"
+              disabled={pending}
+            >
               {pending ? 'Saving…' : 'Save and see prices'}
             </button>
           </form>
@@ -1005,7 +1107,9 @@ export function Checkout({
                           petDeclined: false,
                           addonIds: next
                             ? vehicle.addonIds
-                            : vehicle.addonIds.filter((id) => addons.find((item) => item.id === id)?.slug !== 'pet-hair'),
+                            : vehicle.addonIds.filter(
+                                (id) => addons.find((item) => item.id === id)?.slug !== 'pet-hair',
+                              ),
                         });
                         return;
                       }
@@ -1031,7 +1135,8 @@ export function Checkout({
             ) : null}
             {replacesPopularDefault(recommendation) ? (
               <p role="note" className="rounded-2xl border border-line p-4 text-sm">
-                This vehicle needs an interior service, so that service is selected instead of Deluxe Detail.
+                This vehicle needs an interior service, so that service is selected instead of
+                Deluxe Detail.
               </p>
             ) : null}
             <div className="grid gap-3">
@@ -1122,7 +1227,8 @@ export function Checkout({
                       : [...vehicle.addonIds, addon.id];
                     updateVehicle({
                       addonIds: next,
-                      petDeclined: addon.slug === 'pet-hair' && vehicle.petHair ? on : vehicle.petDeclined,
+                      petDeclined:
+                        addon.slug === 'pet-hair' && vehicle.petHair ? on : vehicle.petDeclined,
                     });
                   }}
                 >
@@ -1151,7 +1257,9 @@ export function Checkout({
               type="button"
               className="min-h-12 rounded-full bg-pine font-semibold text-paper"
               onClick={() => {
-                track('addons_selected', { count: vehicles.reduce((sum, item) => sum + item.addonIds.length, 0) });
+                track('addons_selected', {
+                  count: vehicles.reduce((sum, item) => sum + item.addonIds.length, 0),
+                });
                 setStep(4);
               }}
             >
@@ -1169,8 +1277,20 @@ export function Checkout({
               setStep(5);
             }}
           >
-            <Field label="Street address" name="address" autoComplete="street-address" value={address} onChange={setAddress} />
-            <Field label="City" name="city" autoComplete="address-level2" value={city} onChange={setCity} />
+            <Field
+              label="Street address"
+              name="address"
+              autoComplete="street-address"
+              value={address}
+              onChange={setAddress}
+            />
+            <Field
+              label="City"
+              name="city"
+              autoComplete="address-level2"
+              value={city}
+              onChange={setCity}
+            />
             <Field
               label="ZIP code"
               name="addressZip"
@@ -1216,7 +1336,9 @@ export function Checkout({
             </p>
             <button
               className="min-h-12 rounded-full bg-pine font-semibold text-paper disabled:opacity-40"
-              disabled={!address.trim() || !city.trim() || !present || !/^\d{5}$/.test(addressZip || zip)}
+              disabled={
+                !address.trim() || !city.trim() || !present || !/^\d{5}$/.test(addressZip || zip)
+              }
             >
               Continue to times
             </button>
@@ -1249,7 +1371,8 @@ export function Checkout({
             ) : null}
             {soonest.length === 0 ? (
               <p className="rounded-2xl border border-line p-4 text-sm" role="status">
-                No open windows in this preview. Go back and check the ZIP, or call BAM to find a time.
+                No open windows in this preview. Go back and check the ZIP, or call BAM to find a
+                time.
               </p>
             ) : (
               <div className="grid gap-2" role="radiogroup" aria-label="Earliest windows">
@@ -1267,7 +1390,11 @@ export function Checkout({
                 ))}
               </div>
             )}
-            <button type="button" className="font-semibold text-pine underline" onClick={() => setMoreDates((value) => !value)}>
+            <button
+              type="button"
+              className="font-semibold text-pine underline"
+              onClick={() => setMoreDates((value) => !value)}
+            >
               {moreDates ? 'Hide dates' : 'See more dates'}
             </button>
             {moreDates ? (
@@ -1298,22 +1425,38 @@ export function Checkout({
 
         {steps[step]?.id === 'review' ? (
           <div className="mt-6 grid gap-4">
-            <Summary quote={quote} vehicles={vehicles} sizes={sizes} travelLabel={zipMessage} hold={hold?.label ?? null} />
+            <Summary
+              quote={quote}
+              vehicles={vehicles}
+              sizes={sizes}
+              travelLabel={zipMessage}
+              hold={hold?.label ?? null}
+            />
             <ul className="grid gap-2 text-sm">
               {steps.slice(0, 6).map((item, index) => (
                 <li key={item.id}>
-                  <button type="button" className="font-semibold text-pine underline" onClick={() => setStep(index)}>
+                  <button
+                    type="button"
+                    className="font-semibold text-pine underline"
+                    onClick={() => setStep(index)}
+                  >
                     Edit {item.label.toLowerCase()}
                   </button>
                 </li>
               ))}
             </ul>
-            <p className="text-sm leading-relaxed">{policies.deposit} {policies.payment} {policies.cancellation} {policies.weather}</p>
-            <p className="text-sm">
-              A 25% deposit on {formatCents(total)} is {formatCents(deposit)}. This preview charges $1.00 in test
-              mode. That $1.00 is not the 25% deposit.
+            <p className="text-sm leading-relaxed">
+              {policies.deposit} {policies.payment} {policies.cancellation} {policies.weather}
             </p>
-            <button type="button" className="text-sm font-semibold text-pine underline" onClick={() => setStep(5)}>
+            <p className="text-sm">
+              A 25% deposit on {formatCents(total)} is {formatCents(deposit)}. This preview charges
+              $1.00 in test mode. That $1.00 is not the 25% deposit.
+            </p>
+            <button
+              type="button"
+              className="text-sm font-semibold text-pine underline"
+              onClick={() => setStep(5)}
+            >
               Back
             </button>
             {paymentMode === 'mock' ? (
@@ -1325,7 +1468,10 @@ export function Checkout({
                   await fetch('/api/payments/mock-confirm', {
                     method: 'POST',
                     headers: { 'content-type': 'application/json' },
-                    body: JSON.stringify({ bookingId: booking.id, confirmationToken: booking.token }),
+                    body: JSON.stringify({
+                      bookingId: booking.id,
+                      confirmationToken: booking.token,
+                    }),
                   });
                   track('deposit_succeeded', { test: true });
                   track('booking_confirmed', { test: true });
@@ -1350,7 +1496,11 @@ export function Checkout({
         ) : null}
 
         {step > 0 && step < 6 ? (
-          <button type="button" className="mt-6 text-sm font-semibold text-pine underline" onClick={() => setStep((value) => value - 1)}>
+          <button
+            type="button"
+            className="mt-6 text-sm font-semibold text-pine underline"
+            onClick={() => setStep((value) => value - 1)}
+          >
             Back
           </button>
         ) : null}
@@ -1358,18 +1508,29 @@ export function Checkout({
       <aside className="hidden lg:block">
         {showSummary ? (
           <div className="sticky top-6 rounded-3xl border border-line bg-paper p-4">
-            <Summary quote={quote} vehicles={vehicles} sizes={sizes} travelLabel={zipMessage} hold={hold?.label ?? null} />
+            <Summary
+              quote={quote}
+              vehicles={vehicles}
+              sizes={sizes}
+              travelLabel={zipMessage}
+              hold={hold?.label ?? null}
+            />
           </div>
         ) : travel ? (
           <p className="sticky top-6 rounded-3xl border border-line bg-paper p-4 text-sm leading-relaxed">
             {zipMessage}
           </p>
         ) : (
-          <p className="sticky top-6 text-sm text-ink/70">Prices for your vehicle appear after you choose a service.</p>
+          <p className="sticky top-6 text-sm text-ink/70">
+            Prices for your vehicle appear after you choose a service.
+          </p>
         )}
       </aside>
       {showSummary || travel ? (
-        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-paper p-3 lg:hidden" aria-live="polite">
+        <div
+          className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-paper p-3 lg:hidden"
+          aria-live="polite"
+        >
           <div className="mx-auto grid max-w-xl grid-cols-2 gap-3 text-sm font-semibold">
             {showSummary ? (
               <>
@@ -1451,9 +1612,12 @@ function Summary({
           <p key={item.key}>
             Vehicle {index + 1}
             {item.model ? ` · ${item.model}` : ''}
+            {item.trim ? ` · ${item.trim}` : ''}
             {size ? ` · ${size.name}` : ''}
             {service ? ` · ${service.name}` : ''} {formatCents(priced?.subtotalCents ?? null)}
-            {priced && priced.discountCents > 0 ? ` · 10% off −${formatCents(priced.discountCents)}` : ''}
+            {priced && priced.discountCents > 0
+              ? ` · 10% off −${formatCents(priced.discountCents)}`
+              : ''}
           </p>
         );
       })}

@@ -3,8 +3,8 @@ import { services } from './offers';
 
 /**
  * Working defaults from the Urable price durations (discovery, Dec 15 2026)
- * and the live shop card times. Pet hair and leather have no set duration.
- * Headlight restoration is 0 in Urable, so it adds no time.
+ * and the live shop card times. Bailey set pet hair and leather to 30 minutes
+ * on 2026-12-15. Headlight restoration is 0 in Urable, so it adds no time.
  * Technician count and buffer are still unset.
  */
 export type DurationStatus = 'working_default' | 'needs_owner_input';
@@ -14,7 +14,7 @@ export interface ServiceDurationCell {
   technicianCount: null;
   bufferMinutes: null;
   status: DurationStatus;
-  source: 'urable-discovery-2026-12-15' | 'none';
+  source: 'urable-discovery-2026-12-15' | 'bailey-2026-12-15' | 'none';
 }
 
 const SOURCE = 'urable-discovery-2026-12-15' as const;
@@ -49,6 +49,21 @@ function same(minutes: number): Record<SizeClassId, ServiceDurationCell> {
   return row(SIZE_CLASS_IDS.map(() => minutes));
 }
 
+function baileyRow(minutes: number): Record<SizeClassId, ServiceDurationCell> {
+  return Object.fromEntries(
+    SIZE_CLASS_IDS.map((id) => [
+      id,
+      {
+        minutes,
+        technicianCount: null,
+        bufferMinutes: null,
+        status: 'working_default' as const,
+        source: 'bailey-2026-12-15' as const,
+      },
+    ]),
+  ) as Record<SizeClassId, ServiceDurationCell>;
+}
+
 function emptyRow(): Record<SizeClassId, ServiceDurationCell> {
   return Object.fromEntries(SIZE_CLASS_IDS.map((id) => [id, blank()])) as Record<
     SizeClassId,
@@ -74,14 +89,16 @@ const bySlug: Record<string, Record<SizeClassId, ServiceDurationCell>> = {
   'ceramic-sealant': same(30),
   'truck-bed': same(45),
   'headlight-restoration': same(0),
-  'pet-hair': emptyRow(),
-  'leather-conditioning': emptyRow(),
+  'pet-hair': baileyRow(30),
+  'leather-conditioning': baileyRow(30),
 };
 
-export const serviceDurationMatrix: Record<string, Record<SizeClassId, ServiceDurationCell>> =
-  Object.fromEntries(
-    services.map((service) => [service.slug, bySlug[service.slug] ?? emptyRow()]),
-  );
+export const serviceDurationMatrix: Record<
+  string,
+  Record<SizeClassId, ServiceDurationCell>
+> = Object.fromEntries(
+  services.map((service) => [service.slug, bySlug[service.slug] ?? emptyRow()]),
+);
 
 export interface VisitDuration {
   minutes: number | null;

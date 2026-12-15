@@ -27,12 +27,20 @@ function asVehicles(
     const row = asRecord(item);
     const size = asString(row?.sizeClassId);
     if (!row || !sizes.has(size)) return null;
+    const year = typeof row.year === 'number' && Number.isInteger(row.year) ? row.year : null;
+    const make = asString(row.make).slice(0, 40);
+    const model = asString(row.model).slice(0, 60);
+    const trim = asString(row.trim).slice(0, 40);
     vehicles.push({
       serviceId: asString(row.serviceId),
       sizeClassId: size as SizeClassId,
       addonIds: asStringArray(row.addonIds),
       petHairReported: row.petHairReported === true,
       petHairDeclined: row.petHairDeclined === true,
+      ...(year != null && year >= 1980 && year <= 2035 ? { year } : {}),
+      ...(make ? { make } : {}),
+      ...(model ? { model } : {}),
+      ...(trim ? { trim } : {}),
     });
   }
   return vehicles;

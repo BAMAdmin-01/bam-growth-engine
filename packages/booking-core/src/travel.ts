@@ -52,6 +52,11 @@ export interface TravelConfig {
    * The function must not rewrite the audited rows.
    */
   policyForZip?: (zip: string) => MileagePolicy;
+  /**
+   * Admin-editable fee for a listed ZIP. Applied before the center-mile rule.
+   * Does not change the audited row.
+   */
+  feeOverrides?: readonly { zip: string; feeCents: number }[];
 }
 
 export interface TravelAssessment {
@@ -199,6 +204,21 @@ export function assessTravel(zip: string, config: TravelConfig): TravelAssessmen
         pending: true,
         preliminary: true,
         reason: 'manual_review',
+      };
+    }
+    const override = config.feeOverrides?.find((item) => item.zip === normalized);
+    if (override) {
+      const zone = config.zones.find((item) => item.feeCents === override.feeCents);
+      return {
+        zip: normalized,
+        status: 'estimated',
+        zoneId: zone?.id ?? null,
+        zoneName: zone?.name ?? null,
+        outcome: override.feeCents === 0 ? 'included' : 'fee',
+        feeCents: override.feeCents,
+        pending: false,
+        preliminary: false,
+        reason: 'estimated',
       };
     }
     if (row.spansMultipleTiers) {

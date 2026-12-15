@@ -165,7 +165,8 @@ export class BookingEngine {
     const capacity = this.deps.concurrentJobs ?? 1;
     const windows = generateWindows(now, schedule, durationMinutes).map((window) => ({
       ...window,
-      available: blocking.filter((reservation) => rangesOverlap(reservation, window)).length < capacity,
+      available:
+        blocking.filter((reservation) => rangesOverlap(reservation, window)).length < capacity,
     }));
     const byDate = new Map<string, typeof windows>();
     for (const window of windows) {
@@ -250,6 +251,10 @@ export class BookingEngine {
       addonIds: string[];
       petHairReported?: boolean;
       petHairDeclined?: boolean;
+      year?: number;
+      make?: string;
+      model?: string;
+      trim?: string;
     }>;
     zip: string;
     contact: ContactInput;
@@ -466,6 +471,10 @@ export class BookingEngine {
       addonIds: string[];
       petHairReported?: boolean;
       petHairDeclined?: boolean;
+      year?: number;
+      make?: string;
+      model?: string;
+      trim?: string;
     }>,
     travelFeeCents: number | null,
     travelPending: boolean,
@@ -510,6 +519,10 @@ export class BookingEngine {
         addonIds: vehicle.addonIds,
         petHairReported: vehicle.petHairReported === true,
         petHairDeclined: vehicle.petHairDeclined === true,
+        ...(vehicle.year != null ? { year: vehicle.year } : {}),
+        ...(vehicle.make ? { make: vehicle.make } : {}),
+        ...(vehicle.model ? { model: vehicle.model } : {}),
+        ...(vehicle.trim ? { trim: vehicle.trim } : {}),
         subtotalCents: pricedVehicle?.subtotalCents ?? null,
         discountCents: pricedVehicle?.discountCents ?? 0,
         totalCents: pricedVehicle?.totalCents ?? null,

@@ -60,16 +60,25 @@ export const sizeClasses: Array<{ id: SizeClassId; name: string; description: st
 ];
 
 /**
- * Arrival grid observed on the Urable shop, Dec 15 2026.
- * End-of-day 4:30 PM is provisional: a 2-hour job can start at 2:30, a 5-hour job cannot.
+ * Arrival grid from the Urable shop, Dec 15 2026, with Bailey's sunset rule.
+ * Lexington city center is the published point 38°02′25″N 84°30′11″W.
+ * It is not the internal routing origin.
+ * When local sunset is after 7:00 PM, the last weekday slot is 3:00–5:00 PM.
+ * Otherwise it is 2:30–4:30 PM. Saturday stays 7:30 and 11:00. Sunday is closed.
  * Lead time of 2 days matches the shortest job that day. Jan 1 was only partly blocked.
  */
 const weekdays = [1, 2, 3, 4, 5];
+/** 38°02′25″N 84°30′11″W */
+const lexingtonCityCenter = {
+  latitude: 38 + 2 / 60 + 25 / 3600,
+  longitude: -(84 + 30 / 60 + 11 / 3600),
+};
 export const schedule: Schedule = {
   timeZone: BUSINESS_TIME_ZONE,
   openWeekdays: [1, 2, 3, 4, 5, 6],
   horizonDays: 21,
   leadTimeDays: 2,
+  /** Saturday, and any day without the last weekday slot, still finishes by 4:30 PM. */
   endOfDayMinute: 16 * 60 + 30,
   blackoutDates: ['2026-12-25', '2026-12-26', '2027-01-01'],
   windows: [
@@ -87,14 +96,26 @@ export const schedule: Schedule = {
       endMinute: 13 * 60,
       weekdays: [...weekdays, 6],
     },
-    {
+  ],
+  daylightLastSlot: {
+    latitude: lexingtonCityCenter.latitude,
+    longitude: lexingtonCityCenter.longitude,
+    sunsetThresholdMinute: 19 * 60,
+    afterThreshold: {
+      id: 'afternoon-late',
+      label: 'Arrive 3:00–5:00 PM',
+      startMinute: 15 * 60,
+      endMinute: 17 * 60,
+      weekdays,
+    },
+    atOrBeforeThreshold: {
       id: 'afternoon',
       label: 'Arrive 2:30–4:30 PM',
       startMinute: 14 * 60 + 30,
       endMinute: 16 * 60 + 30,
       weekdays,
     },
-  ],
+  },
 };
 
 export const scheduleConfirmed = false;

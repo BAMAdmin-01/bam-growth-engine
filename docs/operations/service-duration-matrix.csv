@@ -6,7 +6,7 @@ interior,Essentials Interior,120,120,150,180,150,180,,,working_default,urable-di
 interior-deluxe,Deluxe Interior,180,180,210,240,210,240,,,working_default,urable-discovery-2026-12-15
 exterior,Deluxe Exterior,120,120,120,120,120,120,,,working_default,urable-discovery-2026-12-15
 bam-exterior,BAM Exterior,180,180,180,180,180,180,,,working_default,urable-discovery-2026-12-15
-pet-hair,Pet Hair Removal,,,,,,,,,needs_owner_input,none
+pet-hair,Pet Hair Removal,30,30,30,30,30,30,,,working_default,bailey-2026-12-15
 headlight-restoration,Headlight Restoration,0,0,0,0,0,0,,,working_default,urable-discovery-2026-12-15
 stain-odor,Stain Removal,60,60,60,60,60,60,,,working_default,urable-discovery-2026-12-15
 ceramic-sealant,Ceramic Sealant,30,30,30,30,30,30,,,working_default,urable-discovery-2026-12-15
@@ -14,6 +14,6 @@ hot-mess,Hot Mess!,30,30,30,30,30,30,,,working_default,urable-discovery-2026-12-
 its-wrecked,It's Wrecked!,60,60,60,60,60,60,,,working_default,urable-discovery-2026-12-15
 shampooing,Shampooing,30,30,30,30,30,30,,,working_default,urable-discovery-2026-12-15
 air-purification,Interior Air Purification,60,60,60,60,60,60,,,working_default,urable-discovery-2026-12-15
-leather-conditioning,Leather Conditioning,,,,,,,,,needs_owner_input,none
+leather-conditioning,Leather Conditioning,30,30,30,30,30,30,,,working_default,bailey-2026-12-15
 uv-dressing,Interior Dressing and UV Protectant,30,30,30,30,30,30,,,working_default,urable-discovery-2026-12-15
 truck-bed,Truck Bed Cleaning,45,45,45,45,45,45,,,working_default,urable-discovery-2026-12-15

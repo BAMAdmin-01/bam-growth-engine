@@ -23,6 +23,10 @@ export interface BookedVehicle {
   addonIds: string[];
   petHairReported: boolean;
   petHairDeclined: boolean;
+  year?: number;
+  make?: string;
+  model?: string;
+  trim?: string;
   subtotalCents: number | null;
   discountCents: number;
   totalCents: number | null;

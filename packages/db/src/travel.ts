@@ -36,11 +36,20 @@ export const zipZoneMappings = serviceAreaZips.flatMap((row) => {
   return [{ zip: row.zip, zoneId: `zone_${row.preliminaryTier}` }];
 });
 
+/**
+ * Fee overrides sit above the audit. They do not change miles or preliminary fees.
+ * Bailey, 2026-12-15: Berea 40403 is $35 instead of a quote.
+ */
+export const zipFeeOverrides = [
+  { zip: '40403', feeCents: 3500, note: 'Bailey 2026-12-15. Berea is $35 instead of a quote.' },
+] as const;
+
 export const travelConfig: TravelConfig = {
   zones: travelZones,
   zips: serviceAreaZips,
   mappings: zipZoneMappings,
   policyForZip: mileagePolicyForZip,
+  feeOverrides: zipFeeOverrides,
 };
 
 /**
@@ -72,8 +81,7 @@ export const travelCopy = {
   included: 'Travel is included for this ZIP, once for the visit.',
   custom:
     'This ZIP is beyond 45 miles or is not on our list. You can request a quote. It is not turned away. Travel is still once for the visit.',
-  review:
-    'This ZIP is not on our list. You can request a quote. It is not turned away.',
+  review: 'This ZIP is not on our list. You can request a quote. It is not turned away.',
   manualReview:
     'This ZIP needs a manual check before we set a travel fee. You can request a quote. It is not turned away.',
   spanning: 'The travel fee is based on the ZIP.',
