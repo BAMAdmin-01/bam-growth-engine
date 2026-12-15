@@ -8,7 +8,7 @@ import {
   readJson,
   sameOrigin,
 } from '@/lib/http';
-import { policies, realtimeWindowsForDuration } from '@bam/db/catalog';
+import { availabilityCapacity, policies, realtimeWindowsForDuration } from '@bam/db/catalog';
 import { getRuntime } from '@/lib/runtime';
 
 export async function POST(req: Request) {
@@ -26,5 +26,6 @@ export async function POST(req: Request) {
     message,
     realtimeDurationSlots: realtimeWindowsForDuration(null),
     durationStatus: 'needs_owner_input' as const,
+    capacity: availabilityCapacity.concurrentJobs,
   });
 }

@@ -63,7 +63,8 @@ function messageFor(zoneName: string, feeCents: number | null, same: boolean): s
 }
 
 /**
- * Actual road miles replace the preliminary ZIP tier.
+ * Parked on 2026-12-15. Checkout does not call this.
+ * The travel fee is the audited ZIP-center tier, not a route to the customer.
  * A failed geocode, a missing route, or a timeout never becomes a straight-line fee.
  */
 export async function resolveTravelFeeForAddress(input: {

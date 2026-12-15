@@ -20,8 +20,9 @@ export function earliestDemoWindows(days: DemoDay[], limit = 4): DemoWindow[] {
   return open.slice(0, limit);
 }
 
-/** Crew count is configuration, not a guessed technician list. */
+/** One job at a time. Bailey, 2026-12-15. Slot times are unchanged. */
 export const demoCrewCapacity = {
-  crews: null as number | null,
-  source: 'needs_owner_input' as const,
+  crews: 1,
+  concurrentJobs: 1,
+  source: 'bailey_2026-12-15' as const,
 };

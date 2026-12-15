@@ -10,6 +10,7 @@ import { BUSINESS_TIME_ZONE } from '@bam/booking-core';
 import {
   CREW_ID,
   depositBasisPoints,
+  availabilityCapacity,
   multiVehicleDiscount,
   onlineBooking,
   policies,
@@ -67,6 +68,7 @@ export function getRuntime(): Runtime {
         displayDepositBasisPoints: policies.depositPercent * 100,
         multiVehicleDiscountBasisPoints: multiVehicleDiscount.rateBasisPoints,
         maxOnlineVehicles: onlineBooking.maxVehicles,
+        concurrentJobs: availabilityCapacity.concurrentJobs,
         production: isProduction(),
         allowPlaceholderCheckout: allowPlaceholderCheckout(),
         tokenSecret: secret,

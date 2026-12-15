@@ -60,8 +60,9 @@ describe('booking step order', () => {
     expect(quote.subtotalCents).toBe(24900 * 2 + 3500);
     expect(assessTravel('40502', travelConfig)?.feeCents).toBe(0);
     expect(assessTravel('90210', travelConfig)?.reason).toBe('unknown_zip');
-    expect(travelCopy.preliminary).toMatch(/preliminary estimate/i);
-    expect(travelCopy.review).toMatch(/not qualify for free travel/i);
+    expect(travelCopy.preliminary).toMatch(/based on the ZIP/i);
+    expect(travelCopy.review).toMatch(/not turned away/i);
+    expect(JSON.stringify(travelCopy)).not.toMatch(/service address|after address/i);
     expect(JSON.stringify(travelCopy)).not.toMatch(/Hays/);
   });
 });

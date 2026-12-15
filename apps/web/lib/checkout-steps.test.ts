@@ -48,7 +48,8 @@ describe('approved checkout', () => {
       '11:00 AM',
     ]);
     expect(demoAvailabilityLabel).toMatch(/Nothing is written to Urable/i);
-    expect(demoCrewCapacity.crews).toBeNull();
+    expect(demoCrewCapacity.crews).toBe(1);
+    expect(demoCrewCapacity.concurrentJobs).toBe(1);
   });
 
   it('names the twelve funnel events without contact fields', () => {

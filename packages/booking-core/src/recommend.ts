@@ -107,6 +107,19 @@ export function recommendForConditions(
   };
 }
 
+const interiorOnlySlugs = new Set(['interior', 'interior-deluxe']);
+
+/**
+ * Most popular stays selected unless every recommended service is interior-only.
+ * Routine, heavy soil, paint, and pet hair do not clear that bar.
+ */
+export function replacesPopularDefault(recommendation: ConditionRecommendation): boolean {
+  return (
+    recommendation.serviceSlugs.length > 0 &&
+    recommendation.serviceSlugs.every((slug) => interiorOnlySlugs.has(slug))
+  );
+}
+
 /** PII-free properties for condition_assessment_completed. No prices, names, or addresses. */
 export function conditionAssessmentProperties(input: {
   conditions: VehicleConditions;

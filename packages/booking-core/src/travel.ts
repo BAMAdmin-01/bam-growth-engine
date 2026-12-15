@@ -47,6 +47,11 @@ export interface TravelConfig {
   /** Used when the full ZIP audit rows are not loaded. */
   mappings?: ZipZoneMapping[];
   zips?: AuditedServiceAreaZip[];
+  /**
+   * Priority markets use the 30-mile table. Standard ZIPs use 25.
+   * The function must not rewrite the audited rows.
+   */
+  policyForZip?: (zip: string) => MileagePolicy;
 }
 
 export interface TravelAssessment {
@@ -197,16 +202,47 @@ export function assessTravel(zip: string, config: TravelConfig): TravelAssessmen
       };
     }
     if (row.spansMultipleTiers) {
+      if (row.townCenterDrivingMiles == null) {
+        return {
+          zip: normalized,
+          status: 'review_required',
+          zoneId: null,
+          zoneName: null,
+          outcome: 'review_required',
+          feeCents: null,
+          pending: true,
+          preliminary: false,
+          reason: 'manual_review',
+        };
+      }
+      const policy = config.policyForZip?.(normalized) ?? standardMileagePolicy;
+      const priced = feeForUnroundedMiles(row.townCenterDrivingMiles, policy);
+      if (priced.outcome === 'custom_quote' || priced.feeCents === null) {
+        return {
+          zip: normalized,
+          status: 'review_required',
+          zoneId: 'zone_4',
+          zoneName: 'Zone 4',
+          outcome: 'custom_quote',
+          feeCents: null,
+          pending: true,
+          preliminary: false,
+          reason: 'custom_quote',
+        };
+      }
+      const zone = config.zones.find(
+        (item) => item.outcome === priced.outcome && item.feeCents === priced.feeCents,
+      );
       return {
         zip: normalized,
-        status: 'review_required',
-        zoneId: null,
-        zoneName: null,
-        outcome: 'review_required',
-        feeCents: null,
-        pending: true,
-        preliminary: true,
-        reason: 'address_required',
+        status: 'estimated',
+        zoneId: zone?.id ?? null,
+        zoneName: zone?.name ?? null,
+        outcome: priced.outcome,
+        feeCents: priced.feeCents,
+        pending: false,
+        preliminary: false,
+        reason: 'estimated',
       };
     }
     const zone = config.zones.find((item) => item.id === `zone_${row.preliminaryTier}`);

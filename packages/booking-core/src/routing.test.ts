@@ -54,23 +54,36 @@ describe('verified ZIP travel table', () => {
       preliminaryFeeUsd: 50,
       spansMultipleTiers: true,
     });
-    expect(assessTravel('40370', travelConfig)?.reason).toBe('address_required');
+    expect(assessTravel('40370', travelConfig)).toMatchObject({
+      reason: 'estimated',
+      feeCents: 3500,
+      pending: false,
+    });
     expect(serviceAreaZips.find((row) => row.zip === '40334')).toMatchObject({
       preliminaryTier: 4,
       preliminaryFeeUsd: null,
       spansMultipleTiers: true,
     });
-    expect(assessTravel('40334', travelConfig)?.reason).toBe('address_required');
+    expect(assessTravel('40334', travelConfig)).toMatchObject({
+      reason: 'estimated',
+      feeCents: 5000,
+    });
     expect(serviceAreaZips.find((row) => row.zip === '40356')).toMatchObject({
       preliminaryFeeUsd: 0,
       spansMultipleTiers: true,
     });
-    expect(assessTravel('40356', travelConfig)?.reason).toBe('address_required');
+    expect(assessTravel('40356', travelConfig)).toMatchObject({
+      reason: 'estimated',
+      feeCents: 0,
+    });
     expect(serviceAreaZips.find((row) => row.zip === '40383')).toMatchObject({
       preliminaryFeeUsd: 35,
       spansMultipleTiers: true,
     });
-    expect(assessTravel('40383', travelConfig)?.reason).toBe('address_required');
+    expect(assessTravel('40383', travelConfig)).toMatchObject({
+      reason: 'estimated',
+      feeCents: 0,
+    });
     expect(assessTravel('40410', travelConfig)).toMatchObject({
       reason: 'manual_review',
       feeCents: null,
@@ -88,10 +101,18 @@ describe('verified ZIP travel table', () => {
     expect(JSON.stringify(serviceAreaZips)).not.toMatch(/Hays|2635|Calgary|37\.9844227/);
   });
 
-  it('replaces a multi-tier preliminary fee with the road route, once per visit', async () => {
-    const nicholasville = assessTravel('40356', travelConfig);
-    expect(nicholasville?.reason).toBe('address_required');
-    expect(nicholasville?.feeCents).toBeNull();
+  it('keeps the parked road router able to price a supplied distance, once per visit', async () => {
+    const nicholasville = {
+      zip: '40356',
+      status: 'review_required' as const,
+      zoneId: null,
+      zoneName: null,
+      outcome: 'review_required' as const,
+      feeCents: null,
+      pending: true,
+      preliminary: false,
+      reason: 'manual_review' as const,
+    };
     const raised = await resolveTravelFeeForAddress({
       addressLine1: '1 Main Street',
       city: 'Nicholasville',
@@ -123,7 +144,15 @@ describe('verified ZIP travel table', () => {
     expect(up.travelFeeCents).toBe(3500);
     expect(up.subtotalCents).toBe(24900 * 2 + 3500);
 
-    const versailles = assessTravel('40383', travelConfig);
+    const versailles = {
+      ...nicholasville,
+      zip: '40383',
+      feeCents: 3500,
+      outcome: 'fee' as const,
+      reason: 'estimated' as const,
+      pending: false,
+      status: 'estimated' as const,
+    };
     const lowered = await resolveTravelFeeForAddress({
       addressLine1: '10 Main Street',
       city: 'Versailles',

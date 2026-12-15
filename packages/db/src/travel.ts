@@ -1,5 +1,4 @@
 import {
-  feeForUnroundedMiles,
   priorityMileagePolicy,
   standardMileagePolicy,
   type TravelConfig,
@@ -41,6 +40,7 @@ export const travelConfig: TravelConfig = {
   zones: travelZones,
   zips: serviceAreaZips,
   mappings: zipZoneMappings,
+  policyForZip: mileagePolicyForZip,
 };
 
 /**
@@ -67,34 +67,29 @@ export function mileagePolicyForZip(zip: string) {
 }
 
 export const travelCopy = {
-  preliminary:
-    'ZIP classifications are a preliminary estimate. Actual driving mileage determines the final travel fee.',
-  included: 'Zone 1. Preliminary travel fee $0, once for this visit.',
+  basedOnZip: 'The travel fee is based on the ZIP.',
+  preliminary: 'The travel fee is based on the ZIP.',
+  included: 'Travel is included for this ZIP, once for the visit.',
   custom:
-    'This distance needs a custom quote. We will confirm the travel fee. It is charged once for the visit, not per vehicle.',
+    'This ZIP is beyond 45 miles or is not on our list. You can request a quote. It is not turned away. Travel is still once for the visit.',
   review:
-    'This ZIP is not on the preliminary list. It does not qualify for free travel, and it is not turned away. We will confirm the travel fee.',
+    'This ZIP is not on our list. You can request a quote. It is not turned away.',
   manualReview:
-    'This ZIP is on the list, but it needs a manual check before we set a travel fee. It is not free, and it is not turned away.',
-  spanning:
-    'This ZIP covers more than one travel zone. The final travel fee, or complimentary travel, is confirmed when you enter the service address. The ZIP alone does not set it.',
-  priorityLikely:
-    'This is a priority area. Complimentary travel is likely when the drive is within 30 miles. The final travel fee is determined by verifying the actual service address. The ZIP alone does not guarantee it.',
-  priorityFee:
-    'This is a priority area. The ZIP estimate follows the 30-mile complimentary rule, and a fee may apply beyond that. The final travel fee is determined by verifying the actual service address. The ZIP alone does not guarantee it.',
+    'This ZIP needs a manual check before we set a travel fee. You can request a quote. It is not turned away.',
+  spanning: 'The travel fee is based on the ZIP.',
+  priorityLikely: 'The travel fee is based on the ZIP.',
+  priorityFee: 'The travel fee is based on the ZIP.',
 } as const;
 
 /**
- * Customer copy for a priority ZIP before the street address is known.
- * Uses the audited representative miles with the 30-mile rule. Does not change
- * those miles, and does not lock a fee while the ZIP spans more than one zone.
+ * Priority ZIPs still use the 30-mile table, applied to the ZIP-center miles
+ * inside assessTravel. This sentence no longer waits on a street address.
+ * It does not change the audited miles.
  */
 export function preliminaryPriorityMessage(zip: string): string | null {
   const normalized = zip.trim();
   if (!isPriorityMarketZip(normalized)) return null;
   const row = serviceAreaZips.find((item) => item.zip === normalized);
-  if (!row || !row.spansMultipleTiers || row.representativeDrivingMiles === null) return null;
-  const fee = feeForUnroundedMiles(row.representativeDrivingMiles, priorityMileagePolicy);
-  if (fee.outcome === 'included') return travelCopy.priorityLikely;
-  return travelCopy.priorityFee;
+  if (!row) return null;
+  return travelCopy.basedOnZip;
 }

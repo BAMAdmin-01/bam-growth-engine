@@ -150,6 +150,12 @@ export const depositBasisPoints: number | null = null;
 /** Online checkout cap. More than this is a quote, not a website booking. */
 export const onlineBooking = { maxVehicles: 2 } as const;
 
+/**
+ * One job at a time, one crew. Bailey, 2026-12-15.
+ * Slot times are unchanged. A second overlapping job is not offered.
+ */
+export const availabilityCapacity = { concurrentJobs: 1, crews: 1 } as const;
+
 export const multiVehicleDiscount = {
   rate: 0.1,
   rateBasisPoints: 1000,
@@ -208,6 +214,13 @@ export {
   travelZones,
   zipZoneMappings,
 } from './travel';
+
+export {
+  serviceAreaPlaceNames,
+  zipAreaFeeNote,
+  zipAreaWelcome,
+  zipFeeSentence,
+} from './service-area-places';
 
 export const announcement: { enabled: boolean; text: string; href: string } = {
   enabled: false,

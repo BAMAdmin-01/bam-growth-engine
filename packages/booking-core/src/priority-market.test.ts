@@ -73,22 +73,19 @@ describe('priority growth markets', () => {
       expect(feeForUnroundedMiles(30.01, mileagePolicyForZip(zip)).feeCents).toBe(3500);
       const row = serviceAreaZips.find((item) => item.zip === zip);
       expect(row?.spansMultipleTiers).toBe(true);
-      expect(assessTravel(zip, travelConfig)).toMatchObject({
-        reason: 'address_required',
-        feeCents: null,
-        pending: true,
-      });
+      const assessed = assessTravel(zip, travelConfig);
+      expect(assessed?.reason).toBe('estimated');
+      expect(assessed?.pending).toBe(false);
+      expect(assessed?.feeCents).toBe(0);
     }
     expect(before?.representativeDrivingMiles).toBe(27.3);
+    expect(before?.townCenterDrivingMiles).toBe(22.4);
     expect(before?.preliminaryFeeUsd).toBe(35);
-    expect(travelCopy.spanning).toMatch(/does not set it/i);
-    expect(travelCopy.spanning).not.toMatch(/\$0|\$35|\$50/);
+    expect(travelCopy.basedOnZip).toMatch(/based on the ZIP/i);
+    expect(travelCopy.basedOnZip).not.toMatch(/address/i);
     for (const zip of ['40324', '40347', '40361', '40383', '40475', '40356', '40391']) {
-      const message = preliminaryPriorityMessage(zip);
-      expect(message).toMatch(/complimentary travel is likely/i);
-      expect(message).toMatch(/actual service address/i);
-      expect(message).toMatch(/does not guarantee/i);
-      expect(assessTravel(zip, travelConfig)?.feeCents).toBeNull();
+      expect(preliminaryPriorityMessage(zip)).toMatch(/based on the ZIP/i);
+      expect(assessTravel(zip, travelConfig)?.feeCents).toBe(0);
     }
     expect(preliminaryPriorityMessage('40502')).toBeNull();
     const source = readFileSync(

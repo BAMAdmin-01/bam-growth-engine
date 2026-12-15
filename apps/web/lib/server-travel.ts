@@ -1,28 +1,24 @@
-import { zipNeedsManualReview } from '@bam/booking-core/travel';
-import { createRoadRoutingProvider, resolveTravelFeeForAddress } from '@bam/booking-core/routing';
 import { assessTravel } from '@bam/booking-core/travel';
-import { mileagePolicyForZip, travelConfig } from '@bam/db/catalog';
-import { travelOrigin } from '@bam/db/travel-origin';
+import { travelConfig, zipFeeSentence } from '@bam/db/catalog';
 
-/** Server-side fee. The browser estimate is not the charge. */
-export async function validateTravelFee(input: {
-  addressLine1: string;
-  city: string;
-  zip: string;
-}) {
-  const preliminary = assessTravel(input.zip, travelConfig);
-  const row = travelConfig.zips?.find((item) => item.zip === input.zip.trim());
-  return resolveTravelFeeForAddress({
-    addressLine1: input.addressLine1,
-    city: input.city,
-    region: 'KY',
-    zip: input.zip,
-    zones: travelConfig.zones,
-    origin: { lat: travelOrigin.lat, lon: travelOrigin.lon },
-    provider: createRoadRoutingProvider(),
-    preliminary,
-    policy: mileagePolicyForZip(input.zip.trim()),
-    forceManualReview: row ? zipNeedsManualReview(row) : false,
-    timeoutMs: 4000,
-  });
+/**
+ * ZIP-center fee. No geocoding and no road route.
+ * The routing module stays in the repo and is not called from checkout.
+ * Decision: 2026-12-15.
+ */
+export function validateTravelFee(zip: string) {
+  const assessment = assessTravel(zip, travelConfig);
+  const travelFeeCents = assessment?.feeCents ?? null;
+  const pending = !assessment || assessment.pending || travelFeeCents === null;
+  return {
+    verificationStatus: pending ? ('manual_review_required' as const) : ('verified' as const),
+    overrideApplied: false,
+    travelFeeUsd: travelFeeCents === null ? null : travelFeeCents / 100,
+    travelFeeCents,
+    drivingMiles: null,
+    feeChange: 'same' as const,
+    zoneId: assessment?.zoneId ?? null,
+    zoneName: assessment?.zoneName ?? null,
+    message: assessment ? zipFeeSentence(assessment.zip) : 'Enter a 5-digit ZIP code.',
+  };
 }

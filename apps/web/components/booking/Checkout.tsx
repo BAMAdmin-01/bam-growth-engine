@@ -5,10 +5,11 @@ import {
   multiVehicleDiscount,
   onlineBooking,
   policies,
-  preliminaryPriorityMessage,
+  serviceAreaPlaceNames,
   services as catalogServices,
   travelConfig,
-  travelCopy,
+  zipAreaWelcome,
+  zipFeeSentence,
 } from '@bam/db/catalog';
 import { assessTravel, type TravelAssessment } from '@bam/booking-core/travel';
 import { formatCents, quoteVisit, type SizeClassId } from '@bam/booking-core/quote';
@@ -17,8 +18,8 @@ import {
   conditionPrompt,
   petHairDeclineNotice,
   recommendForConditions,
+  replacesPopularDefault,
   showPetHairDecline,
-  whyThisFitsLabel,
   type ConditionChoiceId,
 } from '@bam/booking-core/recommend';
 import { checkoutSteps } from '@/lib/checkout-steps';
@@ -40,16 +41,6 @@ const popularModels: Record<string, string[]> = {
   Hyundai: ['Tucson', 'Santa Fe'],
   Jeep: ['Wrangler', 'Grand Cherokee'],
 };
-const servicePhoto: Record<string, { src: string; alt: string }> = {
-  essentials: { src: '/images/hero-kia-telluride.webp', alt: 'A finished Kia Telluride in a driveway' },
-  deluxe: { src: '/images/bmw-750-profile.webp', alt: 'A finished BMW sedan in profile' },
-  'bam-detail': { src: '/images/rav4-reflections.webp', alt: 'A finished Toyota RAV4 with clear reflections' },
-  interior: { src: '/images/camry-cockpit.webp', alt: 'A cleaned Camry cabin' },
-  'interior-deluxe': { src: '/images/interior-rogue.webp', alt: 'A cleaned Nissan Rogue interior' },
-  exterior: { src: '/images/tacoma-front.webp', alt: 'A finished Toyota Tacoma' },
-  'bam-exterior': { src: '/images/driveway-vw.webp', alt: 'A finished Volkswagen in a driveway' },
-};
-
 interface Choice {
   id: string;
   slug: string;
@@ -68,9 +59,28 @@ interface VehicleDraft {
   petHair: boolean;
   petDeclined: boolean;
   serviceId: string | null;
+  serviceChosen?: boolean;
   addonIds: string[];
   showSizes: boolean;
   restored?: boolean;
+}
+
+function defaultServiceId(item: VehicleDraft): string | null {
+  const recommendation = recommendForConditions(
+    {
+      routine: item.soil === 'routine',
+      heavySoil: item.soil === 'heavySoil',
+      paint: item.soil === 'paint',
+      petHair: item.petHair,
+    },
+    catalogServices,
+  );
+  const deluxe = catalogServices.find((service) => service.slug === 'deluxe' && service.bookable);
+  if (replacesPopularDefault(recommendation)) {
+    const interior = catalogServices.find((service) => service.slug === recommendation.primarySlug);
+    return interior?.id ?? deluxe?.id ?? null;
+  }
+  return deluxe?.id ?? null;
 }
 
 function blankVehicle(): VehicleDraft {
@@ -113,7 +123,12 @@ export function Checkout({
   const [zipOk, setZipOk] = useState(false);
   const [zipMessage, setZipMessage] = useState<string | null>(null);
   const [vehicles, setVehicles] = useState<VehicleDraft[]>([
-    { ...blankVehicle(), serviceId: initialServiceId, sizeId: initialSizeId },
+    {
+      ...blankVehicle(),
+      serviceId: initialServiceId,
+      sizeId: initialSizeId,
+      serviceChosen: Boolean(initialServiceId),
+    },
   ]);
   const [active, setActive] = useState(0);
   const [makeQuery, setMakeQuery] = useState('');
@@ -130,11 +145,12 @@ export function Checkout({
   const [followUp, setFollowUp] = useState(false);
   const [marketing, setMarketing] = useState(false);
   const [address, setAddress] = useState('');
+  const [addressZip, setAddressZip] = useState('');
+  const [feeChangeNote, setFeeChangeNote] = useState<string | null>(null);
   const [city, setCity] = useState('');
   const [access, setAccess] = useState('');
   const [present, setPresent] = useState<'yes' | 'no' | null>(null);
   const [travel, setTravel] = useState<TravelAssessment | null>(null);
-  const [addressChecked, setAddressChecked] = useState(false);
   const [days, setDays] = useState<DemoDay[]>([]);
   const [moreDates, setMoreDates] = useState(false);
   const [hold, setHold] = useState<{ id: string; label: string; start: string; end: string } | null>(
@@ -335,7 +351,9 @@ export function Checkout({
       if (lastZipLookup.current !== value) return;
       setZip(assessment.zip);
       setZipOk(true);
-      setZipMessage(zipCopy(assessment));
+      setTravel(assessment);
+      setZipMessage(zipFeeSentence(assessment.zip));
+      setAddressZip((current) => (current === '' || current === zip ? assessment.zip : current));
       setDays(
         (payload.days ?? []).map((day) => ({
           ...day,
@@ -419,52 +437,18 @@ export function Checkout({
     }
   }
 
-  async function verifyAddress(event: FormEvent) {
-    event.preventDefault();
-    setPending(true);
-    setError(null);
-    try {
-      const response = await fetch('/api/travel-fee', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ addressLine1: address, city, zip }),
-      });
-      const payload = (await response.json()) as Record<string, unknown>;
-      if (!response.ok) throw new Error(String(payload.message ?? 'Could not verify that address.'));
-      const fee = typeof payload.travelFeeCents === 'number' ? payload.travelFeeCents : null;
-      const pendingFee = payload.verificationStatus !== 'verified' || fee === null;
-      setTravel({
-        zip,
-        status: pendingFee ? 'review_required' : 'estimated',
-        zoneId: null,
-        zoneName: null,
-        outcome: pendingFee ? 'review_required' : fee === 0 ? 'included' : 'fee',
-        feeCents: pendingFee ? null : fee,
-        pending: pendingFee,
-        preliminary: false,
-        reason: pendingFee ? 'manual_review' : 'estimated',
-      });
-      setAddressChecked(true);
-      setZipMessage(typeof payload.message === 'string' ? payload.message : null);
-      track('address_verified', { pending: pendingFee });
-    } catch (caught) {
-      setTravel({
-        zip,
-        status: 'review_required',
-        zoneId: null,
-        zoneName: null,
-        outcome: 'review_required',
-        feeCents: null,
-        pending: true,
-        preliminary: false,
-        reason: 'manual_review',
-      });
-      setAddressChecked(true);
-      setZipMessage(travelCopy.manualReview);
-      setError(caught instanceof Error ? caught.message : null);
-    } finally {
-      setPending(false);
+  function applyAddressZip(nextZip: string) {
+    const assessment = assessTravel(nextZip, travelConfig);
+    if (!assessment) return;
+    if (nextZip !== zip) {
+      setFeeChangeNote(`Updated from ${zip}.`);
+    } else {
+      setFeeChangeNote(null);
     }
+    setTravel(assessment);
+    setZip(assessment.zip);
+    setZipOk(true);
+    setZipMessage(zipFeeSentence(assessment.zip));
   }
 
   async function pickWindow(window: { start: string; end: string; label: string }) {
@@ -569,11 +553,14 @@ export function Checkout({
     },
     catalogServices,
   );
-  const orderedServices = [...bookable].sort(
-    (a, b) =>
-      Number(recommendation.serviceSlugs.includes(b.slug)) -
-      Number(recommendation.serviceSlugs.includes(a.slug)),
-  );
+  const orderedServices = [...bookable].sort((a, b) => {
+    if (a.popular !== b.popular) return a.popular ? -1 : 1;
+    if (a.group === 'full' && b.group !== 'full') return -1;
+    if (b.group === 'full' && a.group !== 'full') return 1;
+    return a.name.localeCompare(b.name);
+  });
+  const areaWelcome = /^\d{5}$/.test(zip) ? zipAreaWelcome(zip) : null;
+  const placeNames = serviceAreaPlaceNames();
   const soonest = days
     .flatMap((day) =>
       day.windows
@@ -581,6 +568,26 @@ export function Checkout({
         .map((window) => ({ ...window, when: `${day.date} · ${window.label}` })),
     )
     .slice(0, 4);
+  useEffect(() => {
+    if (steps[step]?.id !== 'service') return;
+    setVehicles((current) => {
+      let changed = false;
+      const next = current.map((item) => {
+        if (item.serviceChosen || !item.sizeId) return item;
+        const serviceId = defaultServiceId(item);
+        if (!serviceId || serviceId === item.serviceId) return item;
+        changed = true;
+        const pet = catalogServices.find((service) => service.slug === 'pet-hair');
+        const addonIds =
+          item.petHair && pet && !item.petDeclined
+            ? [...new Set([...item.addonIds, pet.id])]
+            : item.addonIds;
+        return { ...item, serviceId, addonIds };
+      });
+      return changed ? next : current;
+    });
+  }, [step, vehicles]);
+
   const showSummary = step >= 2 && quote !== null;
   const vehicleTabs = (
     <div role="group" aria-label="Vehicles" className="flex flex-wrap gap-2">
@@ -673,15 +680,32 @@ export function Checkout({
                 required
               />
             </label>
-            {pending || zipMessage ? (
+            {pending ? (
               <p className="text-sm leading-relaxed" role="status">
-                {pending ? 'Checking this ZIP…' : zipMessage}
+                Checking this ZIP…
               </p>
             ) : null}
             {error && /^\d{5}$/.test(zip) ? (
               <button type="button" className="min-h-12 rounded-full border border-pine font-semibold text-pine" onClick={() => void lookupZip(zip)}>
                 Check this ZIP again
               </button>
+            ) : null}
+            {areaWelcome && zipMessage ? (
+              <div className="rounded-3xl border border-line bg-paper p-4">
+                <p className="font-serif text-3xl uppercase leading-none">{areaWelcome.headline}</p>
+                <p className="mt-3 text-sm leading-relaxed">{zipMessage}</p>
+                <h2 className="mt-4 text-sm font-semibold">Where we serve</h2>
+                <ul className="mt-2 flex flex-wrap gap-2">
+                  {placeNames.map((name) => (
+                    <li key={name} className="rounded-full border border-line px-3 py-1 text-sm">
+                      {name}
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-2 text-xs text-ink/70">
+                  Towns and cities from the checked ZIP list. Neighborhoods are not listed.
+                </p>
+              </div>
             ) : null}
             <p className="text-sm leading-relaxed">
               Online booking covers {onlineBooking.maxVehicles} vehicles. Each additional vehicle is{' '}
@@ -881,7 +905,7 @@ export function Checkout({
                 setStep(1);
               }}
             >
-              Continue
+              {areaWelcome?.requestQuote ? 'Request a quote' : 'Continue'}
             </button>
           </div>
         ) : null}
@@ -957,49 +981,62 @@ export function Checkout({
                 );
               })}
             </div>
+            {recommendation.primarySlug &&
+            recommendation.primarySlug !== 'deluxe' &&
+            !replacesPopularDefault(recommendation) ? (
+              <p role="note" className="rounded-2xl border border-line p-4 text-sm leading-relaxed">
+                Deluxe Detail stays selected.
+                {recommendation.whyBySlug[recommendation.primarySlug]
+                  ? ` ${catalogServices.find((service) => service.slug === recommendation.primarySlug)?.name} also fits: ${recommendation.whyBySlug[recommendation.primarySlug]}`
+                  : ''}{' '}
+                Tap another service if you want it instead.
+              </p>
+            ) : null}
+            {replacesPopularDefault(recommendation) ? (
+              <p role="note" className="rounded-2xl border border-line p-4 text-sm">
+                This vehicle needs an interior service, so that service is selected instead of Deluxe Detail.
+              </p>
+            ) : null}
             <div className="grid gap-3">
-              {orderedServices.map((service, serviceIndex) => {
+              {orderedServices.map((service) => {
                 const price = vehicle.sizeId ? service.prices[vehicle.sizeId] : null;
-                const recommended = recommendation.serviceSlugs.includes(service.slug);
                 const selected = vehicle.serviceId === service.id;
-                const photo = recommended && serviceIndex === 0 ? servicePhoto[service.slug] : undefined;
                 return (
-                  <button
+                  <div
                     key={service.id}
-                    type="button"
-                    aria-pressed={selected}
-                    className={`rounded-3xl border-2 p-4 text-left ${selected ? 'border-pine bg-[#364E9B14]' : 'border-line bg-paper'}`}
-                    onClick={() => {
-                      const pet = addons.find((item) => item.slug === 'pet-hair');
-                      const addonIds =
-                        vehicle.petHair && pet && !vehicle.petDeclined
-                          ? [...new Set([...vehicle.addonIds, pet.id])]
-                          : vehicle.addonIds;
-                      updateVehicle({ serviceId: service.id, addonIds });
-                      track('service_selected', { service: service.slug });
-                    }}
+                    className={`rounded-3xl border-2 ${selected ? 'border-pine bg-[#364E9B14]' : 'border-line bg-paper'}`}
                   >
-                    {recommended && photo ? (
-                      <img src={photo.src} alt={photo.alt} className="mb-3 h-36 w-full rounded-2xl object-cover" />
-                    ) : null}
-                    <span className="flex items-baseline justify-between gap-3">
-                      <span className="font-semibold">
-                        {selected ? <span aria-hidden="true">✓ </span> : null}
-                        {service.name}
-                        {recommended ? ' · Fits' : ''}
+                    <button
+                      type="button"
+                      aria-pressed={selected}
+                      className="min-h-20 w-full p-4 text-left"
+                      onClick={() => {
+                        const pet = addons.find((item) => item.slug === 'pet-hair');
+                        const addonIds =
+                          vehicle.petHair && pet && !vehicle.petDeclined
+                            ? [...new Set([...vehicle.addonIds, pet.id])]
+                            : vehicle.addonIds;
+                        updateVehicle({ serviceId: service.id, serviceChosen: true, addonIds });
+                        track('service_selected', { service: service.slug });
+                      }}
+                    >
+                      <span className="flex items-baseline justify-between gap-3">
+                        <span className="font-semibold">
+                          {selected ? <span aria-hidden="true">✓ </span> : null}
+                          {service.name}
+                          {service.popular ? (
+                            <span className="ml-2 rounded-full bg-pine px-2 py-1 text-xs font-semibold text-paper">
+                              Most popular
+                            </span>
+                          ) : null}
+                        </span>
+                        <span className="font-semibold tabular-nums">
+                          {price === null || price === undefined ? '' : formatCents(price)}
+                        </span>
                       </span>
-                      <span className="font-semibold tabular-nums">{price === null || price === undefined ? '' : formatCents(price)}</span>
-                    </span>
-                    <span className="mt-1 block text-sm text-ink/75">
-                      Vehicle {active + 1}
-                      {vehicle.model ? ` · ${vehicle.model}` : ''}
-                    </span>
-                    {recommended ? (
-                      <span className="mt-2 block text-sm">
-                        {whyThisFitsLabel}: {recommendation.whyBySlug[service.slug]}
-                      </span>
-                    ) : null}
-                    <details className="mt-2 text-sm">
+                      <span className="mt-1 block text-sm text-ink/75">{service.summary}</span>
+                    </button>
+                    <details className="px-4 pb-4 text-sm">
                       <summary>What is included</summary>
                       <ul className="mt-2 list-disc pl-5">
                         {service.inclusions.map((line) => (
@@ -1007,7 +1044,7 @@ export function Checkout({
                         ))}
                       </ul>
                     </details>
-                  </button>
+                  </div>
                 );
               })}
             </div>
@@ -1081,9 +1118,27 @@ export function Checkout({
         ) : null}
 
         {steps[step]?.id === 'address' ? (
-          <form className="mt-6 grid gap-4" onSubmit={verifyAddress}>
+          <form
+            className="mt-6 grid gap-4"
+            onSubmit={(event) => {
+              event.preventDefault();
+              track('address_verified', { pending: travel?.pending === true });
+              setStep(5);
+            }}
+          >
             <Field label="Street address" name="address" autoComplete="street-address" value={address} onChange={setAddress} />
             <Field label="City" name="city" autoComplete="address-level2" value={city} onChange={setCity} />
+            <Field
+              label="ZIP code"
+              name="addressZip"
+              autoComplete="postal-code"
+              value={addressZip || zip}
+              onChange={(value) => {
+                const next = value.replace(/\D/g, '').slice(0, 5);
+                setAddressZip(next);
+                if (next.length === 5) applyAddressZip(next);
+              }}
+            />
             <label className="grid gap-1 text-sm font-semibold">
               Access information, optional
               <textarea
@@ -1107,31 +1162,18 @@ export function Checkout({
                 </button>
               ))}
             </div>
-            <button className="min-h-12 rounded-full bg-pine font-semibold text-paper" disabled={pending || !present}>
-              {pending ? 'Verifying…' : 'Verify the address'}
-            </button>
             {!present ? (
               <p className="text-sm" role="status">
                 Tell us if you will be there. Access notes are optional.
               </p>
             ) : null}
-            {addressChecked ? (
-              <p className="rounded-2xl border border-line p-4 text-sm leading-relaxed" role="status">
-                {travel?.pending
-                  ? travelCopy.manualReview
-                  : `Travel ${formatCents(travel?.feeCents ?? null)} once for this visit.`}{' '}
-                This fee is set before you choose a time.
-              </p>
-            ) : (
-              <p className="text-sm text-ink/70">
-                We verify driving miles from this address. One fee covers every vehicle on the visit.
-              </p>
-            )}
+            <p className="rounded-2xl border border-line p-4 text-sm leading-relaxed" role="status">
+              {zipMessage ?? 'The travel fee is based on the ZIP.'}
+              {feeChangeNote ? ` ${feeChangeNote}` : ''}
+            </p>
             <button
-              type="button"
-              className="min-h-12 rounded-full border border-pine font-semibold text-pine disabled:opacity-40"
-              disabled={!addressChecked}
-              onClick={() => setStep(5)}
+              className="min-h-12 rounded-full bg-pine font-semibold text-paper disabled:opacity-40"
+              disabled={!address.trim() || !city.trim() || !present || !/^\d{5}$/.test(addressZip || zip)}
             >
               Continue to times
             </button>
@@ -1144,8 +1186,8 @@ export function Checkout({
             {travel ? (
               <p className="text-sm" role="status">
                 {travel.pending
-                  ? 'Travel fee is still under review.'
-                  : `Travel ${formatCents(travel.feeCents)} for this visit.`}
+                  ? 'Travel for this ZIP needs a quote. It is based on the ZIP.'
+                  : `Travel ${formatCents(travel.feeCents)} for this visit. The travel fee is based on the ZIP.`}
               </p>
             ) : null}
             {soonest.length === 0 ? (
@@ -1261,30 +1303,35 @@ export function Checkout({
           <div className="sticky top-6 rounded-3xl border border-line bg-paper p-4">
             <Summary quote={quote} vehicles={vehicles} sizes={sizes} travelLabel={zipMessage} hold={hold?.label ?? null} />
           </div>
+        ) : travel ? (
+          <p className="sticky top-6 rounded-3xl border border-line bg-paper p-4 text-sm leading-relaxed">
+            {zipMessage}
+          </p>
         ) : (
           <p className="sticky top-6 text-sm text-ink/70">Prices for your vehicle appear after you choose a service.</p>
         )}
       </aside>
-      {showSummary ? (
+      {showSummary || travel ? (
         <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-paper p-3 lg:hidden" aria-live="polite">
           <div className="mx-auto grid max-w-xl grid-cols-2 gap-3 text-sm font-semibold">
-            <span>Total {formatCents(total)}</span>
-            <span className="text-right">Deposit {formatCents(deposit)}</span>
+            {showSummary ? (
+              <>
+                <span>Total {formatCents(total)}</span>
+                <span className="text-right">Deposit {formatCents(deposit)}</span>
+              </>
+            ) : (
+              <>
+                <span>
+                  Travel {travel?.pending ? 'Quote' : formatCents(travel?.feeCents ?? null)}
+                </span>
+                <span className="text-right">Based on the ZIP</span>
+              </>
+            )}
           </div>
         </div>
       ) : null}
     </div>
   );
-}
-
-function zipCopy(assessment: TravelAssessment): string {
-  if (assessment.reason === 'address_required') {
-    return preliminaryPriorityMessage(assessment.zip) ?? travelCopy.spanning;
-  }
-  if (assessment.reason === 'manual_review') return travelCopy.manualReview;
-  if (assessment.reason === 'unknown_zip') return travelCopy.review;
-  if (assessment.outcome === 'included') return `${travelCopy.preliminary} ${travelCopy.included}`;
-  return `${travelCopy.preliminary} ${assessment.zoneName ?? 'Estimate'}.`;
 }
 
 function chip(on: boolean): string {
@@ -1355,8 +1402,8 @@ function Summary({
       })}
       <p>
         {quote.travelPending
-          ? 'Travel fee pending until the address is verified. One fee covers the visit.'
-          : `Travel ${formatCents(quote.travelFeeCents)} once for the visit.`}
+          ? 'Travel for this ZIP needs a quote. One fee covers the visit.'
+          : `Travel ${formatCents(quote.travelFeeCents)} once for the visit. The travel fee is based on the ZIP.`}
       </p>
       {quote.travelPending && travelLabel ? <p>{travelLabel}</p> : null}
       {hold ? <p>Window {hold}</p> : null}

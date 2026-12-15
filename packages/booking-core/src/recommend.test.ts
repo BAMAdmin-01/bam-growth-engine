@@ -9,6 +9,7 @@ import {
   petHairNote,
   recommendationIntro,
   recommendForConditions,
+  replacesPopularDefault,
   showPetHairDecline,
   whyThisFitsLabel,
   type VehicleConditions,
@@ -175,5 +176,26 @@ describe('condition recommendations', () => {
     expect(skipped.skipped).toBe(true);
     expect(skipped.conditions).toBe('');
     expect(skipped.recommended_service).toBe('');
+  });
+
+  it('keeps Deluxe Detail selected unless the recommendation is interior only', () => {
+    for (const conditions of [
+      { routine: true, heavySoil: false, paint: false, petHair: false },
+      { routine: false, heavySoil: true, paint: false, petHair: false },
+      { routine: false, heavySoil: false, paint: true, petHair: false },
+      none,
+    ]) {
+      expect(replacesPopularDefault(recommendForConditions(conditions, services))).toBe(false);
+    }
+    expect(
+      replacesPopularDefault({
+        tier: null,
+        primarySlug: 'interior',
+        serviceSlugs: ['interior'],
+        addonSlugs: [],
+        whyBySlug: {},
+        machinePolish: false,
+      }),
+    ).toBe(true);
   });
 });

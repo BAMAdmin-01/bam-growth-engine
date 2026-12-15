@@ -53,11 +53,7 @@ export async function POST(req: Request) {
   if (!body || !contact || !sizes.has(size) || !vehicles) return errorBody('invalid', 400);
   const jar = await cookies();
   const attribution = decodeAttributionCookie(jar.get('bam_attr')?.value);
-  const travel = await validateTravelFee({
-    addressLine1: asString(contact.addressLine1),
-    city: asString(contact.city),
-    zip: asString(body.zip),
-  });
+  const travel = validateTravelFee(asString(body.zip));
   const travelPending = travel.verificationStatus !== 'verified' || travel.travelFeeCents === null;
   const result = await getRuntime().engine.createBooking({
     idempotencyKey: asString(body.idempotencyKey),

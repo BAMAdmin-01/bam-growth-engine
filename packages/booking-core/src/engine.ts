@@ -50,6 +50,8 @@ export interface EngineDeps {
   multiVehicleDiscountBasisPoints: number;
   /** Online checkout cap. Defaults to 2. */
   maxOnlineVehicles?: number;
+  /** Overlapping jobs the one crew can hold. Defaults to 1. */
+  concurrentJobs?: number;
   production: boolean;
   allowPlaceholderCheckout: boolean;
   tokenSecret: string;
@@ -160,9 +162,10 @@ export class BookingEngine {
     const from = now.toISOString();
     const to = new Date(now.getTime() + schedule.horizonDays * 86_400_000).toISOString();
     const blocking = await this.deps.store.listBlockingReservations(this.deps.crewId, from, to);
+    const capacity = this.deps.concurrentJobs ?? 1;
     const windows = generateWindows(now, schedule).map((window) => ({
       ...window,
-      available: !blocking.some((reservation) => rangesOverlap(reservation, window)),
+      available: blocking.filter((reservation) => rangesOverlap(reservation, window)).length < capacity,
     }));
     const byDate = new Map<string, typeof windows>();
     for (const window of windows) {
