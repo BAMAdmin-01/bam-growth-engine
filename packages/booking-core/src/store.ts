@@ -27,6 +27,8 @@ export interface BookedVehicle {
   make?: string;
   model?: string;
   trim?: string;
+  /** Year, make, model, and trim in one string for the shop's Vehicle field. */
+  yearMakeModelTrim?: string;
   subtotalCents: number | null;
   discountCents: number;
   totalCents: number | null;

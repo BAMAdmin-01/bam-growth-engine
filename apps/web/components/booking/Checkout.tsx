@@ -25,12 +25,12 @@ import {
 import { checkoutSteps } from '@/lib/checkout-steps';
 import { demoAvailabilityLabel, type DemoDay } from '@/lib/demo-availability';
 import { dispatchMarketingEvent } from '@/lib/dispatch-marketing-event';
-import { inferSize, vehicleMakes, vehicleYears } from '@/lib/vehicle-size';
+import { inferSize, vehicleYears } from '@/lib/vehicle-size';
+import { OTHER_MAKE, OTHER_MODEL, makesForQuery, popularMakes } from '@/lib/vehicle-catalog';
 import type { MarketingEventName } from '@/lib/marketing-events';
 import { StripePay } from './StripePay';
 
 const steps = checkoutSteps();
-const popularMakes = ['Toyota', 'Honda', 'Ford', 'Chevrolet', 'Kia', 'Nissan', 'Hyundai', 'Jeep'];
 const popularModels: Record<string, string[]> = {
   Toyota: ['Camry', 'RAV4', 'Tacoma', 'Sienna'],
   Honda: ['Accord', 'CR-V', 'Pilot', 'Odyssey'],
@@ -53,7 +53,9 @@ interface VehicleDraft {
   key: string;
   year: number | null;
   make: string;
+  makeIsOther: boolean;
   model: string;
+  modelIsOther: boolean;
   trim: string;
   sizeId: SizeClassId | null;
   soil: Exclude<ConditionChoiceId, 'petHair'> | null;
@@ -89,7 +91,9 @@ function blankVehicle(): VehicleDraft {
     key: crypto.randomUUID(),
     year: null,
     make: '',
+    makeIsOther: false,
     model: '',
+    modelIsOther: false,
     trim: '',
     sizeId: null,
     soil: null,
@@ -136,6 +140,8 @@ export function Checkout({
   const [makeQuery, setMakeQuery] = useState('');
   const [modelQuery, setModelQuery] = useState('');
   const [models, setModels] = useState<string[]>([]);
+  const [modelsUnavailable, setModelsUnavailable] = useState(false);
+  const [modelsLoading, setModelsLoading] = useState(false);
   const [savedContact, setSavedContact] = useState<{
     name: string;
     phone: string;
@@ -210,6 +216,8 @@ export function Checkout({
                 ...blankVehicle(),
                 ...item,
                 trim: item.trim ?? '',
+                makeIsOther: item.makeIsOther === true,
+                modelIsOther: item.modelIsOther === true,
               })),
             );
           }
@@ -277,6 +285,8 @@ export function Checkout({
               make: typeof row.make === 'string' ? row.make : '',
               model: typeof row.model === 'string' ? row.model : '',
               trim: typeof row.trim === 'string' ? row.trim : '',
+              makeIsOther: row.makeIsOther === true,
+              modelIsOther: row.modelIsOther === true,
               sizeId: (typeof row.sizeId === 'string' ? row.sizeId : null) as SizeClassId | null,
               soil: (typeof row.soil === 'string' ? row.soil : null) as VehicleDraft['soil'],
               petHair: row.petHair === true,
@@ -337,18 +347,49 @@ export function Checkout({
 
   function chooseModel(model: string) {
     const size = inferSize(model);
-    updateVehicle({ model, sizeId: size, showSizes: size === null });
+    updateVehicle({ model, modelIsOther: false, sizeId: size, showSizes: size === null });
     setModelQuery('');
   }
 
-  async function searchModels(make: string) {
-    if (!vehicle.year || !make) return;
-    const response = await fetch(
-      `/api/vehicle-models?make=${encodeURIComponent(make)}&year=${vehicle.year}`,
-    );
-    const payload = (await response.json()) as { models?: string[] };
-    setModels(payload.models ?? []);
+  function chooseCustomModel(model: string) {
+    const size = inferSize(model);
+    updateVehicle({ model, modelIsOther: true, sizeId: size, showSizes: size === null });
   }
+
+  useEffect(() => {
+    if (!vehicle?.year || !vehicle.make || vehicle.makeIsOther) {
+      setModels([]);
+      setModelsUnavailable(false);
+      setModelsLoading(false);
+      return;
+    }
+    const controller = new AbortController();
+    setModelsLoading(true);
+    setModelsUnavailable(false);
+    void (async () => {
+      try {
+        const response = await fetch(
+          `/api/vehicle-models?make=${encodeURIComponent(vehicle.make)}&year=${vehicle.year}`,
+          { signal: controller.signal },
+        );
+        const payload = (await response.json()) as { models?: string[]; unavailable?: boolean };
+        if (!response.ok || payload.unavailable) {
+          setModels([]);
+          setModelsUnavailable(true);
+          return;
+        }
+        setModels(payload.models ?? []);
+        setModelsUnavailable(false);
+      } catch (caught) {
+        if (caught instanceof DOMException && caught.name === 'AbortError') return;
+        setModels([]);
+        setModelsUnavailable(true);
+      } finally {
+        if (!controller.signal.aborted) setModelsLoading(false);
+      }
+    })();
+    return () => controller.abort();
+  }, [vehicle?.year, vehicle?.make, vehicle?.makeIsOther]);
 
   async function lookupZip(value: string) {
     if (lastZipLookup.current === value) return;
@@ -830,7 +871,15 @@ export function Checkout({
                       role="radio"
                       aria-checked={vehicle.year === year}
                       className={chip(vehicle.year === year)}
-                      onClick={() => updateVehicle({ year })}
+                      onClick={() =>
+                        updateVehicle({
+                          year,
+                          model: '',
+                          modelIsOther: false,
+                          sizeId: null,
+                          showSizes: false,
+                        })
+                      }
                     >
                       {vehicle.year === year ? <span aria-hidden="true">✓ </span> : null}
                       {year}
@@ -846,7 +895,15 @@ export function Checkout({
                       ? vehicle.year
                       : ''
                   }
-                  onChange={(event) => updateVehicle({ year: Number(event.target.value) })}
+                  onChange={(event) =>
+                    updateVehicle({
+                      year: Number(event.target.value),
+                      model: '',
+                      modelIsOther: false,
+                      sizeId: null,
+                      showSizes: false,
+                    })
+                  }
                 >
                   <option value="">Choose a year</option>
                   {vehicleYears()
@@ -866,100 +923,200 @@ export function Checkout({
                   <button
                     key={make}
                     type="button"
-                    className={chip(vehicle.make === make)}
+                    className={chip(vehicle.make === make && !vehicle.makeIsOther)}
                     onClick={() => {
-                      updateVehicle({ make, model: '', sizeId: null });
-                      void searchModels(make);
+                      updateVehicle({
+                        make,
+                        makeIsOther: false,
+                        model: '',
+                        modelIsOther: false,
+                        sizeId: null,
+                        showSizes: false,
+                      });
+                      setMakeQuery('');
                     }}
                   >
-                    {vehicle.make === make ? <span aria-hidden="true">✓ </span> : null}
+                    {vehicle.make === make && !vehicle.makeIsOther ? (
+                      <span aria-hidden="true">✓ </span>
+                    ) : null}
                     {make}
                   </button>
                 ))}
+                <button
+                  type="button"
+                  className={chip(vehicle.makeIsOther)}
+                  onClick={() =>
+                    updateVehicle({
+                      make: '',
+                      makeIsOther: true,
+                      model: '',
+                      modelIsOther: true,
+                      sizeId: null,
+                      showSizes: false,
+                    })
+                  }
+                >
+                  {vehicle.makeIsOther ? <span aria-hidden="true">✓ </span> : null}
+                  {OTHER_MAKE}
+                </button>
               </div>
-              <label className="mt-3 grid gap-1 text-sm font-semibold">
-                Search all makes
+              {vehicle.makeIsOther ? (
                 <input
-                  className="min-h-12 rounded-2xl border border-line px-4 font-normal"
-                  value={makeQuery}
-                  onChange={(event) => setMakeQuery(event.target.value)}
-                  role="combobox"
-                  aria-expanded={makeQuery.length > 0}
-                  aria-controls="make-list"
+                  className="mt-3 min-h-12 w-full rounded-2xl border border-line px-4 font-normal"
+                  value={vehicle.make}
+                  maxLength={80}
+                  autoComplete="off"
+                  aria-label="Make"
+                  placeholder="Type the make"
+                  onChange={(event) =>
+                    updateVehicle({
+                      make: event.target.value,
+                      model: '',
+                      sizeId: null,
+                      showSizes: false,
+                    })
+                  }
                 />
-              </label>
-              {makeQuery ? (
-                <ul id="make-list" role="listbox" className="mt-2 rounded-2xl border border-line">
-                  {vehicleMakes
-                    .filter((make) => make.toLowerCase().includes(makeQuery.toLowerCase()))
-                    .slice(0, 8)
-                    .map((make) => (
-                      <li key={make}>
-                        <button
-                          type="button"
-                          className="min-h-11 w-full px-4 text-left"
-                          onClick={() => {
-                            updateVehicle({ make, model: '', sizeId: null });
-                            setMakeQuery('');
-                            void searchModels(make);
-                          }}
-                        >
-                          {make}
-                        </button>
-                      </li>
-                    ))}
-                </ul>
-              ) : null}
-            </div>
-            {vehicle.make ? (
-              <div>
-                <p className="text-sm font-semibold">Model</p>
-                <div className="mt-2 flex flex-wrap gap-2">
-                  {(popularModels[vehicle.make] ?? []).map((model) => (
-                    <button
-                      key={model}
-                      type="button"
-                      className={chip(vehicle.model === model)}
-                      onClick={() => chooseModel(model)}
+              ) : (
+                <>
+                  <label className="mt-3 grid gap-1 text-sm font-semibold">
+                    Search all makes
+                    <input
+                      className="min-h-12 rounded-2xl border border-line px-4 font-normal"
+                      value={makeQuery}
+                      onChange={(event) => setMakeQuery(event.target.value)}
+                      role="combobox"
+                      aria-expanded={makeQuery.length > 0}
+                      aria-controls="make-list"
+                    />
+                  </label>
+                  {makeQuery ? (
+                    <ul
+                      id="make-list"
+                      role="listbox"
+                      className="mt-2 max-h-48 overflow-auto rounded-2xl border border-line"
                     >
-                      {vehicle.model === model ? <span aria-hidden="true">✓ </span> : null}
-                      {model}
-                    </button>
-                  ))}
-                </div>
-                <label className="mt-3 grid gap-1 text-sm font-semibold">
-                  Search models
-                  <input
-                    className="min-h-12 rounded-2xl border border-line px-4 font-normal"
-                    value={modelQuery}
-                    onChange={(event) => setModelQuery(event.target.value)}
-                    role="combobox"
-                    aria-expanded={modelQuery.length > 0}
-                    aria-controls="model-list"
-                  />
-                </label>
-                {modelQuery ? (
-                  <ul
-                    id="model-list"
-                    role="listbox"
-                    className="mt-2 max-h-48 overflow-auto rounded-2xl border border-line"
-                  >
-                    {(models.length ? models : (popularModels[vehicle.make] ?? []))
-                      .filter((model) => model.toLowerCase().includes(modelQuery.toLowerCase()))
-                      .slice(0, 12)
-                      .map((model) => (
-                        <li key={model}>
+                      {makesForQuery(makeQuery).map((make) => (
+                        <li key={make}>
                           <button
                             type="button"
                             className="min-h-11 w-full px-4 text-left"
-                            onClick={() => chooseModel(model)}
+                            onClick={() => {
+                              updateVehicle({
+                                make,
+                                makeIsOther: false,
+                                model: '',
+                                modelIsOther: false,
+                                sizeId: null,
+                                showSizes: false,
+                              });
+                              setMakeQuery('');
+                            }}
                           >
-                            {model}
+                            {make}
                           </button>
                         </li>
                       ))}
-                  </ul>
-                ) : null}
+                    </ul>
+                  ) : null}
+                </>
+              )}
+            </div>
+            {vehicle.make.trim() ? (
+              <div>
+                <p className="text-sm font-semibold">Model</p>
+                {vehicle.makeIsOther || vehicle.modelIsOther || modelsUnavailable ? (
+                  <>
+                    {modelsUnavailable && !vehicle.makeIsOther ? (
+                      <p className="mt-2 text-sm text-ink/70">
+                        The model list isn’t available right now. Type the model.
+                      </p>
+                    ) : null}
+                    <input
+                      className="mt-3 min-h-12 w-full rounded-2xl border border-line px-4 font-normal"
+                      value={vehicle.model}
+                      maxLength={80}
+                      autoComplete="off"
+                      aria-label="Model"
+                      placeholder="Type the model"
+                      onChange={(event) => chooseCustomModel(event.target.value)}
+                    />
+                  </>
+                ) : (
+                  <>
+                    {modelsLoading ? (
+                      <p className="mt-2 text-sm" role="status">
+                        Looking up models…
+                      </p>
+                    ) : null}
+                    <div className="mt-2 flex flex-wrap gap-2">
+                      {(popularModels[vehicle.make] ?? [])
+                        .filter((model) => models.includes(model))
+                        .map((model) => (
+                          <button
+                            key={model}
+                            type="button"
+                            className={chip(vehicle.model === model)}
+                            onClick={() => chooseModel(model)}
+                          >
+                            {vehicle.model === model ? <span aria-hidden="true">✓ </span> : null}
+                            {model}
+                          </button>
+                        ))}
+                      <button
+                        type="button"
+                        className={chip(false)}
+                        onClick={() =>
+                          updateVehicle({
+                            model: '',
+                            modelIsOther: true,
+                            sizeId: null,
+                            showSizes: false,
+                          })
+                        }
+                      >
+                        {OTHER_MODEL}
+                      </button>
+                    </div>
+                    <label className="mt-3 grid gap-1 text-sm font-semibold">
+                      Search models
+                      <input
+                        className="min-h-12 rounded-2xl border border-line px-4 font-normal"
+                        value={modelQuery}
+                        onChange={(event) => setModelQuery(event.target.value)}
+                        role="combobox"
+                        aria-expanded={modelQuery.length > 0}
+                        aria-controls="model-list"
+                      />
+                    </label>
+                    {modelQuery ? (
+                      <ul
+                        id="model-list"
+                        role="listbox"
+                        className="mt-2 max-h-48 overflow-auto rounded-2xl border border-line"
+                      >
+                        {models
+                          .filter((model) => model.toLowerCase().includes(modelQuery.toLowerCase()))
+                          .map((model) => (
+                            <li key={model}>
+                              <button
+                                type="button"
+                                className="min-h-11 w-full px-4 text-left"
+                                onClick={() => chooseModel(model)}
+                              >
+                                {model}
+                              </button>
+                            </li>
+                          ))}
+                      </ul>
+                    ) : null}
+                    {!modelsLoading && models.length === 0 ? (
+                      <p className="mt-2 text-sm">
+                        No models came back for that year. Choose Other model and type it.
+                      </p>
+                    ) : null}
+                  </>
+                )}
               </div>
             ) : null}
             {vehicle.model ? (
@@ -1013,7 +1170,8 @@ export function Checkout({
                 !zipOk ||
                 vehicles.some(
                   (item) =>
-                    !item.sizeId || (!item.restored && (!item.year || !item.make || !item.model)),
+                    !item.sizeId ||
+                    (!item.restored && (!item.year || !item.make.trim() || !item.model.trim())),
                 )
               }
               onClick={() => {

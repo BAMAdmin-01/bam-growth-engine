@@ -11,12 +11,18 @@ import {
 } from '@/lib/http';
 import { saveBookingDraft } from '@/lib/booking-drafts';
 import type { DraftVehicle, DraftWrite } from '@bam/booking-core/drafts';
+import { yearMakeModelTrim } from '@bam/booking-core';
 
 function vehiclesFrom(value: unknown): DraftVehicle[] {
   if (!Array.isArray(value)) return [];
   return value.flatMap((item) => {
     const row = asRecord(item);
     if (!row) return [];
+    const year = typeof row.year === 'number' ? row.year : null;
+    const make = typeof row.make === 'string' ? row.make.slice(0, 80) : '';
+    const model = typeof row.model === 'string' ? row.model.slice(0, 80) : '';
+    const trim = typeof row.trim === 'string' ? row.trim.slice(0, 40) : '';
+    const line = yearMakeModelTrim({ year, make, model, trim });
     return [
       {
         sizeId: asString(row.sizeId),
@@ -25,10 +31,11 @@ function vehiclesFrom(value: unknown): DraftVehicle[] {
         soil: typeof row.soil === 'string' ? row.soil : null,
         petHair: row.petHair === true,
         petHairDeclined: row.petHairDeclined === true,
-        ...(typeof row.year === 'number' ? { year: row.year } : {}),
-        ...(typeof row.make === 'string' ? { make: row.make.slice(0, 40) } : {}),
-        ...(typeof row.model === 'string' ? { model: row.model.slice(0, 60) } : {}),
-        ...(typeof row.trim === 'string' ? { trim: row.trim.slice(0, 40) } : {}),
+        ...(year != null ? { year } : {}),
+        ...(make ? { make } : {}),
+        ...(model ? { model } : {}),
+        ...(trim ? { trim } : {}),
+        ...(line ? { yearMakeModelTrim: line } : {}),
       },
     ];
   });

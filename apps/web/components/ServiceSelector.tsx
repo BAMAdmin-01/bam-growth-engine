@@ -10,7 +10,8 @@ import {
   sizeClasses,
 } from '@bam/db/catalog';
 import type { SizeClassId } from '@bam/booking-core/quote';
-import { inferSize, vehicleMakes, vehicleYears } from '@/lib/vehicle-size';
+import { inferSize, vehicleYears } from '@/lib/vehicle-size';
+import { OTHER_MAKE, OTHER_MODEL, popularMakes, vehicleMakes } from '@/lib/vehicle-catalog';
 import { servicePhotos } from '@/content/photos';
 import Image from 'next/image';
 
@@ -27,23 +28,34 @@ export function ServiceSelector() {
   const [group, setGroup] = useState<(typeof groups)[number]['id']>('full');
   const [year, setYear] = useState('');
   const [make, setMake] = useState('');
+  const [makeIsOther, setMakeIsOther] = useState(false);
   const [model, setModel] = useState('');
+  const [modelIsOther, setModelIsOther] = useState(false);
   const [models, setModels] = useState<string[]>([]);
+  const [modelsUnavailable, setModelsUnavailable] = useState(false);
   const [sizeId, setSizeId] = useState<SizeClassId | ''>('');
   const [sizeTouched, setSizeTouched] = useState(false);
 
-  async function loadModels(nextMake: string, nextYear: string) {
+  async function loadModels(nextMake: string, nextYear: string, otherMake = false) {
     setModels([]);
     setModel('');
-    if (!nextMake || !nextYear) return;
+    setModelIsOther(otherMake);
+    setModelsUnavailable(false);
+    if (!nextMake || !nextYear || otherMake) return;
     try {
       const response = await fetch(
         `/api/vehicle-models?make=${encodeURIComponent(nextMake)}&year=${encodeURIComponent(nextYear)}`,
       );
-      const payload = (await response.json()) as { models?: string[] };
+      const payload = (await response.json()) as { models?: string[]; unavailable?: boolean };
+      if (!response.ok || payload.unavailable) {
+        setModelsUnavailable(true);
+        setModelIsOther(true);
+        return;
+      }
       setModels(Array.isArray(payload.models) ? payload.models : []);
     } catch {
-      setModels([]);
+      setModelsUnavailable(true);
+      setModelIsOther(true);
     }
   }
 
@@ -69,7 +81,7 @@ export function ServiceSelector() {
             onChange={(event) => {
               const next = event.target.value;
               setYear(next);
-              void loadModels(make, next);
+              void loadModels(make, next, makeIsOther);
             }}
           >
             <option value="">Year</option>
@@ -84,35 +96,85 @@ export function ServiceSelector() {
           Make
           <select
             className={fieldClass}
-            value={make}
+            value={makeIsOther ? '__other__' : make}
             onChange={(event) => {
               const next = event.target.value;
+              if (next === '__other__') {
+                setMakeIsOther(true);
+                setMake('');
+                void loadModels('', year, true);
+                return;
+              }
+              setMakeIsOther(false);
               setMake(next);
               void loadModels(next, year);
             }}
           >
             <option value="">Make</option>
-            {vehicleMakes.map((item) => (
-              <option key={item} value={item}>
-                {item}
-              </option>
-            ))}
+            <optgroup label="Popular">
+              {popularMakes.map((item) => (
+                <option key={`popular-${item}`} value={item}>
+                  {item}
+                </option>
+              ))}
+            </optgroup>
+            <optgroup label="All makes">
+              {vehicleMakes.map((item) => (
+                <option key={item} value={item}>
+                  {item}
+                </option>
+              ))}
+            </optgroup>
+            <option value="__other__">{OTHER_MAKE}</option>
           </select>
+          {makeIsOther ? (
+            <input
+              className={fieldClass}
+              value={make}
+              maxLength={80}
+              aria-label="Other make"
+              onChange={(event) => {
+                setMake(event.target.value);
+                setModel('');
+                setModelIsOther(true);
+              }}
+            />
+          ) : null}
         </label>
         <label className="grid gap-1 text-sm font-semibold">
           Model
-          <select
-            className={fieldClass}
-            value={model}
-            onChange={(event) => chooseModel(event.target.value)}
-          >
-            <option value="">{models.length ? 'Model' : 'Choose year and make'}</option>
-            {models.map((item) => (
-              <option key={item} value={item}>
-                {item}
-              </option>
-            ))}
-          </select>
+          {makeIsOther || modelIsOther || modelsUnavailable ? (
+            <input
+              className={fieldClass}
+              value={model}
+              maxLength={80}
+              aria-label="Model"
+              placeholder={modelsUnavailable ? 'Type the model' : 'Model'}
+              onChange={(event) => chooseModel(event.target.value)}
+            />
+          ) : (
+            <select
+              className={fieldClass}
+              value={model}
+              onChange={(event) => {
+                if (event.target.value === '__other__') {
+                  setModelIsOther(true);
+                  setModel('');
+                  setSizeId('');
+                  return;
+                }
+                chooseModel(event.target.value);
+              }}
+            >
+              <option value="">{models.length ? 'Model' : 'Choose year and make'}</option>
+              {models.map((item) => (
+                <option key={item} value={item}>
+                  {item}
+                </option>
+              ))}
+              <option value="__other__">{OTHER_MODEL}</option>
+            </select>
+          )}
         </label>
         <label className="grid gap-1 text-sm font-semibold">
           Size

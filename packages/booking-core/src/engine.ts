@@ -11,6 +11,7 @@ import {
   type VisitQuote,
 } from './quote';
 import type { BookedVehicle, BookingRecord, BookingStore } from './store';
+import { yearMakeModelTrim } from './vehicle-line';
 import { generateWindows, rangesOverlap, type Schedule } from './time';
 
 export const HOLD_TTL_MINUTES = 10;
@@ -513,6 +514,7 @@ export class BookingEngine {
     });
     const vehicles: BookedVehicle[] = requested.map((vehicle, index) => {
       const pricedVehicle = quote.vehicles[index];
+      const line = yearMakeModelTrim(vehicle);
       return {
         serviceId: vehicle.serviceId,
         sizeClassId: vehicle.sizeClassId,
@@ -523,6 +525,7 @@ export class BookingEngine {
         ...(vehicle.make ? { make: vehicle.make } : {}),
         ...(vehicle.model ? { model: vehicle.model } : {}),
         ...(vehicle.trim ? { trim: vehicle.trim } : {}),
+        ...(line ? { yearMakeModelTrim: line } : {}),
         subtotalCents: pricedVehicle?.subtotalCents ?? null,
         discountCents: pricedVehicle?.discountCents ?? 0,
         totalCents: pricedVehicle?.totalCents ?? null,

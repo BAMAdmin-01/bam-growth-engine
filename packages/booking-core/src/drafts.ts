@@ -23,6 +23,8 @@ export interface DraftVehicle {
   make?: string;
   model?: string;
   trim?: string;
+  /** Year, make, model, and trim in one string for the shop's Vehicle field. */
+  yearMakeModelTrim?: string;
 }
 
 /** Contact saved only after the customer submits the form. No access notes. No payment fields. */

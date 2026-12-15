@@ -28,8 +28,9 @@ function asVehicles(
     const size = asString(row?.sizeClassId);
     if (!row || !sizes.has(size)) return null;
     const year = typeof row.year === 'number' && Number.isInteger(row.year) ? row.year : null;
-    const make = asString(row.make).slice(0, 40);
-    const model = asString(row.model).slice(0, 60);
+    const latest = new Date().getFullYear() + 1;
+    const make = asString(row.make).slice(0, 80);
+    const model = asString(row.model).slice(0, 80);
     const trim = asString(row.trim).slice(0, 40);
     vehicles.push({
       serviceId: asString(row.serviceId),
@@ -37,7 +38,7 @@ function asVehicles(
       addonIds: asStringArray(row.addonIds),
       petHairReported: row.petHairReported === true,
       petHairDeclined: row.petHairDeclined === true,
-      ...(year != null && year >= 1980 && year <= 2035 ? { year } : {}),
+      ...(year != null && year >= 1990 && year <= latest ? { year } : {}),
       ...(make ? { make } : {}),
       ...(model ? { model } : {}),
       ...(trim ? { trim } : {}),

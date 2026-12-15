@@ -1,37 +1,6 @@
 import type { SizeClassId } from '@bam/booking-core/quote';
 
-/** Common makes. Model lists come from NHTSA vPIC. No API key. */
-export const vehicleMakes = [
-  'Acura',
-  'Audi',
-  'BMW',
-  'Buick',
-  'Cadillac',
-  'Chevrolet',
-  'Chrysler',
-  'Dodge',
-  'Ford',
-  'Genesis',
-  'GMC',
-  'Honda',
-  'Hyundai',
-  'Infiniti',
-  'Jeep',
-  'Kia',
-  'Lexus',
-  'Lincoln',
-  'Mazda',
-  'Mercedes-Benz',
-  'Mitsubishi',
-  'Nissan',
-  'Porsche',
-  'Ram',
-  'Subaru',
-  'Tesla',
-  'Toyota',
-  'Volkswagen',
-  'Volvo',
-] as const;
+export { vehicleMakes, vehicleYears } from './vehicle-catalog';
 
 const rules: Array<{ test: RegExp; size: SizeClassId }> = [
   { test: /\b(odyssey|sienna|carnival|pacifica|caravan|sedona)\b/i, size: 'minivan' },
@@ -57,9 +26,4 @@ export function inferSize(model: string): SizeClassId | null {
     if (rule.test.test(name)) return rule.size;
   }
   return null;
-}
-
-export function vehicleYears(): number[] {
-  const latest = new Date().getFullYear() + 1;
-  return Array.from({ length: 22 }, (_, index) => latest - index);
 }

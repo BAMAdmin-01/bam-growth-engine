@@ -14,3 +14,4 @@ export * from './routing';
 export * from './recommend';
 export * from './surcharge';
 export * from './drafts';
+export * from './vehicle-line';
