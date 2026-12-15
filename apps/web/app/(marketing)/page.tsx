@@ -6,6 +6,8 @@ import { FeaturedReviews, GoogleRatingLink, ReviewQuote } from '@/components/Rev
 import { ServiceSelector } from '@/components/ServiceSelector';
 import { TrustStrip } from '@/components/TrustStrip';
 import { BeforeAfter } from '@/components/BeforeAfter';
+import { BookNow } from '@/components/BookNow';
+import { cardClass, pillGhostClass } from '@/components/design';
 import {
   communityPhoto,
   comparisons,
@@ -47,18 +49,8 @@ export default function HomePage() {
             and the equipment.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a
-              data-cta="book"
-              href="/book"
-              className="inline-flex min-h-12 items-center bg-pine px-6 font-semibold text-paper"
-            >
-              Book online
-            </a>
-            <a
-              data-cta="pricing"
-              href="#services"
-              className="inline-flex min-h-12 items-center border border-ink/20 bg-paper px-6 font-semibold"
-            >
+            <BookNow />
+            <a data-cta="pricing" href="#services" className={pillGhostClass}>
               See pricing
             </a>
           </div>
@@ -78,7 +70,7 @@ export default function HomePage() {
               width={heroPhoto.width}
               height={heroPhoto.height}
               priority
-              className="h-80 w-full object-cover md:h-[28rem]"
+              className="h-80 w-full rounded-3xl object-cover shadow-[0_10px_30px_rgba(32,32,32,0.06)] md:h-[28rem]"
               sizes="(max-width: 768px) 100vw, 420px"
             />
             <figcaption className="mt-2 text-xs text-ink/60">{heroPhoto.alt}</figcaption>
@@ -86,8 +78,8 @@ export default function HomePage() {
         ) : null}
       </section>
 
-      <section data-section="credibility" className="border-y border-line bg-paper">
-        <div className="mx-auto max-w-5xl px-4 py-8">
+      <section data-section="credibility" className="mx-auto max-w-5xl px-4">
+        <div className={cardClass}>
           <TrustStrip />
           <p className="mt-4 max-w-2xl text-sm leading-relaxed">{policies.guarantee}</p>
         </div>
@@ -98,7 +90,7 @@ export default function HomePage() {
         <h2 className="mt-3 max-w-xl font-serif text-4xl uppercase leading-none text-brand">
           Three steps. Then your day continues.
         </h2>
-        <ol className="mt-10 divide-y divide-line border-y border-line md:grid md:grid-cols-3 md:divide-x md:divide-y-0">
+        <ol className="mt-10 grid gap-4 md:grid-cols-3">
           {[
             [
               'Book online.',
@@ -110,7 +102,7 @@ export default function HomePage() {
             ],
             ['Enjoy the car.', 'We finish the service and send the invoice electronically.'],
           ].map(([title, body], index) => (
-            <li key={title} className="py-6 md:px-6 md:first:pl-0">
+            <li key={title} className={cardClass}>
               <p className="font-serif text-5xl leading-none text-pine">0{index + 1}</p>
               <h3 className="mt-2 font-serif text-2xl uppercase">{title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-ink/80">{body}</p>
@@ -164,9 +156,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section data-section="objection" className="bg-ink text-paper">
-        <div className="mx-auto max-w-5xl px-4 py-16 md:py-24">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-sun">Why BAM</p>
+      <section data-section="objection" className="mx-auto max-w-5xl px-4 py-16 md:py-24">
+        <div>
+          <p className="text-sm text-ink/70">Why BAM</p>
           <h2 className="mt-3 max-w-xl font-serif text-4xl uppercase leading-none">
             The visit should feel the same every time.
           </h2>
@@ -176,7 +168,7 @@ export default function HomePage() {
               alt={vanEquipmentPhoto.alt}
               width={vanEquipmentPhoto.width}
               height={vanEquipmentPhoto.height}
-              className="h-80 w-full object-cover"
+              className="h-80 w-full rounded-3xl object-cover shadow-[0_10px_30px_rgba(32,32,32,0.06)]"
               sizes="(max-width: 768px) 100vw, 480px"
             />
             <Image
@@ -184,7 +176,7 @@ export default function HomePage() {
               alt={runnerVanPhoto.alt}
               width={runnerVanPhoto.width}
               height={runnerVanPhoto.height}
-              className="h-80 w-full object-cover"
+              className="h-80 w-full rounded-3xl object-cover shadow-[0_10px_30px_rgba(32,32,32,0.06)]"
               sizes="(max-width: 768px) 100vw, 480px"
             />
           </div>
@@ -214,7 +206,7 @@ export default function HomePage() {
             ].map(([title, body]) => (
               <div key={title}>
                 <dt className="font-serif text-2xl uppercase">{title}</dt>
-                <dd className="mt-2 text-sm leading-relaxed text-paper/80">{body}</dd>
+                <dd className="mt-2 text-sm leading-relaxed text-ink/80">{body}</dd>
               </div>
             ))}
           </dl>
@@ -248,7 +240,7 @@ export default function HomePage() {
             alt={teamPortrait.alt}
             width={teamPortrait.width}
             height={teamPortrait.height}
-            className="mt-6 h-96 w-full object-cover object-top"
+            className="mt-6 h-96 w-full rounded-3xl object-cover object-top shadow-[0_10px_30px_rgba(32,32,32,0.06)]"
             sizes="(max-width: 768px) 100vw, 480px"
           />
         </div>
@@ -263,7 +255,7 @@ export default function HomePage() {
             alt={communityPhoto.alt}
             width={communityPhoto.width}
             height={communityPhoto.height}
-            className="mt-6 h-96 w-full object-cover object-top"
+            className="mt-6 h-96 w-full rounded-3xl object-cover object-top shadow-[0_10px_30px_rgba(32,32,32,0.06)]"
             sizes="(max-width: 768px) 100vw, 480px"
           />
         </div>
@@ -271,7 +263,7 @@ export default function HomePage() {
 
       <section className="mx-auto max-w-5xl px-4 py-16 md:py-24">
         <h2 className="font-serif text-4xl uppercase leading-none text-brand">Questions</h2>
-        <dl className="mt-8 divide-y divide-line border-y border-line">
+        <dl className={`${cardClass} mt-8 divide-y divide-line`}>
           {faqs.map((faq) => (
             <div key={faq.question} className="py-5">
               <dt className="font-semibold">{faq.question}</dt>
@@ -285,18 +277,8 @@ export default function HomePage() {
         <h2 className="font-serif text-4xl uppercase leading-none text-brand">Book the visit.</h2>
         <p className="mt-4 max-w-2xl text-sm leading-relaxed">{policies.guarantee}</p>
         <div className="mt-6 flex flex-wrap gap-3">
-          <a
-            data-cta="book"
-            href="/book"
-            className="inline-flex min-h-12 items-center bg-pine px-6 font-semibold text-paper"
-          >
-            Book online
-          </a>
-          <a
-            data-cta="call"
-            href={`tel:${business.phoneTel}`}
-            className="inline-flex min-h-12 items-center border border-ink/20 bg-paper px-6 font-semibold"
-          >
+          <BookNow />
+          <a data-cta="call" href={`tel:${business.phoneTel}`} className={pillGhostClass}>
             Call {business.phoneDisplay}
           </a>
           <a

@@ -17,6 +17,8 @@ import { servicePhotos } from '@/content/photos';
 import { ServiceGroup } from './ServiceGroup';
 import { GoogleRatingLink, MoreReviews, ReviewQuote } from './Reviews';
 import { TrustStrip } from './TrustStrip';
+import { BookNow } from './BookNow';
+import { cardClass, displayClass } from './design';
 import { JsonLd } from './JsonLd';
 import { ContactForm } from './ContactForm';
 import { ZipChecker } from './ZipChecker';
@@ -35,12 +37,10 @@ function Shell({
 }) {
   return (
     <main id="content" className="mx-auto max-w-3xl px-4 py-10">
-      {kicker ? (
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brass">{kicker}</p>
-      ) : null}
-      <h1 className="mt-2 font-serif text-4xl leading-tight">{title}</h1>
-      {lede ? <p className="mt-4 text-lg leading-relaxed text-ink/80">{lede}</p> : null}
-      <div className="mt-6 space-y-4 text-base leading-relaxed">{children}</div>
+      {kicker ? <p className="text-sm text-ink/70">{kicker}</p> : null}
+      <h1 className={`${displayClass} ${kicker ? 'mt-2' : ''}`}>{title}</h1>
+      {lede ? <p className="mt-3 max-w-xl text-base leading-relaxed">{lede}</p> : null}
+      <div className="mt-8 space-y-4 text-base leading-relaxed">{children}</div>
     </main>
   );
 }
@@ -72,7 +72,7 @@ export function PageView({ path }: { path: string }) {
                       alt={photo.alt}
                       width={photo.width}
                       height={photo.height}
-                      className="h-56 w-full object-cover"
+                      className="h-56 w-full rounded-3xl object-cover shadow-[0_10px_30px_rgba(32,32,32,0.06)]"
                       sizes="(max-width: 768px) 100vw, 480px"
                     />
                   </li>
@@ -83,10 +83,10 @@ export function PageView({ path }: { path: string }) {
         </div>
         <ul className="grid gap-3">
           {services.map((service) => (
-            <li key={service.id} className="rounded-2xl border border-line bg-paper p-4">
+            <li key={service.id} className={cardClass}>
               <h2 className="font-serif text-2xl">{service.name}</h2>
               <p className="mt-1 text-sm text-ink/75">{service.summary}</p>
-              <p className="mt-2 text-sm font-semibold text-clay">
+              <p className="mt-2 text-sm font-semibold">
                 {formatFromPrice(lowestPriceCents(service.prices))}
               </p>
             </li>
@@ -107,7 +107,7 @@ export function PageView({ path }: { path: string }) {
         title="Prices by vehicle size"
         lede="Prices are by vehicle size. A car is the starting price. Larger vehicles cost more."
       >
-        <div className="overflow-x-auto rounded-2xl border border-line bg-paper">
+        <div className={`${cardClass} overflow-x-auto`}>
           <table className="w-full min-w-[36rem] text-left text-sm">
             <thead>
               <tr className="border-b border-line">
@@ -124,7 +124,7 @@ export function PageView({ path }: { path: string }) {
                 <tr key={service.id} className="border-b border-line last:border-0">
                   <th className="p-3 font-medium">{service.name}</th>
                   {sizeClasses.map((size) => (
-                    <td key={size.id} className="p-3 text-clay">
+                    <td key={size.id} className="p-3">
                       {formatFromPrice(service.prices[size.id]).replace('From ', '')}
                     </td>
                   ))}
@@ -137,13 +137,7 @@ export function PageView({ path }: { path: string }) {
           {policies.deposit} {policies.payment} {policies.cancellation}
         </p>
         <p>{policies.guarantee}</p>
-        <a
-          className="inline-flex min-h-12 items-center bg-pine px-6 font-semibold text-paper"
-          href="/book"
-          data-cta="book"
-        >
-          Book online
-        </a>
+        <BookNow />
       </Shell>
     );
   }
@@ -199,15 +193,9 @@ export function PageView({ path }: { path: string }) {
       <Shell kicker="Memberships" title={meta.title} lede={meta.description}>
         <ul className="grid gap-3">
           {maintenancePlans.map((plan) => (
-            <li
-              key={plan.id}
-              className="rounded-2xl border border-line bg-paper p-4"
-              data-section="result"
-            >
+            <li key={plan.id} className={cardClass} data-section="result">
               <h2 className="font-serif text-2xl uppercase">{plan.name}</h2>
-              <p className="mt-1 font-semibold text-clay">
-                From ${(plan.amountCents / 100).toFixed(2)}
-              </p>
+              <p className="mt-1 font-semibold">From ${(plan.amountCents / 100).toFixed(2)}</p>
               <p className="mt-1 text-sm">
                 {plan.durationLabel}. {plan.frequency}.
               </p>
@@ -243,7 +231,7 @@ export function PageView({ path }: { path: string }) {
           {cityPages.map((city) => (
             <li key={city.slug}>
               <a
-                className="block rounded-2xl border border-line bg-paper px-4 py-3 text-pine"
+                className="flex min-h-14 items-center rounded-3xl bg-paper px-4 text-ink shadow-[0_10px_30px_rgba(32,32,32,0.06)]"
                 href={`/service-areas/${city.slug}`}
               >
                 {city.name}, KY
@@ -267,13 +255,7 @@ export function PageView({ path }: { path: string }) {
           {policies.serviceArea} In {city.name}, we come to your home or workplace.{' '}
           {policies.zipListed}
         </p>
-        <a
-          className="inline-flex min-h-12 items-center bg-pine px-6 font-semibold text-paper"
-          href="/book"
-          data-cta="book"
-        >
-          Book online
-        </a>
+        <BookNow />
       </Shell>
     );
   }
@@ -282,7 +264,7 @@ export function PageView({ path }: { path: string }) {
     return (
       <Shell kicker="FAQ" title="Questions" lede={meta.description}>
         <JsonLd data={faqSchema(faqs)} />
-        <dl className="divide-y divide-line rounded-2xl border border-line bg-paper">
+        <dl className={`${cardClass} divide-y divide-line`}>
           {faqs.map((faq) => (
             <div key={faq.question} className="px-4 py-4">
               <dt className="font-semibold">{faq.question}</dt>
@@ -290,13 +272,7 @@ export function PageView({ path }: { path: string }) {
             </div>
           ))}
         </dl>
-        <a
-          className="inline-flex min-h-12 items-center bg-pine px-6 font-semibold text-paper"
-          href="/book"
-          data-cta="book"
-        >
-          Book online
-        </a>
+        <BookNow />
       </Shell>
     );
   }
@@ -323,13 +299,7 @@ export function PageView({ path }: { path: string }) {
   if (path === '/gift-cards') {
     return (
       <Shell kicker="Gift cards" title="Gift cards" lede={policies.giftCards}>
-        <a
-          className="inline-flex min-h-12 items-center bg-pine px-6 font-semibold text-paper"
-          href="/book"
-          data-cta="book"
-        >
-          Book online
-        </a>
+        <BookNow />
       </Shell>
     );
   }
@@ -394,13 +364,7 @@ export function PageView({ path }: { path: string }) {
   if (path === '/guarantee') {
     return (
       <Shell title="24-hour satisfaction guarantee" lede={policies.guarantee}>
-        <a
-          className="inline-flex min-h-12 items-center bg-pine px-6 font-semibold text-paper"
-          href="/book"
-          data-cta="book"
-        >
-          Book online
-        </a>
+        <BookNow />
       </Shell>
     );
   }
@@ -439,13 +403,7 @@ export function PageView({ path }: { path: string }) {
       <p>{policies.deposit}</p>
       <p>{policies.payment}</p>
       <p>{policies.guarantee}</p>
-      <a
-        className="inline-flex min-h-12 items-center bg-pine px-6 font-semibold text-paper"
-        href="/book"
-        data-cta="book"
-      >
-        Book online
-      </a>
+      <BookNow />
       {path === '/sms-terms' ? (
         <p>
           Text messages about a visit are optional. Reply STOP to opt out. Marketing texts are not

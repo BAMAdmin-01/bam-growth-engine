@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { useState } from 'react';
 import { business } from '@bam/db/catalog';
 import { GoogleRatingLink } from '@/components/Reviews';
+import { pillClass, pillGhostClass } from '@/components/design';
 const links = [
   { href: '/car-detailing', label: 'Full' },
   { href: '/interior-detailing', label: 'Interior' },
@@ -18,14 +19,17 @@ const links = [
 export function SiteHeader({ phoneDisplay, phoneTel }: { phoneDisplay: string; phoneTel: string }) {
   const [open, setOpen] = useState(false);
   return (
-    <header className="border-b-2 border-pine bg-cream/90 backdrop-blur">
+    <header className="bg-cream">
+      <p className="border-b border-line bg-paper px-4 py-2 text-center text-xs tracking-wide">
+        24-hour satisfaction guarantee · You don&apos;t need to be home · Free weather reschedules
+      </p>
       <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3">
         <a href="/" className="min-w-0">
           <Image
             src="/brand/logo-mark.webp"
             alt="BAM Mobile Detailing"
-            width={64}
-            height={56}
+            width={56}
+            height={48}
             priority
           />
         </a>
@@ -33,30 +37,37 @@ export function SiteHeader({ phoneDisplay, phoneTel }: { phoneDisplay: string; p
           className="hidden flex-wrap items-center justify-end gap-x-4 gap-y-2 text-sm md:flex"
           aria-label="Primary"
         >
-          {links.map((link) => (
-            <a key={link.href} href={link.href} className="text-pine">
-              {link.label}
-            </a>
-          ))}
-          <a href={`tel:${phoneTel}`} className="text-pine">
+          {links
+            .filter((link) => link.href !== '/gift-cards')
+            .map((link) => (
+              <a key={link.href} href={link.href} className="text-ink">
+                {link.label}
+              </a>
+            ))}
+          <a href={`tel:${phoneTel}`} className="text-ink">
             {phoneDisplay}
           </a>
-          <a
-            href="/book"
-            className="inline-flex min-h-11 items-center rounded-full bg-pine px-4 text-sm font-semibold text-paper"
-          >
-            Book online
+          <a className={pillGhostClass} href="/gift-cards">
+            Gift cards
+          </a>
+          <a className={pillClass} href="/book" data-cta="book">
+            Book now
           </a>
         </nav>
-        <button
-          type="button"
-          className="inline-flex min-h-11 items-center rounded-full border border-pine px-4 text-sm font-semibold text-pine md:hidden"
-          aria-expanded={open}
-          aria-controls="mobile-nav"
-          onClick={() => setOpen((value) => !value)}
-        >
-          {open ? 'Close' : 'Menu'}
-        </button>
+        <div className="flex items-center gap-2 md:hidden">
+          <a className={pillClass} href="/book" data-cta="book">
+            Book now
+          </a>
+          <button
+            type="button"
+            className={pillGhostClass}
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            onClick={() => setOpen((value) => !value)}
+          >
+            {open ? 'Close' : 'Menu'}
+          </button>
+        </div>
       </div>
       {open ? (
         <nav
@@ -82,11 +93,8 @@ export function SiteHeader({ phoneDisplay, phoneTel }: { phoneDisplay: string; p
               </a>
             </li>
             <li>
-              <a
-                href="/book"
-                className="mt-1 block rounded-full bg-pine px-4 py-3 text-center font-semibold text-paper"
-              >
-                Book online
+              <a href="/book" className={`${pillClass} mt-2 w-full`}>
+                Book now
               </a>
             </li>
           </ul>
@@ -114,17 +122,17 @@ export function SiteFooter({
   email: string;
 }) {
   return (
-    <footer className="mt-16 border-t border-line bg-pine-active text-paper">
+    <footer className="mt-16 border-t border-line bg-paper text-ink">
       <div className="mx-auto grid max-w-5xl gap-8 px-4 py-10 sm:grid-cols-3">
         <div>
           <p className="font-serif text-2xl">BAM</p>
-          <p className="mt-2 text-sm text-paper/80">
+          <p className="mt-2 text-sm">
             {legalName}. {city}, {region}.
           </p>
           <div className="mt-2 font-normal">
-            <GoogleRatingLink tone="paper" />
+            <GoogleRatingLink />
           </div>
-          <p className="mt-2 text-sm text-paper/70">{phoneSource}</p>
+          <p className="mt-2 text-sm text-ink/70">{phoneSource}</p>
           <a className="mt-2 inline-block text-sm underline" href={`tel:${phoneTel}`}>
             {phoneDisplay}
           </a>
@@ -134,7 +142,7 @@ export function SiteFooter({
         </div>
         <div className="text-sm">
           <p className="font-semibold">Visit</p>
-          <ul className="mt-2 space-y-1 text-paper/80">
+          <ul className="mt-2 space-y-1">
             <li>
               <a className="underline" href="/car-detailing">
                 Full detailing
@@ -179,7 +187,7 @@ export function SiteFooter({
         </div>
         <div className="text-sm">
           <p className="font-semibold">Policies</p>
-          <ul className="mt-2 space-y-1 text-paper/80">
+          <ul className="mt-2 space-y-1">
             <li>
               <a className="underline" href="/privacy-policy">
                 Privacy
@@ -218,20 +226,16 @@ export function StagingBanner({ show }: { show: boolean }) {
 
 export function MobileBookBar() {
   return (
-    <div className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-3 border-t border-line bg-paper/95 px-4 py-2 backdrop-blur md:hidden">
+    <div className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-3 border-t border-line bg-paper px-4 py-3 shadow-[0_-8px_24px_rgba(32,32,32,0.06)] md:hidden">
       <a
         data-cta="call"
         href={`tel:${business.phoneTel}`}
-        className="text-sm font-semibold text-pine"
+        className="text-sm font-semibold text-ink"
       >
         Call
       </a>
-      <a
-        data-cta="sticky-book"
-        href="/book"
-        className="inline-flex min-h-11 flex-1 items-center justify-center bg-pine text-sm font-semibold text-paper"
-      >
-        Book online
+      <a data-cta="sticky-book" href="/book" className={`${pillClass} flex-1`}>
+        Book now
       </a>
     </div>
   );

@@ -1,6 +1,6 @@
 import {
   featuredReviews,
-  googleRatingSummary,
+  googleReviewCountLabel,
   googleReviewLink,
   moreReviews,
   type GoogleReview,
@@ -8,8 +8,8 @@ import {
 
 export function GoogleRatingLink({ tone = 'ink' }: { tone?: 'ink' | 'paper' }) {
   return (
-    <p className={`text-sm font-semibold ${tone === 'paper' ? 'text-paper' : ''}`}>
-      {googleRatingSummary()}.{' '}
+    <p className={`font-sans text-sm font-semibold ${tone === 'paper' ? 'text-paper' : ''}`}>
+      {googleReviewCountLabel} Google reviews.{' '}
       <a
         className={`underline ${tone === 'paper' ? '' : 'text-pine'}`}
         href={googleReviewLink}
@@ -28,11 +28,9 @@ export function ReviewCards({ reviews, limit }: { reviews: GoogleReview[]; limit
       {shown.map((review) => (
         <li
           key={`${review.author}-${review.date}`}
-          className="rounded-2xl border border-line bg-paper p-4"
+          className="rounded-3xl bg-paper p-5 shadow-[0_10px_30px_rgba(32,32,32,0.06)]"
         >
-          <p className="text-sm font-semibold">
-            {review.author} · {review.rating}.0 · Google
-          </p>
+          <p className="text-sm font-semibold">{review.author} · Google review</p>
           <blockquote className="mt-2 text-sm leading-relaxed">{review.text}</blockquote>
           <p className="mt-2 text-xs text-ink/60">{review.date}</p>
         </li>

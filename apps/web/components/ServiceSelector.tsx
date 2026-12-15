@@ -238,16 +238,27 @@ export function ServiceSelector() {
             : formatFromPrice(lowestPriceCents(service.prices));
           const book = `/book?service=${service.slug}${sizeId ? `&size=${sizeId}` : ''}`;
           return (
-            <article key={service.id} className="grid gap-4 py-8 md:grid-cols-[1.4fr_0.8fr]">
+            <article
+              key={service.id}
+              className="grid gap-4 rounded-3xl bg-paper p-5 shadow-[0_10px_30px_rgba(32,32,32,0.06)] md:grid-cols-[1.4fr_0.8fr]"
+            >
               <div>
                 <h3 className="font-serif text-3xl uppercase">{service.name}</h3>
                 <p className="mt-2 text-sm font-semibold">{service.audience}</p>
                 <p className="mt-2 max-w-xl text-sm leading-relaxed text-ink/80">
                   {service.summary}
                 </p>
-                <ul className="mt-4 grid gap-1 text-sm">
+                <ul className="mt-4 grid gap-2 text-sm">
                   {service.inclusions.map((item) => (
-                    <li key={item}>{item}</li>
+                    <li key={item} className="flex gap-2">
+                      <span
+                        className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-pine text-xs text-paper"
+                        aria-hidden="true"
+                      >
+                        ✓
+                      </span>
+                      {item}
+                    </li>
                   ))}
                 </ul>
               </div>
@@ -255,14 +266,17 @@ export function ServiceSelector() {
                 <p className="text-xs font-semibold uppercase tracking-[0.16em] text-ink/60">
                   {exact ? 'Your price' : 'Starting price'}
                 </p>
-                <p className="mt-1 text-3xl font-semibold text-clay">{price}</p>
-                <p className="mt-2 text-sm text-ink/70">{service.durationLabel}</p>
+                <p className="mt-1 text-3xl font-semibold">{price}</p>
+                <p className="mt-2 text-sm text-ink/70">
+                  {service.durationLabel.replace('hours', 'hr').replace('hour', 'hr')} · We come to
+                  you
+                </p>
                 <a
                   data-cta="book-service"
                   href={book}
-                  className="mt-4 inline-flex min-h-12 items-center bg-pine px-5 font-semibold text-paper"
+                  className="mt-4 inline-flex min-h-12 items-center rounded-full bg-ink px-5 text-sm font-semibold text-paper"
                 >
-                  Book online
+                  Book now
                 </a>
               </div>
             </article>

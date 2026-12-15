@@ -197,7 +197,7 @@ export function BookScreen(props: {
         : 'Continue';
 
   return (
-    <div className="min-h-screen bg-[#f3efe8] pb-40 text-ink">
+    <div className="min-h-screen bg-cream pb-40 text-ink">
       <p className="border-b border-line bg-paper px-4 py-2 text-center text-xs tracking-wide">
         24-hour satisfaction guarantee · You don&apos;t need to be home · Free weather reschedules
       </p>
