@@ -5,6 +5,8 @@ import { assessTravel } from '@bam/booking-core/travel';
 import {
   announcement,
   cityPages,
+  giftCardPurchase,
+  priceSourceUrl,
   maintenancePlans,
   multiVehicleDiscount,
   policies,
@@ -76,6 +78,9 @@ describe('catalog prices', () => {
       'Berea',
     ]);
     expect(announcement.enabled).toBe(false);
+    expect(giftCardPurchase.nativeCheckoutEnabled).toBe(false);
+    expect(giftCardPurchase.externalUrl).toBeNull();
+    expect(priceSourceUrl).toBe('https://app.urable.com/virtual-shop/olVdEEwfde1Mfb4ymXNW');
     expect(serviceAreaZipListTodo).toBe(true);
     expect(policies.deposit).toMatch(/25%/);
     expect(policies.veterans).not.toMatch(/10%|code/i);
@@ -85,6 +90,11 @@ describe('catalog prices', () => {
     const deluxe = services.find((service) => service.slug === 'deluxe');
     const bam = services.find((service) => service.slug === 'bam-detail');
     expect(deluxe?.inclusions.join(' ')).not.toMatch(/polish/i);
+    expect(deluxe?.summary).toMatch(/heated extraction/i);
+    expect(deluxe?.inclusions.join(' ')).toMatch(/heated extraction/i);
+    const deluxeInterior = services.find((service) => service.slug === 'interior-deluxe');
+    expect(deluxeInterior?.summary).toMatch(/heated extraction/i);
+    expect(deluxeInterior?.inclusions.join(' ')).toMatch(/heated extraction/i);
     expect(deluxe?.summary).toMatch(/not included/i);
     expect(bam?.inclusions.join(' ')).toMatch(/machine polish/i);
     expect(services.find((service) => service.slug === 'pet-hair')?.group).toBe('addon');

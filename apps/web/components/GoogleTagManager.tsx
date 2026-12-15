@@ -1,4 +1,4 @@
-import { gtmBootstrapScript, gtmNoscriptSrc, resolveGtm } from '@/lib/gtm';
+import { gtmBootstrapScript, gtmNoscriptSrc, readGtmEnv, resolveGtm } from '@/lib/gtm';
 
 /**
  * Renders nothing unless PRODUCTION and analytics are both exactly "true"
@@ -6,12 +6,7 @@ import { gtmBootstrapScript, gtmNoscriptSrc, resolveGtm } from '@/lib/gtm';
  * Meta Pixel, GA4, and Clarity are not loaded here. They belong inside GTM.
  */
 export function GoogleTagManager() {
-  const decision = resolveGtm({
-    production: process.env.PRODUCTION,
-    analyticsEnabled: process.env.NEXT_PUBLIC_ANALYTICS_ENABLED,
-    containerId: process.env.NEXT_PUBLIC_GTM_CONTAINER_ID,
-    stagingContainerId: process.env.NEXT_PUBLIC_GTM_STAGING_CONTAINER_ID,
-  });
+  const decision = resolveGtm(readGtmEnv());
   if (!decision.load) return null;
   const { containerId } = decision;
   return (

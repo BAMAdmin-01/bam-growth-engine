@@ -31,6 +31,16 @@ const URABLE = 'https://app.urable.com/virtual-shop/olVdEEwfde1Mfb4ymXNW';
 
 export const priceSourceUrl = URABLE;
 
+/**
+ * Native gift-card checkout stays off.
+ * externalUrl is null until a gift-card-specific Urable link is confirmed.
+ * priceSourceUrl is the service shop, not that link.
+ */
+export const giftCardPurchase = {
+  nativeCheckoutEnabled: false,
+  externalUrl: null as string | null,
+};
+
 export const services: ServiceOffer[] = [
   {
     id: '20000000-0000-4000-8000-000000000001',

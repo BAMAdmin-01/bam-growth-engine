@@ -1,4 +1,5 @@
 import {
+  feeForUnroundedMiles,
   priorityMileagePolicy,
   standardMileagePolicy,
   type TravelConfig,
@@ -77,4 +78,23 @@ export const travelCopy = {
     'This ZIP is on the list, but it needs a manual check before we set a travel fee. It is not free, and it is not turned away.',
   spanning:
     'This ZIP covers more than one travel zone. The final travel fee, or complimentary travel, is confirmed when you enter the service address. The ZIP alone does not set it.',
+  priorityLikely:
+    'This is a priority area. Complimentary travel is likely when the drive is within 30 miles. The final travel fee is determined by verifying the actual service address. The ZIP alone does not guarantee it.',
+  priorityFee:
+    'This is a priority area. The ZIP estimate follows the 30-mile complimentary rule, and a fee may apply beyond that. The final travel fee is determined by verifying the actual service address. The ZIP alone does not guarantee it.',
 } as const;
+
+/**
+ * Customer copy for a priority ZIP before the street address is known.
+ * Uses the audited representative miles with the 30-mile rule. Does not change
+ * those miles, and does not lock a fee while the ZIP spans more than one zone.
+ */
+export function preliminaryPriorityMessage(zip: string): string | null {
+  const normalized = zip.trim();
+  if (!isPriorityMarketZip(normalized)) return null;
+  const row = serviceAreaZips.find((item) => item.zip === normalized);
+  if (!row || !row.spansMultipleTiers || row.representativeDrivingMiles === null) return null;
+  const fee = feeForUnroundedMiles(row.representativeDrivingMiles, priorityMileagePolicy);
+  if (fee.outcome === 'included') return travelCopy.priorityLikely;
+  return travelCopy.priorityFee;
+}

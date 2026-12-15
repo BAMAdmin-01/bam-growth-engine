@@ -1,7 +1,11 @@
-import { GTM_CONTAINER_ID_PATTERN, PRODUCTION_GTM_CONTAINER_ID } from '@bam/integrations';
+import {
+  GTM_CONTAINER_ID_PATTERN,
+  PRODUCTION_GTM_CONTAINER_ID,
+  isProductionTagId,
+} from '@bam/integrations';
 import { marketingPayload, type MarketingEventName } from './marketing-events';
 
-export { PRODUCTION_GTM_CONTAINER_ID, GTM_CONTAINER_ID_PATTERN };
+export { PRODUCTION_GTM_CONTAINER_ID, GTM_CONTAINER_ID_PATTERN, isProductionTagId };
 
 export type ConsentChoice = 'granted' | 'denied';
 
@@ -20,19 +24,25 @@ export interface GtmEnv {
   production: string | undefined;
   analyticsEnabled: string | undefined;
   containerId: string | undefined;
-  /** Reserved. Ignored. A future isolated test must not reuse the production container. */
+  /** Off unless this is exactly "true" and PRODUCTION is not "true". */
+  stagingAnalyticsEnabled?: string | undefined;
   stagingContainerId?: string | undefined;
+  /** Optional. Managed inside the staging container. Never a production measurement id. */
+  stagingGa4MeasurementId?: string | undefined;
 }
 
 export type GtmDecision =
-  { load: false; reason: 'gated' | 'invalid_container' } | { load: true; containerId: string };
+  | { load: false; reason: 'gated' | 'invalid_container' | 'production_id_in_staging' }
+  | { load: true; containerId: string; environment: 'production' | 'staging' };
 
 export function readGtmEnv(env: NodeJS.ProcessEnv = process.env): GtmEnv {
   return {
     production: env.PRODUCTION,
     analyticsEnabled: env.NEXT_PUBLIC_ANALYTICS_ENABLED,
     containerId: env.NEXT_PUBLIC_GTM_CONTAINER_ID,
+    stagingAnalyticsEnabled: env.NEXT_PUBLIC_STAGING_ANALYTICS_ENABLED,
     stagingContainerId: env.NEXT_PUBLIC_GTM_STAGING_CONTAINER_ID,
+    stagingGa4MeasurementId: env.NEXT_PUBLIC_GA4_STAGING_MEASUREMENT_ID,
   };
 }
 
@@ -41,16 +51,28 @@ export function gtmContainerIdIsValid(value: string | undefined): value is strin
 }
 
 /**
- * Production container loads only when both gates are exactly "true" and the
- * container id matches GTM-XXXXXXXX. The staging container id is never selected.
+ * One container, or none.
+ * Production loads only when PRODUCTION and the production analytics flag are
+ * both exactly "true". Staging loads only when PRODUCTION is not "true" and
+ * the staging flag is exactly "true". A production tag id in a staging variable
+ * is refused. The two containers cannot both be selected.
  */
 export function resolveGtm(env: GtmEnv): GtmDecision {
-  if (env.production !== 'true' || env.analyticsEnabled !== 'true') {
-    return { load: false, reason: 'gated' };
+  const productionRequested = env.production === 'true' && env.analyticsEnabled === 'true';
+  const stagingRequested = env.production !== 'true' && env.stagingAnalyticsEnabled === 'true';
+  if (productionRequested) {
+    const id = env.containerId?.trim();
+    if (!gtmContainerIdIsValid(id)) return { load: false, reason: 'invalid_container' };
+    return { load: true, containerId: id, environment: 'production' };
   }
-  const id = env.containerId?.trim();
-  if (!gtmContainerIdIsValid(id)) return { load: false, reason: 'invalid_container' };
-  return { load: true, containerId: id };
+  if (!stagingRequested) return { load: false, reason: 'gated' };
+  const stagingId = env.stagingContainerId?.trim();
+  if (isProductionTagId(stagingId) || isProductionTagId(env.stagingGa4MeasurementId)) {
+    console.warn('Refusing staging analytics because a production tag id was set.');
+    return { load: false, reason: 'production_id_in_staging' };
+  }
+  if (!gtmContainerIdIsValid(stagingId)) return { load: false, reason: 'invalid_container' };
+  return { load: true, containerId: stagingId, environment: 'staging' };
 }
 
 export function gtmConsentBootstrap(): string {

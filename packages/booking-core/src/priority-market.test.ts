@@ -13,6 +13,7 @@ import { serviceAreaZips } from '../../db/src/service-area-zips';
 import {
   mileagePolicyForZip,
   priorityMarketZips,
+  preliminaryPriorityMessage,
   travelConfig,
   travelCopy,
   travelZones,
@@ -48,11 +49,11 @@ function milesProvider(miles: number | null): RoutingProvider {
 
 describe('priority growth markets', () => {
   it('uses unrounded miles on both policies', () => {
-    const standard = [25, 25.01, 30, 30.01, 35, 35.01, 45, 45.01].map((miles) =>
-      feeForUnroundedMiles(miles, standardMileagePolicy).feeCents,
+    const standard = [25, 25.01, 30, 30.01, 35, 35.01, 45, 45.01].map(
+      (miles) => feeForUnroundedMiles(miles, standardMileagePolicy).feeCents,
     );
-    const priority = [25, 25.01, 30, 30.01, 35, 35.01, 45, 45.01].map((miles) =>
-      feeForUnroundedMiles(miles, priorityMileagePolicy).feeCents,
+    const priority = [25, 25.01, 30, 30.01, 35, 35.01, 45, 45.01].map(
+      (miles) => feeForUnroundedMiles(miles, priorityMileagePolicy).feeCents,
     );
     expect(standard).toEqual([0, 3500, 3500, 3500, 3500, 5000, 5000, null]);
     expect(priority).toEqual([0, 0, 0, 3500, 3500, 5000, 5000, null]);
@@ -82,6 +83,20 @@ describe('priority growth markets', () => {
     expect(before?.preliminaryFeeUsd).toBe(35);
     expect(travelCopy.spanning).toMatch(/does not set it/i);
     expect(travelCopy.spanning).not.toMatch(/\$0|\$35|\$50/);
+    for (const zip of ['40324', '40347', '40361', '40383', '40475', '40356', '40391']) {
+      const message = preliminaryPriorityMessage(zip);
+      expect(message).toMatch(/complimentary travel is likely/i);
+      expect(message).toMatch(/actual service address/i);
+      expect(message).toMatch(/does not guarantee/i);
+      expect(assessTravel(zip, travelConfig)?.feeCents).toBeNull();
+    }
+    expect(preliminaryPriorityMessage('40502')).toBeNull();
+    const source = readFileSync(
+      new URL('../../db/src/service-area-zips.ts', import.meta.url),
+      'utf8',
+    );
+    expect(source).toContain('representativeDrivingMiles: 27.3');
+    expect(source).toContain('preliminaryFeeUsd: 35');
   });
 
   it('charges one travel fee for many vehicles and holds a failed route for review', async () => {
@@ -122,7 +137,14 @@ describe('priority growth markets', () => {
       zip: '40502',
       zones: travelZones,
       origin: { lat: 0, lon: 0 },
-      provider: { async geocode() { return null; }, async drivingMiles() { return 1; } },
+      provider: {
+        async geocode() {
+          return null;
+        },
+        async drivingMiles() {
+          return 1;
+        },
+      },
       preliminary,
       policy: mileagePolicyForZip('40502'),
       timeoutMs: 40,

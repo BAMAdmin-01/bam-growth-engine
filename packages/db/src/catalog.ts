@@ -12,8 +12,14 @@ export {
   priceSourceUrl,
   services,
   startingAtCents,
+  giftCardPurchase,
 } from './offers';
 export type { ServiceOffer } from './offers';
+export {
+  realtimeWindowsForDuration,
+  serviceDurationMatrix,
+  serviceDurationMatrixCsv,
+} from './service-durations';
 
 export const CREW_ID = '11111111-1111-4111-8111-111111111111';
 
@@ -194,6 +200,7 @@ export {
   mileagePolicyForZip,
   priorityMarketZips,
   travelConfig,
+  preliminaryPriorityMessage,
   travelCopy,
   travelZones,
   zipZoneMappings,

@@ -8,7 +8,7 @@ import {
   readJson,
   sameOrigin,
 } from '@/lib/http';
-import { policies } from '@bam/db/catalog';
+import { policies, realtimeWindowsForDuration } from '@bam/db/catalog';
 import { getRuntime } from '@/lib/runtime';
 
 export async function POST(req: Request) {
@@ -21,5 +21,10 @@ export async function POST(req: Request) {
   });
   if (!result.ok) return errorBody(result.error, 400);
   const message = result.needsConfirmation ? policies.zipOutside : policies.zipListed;
-  return NextResponse.json({ ...result, message });
+  return NextResponse.json({
+    ...result,
+    message,
+    realtimeDurationSlots: realtimeWindowsForDuration(null),
+    durationStatus: 'needs_owner_input' as const,
+  });
 }

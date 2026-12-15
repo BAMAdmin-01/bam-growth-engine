@@ -4,7 +4,11 @@ import { createElement, Fragment } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it } from 'vitest';
 import { GoogleTagManager } from '@/components/GoogleTagManager';
-import { PRODUCTION_GA4_MEASUREMENT_ID, PRODUCTION_GTM_CONTAINER_ID } from '@bam/integrations';
+import {
+  PRODUCTION_GA4_MEASUREMENT_ID,
+  PRODUCTION_GTM_CONTAINER_ID,
+  readFlags,
+} from '@bam/integrations';
 import {
   appendGtmMarkupOnce,
   gtmConsentBootstrap,
@@ -21,6 +25,8 @@ const saved = {
   analytics: process.env.NEXT_PUBLIC_ANALYTICS_ENABLED,
   container: process.env.NEXT_PUBLIC_GTM_CONTAINER_ID,
   staging: process.env.NEXT_PUBLIC_GTM_STAGING_CONTAINER_ID,
+  stagingFlag: process.env.NEXT_PUBLIC_STAGING_ANALYTICS_ENABLED,
+  stagingGa4: process.env.NEXT_PUBLIC_GA4_STAGING_MEASUREMENT_ID,
 };
 
 afterEach(() => {
@@ -28,6 +34,8 @@ afterEach(() => {
   restore('NEXT_PUBLIC_ANALYTICS_ENABLED', saved.analytics);
   restore('NEXT_PUBLIC_GTM_CONTAINER_ID', saved.container);
   restore('NEXT_PUBLIC_GTM_STAGING_CONTAINER_ID', saved.staging);
+  restore('NEXT_PUBLIC_STAGING_ANALYTICS_ENABLED', saved.stagingFlag);
+  restore('NEXT_PUBLIC_GA4_STAGING_MEASUREMENT_ID', saved.stagingGa4);
   resetGtmEventDedup();
 });
 
@@ -48,6 +56,7 @@ describe('Google Tag Manager gate', () => {
     ).toEqual({
       load: true,
       containerId: 'GTM-MJ9B24QZ',
+      environment: 'production',
     });
     for (const containerId of ['gtm-mj9b24qz', 'GTM-', 'UA-123', '']) {
       expect(resolveGtm({ production: 'true', analyticsEnabled: 'true', containerId }).load).toBe(
@@ -69,6 +78,97 @@ describe('Google Tag Manager gate', () => {
     expect(html).not.toContain('googletagmanager.com/gtag/js');
     expect(html).not.toContain('<noscript>');
     expect(html).not.toContain('GTM-STAGING1');
+  });
+
+  it('loads a staging container only when the staging flag is on and the id is not a production tag', () => {
+    expect(
+      resolveGtm({
+        production: 'false',
+        analyticsEnabled: 'false',
+        containerId: 'GTM-MJ9B24QZ',
+        stagingAnalyticsEnabled: 'false',
+        stagingContainerId: 'GTM-STAGING1',
+      }).load,
+    ).toBe(false);
+    const warned: string[] = [];
+    const original = console.warn;
+    console.warn = (message?: unknown) => {
+      warned.push(String(message));
+    };
+    try {
+      for (const stagingContainerId of [
+        'GTM-MJ9B24QZ',
+        'G-KX1PPS0SP0',
+        'DBK2xouT9xztehK3DBDZvg',
+        'zs4z26b653',
+      ]) {
+        expect(
+          resolveGtm({
+            production: 'false',
+            analyticsEnabled: 'false',
+            containerId: undefined,
+            stagingAnalyticsEnabled: 'true',
+            stagingContainerId,
+          }),
+        ).toEqual({ load: false, reason: 'production_id_in_staging' });
+      }
+      expect(
+        resolveGtm({
+          production: 'false',
+          analyticsEnabled: 'false',
+          containerId: undefined,
+          stagingAnalyticsEnabled: 'true',
+          stagingContainerId: 'GTM-STAGING1',
+          stagingGa4MeasurementId: 'G-KX1PPS0SP0',
+        }),
+      ).toEqual({ load: false, reason: 'production_id_in_staging' });
+    } finally {
+      console.warn = original;
+    }
+    expect(warned.length).toBeGreaterThan(0);
+    expect(
+      resolveGtm({
+        production: 'false',
+        analyticsEnabled: 'true',
+        containerId: 'GTM-MJ9B24QZ',
+        stagingAnalyticsEnabled: 'true',
+        stagingContainerId: 'GTM-STAGING1',
+      }),
+    ).toEqual({ load: true, containerId: 'GTM-STAGING1', environment: 'staging' });
+    expect(
+      resolveGtm({
+        production: 'true',
+        analyticsEnabled: 'true',
+        containerId: 'GTM-MJ9B24QZ',
+        stagingAnalyticsEnabled: 'true',
+        stagingContainerId: 'GTM-STAGING1',
+      }),
+    ).toEqual({ load: true, containerId: 'GTM-MJ9B24QZ', environment: 'production' });
+    process.env.PRODUCTION = 'false';
+    process.env.NEXT_PUBLIC_STAGING_ANALYTICS_ENABLED = 'true';
+    process.env.NEXT_PUBLIC_GTM_STAGING_CONTAINER_ID = 'GTM-STAGING1';
+    const stagingHtml = renderGtm();
+    expect(stagingHtml).toContain('GTM-STAGING1');
+    expect(stagingHtml).not.toContain('GTM-MJ9B24QZ');
+    expect(stagingHtml).not.toContain('clarity.ms');
+    expect(stagingHtml).not.toContain('googletagmanager.com/gtag/js');
+    expect(
+      readFlags({
+        NODE_ENV: 'test',
+        NEXT_PUBLIC_STAGING_ANALYTICS_ENABLED: 'true',
+      } as unknown as NodeJS.ProcessEnv),
+    ).toMatchObject({
+      ghlWriteEnabled: false,
+      urableWriteEnabled: false,
+      googleAdsUploadEnabled: false,
+      metaCapiEnabled: false,
+      ga4MpEnabled: false,
+    });
+    process.env.PRODUCTION = 'true';
+    process.env.NEXT_PUBLIC_ANALYTICS_ENABLED = 'false';
+    process.env.NEXT_PUBLIC_STAGING_ANALYTICS_ENABLED = 'true';
+    process.env.NEXT_PUBLIC_GTM_STAGING_CONTAINER_ID = 'GTM-STAGING1';
+    expect(renderGtm()).not.toContain('GTM-STAGING1');
   });
 
   it('loads consent defaults before one GTM script when both gates are on', () => {

@@ -6,6 +6,7 @@ import {
   multiVehicleDiscount,
   policies,
   services as catalogServices,
+  preliminaryPriorityMessage,
   travelConfig,
   travelCopy,
 } from '@bam/db/catalog';
@@ -1346,7 +1347,9 @@ function assessmentFromResolution(
 }
 
 function messageForTravel(assessment: TravelAssessment): string {
-  if (assessment.reason === 'address_required') return travelCopy.spanning;
+  if (assessment.reason === 'address_required') {
+    return preliminaryPriorityMessage(assessment.zip) ?? travelCopy.spanning;
+  }
   if (assessment.reason === 'manual_review') return travelCopy.manualReview;
   if (assessment.reason === 'unknown_zip' || assessment.outcome === 'review_required') {
     return travelCopy.review;

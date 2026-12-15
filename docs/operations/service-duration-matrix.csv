@@ -1,0 +1,19 @@
+service_slug,service_name,car,suv,truck,large_suv,large_truck,minivan,technician_count,buffer_minutes,status
+essentials,Essentials Detail,,,,,,,,,needs_owner_input
+deluxe,Deluxe Detail,,,,,,,,,needs_owner_input
+bam-detail,BAM Detail,,,,,,,,,needs_owner_input
+interior,Essentials Interior,,,,,,,,,needs_owner_input
+interior-deluxe,Deluxe Interior,,,,,,,,,needs_owner_input
+exterior,Deluxe Exterior,,,,,,,,,needs_owner_input
+bam-exterior,BAM Exterior,,,,,,,,,needs_owner_input
+pet-hair,Pet hair removal,,,,,,,,,needs_owner_input
+headlight-restoration,Headlight restoration,,,,,,,,,needs_owner_input
+stain-odor,Stain removal,,,,,,,,,needs_owner_input
+ceramic-sealant,Ceramic sealant,,,,,,,,,needs_owner_input
+hot-mess,Hot mess,,,,,,,,,needs_owner_input
+its-wrecked,It's wrecked,,,,,,,,,needs_owner_input
+shampooing,Shampooing,,,,,,,,,needs_owner_input
+air-purification,Interior air purification,,,,,,,,,needs_owner_input
+leather-conditioning,Leather conditioning,,,,,,,,,needs_owner_input
+uv-dressing,Interior dressing and UV protectant,,,,,,,,,needs_owner_input
+truck-bed,Truck bed cleaning,,,,,,,,,needs_owner_input

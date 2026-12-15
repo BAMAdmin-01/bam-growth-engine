@@ -38,3 +38,17 @@ export const CLARITY_READY_EVENT = 'clarity_ready';
 export const META_INTEGRATION_STATUS = 'pending_account_ownership_and_verification' as const;
 
 export const GTM_CONTAINER_ID_PATTERN = /^GTM-[A-Z0-9]+$/;
+
+/** Production tags. The staging loader must refuse every one of these. */
+export const PRODUCTION_TAG_IDS = [
+  PRODUCTION_GTM_CONTAINER_ID,
+  PRODUCTION_GA4_MEASUREMENT_ID,
+  OPENAI_MEASUREMENT_PIXEL_ID,
+  CLARITY_PROJECT_ID,
+] as const;
+
+export function isProductionTagId(value: string | undefined): boolean {
+  if (!value) return false;
+  const normalized = value.trim().toLowerCase();
+  return PRODUCTION_TAG_IDS.some((id) => id.toLowerCase() === normalized);
+}
