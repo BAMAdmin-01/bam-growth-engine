@@ -34,7 +34,7 @@ export async function POST(req: Request) {
     asString(body.bookingId),
     asString(body.confirmationToken),
   );
-  if (!prepared.ok) return errorBody(prepared.error, 404);
+  if (!prepared.ok) return errorBody(prepared.error, prepared.error === 'hold_expired' ? 400 : 404);
 
   const mode = stripeMode(process.env.STRIPE_SECRET_KEY);
   if (mode === 'refused') return errorBody('live_key_refused', 503);

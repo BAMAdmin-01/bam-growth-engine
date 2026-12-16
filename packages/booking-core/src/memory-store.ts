@@ -105,9 +105,14 @@ export class MemoryStore implements BookingStore {
 
   async releaseHold(holdId: string, sessionId: string, nowIso: string): Promise<boolean> {
     const hold = this.reservations.get(holdId);
-    if (!hold || hold.sessionId !== sessionId || hold.status !== 'held') return false;
+    if (!hold || hold.sessionId !== sessionId) return false;
+    if (hold.status !== 'held' && hold.status !== 'pending_payment') return false;
     hold.status = 'expired';
     hold.expiresAt = nowIso;
+    if (hold.bookingId) {
+      const booking = this.bookings.get(hold.bookingId);
+      if (booking?.status === 'pending_payment') booking.status = 'canceled';
+    }
     return true;
   }
 

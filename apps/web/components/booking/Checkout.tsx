@@ -160,6 +160,8 @@ export function Checkout({
   const [travel, setTravel] = useState<TravelAssessment | null>(null);
   const [days, setDays] = useState<DemoDay[]>([]);
   const [booking, setBooking] = useState<{ id: string; token: string } | null>(null);
+  const [holdId, setHoldId] = useState<string | null>(null);
+  const [holdExpiresAt, setHoldExpiresAt] = useState<string | null>(null);
   const [clientSecret, setClientSecret] = useState<string | null>(null);
   const [paymentMode, setPaymentMode] = useState(stripeMode);
   const [error, setError] = useState<string | null>(null);
@@ -169,7 +171,8 @@ export function Checkout({
   const [draftToken, setDraftToken] = useState<string | null>(initialResume);
   const [, setResumePath] = useState<string | null>(null);
   const [sessionId] = useState(() => crypto.randomUUID());
-  const [idempotencyKey] = useState(() => crypto.randomUUID());
+  const [idempotencyKey, setIdempotencyKey] = useState(() => crypto.randomUUID());
+  const paidRef = useRef(false);
   const [hydrated, setHydrated] = useState(false);
   const lastZipLookup = useRef('');
 
@@ -609,10 +612,13 @@ export function Checkout({
       const booked = (await bookResponse.json()) as {
         bookingId?: string;
         confirmationToken?: string;
+        holdExpiresAt?: string;
         message?: string;
         clientSecret?: string;
       };
       if (!bookResponse.ok) throw new Error(booked.message ?? 'Could not hold that window.');
+      setHoldId(holdPayload.holdId ?? null);
+      setHoldExpiresAt(booked.holdExpiresAt ?? null);
       setBooking({ id: String(booked.bookingId), token: String(booked.confirmationToken) });
       const intent = await fetch('/api/payments/intent', {
         method: 'POST',
@@ -645,6 +651,22 @@ export function Checkout({
     } finally {
       setPending(false);
     }
+  }
+
+  async function releasePayHold() {
+    const id = holdId;
+    if (!id) return;
+    setHoldId(null);
+    setHoldExpiresAt(null);
+    setBooking(null);
+    setClientSecret(null);
+    setIdempotencyKey(crypto.randomUUID());
+    await fetch('/api/holds/release', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      keepalive: true,
+      body: JSON.stringify({ holdId: id, sessionId }),
+    });
   }
 
   function selectService(service: (typeof bookable)[number]) {
@@ -689,6 +711,20 @@ export function Checkout({
       void payload.petHairDurationUnspecified;
     })();
   }, [step, zip, vehicles]);
+
+  useEffect(() => {
+    function onLeave() {
+      if (paidRef.current || steps[step]?.id !== 'review' || !holdId) return;
+      void fetch('/api/holds/release', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        keepalive: true,
+        body: JSON.stringify({ holdId, sessionId }),
+      });
+    }
+    window.addEventListener('pagehide', onLeave);
+    return () => window.removeEventListener('pagehide', onLeave);
+  }, [holdId, sessionId, step]);
 
   useEffect(() => {
     if (steps[step]?.id !== 'service') return;
@@ -887,7 +923,16 @@ export function Checkout({
       }}
       onSkipAddons={skipAddons}
       onContinue={onContinue}
+      holdExpiresAt={holdExpiresAt}
+      onHoldExpired={() => {
+        void releasePayHold();
+      }}
+      onPickAgain={() => setStep(steps.findIndex((item) => item.id === 'time'))}
       onBack={() => {
+        if (steps[step]?.id === 'review') {
+          void releasePayHold().then(() => setStep(steps.findIndex((item) => item.id === 'time')));
+          return;
+        }
         if (step === 0) window.history.back();
         else setStep((value) => value - 1);
       }}
@@ -914,12 +959,14 @@ export function Checkout({
           headers: { 'content-type': 'application/json' },
           body: JSON.stringify({ bookingId: booking.id, confirmationToken: booking.token }),
         }).then(() => {
+          paidRef.current = true;
           track('deposit_succeeded', { test: true });
           track('booking_confirmed', { test: true });
           window.location.assign('/book/confirmed');
         });
       }}
       onPaid={() => {
+        paidRef.current = true;
         track('deposit_succeeded', { test: true });
         track('booking_confirmed', { test: true });
         window.location.assign('/book/confirmed');

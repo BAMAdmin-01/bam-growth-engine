@@ -16,6 +16,8 @@ import { yearMakeModelTrim } from './vehicle-line';
 import { generateWindows, rangesOverlap, visitWindows, type Schedule } from './time';
 
 export const HOLD_TTL_MINUTES = 10;
+/** The Pay step holds the slot for five minutes. The countdown uses this expiry. */
+export const PAY_HOLD_MINUTES = 5;
 export const PLACEHOLDER_TEST_DEPOSIT_CENTS = 100;
 export const SMS_TEXT_VERSION = 'sms-v0-unreviewed';
 
@@ -367,7 +369,7 @@ export class BookingEngine {
       holdId: input.holdId,
       sessionId: input.sessionId,
       now: input.now.toISOString(),
-      ttlMinutes: HOLD_TTL_MINUTES,
+      ttlMinutes: PAY_HOLD_MINUTES,
       firstName,
       lastName,
       email,
@@ -392,12 +394,21 @@ export class BookingEngine {
     });
     if (!created.ok) return created;
     const returnedToken = confirmationToken(this.deps.tokenSecret, created.booking.id);
+    const blocking = await this.deps.store.listBlockingReservations(
+      this.deps.crewId,
+      created.booking.windowStart,
+      created.booking.windowEnd,
+    );
+    const reservation = blocking.find((item) => item.bookingId === created.booking.id);
     return {
       ok: true as const,
       ignored: false as const,
       reused: created.reused,
       booking: toSafeBooking(created.booking),
       confirmationToken: returnedToken,
+      holdExpiresAt:
+        reservation?.expiresAt ??
+        new Date(input.now.getTime() + PAY_HOLD_MINUTES * 60_000).toISOString(),
       quote,
     };
   }
@@ -413,6 +424,16 @@ export class BookingEngine {
     const booking = await this.deps.store.getBooking(bookingId);
     if (!booking || booking.depositCents === null) {
       return { ok: false as const, error: 'not_found' as const };
+    }
+    const now = new Date();
+    await this.deps.store.expireHolds(now.toISOString());
+    const blocking = await this.deps.store.listBlockingReservations(
+      this.deps.crewId,
+      booking.windowStart,
+      booking.windowEnd,
+    );
+    if (!blocking.some((item) => item.bookingId === booking.id)) {
+      return { ok: false as const, error: 'hold_expired' as const };
     }
     return {
       ok: true as const,

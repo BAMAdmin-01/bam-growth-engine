@@ -97,6 +97,7 @@ export async function POST(req: Request) {
   return NextResponse.json({
     ...publicBooking(result.booking, serviceName(result.booking.serviceId)),
     confirmationToken: result.confirmationToken,
+    holdExpiresAt: result.holdExpiresAt,
     reused: result.reused,
     quote: {
       subtotalCents: result.quote.subtotalCents,

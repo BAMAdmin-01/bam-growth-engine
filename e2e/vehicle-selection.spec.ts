@@ -135,6 +135,11 @@ test('a day tile selects that day’s arrival times', async ({ page }) => {
     .nth(slot)
     .click();
   await page.getByRole('button', { name: /^Continue$/ }).click();
-  await expect(page.getByRole('heading', { name: /Pay your deposit/i })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Lock in your detail/i })).toBeVisible();
+  await expect(page.getByText(/We're holding this time for you \d:\d\d/)).toBeVisible();
   await save('step-pay');
+  if (test.info().project.name === 'iphone') {
+    const after = shot('pay-after-mobile.png');
+    if (after) await page.screenshot({ path: after, fullPage: true });
+  }
 });

@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { useState, type KeyboardEvent } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import {
   policies,
   priceSourceUrl,
@@ -71,7 +71,10 @@ const stepCopy: Record<string, { title: string; sub: string }> = {
     sub: 'The travel fee follows the ZIP, not a pin on a map.',
   },
   time: { title: 'When works?', sub: 'Next open times. Tap one to pick it.' },
-  review: { title: 'Pay your deposit', sub: 'The rest is charged when the detail is finished.' },
+  review: {
+    title: 'Lock in your detail',
+    sub: 'Confirm the details, then pay the 25% deposit to book.',
+  },
 };
 
 function dollars(cents: number | null | undefined): string {
@@ -178,6 +181,9 @@ export function BookScreen(props: {
   clientSecret: string | null;
   onMockPay: () => void;
   onPaid: () => void;
+  holdExpiresAt: string | null;
+  onHoldExpired: () => void;
+  onPickAgain: () => void;
 }) {
   const copy = stepCopy[props.stepId] ?? stepCopy.vehicle;
   const vehicle = props.vehicles[props.active] ?? props.vehicles[0];
@@ -300,7 +306,20 @@ export function BookScreen(props: {
                 ) : null}
                 {props.stepId === 'review' ? (
                   <PayStep
-                    props={props}
+                    props={{
+                      ...props,
+                      holdExpiresAt: props.holdExpiresAt,
+                      onHoldExpired: props.onHoldExpired,
+                      onPickAgain: props.onPickAgain,
+                      city: props.city,
+                      zip: props.addressZip,
+                      picked: props.picked,
+                      vehicles: props.vehicles,
+                      travelFeeCents:
+                        props.travel && !props.travel.pending && (props.travel.feeCents ?? 0) > 0
+                          ? props.travel.feeCents
+                          : null,
+                    }}
                     promoOpen={promoOpen}
                     setPromoOpen={setPromoOpen}
                     promo={promo}
@@ -314,7 +333,7 @@ export function BookScreen(props: {
           )}
         </main>
       </div>
-      {props.quoteSaved ? null : (
+      {props.quoteSaved || props.stepId === 'review' ? null : (
         <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-paper px-4 py-3 shadow-[0_-8px_24px_rgba(32,32,32,0.06)]">
           <div className="mx-auto flex w-full max-w-[960px] items-center gap-3">
             <div className="min-w-0 flex-1 text-sm">
@@ -1286,6 +1305,20 @@ function visitMinutes(vehicles: BookVehicle[]): number | null {
   return visitDurationMinutes(items).minutes;
 }
 
+function whenLabel(start: string, label: string): string {
+  const day = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/New_York',
+    weekday: 'short',
+    month: 'short',
+    day: 'numeric',
+  }).format(new Date(start));
+  const times = label
+    .replace(/^Arrive\s+/i, '')
+    .replace(' AM', ' am')
+    .replace(' PM', ' pm');
+  return `${day} · ${times}`;
+}
+
 function finishLabel(start: string, minutes: number): string {
   const end = new Date(new Date(start).getTime() + minutes * 60_000);
   return new Intl.DateTimeFormat('en-US', {
@@ -1316,6 +1349,14 @@ function PayStep({
     clientSecret: string | null;
     onMockPay: () => void;
     onPaid: () => void;
+    holdExpiresAt: string | null;
+    onHoldExpired: () => void;
+    onPickAgain: () => void;
+    city: string;
+    zip: string;
+    picked: { start: string; label: string } | null;
+    vehicles: BookVehicle[];
+    travelFeeCents: number | null;
   };
   promoOpen: boolean;
   setPromoOpen: (value: boolean) => void;
@@ -1324,54 +1365,135 @@ function PayStep({
   promoMessage: string | null;
   setPromoMessage: (value: string | null) => void;
 }) {
-  const [open, setOpen] = useState(true);
-  const balance =
-    props.totalCents != null && props.depositCents != null
-      ? props.totalCents - props.depositCents
-      : null;
+  const [expired, setExpired] = useState(false);
+  const payLabel = `Book & pay ${dollars(props.depositCents)} deposit →`;
+  const discount = props.lines.find((line) => line.kind === 'discount');
+  const where = [props.city, props.zip].filter(Boolean).join(', ');
   return (
-    <div className="grid gap-4">
-      <section className={card}>
-        <button
-          type="button"
-          className="text-sm font-semibold text-pine underline"
-          onClick={() => setOpen((value) => !value)}
-        >
-          {open ? 'Hide details' : 'Details'}
-        </button>
-        {open ? (
-          <ul className="mt-3 grid gap-2 text-sm">
-            {props.lines.map((line) => (
-              <li key={line.name} className="flex justify-between gap-3">
-                <span>{line.name}</span>
-                <span>
-                  {line.kind === 'discount' ? '−' : ''}
-                  {dollars(line.amountCents)}
-                </span>
-              </li>
-            ))}
-            <li className="flex justify-between font-semibold">
-              <span>Total</span>
-              <span>{dollars(props.totalCents)}</span>
-            </li>
-            <li className="flex justify-between font-semibold">
-              <span>Due today</span>
-              <span>{dollars(props.depositCents)}</span>
-            </li>
-            <li className="flex justify-between">
-              <span>Balance on completion</span>
-              <span>{dollars(balance)}</span>
-            </li>
-          </ul>
+    <div className="grid gap-4 pb-8">
+      {props.holdExpiresAt && !expired ? (
+        <HoldCountdown
+          expiresAt={props.holdExpiresAt}
+          onExpire={() => {
+            setExpired(true);
+            props.onHoldExpired();
+          }}
+        />
+      ) : null}
+      <section className="rounded-3xl bg-pine p-5 text-paper">
+        {props.vehicles.map((item) => {
+          const service = catalogServices.find((entry) => entry.id === item.serviceId);
+          const price = service && item.sizeId ? service.prices[item.sizeId] : null;
+          const vehicle = [item.year, item.make, item.model].filter(Boolean).join(' ');
+          return (
+            <p key={item.key} className="mt-2 flex justify-between gap-3 text-sm first:mt-0">
+              <span>
+                <span className="block font-semibold">{service?.name ?? 'Service'}</span>
+                <span className="block text-paper/80">{vehicle}</span>
+              </span>
+              <span className="shrink-0 font-semibold">{dollars(price)}</span>
+            </p>
+          );
+        })}
+        {props.vehicles.flatMap((item) =>
+          item.addonIds.map((id) => {
+            const addon = catalogServices.find((entry) => entry.id === id);
+            const price = addon && item.sizeId ? addon.prices[item.sizeId] : null;
+            return (
+              <p key={`${item.key}-${id}`} className="mt-2 flex justify-between gap-3 text-sm">
+                <span>{addon?.name ?? 'Add-on'}</span>
+                <span>{dollars(price)}</span>
+              </p>
+            );
+          }),
+        )}
+        {discount && (discount.amountCents ?? 0) > 0 ? (
+          <p className="mt-2 flex justify-between gap-3 text-sm">
+            <span>Save 10%</span>
+            <span>−{dollars(discount.amountCents)}</span>
+          </p>
         ) : null}
+        {props.travelFeeCents != null ? (
+          <p className="mt-2 flex justify-between gap-3 text-sm">
+            <span>Travel fee</span>
+            <span>{dollars(props.travelFeeCents)}</span>
+          </p>
+        ) : null}
+        {props.picked ? (
+          <p className="mt-3 flex justify-between gap-3 text-sm">
+            <span>When</span>
+            <span className="text-right">{whenLabel(props.picked.start, props.picked.label)}</span>
+          </p>
+        ) : null}
+        {where ? (
+          <p className="mt-2 flex justify-between gap-3 text-sm">
+            <span>Where</span>
+            <span>{where}</span>
+          </p>
+        ) : null}
+        <p className="mt-4 flex items-baseline justify-between gap-3">
+          <span className="text-sm">Total</span>
+          <span className="text-3xl font-semibold text-[#FFF212]">{dollars(props.totalCents)}</span>
+        </p>
+        <p className="mt-3 flex justify-between gap-3 border-t border-white/30 pt-3 text-sm font-semibold">
+          <span>Due today (deposit)</span>
+          <span>{dollars(props.depositCents)}</span>
+        </p>
       </section>
-      <p className="text-sm leading-relaxed">
-        The card pays the deposit now. We charge the remaining balance when the detail is finished.{' '}
-        {policies.cancellation}
-      </p>
-      <p className="text-sm">
-        This preview charges $1.00 in test mode. That $1.00 is not the 25% deposit.
-      </p>
+      {expired ? (
+        <div
+          className="rounded-3xl bg-paper p-5 shadow-[0_10px_30px_rgba(32,32,32,0.06)]"
+          role="status"
+        >
+          <p>This time is no longer held. Your other details are still here.</p>
+          <button
+            type="button"
+            className="mt-4 min-h-12 w-full rounded-full bg-ink text-sm font-semibold text-paper"
+            onClick={props.onPickAgain}
+          >
+            Pick a time again
+          </button>
+        </div>
+      ) : (
+        <>
+          {props.paymentMode === 'mock' ? (
+            <button
+              type="button"
+              className="min-h-14 w-full rounded-full bg-clay text-base font-semibold text-paper"
+              onClick={props.onMockPay}
+            >
+              {payLabel}
+            </button>
+          ) : null}
+          {props.paymentMode === 'test' && props.publishableKey && props.clientSecret ? (
+            <StripePay
+              publishableKey={props.publishableKey}
+              clientSecret={props.clientSecret}
+              onPaid={props.onPaid}
+              payLabel={payLabel}
+            />
+          ) : null}
+          <ul className="grid gap-1 text-sm">
+            <li>100+ reviews</li>
+            <li>24-hour satisfaction guarantee</li>
+            <li>Free weather reschedules</li>
+          </ul>
+          <p className="text-sm leading-relaxed">
+            {policies.deposit} {policies.cancellation}
+          </p>
+          <p className="text-sm">
+            This preview charges $1.00 in test mode. That $1.00 is not the 25% deposit.
+          </p>
+        </>
+      )}
+      <aside className="border-l-4 border-pine bg-paper px-4 py-3 text-sm">
+        <p className="text-xs font-semibold tracking-wide">GOOD TO KNOW</p>
+        <ul className="mt-2 grid gap-1">
+          <li>No need to be home.</li>
+          <li>If something is off, tell us within 24 hours and we will make it right.</li>
+          <li>The balance is invoiced when the job is done.</li>
+        </ul>
+      </aside>
       <button
         type="button"
         className="text-left text-sm font-semibold text-pine underline"
@@ -1417,23 +1539,29 @@ function PayStep({
       >
         Have a gift card?
       </a>
-      {props.paymentMode === 'mock' ? (
-        <button
-          type="button"
-          className="min-h-12 rounded-full bg-ink font-semibold text-paper"
-          onClick={props.onMockPay}
-        >
-          Place the $1.00 test deposit
-        </button>
-      ) : null}
-      {props.paymentMode === 'test' && props.publishableKey && props.clientSecret ? (
-        <StripePay
-          publishableKey={props.publishableKey}
-          clientSecret={props.clientSecret}
-          onPaid={props.onPaid}
-        />
-      ) : null}
     </div>
+  );
+}
+
+function HoldCountdown({ expiresAt, onExpire }: { expiresAt: string; onExpire: () => void }) {
+  const [now, setNow] = useState(() => Date.now());
+  const fired = useRef(false);
+  useEffect(() => {
+    const timer = window.setInterval(() => setNow(Date.now()), 250);
+    return () => window.clearInterval(timer);
+  }, []);
+  const seconds = Math.max(0, Math.ceil((new Date(expiresAt).getTime() - now) / 1000));
+  useEffect(() => {
+    if (seconds === 0 && !fired.current) {
+      fired.current = true;
+      onExpire();
+    }
+  }, [onExpire, seconds]);
+  const text = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
+  return (
+    <p className="text-sm" role="status">
+      We&apos;re holding this time for you {text}
+    </p>
   );
 }
 
