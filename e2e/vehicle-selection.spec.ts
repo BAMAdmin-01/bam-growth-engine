@@ -68,7 +68,7 @@ test('a van is quoted and does not offer a deposit', async ({ page }) => {
   await page.getByRole('radio', { name: '2026' }).click();
   await expect(page.getByText('Vans are quoted, not booked online.')).toBeVisible();
   await expect(page.getByText('Priced as')).toHaveCount(0);
-  await expect(page.getByRole('button', { name: 'Request a quote' })).toBeVisible();
+  await expect(page.getByRole('button', { name: /Request a quote/ })).toBeVisible();
   await expect(page.getByText('$1.00')).toHaveCount(0);
 });
 
@@ -92,31 +92,58 @@ test('a day tile selects that day’s arrival times', async ({ page }) => {
   await page.getByRole('radio', { name: '2026' }).click();
   await expect(page.getByText('Priced as Truck')).toBeVisible();
   await save('step-vehicle-filled');
-  await page.getByRole('button', { name: /^Continue$/ }).click();
+  if (test.info().project.name === 'iphone') {
+    const step = shot('step-1-after-mobile.png');
+    if (step) await page.screenshot({ path: step, fullPage: true });
+  }
+  await page.getByRole('button', { name: /^Continue →$/ }).click();
   await page.getByRole('textbox', { name: 'Full name' }).fill('Bailey Test');
   await page.getByRole('textbox', { name: 'Mobile' }).fill('8595550100');
   await page.getByRole('textbox', { name: 'Email' }).fill('bailey@example.com');
   await save('step-contact');
-  await page.getByRole('button', { name: /^Continue$/ }).click();
+  if (test.info().project.name === 'iphone') {
+    const step = shot('step-2-after-mobile.png');
+    if (step) await page.screenshot({ path: step, fullPage: true });
+  }
+  await page.getByRole('button', { name: /^Continue →$/ }).click();
   await expect(page.getByText('Only need half the detail?')).toBeVisible();
   await expect(page.getByText('Most popular')).toBeVisible();
   await save('step-service');
+  if (test.info().project.name === 'iphone') {
+    const step = shot('step-3-after-mobile.png');
+    if (step) await page.screenshot({ path: step, fullPage: true });
+  }
   await page.getByText('Only need half the detail?').click();
   await page.getByRole('button', { name: /Essentials Interior/ }).click();
   await page.getByRole('button', { name: /Essentials Detail/ }).click();
   await page.getByRole('button', { name: /Continue with Essentials Detail/ }).click();
   await save('step-addons');
+  if (test.info().project.name === 'iphone') {
+    const step = shot('step-4-after-mobile.png');
+    if (step) await page.screenshot({ path: step, fullPage: true });
+  }
   await expect(page.getByRole('button', { name: /Ceramic Sealant/ })).toBeVisible();
   await expect(page.getByText("It's Wrecked")).toHaveCount(0);
   await expect(page.getByRole('button', { name: /Hot Mess/ })).toContainText('$40');
-  await page.getByRole('button', { name: /^Continue$/ }).click();
+  await page.getByRole('button', { name: /^Continue →$/ }).click();
   await page.getByRole('textbox', { name: 'Street address' }).fill('100 East Main Street');
   await page.getByRole('textbox', { name: 'City' }).fill('Lexington');
   await page.getByRole('textbox', { name: 'ZIP code' }).fill('40502');
   await expect(page.getByText('No travel fee')).toBeVisible();
   await save('step-address');
-  await page.getByRole('button', { name: /^Continue$/ }).click();
+  if (test.info().project.name === 'iphone') {
+    const step = shot('step-5-after-mobile.png');
+    if (step) await page.screenshot({ path: step, fullPage: true });
+  }
+  await page.getByRole('button', { name: /^Continue →$/ }).click();
   await save('step-time');
+  await expect(page.getByRole('button', { name: /Estimated finish/ }).first()).toContainText(
+    /Mon|Tue|Wed|Thu|Fri|Sat|Sun/,
+  );
+  if (test.info().project.name === 'iphone') {
+    const step = shot('step-6-after-mobile.png');
+    if (step) await page.screenshot({ path: step, fullPage: true });
+  }
   await page.getByRole('button', { name: 'See more dates' }).click();
   const days = page.getByRole('radiogroup', { name: 'Days' });
   const day = days.getByRole('radio').and(page.locator(':enabled')).first();
@@ -134,12 +161,15 @@ test('a day tile selects that day’s arrival times', async ({ page }) => {
     .getByRole('button', { name: /Estimated finish/ })
     .nth(slot)
     .click();
-  await page.getByRole('button', { name: /^Continue$/ }).click();
+  await page.getByRole('button', { name: /^Continue →$/ }).click();
   await expect(page.getByRole('heading', { name: /Lock in your detail/i })).toBeVisible();
-  await expect(page.getByText(/We're holding this time for you \d:\d\d/)).toBeVisible();
+  await expect(page.getByText("We're holding this time for you", { exact: true })).toBeVisible();
+  await expect(page.getByText(/^\d:\d\d$/)).toBeVisible();
   await save('step-pay');
   if (test.info().project.name === 'iphone') {
     const after = shot('pay-after-mobile.png');
+    const step = shot('step-7-after-mobile.png');
     if (after) await page.screenshot({ path: after, fullPage: true });
+    if (step) await page.screenshot({ path: step, fullPage: true });
   }
 });

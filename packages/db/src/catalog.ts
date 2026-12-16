@@ -228,7 +228,7 @@ export const policies = {
   depositPercent: 25,
   noticeHours: 72,
   deposit: 'A 25% deposit confirms the appointment and is applied toward the total.',
-  payment: 'The remaining balance is invoiced electronically when the service is done.',
+  payment: 'The balance is electronically invoiced when the job is done.',
   cancellation:
     'If you cancel, or ask to move the visit, within 72 hours, the deposit is forfeited.',
   weather:

@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import { Elements, PaymentElement, useElements, useStripe } from '@stripe/react-stripe-js';
 import { loadStripe } from '@stripe/stripe-js';
+import { continueButtonClass } from '@/components/design';
 
 function Inner({ onPaid, payLabel }: { onPaid: () => void; payLabel: string }) {
   const stripe = useStripe();
@@ -37,11 +38,7 @@ function Inner({ onPaid, payLabel }: { onPaid: () => void; payLabel: string }) {
           {error}
         </p>
       ) : null}
-      <button
-        className="min-h-14 w-full rounded-full bg-clay text-base font-semibold text-paper disabled:opacity-40"
-        type="submit"
-        disabled={!stripe || pending}
-      >
+      <button className={continueButtonClass} type="submit" disabled={!stripe || pending}>
         {pending ? 'Checking the card…' : payLabel}
       </button>
     </form>

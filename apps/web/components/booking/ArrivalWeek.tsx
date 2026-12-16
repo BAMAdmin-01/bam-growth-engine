@@ -9,6 +9,7 @@ import {
   sundayOnOrBefore,
   weekRangeLabel,
 } from '@/lib/arrival-week';
+import { choiceOffClass, choiceOnClass } from '@/components/design';
 import type { DemoDay, DemoWindow } from '@/lib/demo-availability';
 
 export function ArrivalWeek({
@@ -103,12 +104,12 @@ export function ArrivalWeek({
               aria-checked={on}
               aria-label={`${tile.weekday} ${tile.day}${tile.note ? ` ${tile.note}` : ''}`}
               disabled={!tile.selectable}
-              className={`flex min-h-11 flex-col items-center justify-center rounded-xl border px-0.5 leading-none ${
+              className={`flex min-h-11 flex-col items-center justify-center rounded-xl px-0.5 leading-none ${
                 on
-                  ? 'border-pine bg-pine text-paper'
+                  ? choiceOnClass
                   : tile.selectable
-                    ? 'border-line bg-paper text-ink'
-                    : 'border-line bg-paper text-ink/35'
+                    ? choiceOffClass
+                    : `${choiceOffClass} opacity-40`
               }`}
               onClick={() => {
                 setSelectedDate(tile.date);
@@ -145,9 +146,9 @@ export function ArrivalWeek({
                 role="radio"
                 aria-checked={on}
                 disabled={!window.available || pending}
-                className={`min-h-12 w-full rounded-2xl border px-4 text-left shadow-sm ${
-                  on ? 'border-pine bg-[#364E9B14]' : 'border-transparent bg-paper'
-                } disabled:text-ink/35`}
+                className={`min-h-12 w-full rounded-2xl px-4 text-left ${
+                  on ? choiceOnClass : choiceOffClass
+                } disabled:opacity-40`}
                 onClick={() => {
                   setSelectedStart(window.start);
                   onPick?.(window);

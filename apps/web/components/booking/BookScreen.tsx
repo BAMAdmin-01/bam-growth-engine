@@ -27,11 +27,17 @@ import {
   yearBubbles,
 } from '@/lib/vehicle-catalog';
 import { serviceStepLayout, servicesInStepOrder } from '@/lib/service-step';
+import {
+  choiceOffClass,
+  choiceOnClass,
+  continueButtonClass,
+  goodToKnowClass,
+} from '@/components/design';
 import { ArrivalWeek } from './ArrivalWeek';
 import { StripePay } from './StripePay';
 import { showPetHairDecline, petHairDeclineNotice } from '@bam/booking-core/recommend';
 
-const card = 'rounded-3xl bg-paper p-4 shadow-[0_10px_30px_rgba(32,32,32,0.06)]';
+const card = 'rounded-3xl border border-line bg-paper p-4';
 const field =
   'min-h-12 w-full rounded-2xl bg-paper px-4 text-base shadow-[0_8px_24px_rgba(32,32,32,0.06)] outline-none';
 const makeTiles = popularMakes.slice(0, 15);
@@ -189,7 +195,6 @@ export function BookScreen(props: {
   const vehicle = props.vehicles[props.active] ?? props.vehicles[0];
   const service = catalogServices.find((item) => item.id === vehicle?.serviceId);
   const servicePrice = service && vehicle?.sizeId ? service.prices[vehicle.sizeId] : null;
-  const [details, setDetails] = useState(false);
   const [moreDates, setMoreDates] = useState(false);
   const [halfOpen, setHalfOpen] = useState(false);
   const [promoOpen, setPromoOpen] = useState(false);
@@ -197,13 +202,13 @@ export function BookScreen(props: {
   const [promoMessage, setPromoMessage] = useState<string | null>(null);
   const continueLabel =
     props.stepId === 'service' && service
-      ? `Continue with ${service.name}${servicePrice != null ? ` · ${dollars(servicePrice)}` : ''}`
+      ? `Continue with ${service.name}${servicePrice != null ? ` · ${dollars(servicePrice)}` : ''} →`
       : props.quoteVan && props.stepId === 'vehicle'
-        ? 'Request a quote'
-        : 'Continue';
+        ? 'Request a quote →'
+        : 'Continue →';
 
   return (
-    <div className="min-h-screen bg-cream pb-40 text-ink">
+    <div className="flex min-h-screen flex-col bg-cream text-ink">
       <p className="border-b border-line bg-paper px-4 py-2 text-center text-xs tracking-wide">
         24-hour satisfaction guarantee · You don&apos;t need to be home · Free weather reschedules
       </p>
@@ -235,7 +240,7 @@ export function BookScreen(props: {
           </a>
         </div>
       </header>
-      <div className="mx-auto w-full max-w-[960px] px-4">
+      <div className="mx-auto w-full max-w-[960px] flex-1 px-4">
         <div className="flex items-center gap-3">
           <ol className="grid flex-1 grid-cols-7 gap-1" aria-label="Checkout steps">
             {Array.from({ length: props.stepCount }, (_, index) => (
@@ -267,7 +272,7 @@ export function BookScreen(props: {
           ) : (
             <>
               <h1 className="font-serif text-4xl leading-none sm:text-6xl">{copy.title}</h1>
-              <p className="mt-3 text-base">{copy.sub}</p>
+              <p className="mt-3 font-sans text-base">{copy.sub}</p>
               <div className="mt-6 grid gap-4">
                 {props.stepId === 'vehicle' ? <VehicleStep {...props} vehicle={vehicle} /> : null}
                 {props.stepId === 'contact' ? <ContactStep {...props} /> : null}
@@ -334,51 +339,23 @@ export function BookScreen(props: {
         </main>
       </div>
       {props.quoteSaved || props.stepId === 'review' ? null : (
-        <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-paper px-4 py-3 shadow-[0_-8px_24px_rgba(32,32,32,0.06)]">
-          <div className="mx-auto flex w-full max-w-[960px] items-center gap-3">
-            <div className="min-w-0 flex-1 text-sm">
-              <p className="font-semibold">
-                {props.stepId === 'service'
-                  ? '25% deposit to reserve'
-                  : props.totalCents != null
-                    ? `Total ${dollars(props.totalCents)}`
-                    : (feeLine(props.travel) ?? 'Price after you pick a service')}
-              </p>
-              {props.depositCents != null ? (
-                <p className="text-ink/70">Due today {dollars(props.depositCents)}</p>
-              ) : null}
-              <button
-                type="button"
-                className="mt-1 text-xs font-semibold text-pine underline"
-                onClick={() => setDetails((value) => !value)}
-              >
-                {details ? 'Hide details' : 'Details'}
-              </button>
-              {details ? (
-                <ul className="mt-2 grid gap-1 text-xs">
-                  {props.lines.map((line) => (
-                    <li key={line.name} className="flex justify-between gap-3">
-                      <span>{line.name}</span>
-                      <span>
-                        {line.kind === 'discount' ? '−' : ''}
-                        {dollars(line.amountCents)}
-                      </span>
-                    </li>
-                  ))}
-                  {props.lines.length === 0 ? <li>Nothing priced yet.</li> : null}
-                </ul>
-              ) : null}
-            </div>
-            {props.stepId === 'review' ? null : (
-              <button
-                type="button"
-                className="min-h-12 shrink-0 rounded-full bg-ink px-5 text-sm font-semibold text-paper disabled:opacity-40"
-                disabled={props.continueDisabled || props.pending}
-                onClick={props.onContinue}
-              >
-                {props.pending ? 'Saving…' : continueLabel}
-              </button>
-            )}
+        <div className="sticky bottom-0 z-30 mt-6">
+          <p className="truncate bg-pine px-4 py-2 text-center text-sm font-semibold whitespace-nowrap text-paper">
+            {props.totalCents != null
+              ? `Total ${dollars(props.totalCents)}${props.depositCents != null ? ` · Due today ${dollars(props.depositCents)}` : ''}`
+              : props.stepId === 'service'
+                ? '25% deposit to reserve'
+                : (feeLine(props.travel) ?? 'Price after you pick a service')}
+          </p>
+          <div className="bg-cream px-4 pt-2 pb-3">
+            <button
+              type="button"
+              className={`${continueButtonClass} mx-auto max-w-[960px]`}
+              disabled={props.continueDisabled || props.pending}
+              onClick={props.onContinue}
+            >
+              {props.pending ? 'Saving…' : continueLabel}
+            </button>
           </div>
         </div>
       )}
@@ -441,7 +418,7 @@ function VehicleStep(props: {
             <button
               key={item.key}
               type="button"
-              className={`min-h-11 rounded-full px-4 text-sm font-semibold ${index === props.active ? 'bg-pine text-paper' : 'bg-paper'}`}
+              className={`min-h-11 rounded-full px-4 text-sm font-semibold ${index === props.active ? choiceOnClass : choiceOffClass}`}
               onClick={() => props.setActive(index)}
             >
               Vehicle {index + 1}
@@ -463,7 +440,7 @@ function VehicleStep(props: {
               type="button"
               role="radio"
               aria-checked={vehicle.make === make && !vehicle.makeIsOther}
-              className={`min-h-14 rounded-2xl px-2 text-sm font-semibold shadow-sm ${vehicle.make === make && !vehicle.makeIsOther ? 'border-2 border-pine bg-[#364E9B14]' : 'border border-transparent bg-paper'}`}
+              className={`min-h-14 rounded-2xl px-2 text-sm font-semibold ${vehicle.make === make && !vehicle.makeIsOther ? choiceOnClass : choiceOffClass}`}
               onPointerDown={(event) => event.preventDefault()}
               onClick={() => {
                 props.setOtherMakeOpen(false);
@@ -475,7 +452,7 @@ function VehicleStep(props: {
           ))}
           <button
             type="button"
-            className="min-h-14 rounded-2xl bg-paper px-2 text-sm font-semibold shadow-sm"
+            className={`min-h-14 rounded-2xl px-2 text-sm font-semibold ${choiceOffClass}`}
             onClick={() => props.setOtherMakeOpen(true)}
           >
             Other make
@@ -552,7 +529,7 @@ function VehicleStep(props: {
                 type="button"
                 role="radio"
                 aria-checked={vehicle.model === model && !vehicle.modelIsOther}
-                className={`inline-flex min-h-11 items-center rounded-full px-4 text-sm font-semibold ${vehicle.model === model && !vehicle.modelIsOther ? 'border-2 border-pine bg-[#364E9B14]' : 'bg-[#f3efe8]'}`}
+                className={`inline-flex min-h-11 items-center rounded-full px-4 text-sm font-semibold ${vehicle.model === model && !vehicle.modelIsOther ? choiceOnClass : choiceOffClass}`}
                 onPointerDown={(event) => event.preventDefault()}
                 onClick={() => props.chooseModel(model)}
               >
@@ -653,7 +630,7 @@ function VehicleStep(props: {
                 type="button"
                 role="radio"
                 aria-checked={vehicle.year === year}
-                className={`inline-flex min-h-11 min-w-11 items-center justify-center rounded-full px-3 text-sm font-semibold ${vehicle.year === year ? 'border-2 border-pine bg-[#364E9B14]' : 'bg-[#f3efe8]'}`}
+                className={`inline-flex min-h-11 min-w-11 items-center justify-center rounded-full px-3 text-sm font-semibold ${vehicle.year === year ? choiceOnClass : choiceOffClass}`}
                 onPointerDown={(event) => event.preventDefault()}
                 onClick={() => props.chooseYear(year)}
               >
@@ -662,7 +639,7 @@ function VehicleStep(props: {
             ))}
             <button
               type="button"
-              className="inline-flex min-h-11 items-center rounded-full bg-[#f3efe8] px-4 text-sm font-semibold"
+              className={`inline-flex min-h-11 items-center rounded-full px-4 text-sm font-semibold ${choiceOffClass}`}
               aria-expanded={props.olderOpen}
               onClick={() => props.setOlderOpen(true)}
             >
@@ -737,17 +714,27 @@ function VehicleStep(props: {
                 type="button"
                 role="radio"
                 aria-checked={vehicle.sizeId === size.id}
-                className={`min-h-14 rounded-2xl px-4 text-left ${vehicle.sizeId === size.id ? 'border-2 border-pine' : 'bg-[#f3efe8]'}`}
+                className={`min-h-14 rounded-2xl px-4 text-left ${vehicle.sizeId === size.id ? choiceOnClass : choiceOffClass}`}
                 onClick={() => props.patch(props.active, { sizeId: size.id, showSizes: false })}
               >
                 <span className="block font-semibold">{size.name}</span>
-                <span className="text-sm text-ink/70">{size.description}</span>
+                <span className="text-sm opacity-80">{size.description}</span>
               </button>
             ))}
           </div>
         </section>
       ) : null}
       <p className="sr-only">{OTHER_MAKE}</p>
+      <ul className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+        <li className="inline-flex items-center gap-1.5">
+          <TrustCheck />
+          100+ reviews
+        </li>
+        <li className="inline-flex items-center gap-1.5">
+          <TrustCheck />
+          24-hour satisfaction guarantee
+        </li>
+      </ul>
     </div>
   );
 }
@@ -847,7 +834,7 @@ function ServiceStep(props: {
             <button
               key={item.key}
               type="button"
-              className={`min-h-11 rounded-full px-4 text-sm font-semibold ${index === props.active ? 'bg-pine text-paper' : 'bg-paper'}`}
+              className={`min-h-11 rounded-full px-4 text-sm font-semibold ${index === props.active ? choiceOnClass : choiceOffClass}`}
               onClick={() => props.setActive(index)}
             >
               Vehicle {index + 1}
@@ -922,7 +909,7 @@ function Hero({
   const selected = vehicle.serviceId === service.id;
   const duration = service.durationLabel.replace('hours', 'hr').replace('hour', 'hr');
   return (
-    <article className={`${card} ${selected ? 'ring-2 ring-pine' : ''}`}>
+    <article className={selected ? 'rounded-3xl bg-pine p-4 text-paper' : card}>
       <button
         type="button"
         className="w-full text-left"
@@ -932,7 +919,9 @@ function Hero({
         <span className="flex items-start justify-between gap-3">
           <span className="font-serif text-3xl leading-none">{service.name}</span>
           {service.popular ? (
-            <span className="rounded-full bg-pine px-2 py-1 text-xs font-semibold text-paper">
+            <span
+              className={`rounded-full px-2 py-1 text-xs font-semibold ${selected ? 'bg-[#FFF212] text-pine' : 'bg-pine text-paper'}`}
+            >
               Most popular
             </span>
           ) : null}
@@ -943,18 +932,15 @@ function Hero({
       <ul className="mt-4 grid gap-2 text-sm">
         {service.inclusions.map((line) => (
           <li key={line} className="flex gap-2">
-            <span
-              className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-pine text-xs text-paper"
-              aria-hidden="true"
-            >
-              ✓
+            <span className="mt-0.5" aria-hidden="true">
+              <TrustCheck className={selected ? 'text-[#FFF212]' : 'text-pine'} />
             </span>
             {line}
           </li>
         ))}
       </ul>
       <p className="mt-4 font-sans text-sm font-semibold">
-        <a className="text-pine underline" href={googleReviewLink}>
+        <a className={selected ? 'underline' : 'text-pine underline'} href={googleReviewLink}>
           {googleReviewCountLabel} Google reviews
         </a>
       </p>
@@ -1000,12 +986,12 @@ function SmallService({
     <button
       type="button"
       aria-pressed={selected}
-      className={`${card} text-left ${selected ? 'ring-2 ring-pine' : ''}`}
+      className={`rounded-3xl p-4 text-left ${selected ? choiceOnClass : choiceOffClass}`}
       onClick={() => onPick(service.id)}
     >
       <span className="font-semibold">{service.name}</span>
       <span className="mt-1 block text-sm">{dollars(price)}</span>
-      <span className="mt-1 block text-sm text-ink/70">{service.summary}</span>
+      <span className="mt-1 block text-sm opacity-80">{service.summary}</span>
     </button>
   );
 }
@@ -1032,14 +1018,14 @@ function Half({
             key={service.id}
             type="button"
             aria-pressed={selected}
-            className={`min-h-14 rounded-2xl px-4 py-3 text-left text-sm ${selected ? 'ring-2 ring-pine' : 'bg-[#f3efe8]'}`}
+            className={`min-h-14 rounded-2xl px-4 py-3 text-left text-sm ${selected ? choiceOnClass : choiceOffClass}`}
             onClick={() => onPick(service.id)}
           >
             <span className="flex justify-between gap-3 font-semibold">
               <span>{service.name}</span>
               <span>{dollars(price)}</span>
             </span>
-            <span className="mt-1 block text-ink/70">{service.summary}</span>
+            <span className="mt-1 block opacity-80">{service.summary}</span>
           </button>
         );
       })}
@@ -1062,7 +1048,7 @@ function AddonsStep(props: {
     <div className="grid gap-4">
       <button
         type="button"
-        className="min-h-12 rounded-full bg-ink font-semibold text-paper"
+        className={`min-h-12 rounded-full px-4 font-semibold ${choiceOffClass}`}
         onClick={props.onSkip}
       >
         Skip, no add-ons
@@ -1113,11 +1099,11 @@ function Group({
             key={addon.id}
             type="button"
             aria-pressed={on}
-            className={`flex min-h-16 items-start gap-3 rounded-3xl bg-paper p-4 text-left shadow-sm ${on ? 'ring-2 ring-pine' : ''}`}
+            className={`flex min-h-16 items-start gap-3 rounded-3xl p-4 text-left ${on ? choiceOnClass : choiceOffClass}`}
             onClick={() => toggle(addon.id, addon.slug)}
           >
             <span
-              className={`mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full border-2 ${on ? 'border-pine bg-pine text-paper' : 'border-line'}`}
+              className={`mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full border-2 ${on ? 'border-paper text-paper' : 'border-line'}`}
               aria-hidden="true"
             >
               {on ? '✓' : ''}
@@ -1127,7 +1113,7 @@ function Group({
                 <span>{addon.name}</span>
                 <span>{addon.priceLabel.replace('.00', '')}</span>
               </span>
-              <span className="mt-1 block text-sm text-ink/70">{addon.summary}</span>
+              <span className="mt-1 block text-sm opacity-80">{addon.summary}</span>
             </span>
           </button>
         );
@@ -1210,6 +1196,10 @@ function AddressStep(props: {
           {fee}
         </p>
       ) : null}
+      <aside className={goodToKnowClass}>
+        <p className="text-xs font-semibold tracking-wide">GOOD TO KNOW</p>
+        <p className="mt-2">No need to be home.</p>
+      </aside>
       <label className="flex min-h-11 items-center justify-between gap-3 text-sm">
         <span>I won&apos;t be home during the detail</span>
         <input
@@ -1242,7 +1232,7 @@ function TimeStep(props: {
   return (
     <div className="grid gap-4">
       <p className="text-sm">{demoAvailabilityLabel}</p>
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid gap-3 sm:grid-cols-2">
         {soonest.map((window) => {
           const on = props.picked?.start === window.start;
           return (
@@ -1250,13 +1240,14 @@ function TimeStep(props: {
               key={window.start}
               type="button"
               aria-pressed={on}
-              className={`${card} text-left ${on ? 'ring-2 ring-pine' : ''}`}
+              className={`rounded-3xl p-4 text-left ${on ? choiceOnClass : choiceOffClass}`}
               onClick={() => props.setPicked(window)}
             >
-              <span className="block font-semibold">
+              <span className="block text-sm font-semibold">{dayDateLabel(window.date)}</span>
+              <span className="mt-1 block font-semibold">
                 {arrivalStartLabel(window.start, 'America/New_York')}
               </span>
-              <span className="mt-1 block text-sm text-ink/70">{window.label}</span>
+              <span className="mt-1 block text-sm opacity-80">{window.label}</span>
               {minutes != null ? (
                 <span className="mt-2 block text-xs">
                   Estimated finish {finishLabel(window.start, minutes)}
@@ -1274,6 +1265,10 @@ function TimeStep(props: {
       >
         {props.moreDates ? 'Hide dates' : 'See more dates'}
       </button>
+      <aside className={goodToKnowClass}>
+        <p className="text-xs font-semibold tracking-wide">GOOD TO KNOW</p>
+        <p className="mt-2">Free weather reschedules.</p>
+      </aside>
       {props.moreDates ? (
         <ArrivalWeek
           embedded
@@ -1303,6 +1298,36 @@ function visitMinutes(vehicles: BookVehicle[]): number | null {
   });
   if (items.length === 0) return null;
   return visitDurationMinutes(items).minutes;
+}
+
+function TrustCheck({ className = 'text-pine' }: { className?: string }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 16 16"
+      className={`h-3.5 w-3.5 shrink-0 ${className}`}
+      fill="none"
+    >
+      <path
+        d="M3.5 8.2 6.4 11 12.5 4.5"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function dayDateLabel(date: string): string {
+  const [year, month, day] = date.split('-').map(Number);
+  if (!year || !month || !day) return date;
+  return new Intl.DateTimeFormat('en-US', {
+    timeZone: 'UTC',
+    weekday: 'short',
+    month: 'short',
+    day: 'numeric',
+  }).format(new Date(Date.UTC(year, month - 1, day)));
 }
 
 function whenLabel(start: string, label: string): string {
@@ -1457,11 +1482,7 @@ function PayStep({
       ) : (
         <>
           {props.paymentMode === 'mock' ? (
-            <button
-              type="button"
-              className="min-h-14 w-full rounded-full bg-clay text-base font-semibold text-paper"
-              onClick={props.onMockPay}
-            >
+            <button type="button" className={continueButtonClass} onClick={props.onMockPay}>
               {payLabel}
             </button>
           ) : null}
@@ -1473,10 +1494,15 @@ function PayStep({
               payLabel={payLabel}
             />
           ) : null}
-          <ul className="grid gap-1 text-sm">
-            <li>100+ reviews</li>
-            <li>24-hour satisfaction guarantee</li>
-            <li>Free weather reschedules</li>
+          <ul className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+            <li className="inline-flex items-center gap-1.5">
+              <TrustCheck />
+              100+ reviews
+            </li>
+            <li className="inline-flex items-center gap-1.5">
+              <TrustCheck />
+              24-hour satisfaction guarantee
+            </li>
           </ul>
           <p className="text-sm leading-relaxed">
             {policies.deposit} {policies.cancellation}
@@ -1491,7 +1517,7 @@ function PayStep({
         <ul className="mt-2 grid gap-1">
           <li>No need to be home.</li>
           <li>If something is off, tell us within 24 hours and we will make it right.</li>
-          <li>The balance is invoiced when the job is done.</li>
+          <li>{policies.payment}</li>
         </ul>
       </aside>
       <button
@@ -1546,6 +1572,8 @@ function PayStep({
 function HoldCountdown({ expiresAt, onExpire }: { expiresAt: string; onExpire: () => void }) {
   const [now, setNow] = useState(() => Date.now());
   const fired = useRef(false);
+  const minuteMark = useRef<number | null>(null);
+  const [announcement, setAnnouncement] = useState('');
   useEffect(() => {
     const timer = window.setInterval(() => setNow(Date.now()), 250);
     return () => window.clearInterval(timer);
@@ -1557,11 +1585,46 @@ function HoldCountdown({ expiresAt, onExpire }: { expiresAt: string; onExpire: (
       onExpire();
     }
   }, [onExpire, seconds]);
+  const minutesLeft = Math.ceil(seconds / 60);
+  useEffect(() => {
+    if (minuteMark.current === minutesLeft) return;
+    minuteMark.current = minutesLeft;
+    if (seconds === 0) {
+      setAnnouncement('This time is no longer held.');
+      return;
+    }
+    const unit = minutesLeft === 1 ? 'minute' : 'minutes';
+    setAnnouncement(`We're holding this time for you. ${minutesLeft} ${unit} left.`);
+  }, [minutesLeft, seconds]);
   const text = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
+  const lastMinute = seconds > 0 && seconds <= 60;
   return (
-    <p className="text-sm" role="status">
-      We&apos;re holding this time for you {text}
-    </p>
+    <div className="flex w-full flex-wrap items-center justify-between gap-3 rounded-full bg-[#FFF212] px-4 py-3 text-pine">
+      <span className="flex min-w-0 items-center gap-2 text-sm font-bold" aria-hidden="true">
+        <ClockIcon />
+        We&apos;re holding this time for you
+      </span>
+      <span
+        className={`shrink-0 rounded-full px-3 py-1 text-2xl font-bold tabular-nums ${
+          lastMinute ? 'bg-clay text-paper' : 'bg-pine text-[#FFF212]'
+        }`}
+        aria-hidden="true"
+      >
+        {text}
+      </span>
+      <span className="sr-only" aria-live="polite">
+        {announcement}
+      </span>
+    </div>
+  );
+}
+
+function ClockIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 shrink-0" fill="none">
+      <circle cx="12" cy="12" r="8" stroke="currentColor" strokeWidth="1.8" />
+      <path d="M12 8v4.5l3 2" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+    </svg>
   );
 }
 
