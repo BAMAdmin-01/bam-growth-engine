@@ -21,6 +21,7 @@ export const CONFIRMED_BY_BAILEY = 'Confirmed by Bailey 2026-12-15.';
 /** Half-ton and compact pickups. Not the HD trucks below. */
 export const halfTonModels = [
   'F-150',
+  'F-150 Lightning',
   'Silverado 1500',
   'Silverado LTD',
   'Sierra 1500',

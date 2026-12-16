@@ -17,6 +17,7 @@ import {
   normalizePersonName,
   normalizePhone,
 } from '@bam/booking-core';
+import { popularModels } from '@/lib/vehicle-catalog';
 import { quoteVisit, type SizeClassId } from '@bam/booking-core/quote';
 import {
   recommendForConditions,
@@ -159,6 +160,8 @@ export function Checkout({
   const [present, setPresent] = useState<'yes' | 'no' | null>(null);
   const [travel, setTravel] = useState<TravelAssessment | null>(null);
   const [days, setDays] = useState<DemoDay[]>([]);
+  const [daysLoading, setDaysLoading] = useState(false);
+  const giftCovered = useRef(false);
   const [booking, setBooking] = useState<{ id: string; token: string } | null>(null);
   const [holdId, setHoldId] = useState<string | null>(null);
   const [holdExpiresAt, setHoldExpiresAt] = useState<string | null>(null);
@@ -388,14 +391,18 @@ export function Checkout({
           return;
         }
         const names = payload.models ?? [];
-        setModels(names);
+        const extras = (popularModels[make] ?? []).filter(
+          (model) => !names.includes(model) && lookupModelSize(make, model, year),
+        );
+        const listed = [...names, ...extras];
+        setModels(listed);
         setModelsUnavailable(false);
         setVehicles((current) =>
           current.map((item, index) => {
             if (index !== active) return item;
             const itemYear = item.year ?? new Date().getFullYear();
             if (item.make !== make || itemYear !== year || item.makeIsOther) return item;
-            const kept = reconcileLoadedModels(item, names);
+            const kept = reconcileLoadedModels(item, listed);
             if (kept !== item || !kept.model || kept.modelIsOther || kept.sizeTouched) return kept;
             if (modelRequiresQuote(kept.make, kept.model, kept.year)) {
               return { ...kept, sizeId: null, showSizes: false };
@@ -669,6 +676,83 @@ export function Checkout({
     });
   }
 
+  function maskPhone(phone: string): string {
+    const last = phone.replace(/\D/g, '').slice(-4);
+    return `(•••) •••-${last || '••••'}`;
+  }
+
+  function openRequested(bookingId: string) {
+    const lines = vehicles.map((item) => ({
+      service: catalogServices.find((service) => service.id === item.serviceId)?.name ?? 'Detail',
+      vehicle: [item.year, item.make, item.model].filter(Boolean).join(' '),
+      addons: item.addonIds.flatMap((id) => {
+        const addon = addons.find((choice) => choice.id === id);
+        return addon ? [addon.name] : [];
+      }),
+    }));
+    const when = picked
+      ? `${new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short', month: 'short', day: 'numeric' }).format(new Date(picked.start))} · ${picked.label}`
+      : '';
+    sessionStorage.setItem(
+      'bam_requested',
+      JSON.stringify({
+        bookingId,
+        lines,
+        when,
+        city,
+        zip: addressZip || zip,
+        totalCents: total,
+        depositCents: deposit,
+        giftCovered: giftCovered.current,
+        phoneMask: maskPhone(contactPhone),
+        windowStart: picked?.start ?? null,
+        windowEnd: picked?.end ?? null,
+      }),
+    );
+    paidRef.current = true;
+    window.location.replace(`/book/requested/${bookingId}`);
+  }
+
+  async function startOver() {
+    await releasePayHold();
+    giftCovered.current = false;
+    setStep(0);
+    setVehicles([
+      {
+        ...blankVehicle(),
+        serviceId: initialServiceId,
+        sizeId: initialSizeId,
+        serviceChosen: Boolean(initialServiceId),
+      },
+    ]);
+    setActive(0);
+    setMakeQuery('');
+    setModelQuery('');
+    setPicked(null);
+    setShowErrors(false);
+    setSavedContact(null);
+    setContactName('');
+    setContactPhone('');
+    setContactEmail('');
+    setFollowUp(false);
+    setMarketing(false);
+    setAddress('');
+    setAddress2('');
+    setCity('');
+    setAddressZip('');
+    setPresent(null);
+    setTravel(null);
+    setDays([]);
+    setBooking(null);
+    setClientSecret(null);
+    setError(null);
+    setQuoteSaved(false);
+    setIdempotencyKey(crypto.randomUUID());
+    setZip('');
+    setZipOk(false);
+    lastZipLookup.current = '';
+  }
+
   function selectService(service: (typeof bookable)[number]) {
     const pet = addons.find((item) => item.slug === 'pet-hair');
     const addonIds = (
@@ -684,6 +768,7 @@ export function Checkout({
   }
   useEffect(() => {
     if (steps[step]?.id !== 'time' || !/^\d{5}$/.test(zip)) return;
+    setDaysLoading(true);
     void (async () => {
       const response = await fetch('/api/availability', {
         method: 'POST',
@@ -709,7 +794,7 @@ export function Checkout({
         })),
       );
       void payload.petHairDurationUnspecified;
-    })();
+    })().finally(() => setDaysLoading(false));
   }, [step, zip, vehicles]);
 
   useEffect(() => {
@@ -797,14 +882,17 @@ export function Checkout({
   }
 
   function onContinue() {
+    if (pending) return;
     if (!stepReady()) {
       setShowErrors(true);
       return;
     }
     setShowErrors(false);
+    if (stepId !== 'contact' && stepId !== 'time') setPending(true);
     if (stepId === 'vehicle') {
       track('vehicle_identified', { vehicles: vehicles.length });
       setStep(1);
+      setPending(false);
       return;
     }
     if (stepId === 'contact') {
@@ -813,6 +901,7 @@ export function Checkout({
     }
     if (stepId === 'service') {
       setStep(3);
+      setPending(false);
       return;
     }
     if (stepId === 'addons') {
@@ -820,11 +909,13 @@ export function Checkout({
         count: vehicles.reduce((sum, item) => sum + item.addonIds.length, 0),
       });
       setStep(4);
+      setPending(false);
       return;
     }
     if (stepId === 'address') {
       track('address_verified', { pending: travel?.pending === true });
       setStep(5);
+      setPending(false);
       return;
     }
     if (stepId === 'time' && picked) void pickWindow(picked);
@@ -838,8 +929,9 @@ export function Checkout({
         petDeclined: item.petHair ? true : item.petDeclined,
       })),
     );
-    track('addons_selected', { count: 0 });
+      track('addons_selected', { count: 0 });
     setStep(4);
+    setPending(false);
   }
 
   return (
@@ -928,6 +1020,13 @@ export function Checkout({
         void releasePayHold();
       }}
       onPickAgain={() => setStep(steps.findIndex((item) => item.id === 'time'))}
+      onStartOver={() => {
+        void startOver();
+      }}
+      onGiftApplied={(covered) => {
+        giftCovered.current = covered;
+      }}
+      daysLoading={daysLoading}
       bookingId={booking?.id ?? null}
       confirmationToken={booking?.token ?? null}
       onBack={() => {
@@ -960,18 +1059,18 @@ export function Checkout({
           method: 'POST',
           headers: { 'content-type': 'application/json' },
           body: JSON.stringify({ bookingId: booking.id, confirmationToken: booking.token }),
-        }).then(() => {
-          paidRef.current = true;
+        }).then((response) => {
+          if (!response.ok || !booking) return;
           track('deposit_succeeded', { test: true });
           track('booking_confirmed', { test: true });
-          window.location.assign('/book/confirmed');
+          openRequested(booking.id);
         });
       }}
       onPaid={() => {
-        paidRef.current = true;
+        if (!booking) return;
         track('deposit_succeeded', { test: true });
         track('booking_confirmed', { test: true });
-        window.location.assign('/book/confirmed');
+        openRequested(booking.id);
       }}
     />
   );

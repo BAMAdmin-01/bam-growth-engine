@@ -45,6 +45,12 @@
     html {
       scroll-behavior: auto;
     }
+    .skeleton,
+    .step-forward,
+    .step-back,
+    .content-reveal {
+      animation: none;
+    }
   }
   @media (prefers-reduced-motion: no-preference) {
     a,
@@ -75,6 +81,71 @@ a.text-brass:hover,
 button.text-brass:hover {
   color: var(--color-pine-deep);
 }
+@keyframes skeleton-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+.skeleton {
+  background-image: linear-gradient(90deg, #e7e2da 0%, #f7f4ef 45%, #e7e2da 100%);
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes step-forward {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes step-back {
+  from {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes content-reveal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.step-forward {
+  animation: step-forward 260ms ease;
+}
+
+.step-back {
+  animation: step-back 260ms ease;
+}
+
+.content-reveal {
+  animation: content-reveal 200ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .step-forward,
+  .step-back {
+    animation: content-reveal 200ms ease;
+  }
+}
+
 a.text-pine:active,
 button.text-pine:active,
 a.text-brass:active,

@@ -682,6 +682,7 @@ make,model,years,class,source,confidence,note
 "Ford","Explorer Sport Trac","2001-2005","suv","nhtsa-vehicle-type","rule-derived","NHTSA multipurpose vehicle with no full-size or minivan override."
 "Ford","Explorer Sport Trac","2007-2010","suv","nhtsa-vehicle-type","rule-derived","NHTSA multipurpose vehicle with no full-size or minivan override."
 "Ford","F-150","1990-2027","truck","half-ton-rule","rule-derived","Half-ton or compact pickup in the size config."
+"Ford","F-150 Lightning","2022-2027","truck","half-ton-rule","rule-derived","Half-ton or compact pickup in the size config."
 "Ford","F-150 Heritage","2004","truck","nhtsa-vehicle-type","rule-derived","NHTSA truck with no HD override. Confirm if this is a heavier truck."
 "Ford","F-250","1990-2027","large_truck","hd-truck-rule","rule-derived","HD, Super Duty, or 2500/3500 pattern in the size config."
 "Ford","F-350","1990-1997","large_truck","hd-truck-rule","rule-derived","HD, Super Duty, or 2500/3500 pattern in the size config."

@@ -9,7 +9,7 @@ export const OLDEST_VEHICLE_YEAR = 1990;
 export const YEAR_BUBBLE_COUNT = 12;
 
 /** Quick-pick models after the NHTSA list for that year is known. */
-export const MODEL_BUBBLE_COUNT = 12;
+export const MODEL_BUBBLE_COUNT = 28;
 
 /**
  * Approximate 2024 US new light-vehicle sales order.
@@ -62,20 +62,37 @@ export const popularModels: Record<string, readonly string[]> = {
     'Prius',
     'Corolla Cross',
     'Sequoia',
+    'Crown',
+    'bZ4X',
+    'Land Cruiser',
+    'Venza',
+    'Avalon',
   ],
   Ford: [
     'F-150',
-    'Escape',
-    'Explorer',
-    'Bronco Sport',
+    'F-150 Lightning',
+    'F-250',
+    'F-350',
+    'F-450',
+    'Ranger',
     'Maverick',
     'Bronco',
+    'Bronco Sport',
+    'Escape',
     'Edge',
+    'Explorer',
     'Expedition',
-    'Ranger',
-    'Mustang',
     'Expedition MAX',
+    'Mustang',
+    'Mustang Mach-E',
+    'Ecosport',
+    'Fusion',
+    'Focus',
+    'Fiesta',
+    'Flex',
+    'Taurus',
     'Transit',
+    'Transit Connect',
   ],
   Chevrolet: [
     'Silverado',
@@ -90,6 +107,12 @@ export const popularModels: Record<string, readonly string[]> = {
     'Blazer',
     'Camaro',
     'Express',
+    'Silverado HD',
+    'Bolt EV',
+    'Corvette',
+    'Cruze',
+    'Impala',
+    'Spark',
   ],
   Honda: [
     'CR-V',
@@ -118,6 +141,8 @@ export const popularModels: Record<string, readonly string[]> = {
     'Versa',
     'Leaf',
     'Maxima',
+    'Rogue Sport',
+    'Ariya',
   ],
   Hyundai: [
     'Tucson',
@@ -144,6 +169,7 @@ export const popularModels: Record<string, readonly string[]> = {
     'Carnival',
     'Niro',
     'EV6',
+    'EV9',
     'K4',
     'Sorento Hybrid',
   ],
@@ -173,7 +199,7 @@ export const popularModels: Record<string, readonly string[]> = {
     'BRZ',
     'Crosstrek Hybrid',
   ],
-  GMC: ['Sierra', 'Terrain', 'Acadia', 'Yukon', 'Canyon', 'Yukon XL', 'Hummer EV', 'Savana'],
+  GMC: ['Sierra', 'Sierra HD', 'Terrain', 'Acadia', 'Yukon', 'Canyon', 'Yukon XL', 'Hummer EV', 'Savana'],
   RAM: [
     '1500',
     '2500',

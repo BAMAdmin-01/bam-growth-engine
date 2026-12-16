@@ -85,7 +85,7 @@ export function GiftPurchase({
   }
 
   return (
-    <div className="mx-auto grid w-full max-w-xl gap-4 px-4 py-8">
+    <div className="content-reveal mx-auto grid w-full max-w-xl gap-4 px-4 py-8">
       <h1 className="font-serif text-4xl leading-none sm:text-6xl">Gift cards</h1>
       <p className="font-sans text-base">
         Give a BAM detail. Gift cards never expire. There is no bonus and no sale price.

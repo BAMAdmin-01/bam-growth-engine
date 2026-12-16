@@ -97,7 +97,7 @@ describe('model size map', () => {
     const makes = new Set(MODEL_SIZE_ROWS.map((row) => row.make));
     for (const make of coveredMakes) expect(makes.has(make)).toBe(true);
     const models = new Set(MODEL_SIZE_ROWS.map((row) => `${row.make}\t${row.model}`));
-    expect(models.size).toBe(1304);
+    expect(models.size).toBe(1305);
     expect(MODEL_SIZE_ROWS.every((row) => row.sizeId && row.source && row.confidence)).toBe(true);
     const confirmed = MODEL_SIZE_ROWS.filter((row) => row.confidence === 'confirmed');
     expect(confirmed.some((row) => row.model === 'Telluride' && row.sizeId === 'large_suv')).toBe(

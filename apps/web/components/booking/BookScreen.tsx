@@ -9,7 +9,6 @@ import type { TravelAssessment } from '@bam/booking-core/travel';
 import { normalizeEmail, normalizePersonName, normalizePhone } from '@bam/booking-core';
 import { addonOfferedWithService, sizeMappedModels } from '@bam/booking-core';
 import { addonGroups, addonsInGroup } from '@/lib/addon-groups';
-import { arrivalStartLabel } from '@/lib/arrival-week';
 import type { DemoDay, DemoWindow } from '@/lib/demo-availability';
 import { demoAvailabilityLabel } from '@/lib/demo-availability';
 import {
@@ -28,7 +27,8 @@ import {
   continueButtonClass,
   goodToKnowClass,
 } from '@/components/design';
-import { ArrivalWeek } from './ArrivalWeek';
+import { DateViews } from './DateViews';
+import { Skeleton } from '@/components/Skeleton';
 import { StripePay } from './StripePay';
 import { showPetHairDecline, petHairDeclineNotice } from '@bam/booking-core/recommend';
 
@@ -160,6 +160,7 @@ export function BookScreen(props: {
   travel: TravelAssessment | null;
   areaNote: string | null;
   days: DemoDay[];
+  daysLoading: boolean;
   picked: DemoWindow | null;
   setPicked: (window: DemoWindow) => void;
   addons: Array<{ id: string; slug: string; name: string; summary: string; priceLabel: string }>;
@@ -185,6 +186,8 @@ export function BookScreen(props: {
   holdExpiresAt: string | null;
   onHoldExpired: () => void;
   onPickAgain: () => void;
+  onStartOver: () => void;
+  onGiftApplied: (covered: boolean) => void;
   bookingId: string | null;
   confirmationToken: string | null;
 }) {
@@ -192,8 +195,10 @@ export function BookScreen(props: {
   const vehicle = props.vehicles[props.active] ?? props.vehicles[0];
   const service = catalogServices.find((item) => item.id === vehicle?.serviceId);
   const servicePrice = service && vehicle?.sizeId ? service.prices[vehicle.sizeId] : null;
-  const [moreDates, setMoreDates] = useState(false);
   const [halfOpen, setHalfOpen] = useState(false);
+  const [confirmReset, setConfirmReset] = useState(false);
+  const stepMotion = useRef<'forward' | 'back'>('forward');
+  const previousStep = useRef(props.stepIndex);
   const [promoOpen, setPromoOpen] = useState(false);
   const [promo, setPromo] = useState('');
   const [promoMessage, setPromoMessage] = useState<string | null>(null);
@@ -203,6 +208,19 @@ export function BookScreen(props: {
       : props.quoteVan && props.stepId === 'vehicle'
         ? 'Request a quote →'
         : 'Continue →';
+  if (props.stepIndex !== previousStep.current) {
+    stepMotion.current = props.stepIndex > previousStep.current ? 'forward' : 'back';
+    previousStep.current = props.stepIndex;
+  }
+
+  const sawStep = useRef(false);
+  useEffect(() => {
+    if (!sawStep.current) {
+      sawStep.current = true;
+      return;
+    }
+    document.getElementById('step-heading')?.focus();
+  }, [props.stepId]);
 
   return (
     <div className="flex min-h-screen flex-col bg-cream text-ink">
@@ -227,6 +245,15 @@ export function BookScreen(props: {
           >
             Back
           </button>
+          {props.stepIndex > 0 ? (
+            <button
+              type="button"
+              className="min-h-11 px-2 text-sm font-semibold text-ink/70 underline"
+              onClick={() => setConfirmReset(true)}
+            >
+              Start over
+            </button>
+          ) : null}
           <a
             className="inline-flex min-h-11 items-center rounded-full border border-line bg-paper px-4 text-sm font-semibold shadow-sm"
             href="/gift-cards"
@@ -242,7 +269,7 @@ export function BookScreen(props: {
               <li
                 key={index}
                 aria-current={index === props.stepIndex ? 'step' : undefined}
-                className={`h-2 rounded-full ${index <= props.stepIndex ? 'bg-pine' : 'bg-white'}`}
+                className={`h-2 rounded-full transition-colors duration-300 ${index <= props.stepIndex ? 'bg-pine' : 'bg-white'}`}
               />
             ))}
           </ol>
@@ -250,7 +277,11 @@ export function BookScreen(props: {
             Step {props.stepIndex + 1} of {props.stepCount} · {props.stepLabel}
           </p>
         </div>
-        <main id="content" className="mt-6">
+        <main
+          id="content"
+          className={`mt-6 ${stepMotion.current === 'back' ? 'step-back' : 'step-forward'}`}
+          key={props.stepId}
+        >
           {props.resumeNote ? <p className="mb-3 text-sm">{props.resumeNote}</p> : null}
           {props.error ? (
             <p role="alert" className="mb-3 text-sm text-clay">
@@ -266,7 +297,13 @@ export function BookScreen(props: {
             </section>
           ) : (
             <>
-              <h1 className="font-serif text-4xl leading-none sm:text-6xl">{copy.title}</h1>
+              <h1
+                id="step-heading"
+                tabIndex={-1}
+                className="font-serif text-4xl leading-none outline-none sm:text-6xl"
+              >
+                {copy.title}
+              </h1>
               <p className="mt-3 font-sans text-base">{copy.sub}</p>
               <div className="mt-6 grid gap-4">
                 {props.stepId === 'vehicle' ? <VehicleStep {...props} vehicle={vehicle} /> : null}
@@ -296,10 +333,9 @@ export function BookScreen(props: {
                 {props.stepId === 'time' ? (
                   <TimeStep
                     days={props.days}
+                    loading={props.daysLoading}
                     picked={props.picked}
                     setPicked={props.setPicked}
-                    moreDates={moreDates}
-                    setMoreDates={setMoreDates}
                     vehicles={props.vehicles}
                     pending={props.pending}
                   />
@@ -356,6 +392,40 @@ export function BookScreen(props: {
           </div>
         </div>
       )}
+      {confirmReset ? (
+        <div
+          className="fixed inset-0 z-50 grid place-items-center bg-ink/40 px-4"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="start-over-title"
+        >
+          <div className="w-full max-w-sm rounded-3xl bg-paper p-5">
+            <h2 id="start-over-title" className="font-serif text-3xl leading-none">
+              Start over?
+            </h2>
+            <p className="mt-3 text-sm">Your entries will be cleared.</p>
+            <div className="mt-4 grid gap-2">
+              <button
+                type="button"
+                className="min-h-12 rounded-full border border-line text-sm font-semibold"
+                onClick={() => {
+                  setConfirmReset(false);
+                  props.onStartOver();
+                }}
+              >
+                Start over
+              </button>
+              <button
+                type="button"
+                className="min-h-12 text-sm font-semibold"
+                onClick={() => setConfirmReset(false)}
+              >
+                Cancel
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }
@@ -534,7 +604,13 @@ function VehicleStep(props: {
               </button>
             ))}
           </div>
-          {props.modelsLoading ? <p className="mt-2 text-sm">Loading models…</p> : null}
+          {props.modelsLoading ? (
+            <div className="mt-3 flex flex-wrap gap-2" aria-busy="true" aria-label="Loading models">
+              <Skeleton className="h-11 w-24 rounded-full" />
+              <Skeleton className="h-11 w-28 rounded-full" />
+              <Skeleton className="h-11 w-20 rounded-full" />
+            </div>
+          ) : null}
           {props.modelsUnavailable ? (
             <p className="mt-2 text-sm">The model list did not load. Type the model below.</p>
           ) : null}
@@ -1045,7 +1121,7 @@ function AddonsStep(props: {
     <div className="grid gap-4">
       <button
         type="button"
-        className={`min-h-12 rounded-full px-4 font-semibold ${choiceOffClass}`}
+        className={continueButtonClass}
         onClick={props.onSkip}
       >
         Skip, no add-ons
@@ -1211,74 +1287,28 @@ function AddressStep(props: {
 
 function TimeStep(props: {
   days: DemoDay[];
+  loading: boolean;
   picked: DemoWindow | null;
   setPicked: (window: DemoWindow) => void;
-  moreDates: boolean;
-  setMoreDates: (value: boolean) => void;
   vehicles: BookVehicle[];
   pending: boolean;
 }) {
-  const soonest = props.days
-    .flatMap((day) =>
-      day.windows
-        .filter((window) => window.available)
-        .map((window) => ({ ...window, date: day.date })),
-    )
-    .slice(0, 4);
   const minutes = visitMinutes(props.vehicles);
   return (
     <div className="grid gap-4">
       <p className="text-sm">{demoAvailabilityLabel}</p>
-      <div className="grid gap-3 sm:grid-cols-2">
-        {soonest.map((window) => {
-          const on = props.picked?.start === window.start;
-          return (
-            <button
-              key={window.start}
-              type="button"
-              aria-pressed={on}
-              className={`rounded-3xl p-4 text-left ${on ? choiceOnClass : choiceOffClass}`}
-              onClick={() => props.setPicked(window)}
-            >
-              <span className="block text-sm font-semibold">{dayDateLabel(window.date)}</span>
-              <span className="mt-1 block font-semibold">
-                {arrivalStartLabel(window.start, 'America/New_York')}
-              </span>
-              <span className="mt-1 block text-sm opacity-80">{window.label}</span>
-              {minutes != null ? (
-                <span className="mt-2 block text-xs">
-                  Estimated finish {finishLabel(window.start, minutes)}
-                </span>
-              ) : null}
-            </button>
-          );
-        })}
-      </div>
-      {soonest.length === 0 ? <p className="text-sm">No open windows in this preview.</p> : null}
-      <button
-        type="button"
-        className="min-h-11 font-semibold text-pine underline"
-        onClick={() => props.setMoreDates(!props.moreDates)}
-      >
-        {props.moreDates ? 'Hide dates' : 'See more dates'}
-      </button>
+      <DateViews
+        days={props.days}
+        loading={props.loading}
+        picked={props.picked}
+        setPicked={props.setPicked}
+        pending={props.pending}
+        finish={(start) => (minutes == null ? null : finishLabel(start, minutes))}
+      />
       <aside className={goodToKnowClass}>
         <p className="text-xs font-semibold tracking-wide">GOOD TO KNOW</p>
         <p className="mt-2">Free weather reschedules.</p>
       </aside>
-      {props.moreDates ? (
-        <ArrivalWeek
-          embedded
-          days={props.days}
-          acknowledged
-          onAcknowledge={() => undefined}
-          pending={props.pending}
-          onBack={() => props.setMoreDates(false)}
-          onContinue={props.setPicked}
-          onPick={props.setPicked}
-          pickedStart={props.picked?.start ?? null}
-        />
-      ) : null}
     </div>
   );
 }
@@ -1314,17 +1344,6 @@ function TrustCheck({ className = 'text-pine' }: { className?: string }) {
       />
     </svg>
   );
-}
-
-function dayDateLabel(date: string): string {
-  const [year, month, day] = date.split('-').map(Number);
-  if (!year || !month || !day) return date;
-  return new Intl.DateTimeFormat('en-US', {
-    timeZone: 'UTC',
-    weekday: 'short',
-    month: 'short',
-    day: 'numeric',
-  }).format(new Date(Date.UTC(year, month - 1, day)));
 }
 
 function whenLabel(start: string, label: string): string {
@@ -1381,6 +1400,7 @@ function PayStep({
     travelFeeCents: number | null;
     bookingId: string | null;
     confirmationToken: string | null;
+    onGiftApplied: (covered: boolean) => void;
   };
   promoOpen: boolean;
   setPromoOpen: (value: boolean) => void;
@@ -1591,6 +1611,7 @@ function PayStep({
         confirmationToken={props.confirmationToken}
         onResult={(result) => {
           setGiftDue(result.dueNowCents);
+          props.onGiftApplied?.(result.dueNowCents === 0);
         }}
       />
     </div>
@@ -1701,20 +1722,18 @@ function HoldCountdown({ expiresAt, onExpire }: { expiresAt: string; onExpire: (
       return;
     }
     const unit = minutesLeft === 1 ? 'minute' : 'minutes';
-    setAnnouncement(`We're holding this time for you. ${minutesLeft} ${unit} left.`);
+    setAnnouncement(`We're holding your slot. ${minutesLeft} ${unit} left.`);
   }, [minutesLeft, seconds]);
   const text = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
   const lastMinute = seconds > 0 && seconds <= 60;
   return (
-    <div className="flex w-full flex-wrap items-center justify-between gap-3 rounded-full bg-[#FFF212] px-4 py-3 text-pine">
-      <span className="flex min-w-0 items-center gap-2 text-sm font-bold" aria-hidden="true">
+    <div className="flex w-full items-center justify-between gap-3 py-1">
+      <span className="flex min-w-0 items-center gap-2 text-base font-semibold text-ink" aria-hidden="true">
         <ClockIcon />
-        We&apos;re holding this time for you
+        We&apos;re holding your slot
       </span>
       <span
-        className={`shrink-0 rounded-full px-3 py-1 text-2xl font-bold tabular-nums ${
-          lastMinute ? 'bg-clay text-paper' : 'bg-pine text-[#FFF212]'
-        }`}
+        className={`shrink-0 text-3xl font-bold tabular-nums ${lastMinute ? 'text-[#8E1520]' : 'text-clay'}`}
         aria-hidden="true"
       >
         {text}
@@ -1728,7 +1747,7 @@ function HoldCountdown({ expiresAt, onExpire }: { expiresAt: string; onExpire: (
 
 function ClockIcon() {
   return (
-    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 shrink-0" fill="none">
+    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 shrink-0 text-clay" fill="none">
       <circle cx="12" cy="12" r="8" stroke="currentColor" strokeWidth="1.8" />
       <path d="M12 8v4.5l3 2" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
     </svg>

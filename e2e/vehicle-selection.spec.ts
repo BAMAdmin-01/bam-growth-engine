@@ -137,14 +137,13 @@ test('a day tile selects that day’s arrival times', async ({ page }) => {
   }
   await page.getByRole('button', { name: /^Continue →$/ }).click();
   await save('step-time');
-  await expect(page.getByRole('button', { name: /Estimated finish/ }).first()).toContainText(
+  await expect(page.getByRole('radio', { name: /Estimated finish/ }).first()).toContainText(
     /Mon|Tue|Wed|Thu|Fri|Sat|Sun/,
   );
   if (test.info().project.name === 'iphone') {
     const step = shot('step-6-after-mobile.png');
     if (step) await page.screenshot({ path: step, fullPage: true });
   }
-  await page.getByRole('button', { name: 'See more dates' }).click();
   const days = page.getByRole('radiogroup', { name: 'Days' });
   const day = days.getByRole('radio').and(page.locator(':enabled')).first();
   await day.click();
@@ -158,12 +157,12 @@ test('a day tile selects that day’s arrival times', async ({ page }) => {
   await save('step-time-days');
   const slot = test.info().project.name === 'iphone' ? 0 : 1;
   await page
-    .getByRole('button', { name: /Estimated finish/ })
+    .getByRole('radio', { name: /Estimated finish/ })
     .nth(slot)
     .click();
   await page.getByRole('button', { name: /^Continue →$/ }).click();
   await expect(page.getByRole('heading', { name: /Lock in your detail/i })).toBeVisible();
-  await expect(page.getByText("We're holding this time for you", { exact: true })).toBeVisible();
+  await expect(page.getByText("We're holding your slot", { exact: true })).toBeVisible();
   await expect(page.getByText(/^\d:\d\d$/)).toBeVisible();
   await save('step-pay');
   if (test.info().project.name === 'iphone') {
@@ -211,7 +210,7 @@ test('a gift card is issued on this site and can be entered at pay', async ({ pa
   await page.getByText('No travel fee').waitFor();
   await page.getByRole('button', { name: /^Continue →$/ }).click();
   await page
-    .getByRole('button', { name: /Estimated finish/ })
+    .getByRole('radio', { name: /Estimated finish/ })
     .first()
     .click();
   await page.getByRole('button', { name: /^Continue →$/ }).click();

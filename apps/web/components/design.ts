@@ -20,8 +20,8 @@ export const choiceOnClass = 'border border-pine bg-pine text-paper';
 /** Light card on the cream page. */
 export const choiceOffClass = 'border border-line bg-paper text-ink';
 
-/** Full-width continue and pay pill. White on #C82532 is 5.58:1. */
+/** Full-width forward pill. BAM Blue on #FFF212 is about 8:1. */
 export const continueButtonClass =
-  'min-h-14 w-full rounded-full bg-clay px-5 text-base font-semibold text-paper disabled:opacity-40';
+  'min-h-14 w-full rounded-full bg-[#FFF212] px-5 text-base font-semibold text-pine hover:bg-[#F2E600] active:bg-[#E0D400] disabled:bg-[#F6F1A8] disabled:text-pine/45';
 
 export const goodToKnowClass = 'border-l-4 border-pine bg-paper px-4 py-3 text-sm';

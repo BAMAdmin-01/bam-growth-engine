@@ -7529,6 +7529,17 @@ export const MODEL_SIZE_ROWS: readonly ModelSizeRow[] = [
   },
   {
     "make": "Ford",
+    "model": "F-150 Lightning",
+    "yearFrom": 2022,
+    "yearTo": 2027,
+    "sizeId": "truck",
+    "source": "half-ton-rule",
+    "confidence": "rule-derived",
+    "note": "Half-ton or compact pickup in the size config. NHTSA lists the truck as F-150; Lightning is offered as its own choice.",
+    "quoteOnly": false
+  },
+  {
+    "make": "Ford",
     "model": "F-150 Heritage",
     "yearFrom": 2004,
     "yearTo": 2004,

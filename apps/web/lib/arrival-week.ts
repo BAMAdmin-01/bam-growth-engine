@@ -16,6 +16,42 @@ export function sundayOnOrBefore(date: string, timeZone: string): string {
   return addCivilDays(date, -weekdayOfCivilDate(date, timeZone));
 }
 
+/** Monday of the week that contains this civil date. */
+export function mondayOnOrBefore(date: string, timeZone: string): string {
+  const weekday = weekdayOfCivilDate(date, timeZone);
+  const back = weekday === 0 ? 6 : weekday - 1;
+  return addCivilDays(date, -back);
+}
+
+export type DayAvailability = 'open' | 'full' | 'closed';
+
+export function classifyArrivalDay(input: {
+  date: string;
+  now: Date;
+  timeZone: string;
+  leadTimeDays: number;
+  horizonDays: number;
+  openWeekdays: readonly number[];
+  blackoutDates: readonly string[];
+  days: ReadonlyArray<{ date: string; windows: ReadonlyArray<{ available: boolean }> }>;
+}): DayAvailability {
+  const today = formatCivilDate(input.now, input.timeZone);
+  const firstBookable = addCivilDays(today, input.leadTimeDays);
+  const last = addCivilDays(today, input.horizonDays - 1);
+  const weekday = weekdayOfCivilDate(input.date, input.timeZone);
+  if (input.date > last) return 'closed';
+  if (
+    !input.openWeekdays.includes(weekday) ||
+    input.blackoutDates.includes(input.date) ||
+    input.date < firstBookable
+  ) {
+    return 'full';
+  }
+  const match = input.days.find((item) => item.date === input.date);
+  const open = match?.windows.some((window) => window.available) === true;
+  return open ? 'open' : 'full';
+}
+
 /** "Dec 20 to Dec 26" */
 export function weekRangeLabel(weekStart: string): string {
   const end = addCivilDays(weekStart, 6);
