@@ -21,7 +21,7 @@ export function SiteHeader({ phoneDisplay, phoneTel }: { phoneDisplay: string; p
   return (
     <header className="bg-cream">
       <p className="border-b border-line bg-paper px-4 py-2 text-center text-xs tracking-wide">
-        24-hour satisfaction guarantee · You don&apos;t need to be home · Free weather reschedules
+        24-hour satisfaction guarantee · You don&apos;t need to be home
       </p>
       <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3">
         <a href="/" className="min-w-0">
