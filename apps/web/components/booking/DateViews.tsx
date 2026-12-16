@@ -7,6 +7,7 @@ import { choiceOffClass, choiceOnClass } from '@/components/design';
 import { Skeleton } from '@/components/Skeleton';
 import {
   arrivalStartLabel,
+  arrivalVarianceNote,
   classifyArrivalDay,
   mondayOnOrBefore,
   type DayAvailability,
@@ -32,14 +33,12 @@ export function DateViews({
   picked,
   setPicked,
   pending,
-  finish,
 }: {
   days: DemoDay[];
   loading: boolean;
   picked: DemoWindow | null;
   setPicked: (window: DemoWindow) => void;
   pending: boolean;
-  finish: (start: string) => string | null;
 }) {
   const timeZone = schedule.timeZone;
   const now = useMemo(() => new Date(), []);
@@ -137,13 +136,11 @@ export function DateViews({
           }}
         />
       ) : null}
-      <p className="text-sm leading-relaxed">Your technician arrives within two hours of the time you pick.</p>
       {shown && mark(shown.date) === 'open' ? (
         <div role="radiogroup" aria-label="Arrival time" className="grid gap-2">
           {shown.windows.map((window) => {
             const on = picked?.start === window.start;
             const label = arrivalStartLabel(window.start, timeZone);
-            const done = finish(window.start);
             return (
               <button
                 key={window.start}
@@ -157,8 +154,6 @@ export function DateViews({
                 <span className="font-semibold">
                   {civilLabel(shown.date, { weekday: 'short' })} · {label}
                 </span>
-                <span className="mt-1 block text-sm opacity-80">{window.label}</span>
-                {done ? <span className="mt-1 block text-xs">Estimated finish {done}</span> : null}
               </button>
             );
           })}
@@ -168,6 +163,9 @@ export function DateViews({
           {view === 'day' ? 'No openings this day.' : 'Choose an open day.'}
         </p>
       )}
+      {shown && mark(shown.date) === 'open' ? (
+        <p className="font-sans text-sm leading-relaxed">{arrivalVarianceNote}</p>
+      ) : null}
     </div>
   );
 }

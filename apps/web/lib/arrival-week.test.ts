@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { schedule } from '@bam/db/catalog';
-import { arrivalStartLabel, arrivalWeek, sundayOnOrBefore, weekRangeLabel } from './arrival-week';
+import {
+  appointmentWhen,
+  arrivalStartLabel,
+  arrivalVarianceNote,
+  arrivalWeek,
+  sundayOnOrBefore,
+  weekRangeLabel,
+} from './arrival-week';
 
 const now = new Date('2026-12-15T15:00:00.000Z');
 
@@ -53,5 +60,12 @@ describe('arrival week', () => {
   it('formats the arrival start, not the whole window', () => {
     expect(arrivalStartLabel('2026-12-17T12:30:00.000Z', schedule.timeZone)).toBe('7:30 am');
     expect(arrivalStartLabel('2026-12-17T20:00:00.000Z', schedule.timeZone)).toBe('3:00 pm');
+    expect(appointmentWhen('2026-12-17T12:30:00.000Z', schedule.timeZone)).toBe(
+      'Thu, Dec 17 · 7:30 am',
+    );
+    expect(appointmentWhen('2026-12-17T12:30:00.000Z', schedule.timeZone)).not.toMatch(/–|finish/i);
+    expect(arrivalVarianceNote).toBe(
+      "Arrival times may vary slightly. We'll arrive as close to your selected time as possible.",
+    );
   });
 });

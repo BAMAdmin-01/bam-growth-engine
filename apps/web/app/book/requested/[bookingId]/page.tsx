@@ -21,6 +21,7 @@ interface Recap {
   phoneMask: string;
   windowStart: string | null;
   windowEnd: string | null;
+  bankProcessing?: boolean;
 }
 
 function dollars(cents: number | null): string {
@@ -31,7 +32,6 @@ function dollars(cents: number | null): string {
 
 function ics(recap: Recap): string {
   const start = recap.windowStart ? new Date(recap.windowStart) : null;
-  const end = recap.windowEnd ? new Date(recap.windowEnd) : null;
   const stamp = (date: Date) => date.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
   const where = [recap.city, recap.zip].filter(Boolean).join(', ');
   return [
@@ -40,7 +40,6 @@ function ics(recap: Recap): string {
     'PRODID:-//BAM Mobile Detailing//Requested appointment//EN',
     'BEGIN:VEVENT',
     start ? `DTSTART:${stamp(start)}` : '',
-    end ? `DTEND:${stamp(end)}` : '',
     'SUMMARY:BAM detail (requested, pending confirmation)',
     'DESCRIPTION:Appointment requested. BAM will confirm within 6 hours.',
     where ? `LOCATION:${where}` : '',
@@ -78,6 +77,9 @@ export default function RequestedPage({ params }: { params: Promise<{ bookingId:
           Your appointment will be confirmed within 6 hours. You&apos;ll receive a text confirmation
           at {recap?.phoneMask ?? '(•••) •••-••••'}.
         </p>
+        {recap?.bankProcessing ? (
+          <p className="font-sans text-sm">Your bank payment is processing.</p>
+        ) : null}
         {recap ? (
           <section className="rounded-3xl bg-pine p-5 text-paper">
             {recap.lines.map((line) => (

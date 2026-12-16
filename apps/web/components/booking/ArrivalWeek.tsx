@@ -5,6 +5,7 @@ import { schedule } from '@bam/db/catalog';
 import { addCivilDays, weekdayOfCivilDate } from '@bam/booking-core/time';
 import {
   arrivalStartLabel,
+  arrivalVarianceNote,
   arrivalWeek,
   sundayOnOrBefore,
   weekRangeLabel,
@@ -14,8 +15,8 @@ import type { DemoDay, DemoWindow } from '@/lib/demo-availability';
 
 export function ArrivalWeek({
   days,
-  acknowledged,
-  onAcknowledge,
+  acknowledged: _acknowledged,
+  onAcknowledge: _onAcknowledge,
   pending,
   onBack,
   onContinue,
@@ -123,9 +124,6 @@ export function ArrivalWeek({
           );
         })}
       </div>
-      <p className="text-sm leading-relaxed">
-        Your technician arrives within two hours of the time you pick.
-      </p>
       {selected ? (
         <div role="radiogroup" aria-label="Arrival time" className="grid gap-2">
           {selected.windows.map((window) => {
@@ -166,17 +164,7 @@ export function ArrivalWeek({
           Choose an open day.
         </p>
       )}
-      {embedded ? null : (
-        <label className="flex min-h-11 items-start gap-3 text-sm">
-          <input
-            type="checkbox"
-            className="mt-1"
-            checked={acknowledged}
-            onChange={(event) => onAcknowledge(event.target.checked)}
-          />
-          <span>I understand that all appointments have a 2-hour arrival window.</span>
-        </label>
-      )}
+      {selected ? <p className="font-sans text-sm leading-relaxed">{arrivalVarianceNote}</p> : null}
       {embedded ? null : (
         <div className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-paper px-4 py-3">
           <div className="mx-auto flex max-w-6xl items-center gap-3">
@@ -191,7 +179,7 @@ export function ArrivalWeek({
             <button
               type="button"
               className="min-h-12 flex-1 rounded-full bg-pine font-semibold uppercase tracking-wide text-paper disabled:opacity-40"
-              disabled={!chosen || !acknowledged || pending}
+              disabled={!chosen || pending}
               onClick={() => {
                 if (chosen) onContinue(chosen);
               }}

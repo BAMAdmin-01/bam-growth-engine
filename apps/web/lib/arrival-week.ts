@@ -77,6 +77,20 @@ export function arrivalStartLabel(iso: string, timeZone: string): string {
     .replace(' PM', ' pm');
 }
 
+export const arrivalVarianceNote =
+  "Arrival times may vary slightly. We'll arrive as close to your selected time as possible.";
+
+/** Date and start time only. The stored window end stays off the customer screen. */
+export function appointmentWhen(iso: string, timeZone: string): string {
+  const day = new Intl.DateTimeFormat('en-US', {
+    timeZone,
+    weekday: 'short',
+    month: 'short',
+    day: 'numeric',
+  }).format(new Date(iso));
+  return `${day} · ${arrivalStartLabel(iso, timeZone)}`;
+}
+
 /**
  * One Sunday–Saturday row. Past and lead-time days are not tappable.
  * Sunday and blackout dates say Closed. A bookable day with no open window says Full.

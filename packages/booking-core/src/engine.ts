@@ -443,6 +443,15 @@ export class BookingEngine {
     };
   }
 
+  async unpaidIntent(bookingId: string, presentedToken: string) {
+    if (!tokenMatches(this.deps.tokenSecret, bookingId, presentedToken)) {
+      return { ok: false as const, error: 'not_found' as const };
+    }
+    const booking = await this.deps.store.getBooking(bookingId);
+    if (!booking) return { ok: false as const, error: 'not_found' as const };
+    return { ok: true as const, paymentIntentId: booking.paymentIntentId };
+  }
+
   async rememberDeposit(input: {
     bookingId: string;
     paymentIntentId: string;

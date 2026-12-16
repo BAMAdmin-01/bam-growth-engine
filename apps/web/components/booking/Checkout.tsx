@@ -18,6 +18,7 @@ import {
   normalizePhone,
 } from '@bam/booking-core';
 import { popularModels } from '@/lib/vehicle-catalog';
+import { appointmentWhen } from '@/lib/arrival-week';
 import { quoteVisit, type SizeClassId } from '@bam/booking-core/quote';
 import {
   recommendForConditions,
@@ -681,7 +682,7 @@ export function Checkout({
     return `(•••) •••-${last || '••••'}`;
   }
 
-  function openRequested(bookingId: string) {
+  function writeRequested(bookingId: string, bankProcessing = false) {
     const lines = vehicles.map((item) => ({
       service: catalogServices.find((service) => service.id === item.serviceId)?.name ?? 'Detail',
       vehicle: [item.year, item.make, item.model].filter(Boolean).join(' '),
@@ -690,9 +691,7 @@ export function Checkout({
         return addon ? [addon.name] : [];
       }),
     }));
-    const when = picked
-      ? `${new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short', month: 'short', day: 'numeric' }).format(new Date(picked.start))} · ${picked.label}`
-      : '';
+    const when = picked ? appointmentWhen(picked.start, 'America/New_York') : '';
     sessionStorage.setItem(
       'bam_requested',
       JSON.stringify({
@@ -707,8 +706,13 @@ export function Checkout({
         phoneMask: maskPhone(contactPhone),
         windowStart: picked?.start ?? null,
         windowEnd: picked?.end ?? null,
+        bankProcessing,
       }),
     );
+  }
+
+  function openRequested(bookingId: string, bankProcessing = false) {
+    writeRequested(bookingId, bankProcessing);
     paidRef.current = true;
     window.location.replace(`/book/requested/${bookingId}`);
   }
@@ -1017,7 +1021,16 @@ export function Checkout({
       onContinue={onContinue}
       holdExpiresAt={holdExpiresAt}
       onHoldExpired={() => {
+        const id = booking?.id;
+        const token = booking?.token;
         void releasePayHold();
+        if (!id || !token) return;
+        void fetch('/api/payments/cancel', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          keepalive: true,
+          body: JSON.stringify({ bookingId: id, confirmationToken: token }),
+        });
       }}
       onPickAgain={() => setStep(steps.findIndex((item) => item.id === 'time'))}
       onStartOver={() => {
@@ -1066,11 +1079,14 @@ export function Checkout({
           openRequested(booking.id);
         });
       }}
-      onPaid={() => {
+      onRemember={() => {
+        if (booking) writeRequested(booking.id, false);
+      }}
+      onPaid={(processing) => {
         if (!booking) return;
         track('deposit_succeeded', { test: true });
         track('booking_confirmed', { test: true });
-        openRequested(booking.id);
+        openRequested(booking.id, processing === true);
       }}
     />
   );

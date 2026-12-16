@@ -137,9 +137,12 @@ test('a day tile selects that day’s arrival times', async ({ page }) => {
   }
   await page.getByRole('button', { name: /^Continue →$/ }).click();
   await save('step-time');
-  await expect(page.getByRole('radio', { name: /Estimated finish/ }).first()).toContainText(
-    /Mon|Tue|Wed|Thu|Fri|Sat|Sun/,
-  );
+  await expect(page.getByRole('radio', { name: /7:30 am|11:00 am/ }).first()).toBeVisible();
+  await expect(page.getByText('Estimated finish')).toHaveCount(0);
+  await expect(page.getByText(/Arrive \d/)).toHaveCount(0);
+  await expect(
+    page.getByText("Arrival times may vary slightly. We'll arrive as close to your selected time as possible."),
+  ).toBeVisible();
   if (test.info().project.name === 'iphone') {
     const step = shot('step-6-after-mobile.png');
     if (step) await page.screenshot({ path: step, fullPage: true });
@@ -157,7 +160,7 @@ test('a day tile selects that day’s arrival times', async ({ page }) => {
   await save('step-time-days');
   const slot = test.info().project.name === 'iphone' ? 0 : 1;
   await page
-    .getByRole('radio', { name: /Estimated finish/ })
+    .getByRole('radio', { name: /7:30 am|11:00 am/ })
     .nth(slot)
     .click();
   await page.getByRole('button', { name: /^Continue →$/ }).click();
@@ -210,7 +213,7 @@ test('a gift card is issued on this site and can be entered at pay', async ({ pa
   await page.getByText('No travel fee').waitFor();
   await page.getByRole('button', { name: /^Continue →$/ }).click();
   await page
-    .getByRole('radio', { name: /Estimated finish/ })
+    .getByRole('radio', { name: /7:30 am|11:00 am/ })
     .first()
     .click();
   await page.getByRole('button', { name: /^Continue →$/ }).click();

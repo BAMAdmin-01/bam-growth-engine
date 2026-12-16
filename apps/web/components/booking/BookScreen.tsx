@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
-import { policies, services as catalogServices, visitDurationMinutes } from '@bam/db/catalog';
+import { policies, services as catalogServices } from '@bam/db/catalog';
 import { googleReviewCountLabel, googleReviewLink } from '@bam/db/reviews';
 import { formatCents, type SizeClassId } from '@bam/booking-core/quote';
 import type { TravelAssessment } from '@bam/booking-core/travel';
@@ -11,6 +11,7 @@ import { addonOfferedWithService, sizeMappedModels } from '@bam/booking-core';
 import { addonGroups, addonsInGroup } from '@/lib/addon-groups';
 import type { DemoDay, DemoWindow } from '@/lib/demo-availability';
 import { demoAvailabilityLabel } from '@/lib/demo-availability';
+import { appointmentWhen, arrivalVarianceNote } from '@/lib/arrival-week';
 import {
   OTHER_MAKE,
   OTHER_MODEL,
@@ -29,7 +30,7 @@ import {
 } from '@/components/design';
 import { DateViews } from './DateViews';
 import { Skeleton } from '@/components/Skeleton';
-import { StripePay } from './StripePay';
+import { DepositPay } from './DepositPay';
 import { showPetHairDecline, petHairDeclineNotice } from '@bam/booking-core/recommend';
 
 const card = 'rounded-3xl border border-line bg-paper p-4';
@@ -182,7 +183,8 @@ export function BookScreen(props: {
   publishableKey: string | null;
   clientSecret: string | null;
   onMockPay: () => void;
-  onPaid: () => void;
+  onPaid: (processing?: boolean) => void;
+  onRemember: () => void;
   holdExpiresAt: string | null;
   onHoldExpired: () => void;
   onPickAgain: () => void;
@@ -200,6 +202,7 @@ export function BookScreen(props: {
   const stepMotion = useRef<'forward' | 'back'>('forward');
   const previousStep = useRef(props.stepIndex);
   const [promoOpen, setPromoOpen] = useState(false);
+  const [paying, setPaying] = useState(false);
   const [promo, setPromo] = useState('');
   const [promoMessage, setPromoMessage] = useState<string | null>(null);
   const continueLabel =
@@ -219,6 +222,7 @@ export function BookScreen(props: {
       sawStep.current = true;
       return;
     }
+    setPaying(false);
     document.getElementById('step-heading')?.focus();
   }, [props.stepId]);
 
@@ -241,7 +245,13 @@ export function BookScreen(props: {
           <button
             type="button"
             className="min-h-11 px-3 text-sm font-semibold"
-            onClick={props.onBack}
+            onClick={() => {
+              if (paying) {
+                setPaying(false);
+                return;
+              }
+              props.onBack();
+            }}
           >
             Back
           </button>
@@ -302,9 +312,13 @@ export function BookScreen(props: {
                 tabIndex={-1}
                 className="font-serif text-4xl leading-none outline-none sm:text-6xl"
               >
-                {copy.title}
+                {paying ? 'Pay the deposit' : copy.title}
               </h1>
-              <p className="mt-3 font-sans text-base">{copy.sub}</p>
+              <p className="mt-3 font-sans text-base">
+                {paying
+                  ? 'Stripe test mode. This is not a live charge.'
+                  : copy.sub}
+              </p>
               <div className="mt-6 grid gap-4">
                 {props.stepId === 'vehicle' ? <VehicleStep {...props} vehicle={vehicle} /> : null}
                 {props.stepId === 'contact' ? <ContactStep {...props} /> : null}
@@ -336,7 +350,6 @@ export function BookScreen(props: {
                     loading={props.daysLoading}
                     picked={props.picked}
                     setPicked={props.setPicked}
-                    vehicles={props.vehicles}
                     pending={props.pending}
                   />
                 ) : null}
@@ -364,6 +377,8 @@ export function BookScreen(props: {
                     setPromo={setPromo}
                     promoMessage={promoMessage}
                     setPromoMessage={setPromoMessage}
+                    paying={paying}
+                    onBeginPay={() => setPaying(true)}
                   />
                 ) : null}
               </div>
@@ -1281,10 +1296,8 @@ function TimeStep(props: {
   loading: boolean;
   picked: DemoWindow | null;
   setPicked: (window: DemoWindow) => void;
-  vehicles: BookVehicle[];
   pending: boolean;
 }) {
-  const minutes = visitMinutes(props.vehicles);
   return (
     <div className="grid gap-4">
       <p className="text-sm">{demoAvailabilityLabel}</p>
@@ -1294,7 +1307,6 @@ function TimeStep(props: {
         picked={props.picked}
         setPicked={props.setPicked}
         pending={props.pending}
-        finish={(start) => (minutes == null ? null : finishLabel(start, minutes))}
       />
       <aside className={goodToKnowClass}>
         <p className="text-xs font-semibold tracking-wide">GOOD TO KNOW</p>
@@ -1302,20 +1314,6 @@ function TimeStep(props: {
       </aside>
     </div>
   );
-}
-
-function visitMinutes(vehicles: BookVehicle[]): number | null {
-  const items = vehicles.flatMap((vehicle) => {
-    const service = catalogServices.find((item) => item.id === vehicle.serviceId);
-    if (!service || !vehicle.sizeId) return [];
-    const addonSlugs = vehicle.addonIds.flatMap((id) => {
-      const addon = catalogServices.find((item) => item.id === id);
-      return addon ? [addon.slug] : [];
-    });
-    return [{ serviceSlug: service.slug, sizeId: vehicle.sizeId, addonSlugs }];
-  });
-  if (items.length === 0) return null;
-  return visitDurationMinutes(items).minutes;
 }
 
 function TrustCheck({ className = 'text-pine' }: { className?: string }) {
@@ -1337,32 +1335,6 @@ function TrustCheck({ className = 'text-pine' }: { className?: string }) {
   );
 }
 
-function whenLabel(start: string, label: string): string {
-  const day = new Intl.DateTimeFormat('en-US', {
-    timeZone: 'America/New_York',
-    weekday: 'short',
-    month: 'short',
-    day: 'numeric',
-  }).format(new Date(start));
-  const times = label
-    .replace(/^Arrive\s+/i, '')
-    .replace(' AM', ' am')
-    .replace(' PM', ' pm');
-  return `${day} · ${times}`;
-}
-
-function finishLabel(start: string, minutes: number): string {
-  const end = new Date(new Date(start).getTime() + minutes * 60_000);
-  return new Intl.DateTimeFormat('en-US', {
-    timeZone: 'America/New_York',
-    hour: 'numeric',
-    minute: '2-digit',
-  })
-    .format(end)
-    .replace(' AM', ' am')
-    .replace(' PM', ' pm');
-}
-
 function PayStep({
   props,
   promoOpen,
@@ -1371,6 +1343,8 @@ function PayStep({
   setPromo,
   promoMessage,
   setPromoMessage,
+  paying,
+  onBeginPay,
 }: {
   props: {
     lines: Array<{ name: string; amountCents: number | null; kind?: 'charge' | 'discount' }>;
@@ -1380,7 +1354,8 @@ function PayStep({
     publishableKey: string | null;
     clientSecret: string | null;
     onMockPay: () => void;
-    onPaid: () => void;
+    onPaid: (processing?: boolean) => void;
+    onRemember: () => void;
     holdExpiresAt: string | null;
     onHoldExpired: () => void;
     onPickAgain: () => void;
@@ -1399,12 +1374,14 @@ function PayStep({
   setPromo: (value: string) => void;
   promoMessage: string | null;
   setPromoMessage: (value: string | null) => void;
+  paying: boolean;
+  onBeginPay: () => void;
 }) {
   const [expired, setExpired] = useState(false);
   const [giftDue, setGiftDue] = useState<number | null>(null);
   const [giftNote, setGiftNote] = useState<string | null>(null);
   const dueNow = giftDue ?? props.depositCents;
-  const payLabel = `Book & pay ${dollars(dueNow)} deposit →`;
+  const holdOpen = !expired && Boolean(props.holdExpiresAt);
   const discount = props.lines.find((line) => line.kind === 'discount');
   const where = [props.city, props.zip].filter(Boolean).join(', ');
   return (
@@ -1418,6 +1395,19 @@ function PayStep({
           }}
         />
       ) : null}
+      {paying && giftDue !== 0 ? (
+        <DepositPay
+          mode={props.paymentMode}
+          publishableKey={props.publishableKey}
+          clientSecret={props.clientSecret}
+          bookingId={props.bookingId}
+          holdOpen={holdOpen}
+          onRemember={props.onRemember}
+          onPaid={(processing) => props.onPaid(processing)}
+          onMockPay={props.onMockPay}
+        />
+      ) : null}
+      {paying ? null : (
       <section className="rounded-3xl bg-pine p-5 text-paper">
         {props.vehicles.map((item) => {
           const service = catalogServices.find((entry) => entry.id === item.serviceId);
@@ -1460,7 +1450,7 @@ function PayStep({
         {props.picked ? (
           <p className="mt-3 flex justify-between gap-3 text-sm">
             <span>When</span>
-            <span className="text-right">{whenLabel(props.picked.start, props.picked.label)}</span>
+            <span className="text-right">{appointmentWhen(props.picked.start, 'America/New_York')}</span>
           </p>
         ) : null}
         {where ? (
@@ -1478,6 +1468,10 @@ function PayStep({
           <span>{dollars(dueNow)}</span>
         </p>
       </section>
+      )}
+      {paying ? null : (
+        <p className="font-sans text-sm leading-relaxed">{arrivalVarianceNote}</p>
+      )}
       {expired ? (
         <div
           className="rounded-3xl bg-paper p-5 shadow-[0_10px_30px_rgba(32,32,32,0.06)]"
@@ -1515,43 +1509,38 @@ function PayStep({
               Confirm booking →
             </button>
           ) : null}
-          {giftDue !== 0 && props.paymentMode === 'mock' ? (
-            <button type="button" className={continueButtonClass} onClick={props.onMockPay}>
-              {payLabel}
+          {giftDue !== 0 && !paying ? (
+            <button type="button" className={continueButtonClass} onClick={onBeginPay}>
+              Continue →
             </button>
           ) : null}
-          {giftDue !== 0 &&
-          props.paymentMode === 'test' &&
-          props.publishableKey &&
-          props.clientSecret ? (
-            <StripePay
-              publishableKey={props.publishableKey}
-              clientSecret={props.clientSecret}
-              onPaid={props.onPaid}
-              payLabel={payLabel}
-            />
-          ) : null}
           {giftNote ? <p className="text-sm">{giftNote}</p> : null}
-          <ul className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
-            <li className="inline-flex items-center gap-1.5">
-              <TrustCheck />
-              100+ reviews
-            </li>
-            <li className="inline-flex items-center gap-1.5">
-              <TrustCheck />
-              24-hour satisfaction guarantee
-            </li>
-          </ul>
-          <p className="text-sm leading-relaxed">
-            {policies.deposit} {policies.cancellation}
-          </p>
-          {giftDue === 0 ? null : (
-            <p className="text-sm">
-              This preview charges $1.00 in test mode. That $1.00 is not the 25% deposit.
-            </p>
+          {paying ? null : (
+            <>
+              <ul className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+                <li className="inline-flex items-center gap-1.5">
+                  <TrustCheck />
+                  100+ reviews
+                </li>
+                <li className="inline-flex items-center gap-1.5">
+                  <TrustCheck />
+                  24-hour satisfaction guarantee
+                </li>
+              </ul>
+              <p className="text-sm leading-relaxed">
+                {policies.deposit} {policies.cancellation}
+              </p>
+              {giftDue === 0 ? null : (
+                <p className="text-sm">
+                  This preview charges $1.00 in test mode. That $1.00 is not the 25% deposit.
+                </p>
+              )}
+            </>
           )}
         </>
       )}
+      {paying ? null : (
+      <>
       <aside className="border-l-4 border-pine bg-paper px-4 py-3 text-sm">
         <p className="text-xs font-semibold tracking-wide">GOOD TO KNOW</p>
         <ul className="mt-2 grid gap-1">
@@ -1605,6 +1594,8 @@ function PayStep({
           props.onGiftApplied?.(result.dueNowCents === 0);
         }}
       />
+      </>
+      )}
     </div>
   );
 }
