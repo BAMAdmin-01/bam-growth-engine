@@ -200,6 +200,22 @@ export function createPgStore(pool: PgPool): BookingStore {
       );
       return row.get_stripe_customer_id;
     },
+    async confirmCoveredDeposit(bookingId) {
+      const row = await pool.query(
+        `WITH updated AS (
+           UPDATE bookings SET status = 'confirmed'
+           WHERE id = $1::uuid AND status = 'pending_payment'
+           RETURNING reservation_id
+         )
+         UPDATE reservations AS reservation
+         SET status = 'confirmed', expires_at = NULL
+         FROM updated
+         WHERE reservation.id = updated.reservation_id
+         RETURNING true AS ok`,
+        [bookingId],
+      );
+      return row.rowCount === 1;
+    },
     async addWaitlist(input) {
       const row = await one<{ add_waitlist: { created: boolean } }>(
         'SELECT add_waitlist($1::uuid, $2, $3, $4::timestamptz)',

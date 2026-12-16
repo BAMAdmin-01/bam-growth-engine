@@ -78,6 +78,16 @@ describe('postgres migrations', () => {
     await expect(
       pool.query('UPDATE gift_card_ledger SET amount_cents = 1 WHERE gift_card_id = $1', [id]),
     ).rejects.toThrow(/append-only/);
+
+    await pool.query(
+      `INSERT INTO gift_cards (code_hash, code_last4, original_cents, remaining_cents, status)
+       VALUES ('race-hash', 'ZZZZ', 5000, 5000, 'active')`,
+    );
+    const first = await pool.query(`SELECT redeem_gift_card('race-hash', 4000, NULL)`);
+    const second = await pool.query(`SELECT redeem_gift_card('race-hash', 4000, NULL)`);
+    expect(first.rows[0].redeem_gift_card.applied).toBe(4000);
+    expect(second.rows[0].redeem_gift_card.applied).toBe(1000);
+    expect(second.rows[0].redeem_gift_card.remaining).toBe(0);
   });
 
   it('lets anon record a session and blocks anon from reading customers', async () => {

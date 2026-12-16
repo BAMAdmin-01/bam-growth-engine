@@ -928,6 +928,8 @@ export function Checkout({
         void releasePayHold();
       }}
       onPickAgain={() => setStep(steps.findIndex((item) => item.id === 'time'))}
+      bookingId={booking?.id ?? null}
+      confirmationToken={booking?.token ?? null}
       onBack={() => {
         if (steps[step]?.id === 'review') {
           void releasePayHold().then(() => setStep(steps.findIndex((item) => item.id === 'time')));

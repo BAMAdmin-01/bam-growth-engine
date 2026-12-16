@@ -299,6 +299,19 @@ export class MemoryStore implements BookingStore {
     return this.customers.get(customerId)?.stripeCustomerId ?? null;
   }
 
+  async confirmCoveredDeposit(bookingId: string): Promise<boolean> {
+    const booking = this.bookings.get(bookingId);
+    if (!booking || booking.status !== 'pending_payment') return false;
+    booking.status = 'confirmed';
+    booking.depositStatus = 'covered_by_gift_card';
+    const reservation = this.reservations.get(booking.reservationId);
+    if (reservation) {
+      reservation.status = 'confirmed';
+      reservation.expiresAt = null;
+    }
+    return true;
+  }
+
   async addWaitlist(input: {
     id: string;
     zip: string;

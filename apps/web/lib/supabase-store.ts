@@ -195,6 +195,23 @@ export function createSupabaseStore(): BookingStore {
     getStripeCustomerId(customerId) {
       return rpc<string | null>('get_stripe_customer_id', { p_customer_id: customerId });
     },
+    async confirmCoveredDeposit(bookingId) {
+      const { data, error } = await client
+        .from('bookings')
+        .update({ status: 'confirmed' })
+        .eq('id', bookingId)
+        .eq('status', 'pending_payment')
+        .select('reservation_id')
+        .maybeSingle();
+      if (error) throw new Error(error.message);
+      if (!data?.reservation_id) return false;
+      const reservation = await client
+        .from('reservations')
+        .update({ status: 'confirmed', expires_at: null })
+        .eq('id', data.reservation_id);
+      if (reservation.error) throw new Error(reservation.error.message);
+      return true;
+    },
     async addWaitlist(input) {
       const data = asJson<{ created: boolean }>(
         await rpc('add_waitlist', {

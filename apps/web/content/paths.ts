@@ -156,7 +156,7 @@ export const publicPaths: PublicPath[] = [
     path: '/gift-cards',
     title: 'Gift cards',
     description:
-      'Gift cards never expire and can be used toward any detailing service. Buying one on this site is not available yet.',
+      'Gift cards never expire and can be used toward any detailing service. Buy one on this site. There is no bonus and no sale price.',
   },
   {
     path: '/reviews',

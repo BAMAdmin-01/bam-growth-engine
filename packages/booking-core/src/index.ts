@@ -4,6 +4,7 @@ export * from './contact';
 export * from './contract';
 export * from './engine';
 export * from './gift-cards';
+export * from './gift-sale';
 export * from './memory-store';
 export * from './money';
 export * from './quote';

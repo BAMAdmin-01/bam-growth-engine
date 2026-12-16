@@ -243,7 +243,7 @@ export const policies = {
     'That ZIP is outside the list we have so far. We will confirm we can reach you before the visit.',
   veterans: 'Military and first responder discounts are available. Ask when you book.',
   giftCards:
-    'Gift cards never expire and can be used toward any detailing service. Ask us if you want a presentable gift certificate. Buying a gift card on this site is not available yet.',
+    'Gift cards never expire and can be used toward any detailing service. Buy one on this site. There is no bonus and no sale price.',
   guarantee:
     'We stand behind our work. If you have a concern about the quality of your service, contact us within 24 hours of completion and we’ll address it and make it right.',
   community:

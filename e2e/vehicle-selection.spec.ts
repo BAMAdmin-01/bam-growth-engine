@@ -173,3 +173,54 @@ test('a day tile selects that day’s arrival times', async ({ page }) => {
     if (step) await page.screenshot({ path: step, fullPage: true });
   }
 });
+
+test('a gift card is issued on this site and can be entered at pay', async ({ page }) => {
+  await page.goto('/gift-cards');
+  await page.getByRole('radio', { name: '$100', exact: true }).click();
+  await page.getByLabel('Your name').fill('Bailey Test');
+  await page.getByRole('textbox', { name: 'Your email' }).fill('bailey@example.com');
+  if (test.info().project.name === 'iphone') {
+    const purchase = shot('gift-purchase-mobile.png');
+    if (purchase) await page.screenshot({ path: purchase, fullPage: true });
+  }
+  await page.getByRole('button', { name: /Pay \$100/ }).click();
+  await expect(page.getByText(/BAM-[A-Z2-9]{4}-[A-Z2-9]{4}/)).toBeVisible();
+  const code = (await page.locator('p.font-mono').textContent()) ?? '';
+  if (test.info().project.name === 'iphone') {
+    const preview = shot('gift-email-preview-mobile.png');
+    if (preview) await page.screenshot({ path: preview, fullPage: true });
+  }
+  await page.route('**/api/booking-drafts', (route) => {
+    if (route.request().method() !== 'POST') return route.continue();
+    return route.fulfill({ json: { resumeToken: 'draft', resumePath: '/book?resume=draft' } });
+  });
+  await page.goto('/book');
+  await page.getByRole('radio', { name: 'Ford', exact: true }).click();
+  await page.getByRole('radio', { name: 'F-150', exact: true }).click();
+  await page.getByRole('radio', { name: '2026' }).click();
+  await page.getByRole('button', { name: /^Continue →$/ }).click();
+  await page.getByRole('textbox', { name: 'Full name' }).fill('Bailey Test');
+  await page.getByRole('textbox', { name: 'Mobile' }).fill('8595550100');
+  await page.getByRole('textbox', { name: 'Email' }).fill('bailey@example.com');
+  await page.getByRole('button', { name: /^Continue →$/ }).click();
+  await page.getByRole('button', { name: /Continue with/ }).click();
+  await page.getByRole('button', { name: /^Continue →$/ }).click();
+  await page.getByRole('textbox', { name: 'Street address' }).fill('100 East Main Street');
+  await page.getByRole('textbox', { name: 'City' }).fill('Lexington');
+  await page.getByRole('textbox', { name: 'ZIP code' }).fill('40502');
+  await page.getByText('No travel fee').waitFor();
+  await page.getByRole('button', { name: /^Continue →$/ }).click();
+  await page
+    .getByRole('button', { name: /Estimated finish/ })
+    .first()
+    .click();
+  await page.getByRole('button', { name: /^Continue →$/ }).click();
+  await page.getByRole('button', { name: 'Have a gift card?' }).click();
+  await page.getByRole('textbox', { name: 'Gift card code' }).fill(code.trim());
+  await page.getByRole('button', { name: 'Apply gift card' }).click();
+  await expect(page.getByText(/Remaining card balance/)).toHaveCount(1);
+  if (test.info().project.name === 'iphone') {
+    const redeem = shot('gift-redeem-mobile.png');
+    if (redeem) await page.screenshot({ path: redeem, fullPage: true });
+  }
+});

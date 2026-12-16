@@ -2,12 +2,7 @@
 
 import Image from 'next/image';
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
-import {
-  policies,
-  priceSourceUrl,
-  services as catalogServices,
-  visitDurationMinutes,
-} from '@bam/db/catalog';
+import { policies, services as catalogServices, visitDurationMinutes } from '@bam/db/catalog';
 import { googleReviewCountLabel, googleReviewLink } from '@bam/db/reviews';
 import { formatCents, type SizeClassId } from '@bam/booking-core/quote';
 import type { TravelAssessment } from '@bam/booking-core/travel';
@@ -190,6 +185,8 @@ export function BookScreen(props: {
   holdExpiresAt: string | null;
   onHoldExpired: () => void;
   onPickAgain: () => void;
+  bookingId: string | null;
+  confirmationToken: string | null;
 }) {
   const copy = stepCopy[props.stepId] ?? stepCopy.vehicle;
   const vehicle = props.vehicles[props.active] ?? props.vehicles[0];
@@ -232,9 +229,7 @@ export function BookScreen(props: {
           </button>
           <a
             className="inline-flex min-h-11 items-center rounded-full border border-line bg-paper px-4 text-sm font-semibold shadow-sm"
-            href={priceSourceUrl}
-            target="_blank"
-            rel="noreferrer"
+            href="/gift-cards"
           >
             Gift cards
           </a>
@@ -320,6 +315,8 @@ export function BookScreen(props: {
                       zip: props.addressZip,
                       picked: props.picked,
                       vehicles: props.vehicles,
+                      bookingId: props.bookingId,
+                      confirmationToken: props.confirmationToken,
                       travelFeeCents:
                         props.travel && !props.travel.pending && (props.travel.feeCents ?? 0) > 0
                           ? props.travel.feeCents
@@ -1382,6 +1379,8 @@ function PayStep({
     picked: { start: string; label: string } | null;
     vehicles: BookVehicle[];
     travelFeeCents: number | null;
+    bookingId: string | null;
+    confirmationToken: string | null;
   };
   promoOpen: boolean;
   setPromoOpen: (value: boolean) => void;
@@ -1391,7 +1390,10 @@ function PayStep({
   setPromoMessage: (value: string | null) => void;
 }) {
   const [expired, setExpired] = useState(false);
-  const payLabel = `Book & pay ${dollars(props.depositCents)} deposit →`;
+  const [giftDue, setGiftDue] = useState<number | null>(null);
+  const [giftNote, setGiftNote] = useState<string | null>(null);
+  const dueNow = giftDue ?? props.depositCents;
+  const payLabel = `Book & pay ${dollars(dueNow)} deposit →`;
   const discount = props.lines.find((line) => line.kind === 'discount');
   const where = [props.city, props.zip].filter(Boolean).join(', ');
   return (
@@ -1462,7 +1464,7 @@ function PayStep({
         </p>
         <p className="mt-3 flex justify-between gap-3 border-t border-white/30 pt-3 text-sm font-semibold">
           <span>Due today (deposit)</span>
-          <span>{dollars(props.depositCents)}</span>
+          <span>{dollars(dueNow)}</span>
         </p>
       </section>
       {expired ? (
@@ -1481,12 +1483,36 @@ function PayStep({
         </div>
       ) : (
         <>
-          {props.paymentMode === 'mock' ? (
+          {giftDue === 0 ? (
+            <button
+              type="button"
+              className={continueButtonClass}
+              onClick={() => {
+                void fetch('/api/gift-cards/confirm', {
+                  method: 'POST',
+                  headers: { 'content-type': 'application/json' },
+                  body: JSON.stringify({
+                    bookingId: props.bookingId,
+                    confirmationToken: props.confirmationToken,
+                  }),
+                }).then((response) => {
+                  if (response.ok) props.onPaid();
+                  else setGiftNote('The booking was not confirmed. Try again.');
+                });
+              }}
+            >
+              Confirm booking →
+            </button>
+          ) : null}
+          {giftDue !== 0 && props.paymentMode === 'mock' ? (
             <button type="button" className={continueButtonClass} onClick={props.onMockPay}>
               {payLabel}
             </button>
           ) : null}
-          {props.paymentMode === 'test' && props.publishableKey && props.clientSecret ? (
+          {giftDue !== 0 &&
+          props.paymentMode === 'test' &&
+          props.publishableKey &&
+          props.clientSecret ? (
             <StripePay
               publishableKey={props.publishableKey}
               clientSecret={props.clientSecret}
@@ -1494,6 +1520,7 @@ function PayStep({
               payLabel={payLabel}
             />
           ) : null}
+          {giftNote ? <p className="text-sm">{giftNote}</p> : null}
           <ul className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
             <li className="inline-flex items-center gap-1.5">
               <TrustCheck />
@@ -1507,9 +1534,11 @@ function PayStep({
           <p className="text-sm leading-relaxed">
             {policies.deposit} {policies.cancellation}
           </p>
-          <p className="text-sm">
-            This preview charges $1.00 in test mode. That $1.00 is not the 25% deposit.
-          </p>
+          {giftDue === 0 ? null : (
+            <p className="text-sm">
+              This preview charges $1.00 in test mode. That $1.00 is not the 25% deposit.
+            </p>
+          )}
         </>
       )}
       <aside className="border-l-4 border-pine bg-paper px-4 py-3 text-sm">
@@ -1557,14 +1586,92 @@ function PayStep({
           {promoMessage ? <p className="text-sm text-clay">{promoMessage}</p> : null}
         </form>
       ) : null}
-      <a
-        className="text-sm font-semibold text-pine underline"
-        href={priceSourceUrl}
-        target="_blank"
-        rel="noreferrer"
+      <GiftRedeem
+        bookingId={props.bookingId}
+        confirmationToken={props.confirmationToken}
+        onResult={(result) => {
+          setGiftDue(result.dueNowCents);
+        }}
+      />
+    </div>
+  );
+}
+
+function GiftRedeem({
+  bookingId,
+  confirmationToken,
+  onResult,
+}: {
+  bookingId: string | null;
+  confirmationToken: string | null;
+  onResult: (result: { dueNowCents: number; message: string }) => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const [code, setCode] = useState('');
+  const [mask, setMask] = useState<string | null>(null);
+  const [note, setNote] = useState<string | null>(null);
+
+  return (
+    <div>
+      <button
+        type="button"
+        className="text-left text-sm font-semibold text-pine underline"
+        onClick={() => setOpen((value) => !value)}
       >
         Have a gift card?
-      </a>
+      </button>
+      {open ? (
+        <form
+          className="mt-2 grid gap-2"
+          onSubmit={async (event) => {
+            event.preventDefault();
+            const response = await fetch('/api/gift-cards/redeem', {
+              method: 'POST',
+              headers: { 'content-type': 'application/json' },
+              body: JSON.stringify({ code, bookingId, confirmationToken }),
+            });
+            const payload = (await response.json()) as {
+              message?: string;
+              codeMask?: string;
+              dueNowCents?: number;
+              cardRemainingCents?: number;
+              kind?: string;
+            };
+            if (!response.ok) {
+              setNote(payload.message ?? 'That code could not be applied.');
+              return;
+            }
+            setMask(payload.codeMask ?? null);
+            setCode('');
+            const remaining =
+              payload.kind === 'bam' && payload.cardRemainingCents != null
+                ? ` Remaining card balance ${dollars(payload.cardRemainingCents)}.`
+                : '';
+            const message = `${payload.message ?? ''}${remaining}`;
+            setNote(message);
+            if (payload.dueNowCents != null)
+              onResult({ dueNowCents: payload.dueNowCents, message });
+          }}
+        >
+          <input
+            className={field}
+            aria-label="Gift card code"
+            value={mask ?? code}
+            readOnly={Boolean(mask)}
+            onChange={(event) => setCode(event.target.value)}
+            data-clarity-mask="true"
+          />
+          {mask ? null : (
+            <button
+              className="min-h-11 rounded-full bg-ink px-4 text-sm font-semibold text-paper"
+              type="submit"
+            >
+              Apply gift card
+            </button>
+          )}
+          {note ? <p className="text-sm">{note}</p> : null}
+        </form>
+      ) : null}
     </div>
   );
 }

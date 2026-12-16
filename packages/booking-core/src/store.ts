@@ -194,4 +194,5 @@ export interface BookingStore {
     email: string;
     now: string;
   }): Promise<{ created: boolean }>;
+  confirmCoveredDeposit(bookingId: string): Promise<boolean>;
 }
