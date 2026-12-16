@@ -78,7 +78,7 @@ describe('catalog prices', () => {
       'Berea',
     ]);
     expect(announcement.enabled).toBe(true);
-    expect(announcement.message).toMatch(/NEVER EXPIRE/);
+    expect(announcement.message).toBe('GIVE THE PERFECT GIFT! — SHOP GIFT CARDS →');
     expect(announcement.message).not.toMatch(/bonus|holiday|sale/i);
     expect(giftCardPurchase.nativeCheckoutEnabled).toBe(false);
     expect(giftCardPurchase.externalUrl).toBeNull();

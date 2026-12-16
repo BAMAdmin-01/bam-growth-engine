@@ -4,7 +4,7 @@ import { announcementFor, announcementHidden } from './announcement';
 
 const evergreen = {
   enabled: true,
-  message: 'BAM GIFT CARDS NEVER EXPIRE — SHOP GIFT CARDS\u00a0→',
+  message: 'GIVE THE PERFECT GIFT! — SHOP GIFT CARDS →',
   href: '/gift-cards',
   startsOn: null,
   endsOn: null,
@@ -19,7 +19,7 @@ const evergreen = {
 describe('gift card announcement', () => {
   it('uses the evergreen line and keeps bonuses off', () => {
     expect(announcement.enabled).toBe(true);
-    expect(announcement.message).toMatch(/NEVER EXPIRE/);
+    expect(announcement.message).toBe('GIVE THE PERFECT GIFT! — SHOP GIFT CARDS →');
     expect(announcement.href).toBe('/gift-cards');
     expect(announcement.seasonal).toBeNull();
     expect(announcement.message).not.toMatch(/bonus|%|holiday|sale|clean car/i);
@@ -29,7 +29,7 @@ describe('gift card announcement', () => {
     const seasonal = announcementFor(evergreen, new Date('2026-12-10T18:00:00Z'), '/');
     const later = announcementFor(evergreen, new Date('2026-12-26T18:00:00Z'), '/');
     expect(seasonal?.message).toBe('Seasonal line');
-    expect(later?.message).toMatch(/NEVER EXPIRE/);
+    expect(later?.message).toBe('GIVE THE PERFECT GIFT! — SHOP GIFT CARDS →');
   });
 
   it('stays off when disabled or before the start date', () => {

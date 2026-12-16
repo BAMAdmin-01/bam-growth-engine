@@ -277,7 +277,7 @@ export {
  */
 export const announcement = {
   enabled: true,
-  message: 'BAM GIFT CARDS NEVER EXPIRE — SHOP GIFT CARDS\u00a0→',
+  message: 'GIVE THE PERFECT GIFT! — SHOP GIFT CARDS →',
   href: '/gift-cards',
   startsOn: null as string | null,
   endsOn: null as string | null,
