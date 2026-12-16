@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Ubuntu } from 'next/font/google';
+import Script from 'next/script';
 import localFont from 'next/font/local';
 import { business } from '@bam/db/catalog';
 import { Analytics } from '@/components/Analytics';
@@ -45,6 +46,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to content
         </a>
+        <Script id="bam-announce-dismiss" strategy="beforeInteractive">
+          {`try{if(sessionStorage.getItem('bam-gift-announcement-dismissed')==='1')document.documentElement.setAttribute('data-bam-announce','off')}catch(e){}`}
+        </Script>
         <StagingBanner show={!isProduction()} />
         <SiteFrame
           header={

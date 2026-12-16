@@ -139,6 +139,11 @@ button.text-brass:hover {
   animation: content-reveal 200ms ease;
 }
 
+/* Dismissed gift-card bar stays out before paint so the header does not jump. */
+html[data-bam-announce='off'] [data-announcement-bar] {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .step-forward,
   .step-back {

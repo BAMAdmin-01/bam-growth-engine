@@ -77,7 +77,9 @@ describe('catalog prices', () => {
       'Richmond',
       'Berea',
     ]);
-    expect(announcement.enabled).toBe(false);
+    expect(announcement.enabled).toBe(true);
+    expect(announcement.message).toMatch(/NEVER EXPIRE/);
+    expect(announcement.message).not.toMatch(/bonus|holiday|sale/i);
     expect(giftCardPurchase.nativeCheckoutEnabled).toBe(false);
     expect(giftCardPurchase.externalUrl).toBeNull();
     expect(priceSourceUrl).toBe('https://app.urable.com/virtual-shop/olVdEEwfde1Mfb4ymXNW');

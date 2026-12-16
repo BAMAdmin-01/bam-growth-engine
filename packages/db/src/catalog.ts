@@ -252,7 +252,6 @@ export const policies = {
     'Headliner cleaning is not included in our standard services. Spot treatment may be available upon request.',
 } as const;
 
-/** Sitewide bar. Off until a campaign is ready. Never use it for a discount. */
 export {
   isPriorityMarketZip,
   mileagePolicyForZip,
@@ -271,8 +270,21 @@ export {
   zipFeeSentence,
 } from './service-area-places';
 
-export const announcement: { enabled: boolean; text: string; href: string } = {
-  enabled: false,
-  text: '',
-  href: '',
+/**
+ * Site-wide gift-card bar. Evergreen copy only.
+ * A seasonal message is used only while today's date is inside its range.
+ * Set seasonal later if Bailey wants a dated line. Do not put bonuses or sale prices here.
+ */
+export const announcement = {
+  enabled: true,
+  message: 'BAM GIFT CARDS NEVER EXPIRE — SHOP GIFT CARDS\u00a0→',
+  href: '/gift-cards',
+  startsOn: null as string | null,
+  endsOn: null as string | null,
+  seasonal: null as null | {
+    message: string;
+    href: string;
+    startsOn: string;
+    endsOn: string;
+  },
 };

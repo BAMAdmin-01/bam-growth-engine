@@ -2,6 +2,7 @@
 
 export const marketingEventNames = [
   'page_view',
+  'announcement_click',
   'service_page_view',
   'booking_started',
   'vehicle_identified',
