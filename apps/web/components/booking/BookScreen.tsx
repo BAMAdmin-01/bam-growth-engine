@@ -372,24 +372,15 @@ export function BookScreen(props: {
         </main>
       </div>
       {props.quoteSaved || props.stepId === 'review' ? null : (
-        <div className="sticky bottom-0 z-30 mt-6">
-          <p className="truncate bg-pine px-4 py-2 text-center text-sm font-semibold whitespace-nowrap text-paper">
-            {props.totalCents != null
-              ? `Total ${dollars(props.totalCents)}${props.depositCents != null ? ` · Due today ${dollars(props.depositCents)}` : ''}`
-              : props.stepId === 'service'
-                ? '25% deposit to reserve'
-                : (feeLine(props.travel) ?? 'Price after you pick a service')}
-          </p>
-          <div className="bg-cream px-4 pt-2 pb-3">
-            <button
-              type="button"
-              className={`${continueButtonClass} mx-auto max-w-[960px]`}
-              disabled={props.continueDisabled || props.pending}
-              onClick={props.onContinue}
-            >
-              {props.pending ? 'Saving…' : continueLabel}
-            </button>
-          </div>
+        <div className="mt-6 bg-cream px-4 pt-2 pb-4">
+          <button
+            type="button"
+            className={`${continueButtonClass} mx-auto max-w-[960px]`}
+            disabled={props.continueDisabled || props.pending}
+            onClick={props.onContinue}
+          >
+            {props.pending ? 'Saving…' : continueLabel}
+          </button>
         </div>
       )}
       {confirmReset ? (
@@ -1062,7 +1053,7 @@ function SmallService({
       className={`rounded-3xl p-4 text-left ${selected ? choiceOnClass : choiceOffClass}`}
       onClick={() => onPick(service.id)}
     >
-      <span className="font-semibold">{service.name}</span>
+      <span className="font-serif text-2xl leading-none">{service.name}</span>
       <span className="mt-1 block text-sm">{dollars(price)}</span>
       <span className="mt-1 block text-sm opacity-80">{service.summary}</span>
     </button>
@@ -1094,9 +1085,9 @@ function Half({
             className={`min-h-14 rounded-2xl px-4 py-3 text-left text-sm ${selected ? choiceOnClass : choiceOffClass}`}
             onClick={() => onPick(service.id)}
           >
-            <span className="flex justify-between gap-3 font-semibold">
-              <span>{service.name}</span>
-              <span>{dollars(price)}</span>
+            <span className="flex items-baseline justify-between gap-3">
+              <span className="font-serif text-xl leading-none">{service.name}</span>
+              <span className="shrink-0 text-sm font-semibold">{dollars(price)}</span>
             </span>
             <span className="mt-1 block opacity-80">{service.summary}</span>
           </button>
