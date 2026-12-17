@@ -3,8 +3,9 @@
 import { useMemo, useState } from 'react';
 import { Elements, PaymentElement, useElements, useStripe } from '@stripe/react-stripe-js';
 import { loadStripe } from '@stripe/stripe-js';
+import { continueButtonClass } from '@/components/design';
 
-function Inner({ onPaid }: { onPaid: () => void }) {
+function Inner({ onPaid, payLabel }: { onPaid: () => void; payLabel: string }) {
   const stripe = useStripe();
   const elements = useElements();
   const [error, setError] = useState<string | null>(null);
@@ -37,12 +38,8 @@ function Inner({ onPaid }: { onPaid: () => void }) {
           {error}
         </p>
       ) : null}
-      <button
-        className="min-h-12 rounded-full bg-pine font-semibold text-paper disabled:opacity-50"
-        type="submit"
-        disabled={!stripe || pending}
-      >
-        {pending ? 'Checking the card…' : 'Pay the $1.00 test deposit'}
+      <button className={continueButtonClass} type="submit" disabled={!stripe || pending}>
+        {pending ? 'Checking the card…' : payLabel}
       </button>
     </form>
   );
@@ -52,15 +49,17 @@ export function StripePay({
   publishableKey,
   clientSecret,
   onPaid,
+  payLabel,
 }: {
   publishableKey: string;
   clientSecret: string;
   onPaid: () => void;
+  payLabel: string;
 }) {
   const stripePromise = useMemo(() => loadStripe(publishableKey), [publishableKey]);
   return (
     <Elements stripe={stripePromise} options={{ clientSecret }}>
-      <Inner onPaid={onPaid} />
+      <Inner onPaid={onPaid} payLabel={payLabel} />
     </Elements>
   );
 }

@@ -26,6 +26,6 @@ export async function POST(req: Request) {
     ok: true,
     message: result.ignored
       ? 'Nothing was saved.'
-      : 'Saved on this staging server only. It was not sent to GoHighLevel.',
+      : 'Saved. We will use it only to tell you if service opens in that ZIP.',
   });
 }

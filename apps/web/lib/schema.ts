@@ -1,10 +1,10 @@
-import { business, cityPages } from '@bam/db/catalog';
+import { business, servedCityNames } from '@bam/db/catalog';
 import { siteUrl } from './env';
 
 export function localBusiness(): Record<string, unknown> {
   return {
     '@context': 'https://schema.org',
-    '@type': 'AutoDetailing',
+    '@type': ['AutoDetailing', 'LocalBusiness'],
     name: business.legalName,
     telephone: business.phoneTel,
     email: business.email,
@@ -26,10 +26,7 @@ export function localBusiness(): Record<string, unknown> {
       addressRegion: business.region,
       addressCountry: 'US',
     },
-    areaServed: [
-      { '@type': 'City', name: 'Lexington' },
-      ...cityPages.map((city) => ({ '@type': 'City', name: `${city.name}, KY` })),
-    ],
+    areaServed: servedCityNames.map((name) => ({ '@type': 'City', name: `${name}, KY` })),
     description:
       'BAM Mobile Detailing LLC is an insured mobile detailing company in Lexington, Kentucky. Technicians are IDA-certified and trained in-house. 500+ cars detailed.',
   };

@@ -16,7 +16,7 @@ export function robotsPolicy(production: boolean): {
   disallow: string[];
 } {
   if (!production) return { index: false, disallow: ['/'] };
-  return { index: true, disallow: ['/book', '/api/', '/admin', '/my-booking'] };
+  return { index: true, disallow: ['/admin', '/api', '/book', '/my-booking'] };
 }
 
 export function ownHosts(): string[] {

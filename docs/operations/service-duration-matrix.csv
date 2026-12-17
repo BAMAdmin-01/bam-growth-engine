@@ -1,0 +1,18 @@
+service_slug,service_name,car,suv,truck,large_suv,large_truck,minivan,technician_count,buffer_minutes,status,source
+essentials,Essentials Detail,160,180,180,180,180,180,,,working_default,urable-discovery-2026-12-15
+deluxe,Deluxe Detail,180,180,180,180,180,180,,,working_default,urable-discovery-2026-12-15
+bam-detail,BAM Detail,300,300,300,300,300,300,,,working_default,urable-discovery-2026-12-15
+interior,Essentials Interior,120,120,150,180,150,180,,,working_default,urable-discovery-2026-12-15
+interior-deluxe,Deluxe Interior,180,180,210,240,210,240,,,working_default,urable-discovery-2026-12-15
+exterior,Deluxe Exterior,120,120,120,120,120,120,,,working_default,urable-discovery-2026-12-15
+bam-exterior,BAM Exterior,180,180,180,180,180,180,,,working_default,urable-discovery-2026-12-15
+pet-hair,Pet Hair Removal,30,30,30,30,30,30,,,working_default,bailey-2026-12-15
+headlight-restoration,Headlight Restoration,0,0,0,0,0,0,,,working_default,urable-discovery-2026-12-15
+stain-odor,Stain Removal,60,60,60,60,60,60,,,working_default,urable-discovery-2026-12-15
+ceramic-sealant,Ceramic Sealant,30,30,30,30,30,30,,,working_default,urable-discovery-2026-12-15
+hot-mess,Hot Mess!,30,30,30,30,30,30,,,working_default,urable-discovery-2026-12-15
+shampooing,Shampooing,30,30,30,30,30,30,,,working_default,urable-discovery-2026-12-15
+air-purification,Interior Air Purification,60,60,60,60,60,60,,,working_default,urable-discovery-2026-12-15
+leather-conditioning,Leather Conditioning,30,30,30,30,30,30,,,working_default,bailey-2026-12-15
+uv-dressing,Interior Dressing and UV Protectant,30,30,30,30,30,30,,,working_default,urable-discovery-2026-12-15
+truck-bed,Truck Bed Cleaning,45,45,45,45,45,45,,,working_default,urable-discovery-2026-12-15

@@ -8,6 +8,8 @@ const badges = [
   'Trained in-house',
   '500+ cars detailed',
   googleReviewCountPhrase(),
+  '24-hour satisfaction guarantee',
+  'We bring water, power & equipment',
 ];
 
 /** Text badges only. IDA’s logo is not used. */
@@ -19,7 +21,10 @@ export function TrustStrip({ compact = false }: { compact?: boolean }) {
       aria-label="About BAM Mobile Detailing LLC"
     >
       {badges.map((badge) => (
-        <li key={badge} className="rounded-full bg-clay px-3 py-1 text-xs font-semibold text-paper">
+        <li
+          key={badge}
+          className="inline-flex min-h-11 items-center rounded-full bg-paper px-4 text-sm font-semibold shadow-sm"
+        >
           {badge}
         </li>
       ))}

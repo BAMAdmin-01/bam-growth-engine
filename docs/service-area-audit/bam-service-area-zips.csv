@@ -1,0 +1,68 @@
+zip,community,state,representative_driving_miles,min_boundary_driving_miles,max_boundary_driving_miles,assigned_preliminary_tier,preliminary_travel_fee_usd,existing_list_tier,tier_discrepancy,spans_multiple_tiers,min_tier,max_tier,boundary_uncertainty,verification_status,destination_lat,destination_lon,origin_lat,origin_lon,routing_provider,verified_date,town_center_driving_miles,town_center_tier
+40509,Lexington,KY,5.0,1.4,12.1,1,0,1,none,false,1,1,low,verified,38.007112,-84.37244,37.9844227,-84.4101912,OSRM (router.project-osrm.org),2026-12-12,,
+40502,Lexington,KY,6.2,4.0,9.2,1,0,1,none,false,1,1,low,verified,38.010953,-84.483191,37.9844227,-84.4101912,OSRM (router.project-osrm.org),2026-12-12,,
+40515,Lexington,KY,6.3,1.4,14.5,1,0,1,none,false,1,1,low,verified,37.915615,-84.412155,37.9844227,-84.4101912,OSRM (router.project-osrm.org),2026-12-12,,
+40517,Lexington,KY,6.4,2.9,12.3,1,0,1,none,false,1,1,low,verified,37.982958,-84.489425,37.9844227,-84.4101912,OSRM (router.project-osrm.org),2026-12-12,,
+40507,Lexington,KY,7.1,6.6,7.9,1,0,1,none,false,1,1,low,verified,38.046898,-84.496262,37.9844227,-84.4101912,OSRM (router.project-osrm.org),2026-12-12,,
+40505,Lexington,KY,8.0,4.8,10.7,1,0,1,none,false,1,1,low,verified,38.06086,-84.456867,37.9844227,-84.4101912,OSRM (router.project-osrm.org),2026-12-12,,
+40526,Lexington,KY,8.3,7.0,8.3,1,0,,not_in_existing_list,false,1,1,low,verified_institutional_unique_zip,38.029736,-84.501378,37.9844227,-84.4101912,OSRM (router.project-osrm.org),2026-12-12,,
+40536,Lexington,KY,8.4,7.3,8.5,1,0,,not_in_existing_list,false,1,1,low,special_use_no_residential_addresses_review,38.029809,-84.507281,37.9844227,-84.4101912,OSRM (router.project-osrm.org),2026-12-12,,
+40508,Lexington,KY,8.5,6.3,10.4,1,0,1,none,false,1,1,low,verified,38.060945,-84.511395,37.9844227,-84.4101912,OSRM (router.project-osrm.org),2026-12-12,,
+40503,Lexington,KY,9.0,6.7,11.7,1,0,1,none,false,1,1,low,verified,38.005828,-84.533469,37.9844227,-84.4101912,OSRM (router.project-osrm.org),2026-12-12,,
+40516,Lexington,KY,10.0,4.6,17.1,1,0,1,none,false,1,1,low,verified,38.071804,-84.364002,37.9844227,-84.4101912,OSRM (router.project-osrm.org),2026-12-12,,
+40504,Lexington,KY,10.2,8.1,15.2,1,0,1,none,false,1,1,low,verified,38.042413,-84.544016,37.9844227,-84.4101912,OSRM (router.project-osrm.org),2026-12-12,,
+40514,Lexington,KY,11.6,9.3,13.6,1,0,1,none,false,1,1,low,verified,37.983376,-84.565224,37.9844227,-84.4101912,OSRM (router.project-osrm.org),2026-12-12,,
+40510,Lexington,KY,13.4,12.0,18.2,1,0,1,none,false,1,1,low,verified,38.071199,-84.583831,37.9844227,-84.4101912,OSRM (router.project-osrm.org),2026-12-12,,
+40511,Lexington,KY,14.7,8.7,22.3,1,0,1,none,false,1,1,low,verified,38.140919,-84.461552,37.9844227,-84.4101912,OSRM (router.project-osrm.org),2026-12-12,,
+40513,Lexington,KY,14.7,10.9,17.9,1,0,1,none,false,1,1,low,verified,38.016586,-84.605028,37.9844227,-84.4101912,OSRM (router.project-osrm.org),2026-12-12,,
+40356,Nicholasville,KY,17.2,7.9,35.7,1,0,1,none,true,1,3,high,verified,37.873764,-84.565258,37.9844227,-84.4101912,OSRM (router.project-osrm.org),2026-12-12,16.3,1
+40339,Keene,KY,17.8,17.4,20.1,1,0,1,none,false,1,1,low,verified,37.942173,-84.642798,37.9844227,-84.4101912,OSRM (router.project-osrm.org),2026-12-12,17.8,1
+40391,Winchester,KY,17.8,5.6,40.6,1,0,1,none,true,1,3,high,verified,37.970314,-84.145115,37.9844227,-84.4101912,OSRM (router.project-osrm.org),2026-12-12,14.0,1
+40475,Richmond,KY,19.6,9.4,41.9,1,0,1,none,true,1,3,high,verified,37.76237,-84.304577,37.9844227,-84.4101912,OSRM (router.project-osrm.org),2026-12-12,20.5,1
+40390,Wilmore,KY,23.5,18.9,30.7,1,0,1,none,true,1,2,medium,verified,37.85776,-84.676831,37.9844227,-84.4101912,OSRM (router.project-osrm.org),2026-12-12,21.7,1
+40357,North Middletown,KY,26.0,25.8,26.3,2,35,1,existing_lower_than_verified,false,2,2,medium,verified,38.145187,-84.108414,37.9844227,-84.4101912,OSRM (router.project-osrm.org),2026-12-12,25.9,2
+40383,Versailles,KY,26.0,16.2,40.6,2,35,1,existing_lower_than_verified,true,1,3,high,verified,38.006622,-84.739332,37.9844227,-84.4101912,OSRM (router.project-osrm.org),2026-12-12,21.8,1
+40324,Georgetown,KY,27.3,16.2,33.3,2,35,1,existing_lower_than_verified,true,1,2,medium,verified,38.246158,-84.550458,37.9844227,-84.4101912,OSRM (router.project-osrm.org),2026-12-12,22.4,1
+40361,Paris,KY,27.7,11.7,40.3,2,35,1,existing_lower_than_verified,true,1,3,high,verified,38.202562,-84.20986,37.9844227,-84.4101912,OSRM (router.project-osrm.org),2026-12-12,24.0,1
+40347,Midway,KY,29.3,19.5,31.8,2,35,1,existing_lower_than_verified,true,1,2,medium,verified,38.158286,-84.728351,37.9844227,-84.4101912,OSRM (router.project-osrm.org),2026-12-12,24.0,1
+40385,Waco,KY,29.8,28.1,38.8,2,35,2,none,true,2,3,medium,verified,37.738202,-84.133667,37.9844227,-84.4101912,OSRM (router.project-osrm.org),2026-12-12,29.0,2
+40404,Berea,KY,32.5,32.1,33.5,2,35,,not_in_existing_list,false,2,2,low,verified_institutional_unique_zip,37.573157,-84.290332,37.9844227,-84.4101912,OSRM (router.project-osrm.org),2026-12-12,,
+40348,Millersburg,KY,32.6,32.0,33.9,2,35,2,none,false,2,2,low,verified,38.302972,-84.146105,37.9844227,-84.4101912,OSRM (router.project-osrm.org),2026-12-12,32.5,2
+40379,Stamping Ground,KY,32.6,25.3,39.9,2,35,2,none,true,2,3,medium,verified,38.308222,-84.690353,37.9844227,-84.4101912,OSRM (router.project-osrm.org),2026-12-12,28.8,2
+40353,Mount Sterling,KY,32.8,25.6,44.4,2,35,2,none,true,2,3,medium,verified,38.065465,-83.948822,37.9844227,-84.4101912,OSRM (router.project-osrm.org),2026-12-12,33.3,2
+40403,Berea,KY,34.4,25.2,53.9,2,35,2,none,true,2,4,high,verified,37.570692,-84.263755,37.9844227,-84.4101912,OSRM (router.project-osrm.org),2026-12-12,,
+40461,Paint Lick,KY,34.8,27.7,41.4,2,35,3,existing_higher_than_verified,true,2,3,medium,verified,37.58253,-84.406,37.9844227,-84.4101912,OSRM (router.project-osrm.org),2026-12-12,32.2,2
+40370,Sadieville,KY,35.2,27.5,43.0,3,50,2,existing_lower_than_verified,true,2,3,medium,verified,38.394364,-84.52988,37.9844227,-84.4101912,OSRM (router.project-osrm.org),2026-12-12,34.5,2
+40310,Burgin,KY,35.9,35.1,36.6,3,50,3,none,false,3,3,medium,verified,37.750044,-84.772759,37.9844227,-84.4101912,OSRM (router.project-osrm.org),2026-12-12,35.2,3
+40601,Frankfort,KY,36.7,28.3,56.5,3,50,2,existing_lower_than_verified,true,2,4,high,verified,38.234919,-84.868786,37.9844227,-84.4101912,OSRM (router.project-osrm.org),2026-12-12,35.3,3
+40372,Salvisa,KY,37.6,30.1,51.0,3,50,3,none,true,2,4,high,verified,37.911756,-84.888114,37.9844227,-84.4101912,OSRM (router.project-osrm.org),2026-12-12,36.1,3
+40312,Clay City,KY,38.0,27.5,49.2,3,50,3,none,true,2,4,high,verified,37.8443,-83.932894,37.9844227,-84.4101912,OSRM (router.project-osrm.org),2026-12-12,37.7,3
+40342,Lawrenceburg,KY,39.0,29.1,64.6,3,50,3,none,true,2,4,high,verified,38.00546,-84.967264,37.9844227,-84.4101912,OSRM (router.project-osrm.org),2026-12-12,31.8,2
+41031,Cynthiana,KY,39.5,24.2,58.3,3,50,3,none,true,1,4,high,verified,38.413122,-84.297493,37.9844227,-84.4101912,OSRM (router.project-osrm.org),2026-12-12,37.0,3
+40336,Irvine,KY,39.8,28.9,68.4,3,50,3,none,true,2,4,high,verified,37.682978,-83.990952,37.9844227,-84.4101912,OSRM (router.project-osrm.org),2026-12-12,39.7,3
+40422,Danville,KY,40.6,32.1,52.5,3,50,3,none,true,2,4,high,verified,37.642308,-84.805829,37.9844227,-84.4101912,OSRM (router.project-osrm.org),2026-12-12,38.2,3
+40444,Lancaster,KY,40.6,22.4,44.4,3,50,3,none,true,1,3,high,verified,37.666225,-84.578056,37.9844227,-84.4101912,OSRM (router.project-osrm.org),2026-12-12,38.3,3
+41010,Corinth,KY,42.0,38.4,54.5,3,50,3,none,true,3,4,medium,verified,38.499633,-84.608194,37.9844227,-84.4101912,OSRM (router.project-osrm.org),2026-12-12,41.9,3
+40330,Harrodsburg,KY,42.4,24.6,65.0,3,50,4,existing_higher_than_verified,true,1,4,high,verified,37.787723,-84.888056,37.9844227,-84.4101912,OSRM (router.project-osrm.org),2026-12-12,37.5,3
+40311,Carlisle,KY,42.9,32.0,55.1,3,50,3,none,true,2,4,high,verified,38.332048,-83.997104,37.9844227,-84.4101912,OSRM (router.project-osrm.org),2026-12-12,40.3,3
+40374,Sharpsburg,KY,43.2,32.6,52.0,3,50,3,none,true,2,4,high,verified,38.214854,-83.902149,37.9844227,-84.4101912,OSRM (router.project-osrm.org),2026-12-12,41.3,3
+40337,Jeffersonville,KY,44.1,32.0,49.0,3,50,3,none,true,2,4,high,verified,37.941911,-83.854699,37.9844227,-84.4101912,OSRM (router.project-osrm.org),2026-12-12,41.7,3
+40334,Hope,KY,45.9,44.3,52.6,4,,,not_in_existing_list,true,3,4,medium,verified,38.025073,-83.745044,37.9844227,-84.4101912,OSRM (router.project-osrm.org),2026-12-12,44.1,3
+40484,Stanford,KY,47.5,38.0,59.2,4,,,not_in_existing_list,true,3,4,medium,verified,37.52058,-84.673931,37.9844227,-84.4101912,OSRM (router.project-osrm.org),2026-12-12,46.3,4
+40360,Owingsville,KY,47.6,36.1,55.2,4,,3,existing_lower_than_verified,true,3,4,medium,verified,38.167285,-83.767744,37.9844227,-84.4101912,OSRM (router.project-osrm.org),2026-12-12,45.0,3
+40440,Junction City,KY,47.6,41.4,50.9,4,,,not_in_existing_list,true,3,4,medium,verified,37.57921,-84.840423,37.9844227,-84.4101912,OSRM (router.project-osrm.org),2026-12-12,43.3,3
+40076,Waddy,KY,48.2,41.6,62.9,4,,,not_in_existing_list,true,3,4,medium,verified,38.113729,-85.086124,37.9844227,-84.4101912,OSRM (router.project-osrm.org),2026-12-12,46.1,4
+40468,Perryville,KY,49.8,44.6,56.6,4,,,not_in_existing_list,true,3,4,medium,verified,37.651388,-84.982532,37.9844227,-84.4101912,OSRM (router.project-osrm.org),2026-12-12,48.1,4
+40456,Mount Vernon,KY,50.2,34.7,78.1,4,,,not_in_existing_list,true,2,4,high,verified,37.353443,-84.319493,37.9844227,-84.4101912,OSRM (router.project-osrm.org),2026-12-12,50.5,4
+41003,Berry,KY,50.3,44.5,57.7,4,,4,none,true,3,4,medium,verified,38.52964,-84.390246,37.9844227,-84.4101912,OSRM (router.project-osrm.org),2026-12-12,49.7,4
+40346,Means,KY,50.4,43.6,53.9,4,,,not_in_existing_list,true,3,4,medium,verified,37.987118,-83.743879,37.9844227,-84.4101912,OSRM (router.project-osrm.org),2026-12-12,45.9,4
+40472,Ravenna,KY,50.6,40.4,54.2,4,,3,existing_lower_than_verified,true,3,4,medium,verified,37.732129,-83.859667,37.9844227,-84.4101912,OSRM (router.project-osrm.org),2026-12-12,41.2,3
+40380,Stanton,KY,52.3,40.1,66.6,4,,3,existing_lower_than_verified,true,3,4,medium,verified,37.813728,-83.797133,37.9844227,-84.4101912,OSRM (router.project-osrm.org),2026-12-12,42.3,3
+40078,Willisburg,KY,52.8,43.5,63.4,4,,,not_in_existing_list,true,3,4,medium,verified,37.831052,-85.14492,37.9844227,-84.4101912,OSRM (router.project-osrm.org),2026-12-12,54.9,4
+40003,Bagdad,KY,54.5,43.6,59.7,4,,,not_in_existing_list,true,3,4,medium,verified,38.276696,-85.04382,37.9844227,-84.4101912,OSRM (router.project-osrm.org),2026-12-12,52.5,4
+40359,Owenton,KY,56.8,36.4,68.3,4,,,not_in_existing_list,true,3,4,medium,verified,38.476338,-84.814834,37.9844227,-84.4101912,OSRM (router.project-osrm.org),2026-12-12,59.6,4
+40409,Brodhead,KY,58.3,42.4,62.7,4,,,not_in_existing_list,true,3,4,medium,verified,37.36916,-84.4349,37.9844227,-84.4101912,OSRM (router.project-osrm.org),2026-12-12,48.5,4
+40447,Mc Kee,KY,59.6,39.7,86.1,4,,,not_in_existing_list,true,3,4,medium,verified,37.440514,-84.046718,37.9844227,-84.4101912,OSRM (router.project-osrm.org),2026-12-12,55.9,4
+40419,Crab Orchard,KY,62.1,38.5,66.5,4,,,not_in_existing_list,true,3,4,medium,verified,37.437332,-84.490213,37.9844227,-84.4101912,OSRM (router.project-osrm.org),2026-12-12,47.7,4
+40046,Mount Eden,KY,63.7,43.5,69.6,4,,,not_in_existing_list,true,3,4,medium,verified,38.023931,-85.169791,37.9844227,-84.4101912,OSRM (router.project-osrm.org),2026-12-12,55.7,4
+40410,Bryantsville,KY,,,,,,2,not_a_census_zcta,,,,unknown,manual_review_required,,,37.9844227,-84.4101912,OSRM (router.project-osrm.org),2026-12-12,29.0,2

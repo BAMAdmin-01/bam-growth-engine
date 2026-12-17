@@ -1,19 +1,45 @@
+import { sunsetLocalMinute } from './sunset';
+
+export { sunsetAfterThresholdSpan, sunsetLocalMinute } from './sunset';
+
 export const BUSINESS_TIME_ZONE = 'America/New_York';
 
 export interface ArrivalWindowTemplate {
   id: string;
   label: string;
   startMinute: number;
+  /** End of the arrival window shown to the customer, not the job length. */
   endMinute: number;
+  /** When set, the window is offered only on these weekdays. */
+  weekdays?: number[];
+}
+
+export interface DaylightLastSlot {
+  latitude: number;
+  longitude: number;
+  /** Local minute of day. Sunset after this uses `afterThreshold`. */
+  sunsetThresholdMinute: number;
+  /** Weekday slot when sunset is after the threshold. */
+  afterThreshold: ArrivalWindowTemplate;
+  /** Weekday slot when sunset is at or before the threshold. */
+  atOrBeforeThreshold: ArrivalWindowTemplate;
 }
 
 export interface Schedule {
   timeZone: string;
   /** 0 = Sunday … 6 = Saturday, in the business time zone. */
   openWeekdays: number[];
+  /** Morning slots. The last weekday slot is chosen per date from `daylightLastSlot`. */
   windows: ArrivalWindowTemplate[];
   /** How many calendar days ahead to offer, including today. */
   horizonDays: number;
+  /** First bookable day is this many calendar days after today. */
+  leadTimeDays?: number;
+  /** Used only when a date has no daylight last slot. */
+  endOfDayMinute?: number;
+  /** YYYY-MM-DD dates with no appointments. */
+  blackoutDates?: string[];
+  daylightLastSlot?: DaylightLastSlot;
 }
 
 export interface OfferedWindow {
@@ -115,16 +141,44 @@ export function civilDateAtMinutes(date: string, minutes: number, timeZone: stri
   });
 }
 
-export function generateWindows(now: Date, schedule: Schedule): OfferedWindow[] {
+export function lastWeekdaySlot(
+  date: string,
+  rule: DaylightLastSlot,
+  timeZone: string,
+): ArrivalWindowTemplate {
+  const sunset = sunsetLocalMinute(date, rule.latitude, rule.longitude, timeZone);
+  return sunset > rule.sunsetThresholdMinute ? rule.afterThreshold : rule.atOrBeforeThreshold;
+}
+
+export function generateWindows(
+  now: Date,
+  schedule: Schedule,
+  durationMinutes?: number,
+): OfferedWindow[] {
   const startDate = formatCivilDate(now, schedule.timeZone);
+  const lead = schedule.leadTimeDays ?? 0;
+  const blackouts = new Set(schedule.blackoutDates ?? []);
   const offered: OfferedWindow[] = [];
   for (let offset = 0; offset < schedule.horizonDays; offset += 1) {
+    if (offset < lead) continue;
     const date = addCivilDays(startDate, offset);
+    if (blackouts.has(date)) continue;
     const weekday = weekdayOfCivilDate(date, schedule.timeZone);
     if (!schedule.openWeekdays.includes(weekday)) continue;
-    for (const window of schedule.windows) {
+    const last = schedule.daylightLastSlot
+      ? lastWeekdaySlot(date, schedule.daylightLastSlot, schedule.timeZone)
+      : null;
+    const lastApplies = Boolean(last && (!last.weekdays || last.weekdays.includes(weekday)));
+    const dayWindows = lastApplies && last ? [...schedule.windows, last] : schedule.windows;
+    const cutoff = lastApplies && last ? last.endMinute : (schedule.endOfDayMinute ?? 24 * 60);
+    for (const window of dayWindows) {
+      if (window.weekdays && !window.weekdays.includes(weekday)) continue;
+      const work = durationMinutes ?? window.endMinute - window.startMinute;
+      if (window.startMinute + work > cutoff) continue;
       const start = civilDateAtMinutes(date, window.startMinute, schedule.timeZone);
-      const end = civilDateAtMinutes(date, window.endMinute, schedule.timeZone);
+      const endMinute =
+        durationMinutes == null ? window.endMinute : window.startMinute + durationMinutes;
+      const end = civilDateAtMinutes(date, endMinute, schedule.timeZone);
       if (start.getTime() <= now.getTime()) continue;
       offered.push({
         date,
@@ -136,6 +190,21 @@ export function generateWindows(now: Date, schedule: Schedule): OfferedWindow[] 
     }
   }
   return offered;
+}
+
+/** Arrival windows for the calendar. A window the job cannot finish stays visible with fits false. */
+export function visitWindows(
+  now: Date,
+  schedule: Schedule,
+  durationMinutes?: number,
+): Array<OfferedWindow & { fits: boolean }> {
+  const fitting = generateWindows(now, schedule, durationMinutes);
+  const byStart = new Map(fitting.map((window) => [window.start, window]));
+  const display = durationMinutes == null ? fitting : generateWindows(now, schedule);
+  return display.map((window) => {
+    const sized = byStart.get(window.start);
+    return { ...(sized ?? window), fits: Boolean(sized) };
+  });
 }
 
 export function formatWindowLabel(startIso: string, endIso: string, timeZone: string): string {

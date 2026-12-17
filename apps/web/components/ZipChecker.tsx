@@ -1,13 +1,14 @@
 'use client';
 
 import { useState } from 'react';
+import { cardClass, fieldClass, pillClass } from './design';
 
 export function ZipChecker() {
   const [result, setResult] = useState<string | null>(null);
 
   return (
     <form
-      className="flex flex-col gap-3 rounded-2xl border border-line bg-paper p-4 sm:flex-row"
+      className={`${cardClass} flex flex-col gap-3 sm:flex-row`}
       onSubmit={async (event) => {
         event.preventDefault();
         const zip = new FormData(event.currentTarget).get('zip');
@@ -24,14 +25,11 @@ export function ZipChecker() {
           name="zip"
           inputMode="numeric"
           autoComplete="postal-code"
-          className="min-h-11 rounded-xl border border-line px-3 font-normal"
+          className={fieldClass}
           placeholder="40502"
         />
       </label>
-      <button
-        className="min-h-11 rounded-full bg-pine px-5 font-semibold text-paper sm:self-end"
-        type="submit"
-      >
+      <button className={`${pillClass} sm:self-end`} type="submit">
         Check
       </button>
       {result ? (

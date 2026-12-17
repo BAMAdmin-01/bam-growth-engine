@@ -99,7 +99,7 @@ Deluxe Exterior calls the car tier “Sedan” at the same $199.
 
 ### Add-ons (one price, not by size)
 
-Ceramic sealant $40. Hot mess $35. It's wrecked $75. Pet hair $50. Shampooing $65. Headlight restoration (two headlights) $99. Stain removal $99. Interior air purification $99. Leather conditioning $50. Interior dressing and UV protectant $35. Truck bed cleaning $75.
+Ceramic sealant $40, offered only with Essentials Detail. Hot Mess! $40 (Bailey, 2026-12-15; the shop capture was $35). It's Wrecked! is not offered. Pet hair $50. Shampooing $65. Headlight restoration (two headlights) $99. Stain removal $99. Interior air purification $99. Leather conditioning $50. Interior dressing and UV protectant $35. Truck bed cleaning $75.
 
 ### Deposit text on the shop
 
@@ -115,6 +115,10 @@ On 8 Dec 2026 Bailey confirmed that the Urable shop prices are correct and Urabl
 
 - Exterior Essentials “starting at $149” on https://www.bamdetailingllc.com/exterior-detailing — no size list in the shop. Not bookable.
 - Bi-weekly maintenance “starting at $99” and monthly “starting at $149” on https://www.bamdetailingllc.com/maintenance-detailing — not a category in the shop. Shown on the maintenance page only. Not bookable.
+
+## Policies Bailey confirmed on 2026-12-09
+
+Weather, the 25% deposit, electronic balance invoice, 72-hour forfeiture, gift cards that never expire (no sales on this site), the named service-area cities, vehicle access, military and first-responder discounts with no published amount, the 24-hour satisfaction guarantee, and the community line (locally owned, living-wage jobs, no named partners). Exact ZIP codes are still not final. The polo portrait and the community booth photo are approved for the site.
 
 ## Google reviews
 

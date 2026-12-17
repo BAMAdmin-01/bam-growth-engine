@@ -4,7 +4,8 @@
   --font-sans: var(--font-ubuntu), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-cyberion), var(--font-ubuntu), ui-sans-serif, sans-serif;
   --color-ink: #202020;
-  --color-cream: #f6f6f6;
+  /* Warm neutral shared with checkout. */
+  --color-cream: #f3efe8;
   --color-paper: #ffffff;
   /* BAM Blue is the primary brand color. White on #364E9B is 7.72:1. */
   --color-pine: #364e9b;
@@ -28,6 +29,14 @@
     background: var(--color-cream);
     color: var(--color-ink);
   }
+  /*
+    Cyberion’s lowercase i is a short letter with a dot. Uppercase I is a
+    plain bar. Every Cyberion string is forced to capitals so an i never
+    renders as the dotted glyph.
+  */
+  .font-serif {
+    text-transform: uppercase;
+  }
   :focus-visible {
     outline: 2px solid var(--color-pine);
     outline-offset: 3px;
@@ -36,10 +45,28 @@
     html {
       scroll-behavior: auto;
     }
+    .skeleton,
+    .step-forward,
+    .step-back,
+    .content-reveal {
+      animation: none;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    a,
+    button {
+      transition:
+        background-color 160ms ease,
+        color 160ms ease;
+    }
   }
 }
 
 /* Primary buttons darken on hover and press. The ring sits outside the fill, on the page. */
+a.bg-ink:hover,
+button.bg-ink:hover:not(:disabled) {
+  background-color: #111111;
+}
 a.bg-pine:hover,
 button.bg-pine:hover:not(:disabled) {
   background-color: var(--color-pine-deep);
@@ -54,6 +81,76 @@ a.text-brass:hover,
 button.text-brass:hover {
   color: var(--color-pine-deep);
 }
+@keyframes skeleton-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+.skeleton {
+  background-image: linear-gradient(90deg, #e7e2da 0%, #f7f4ef 45%, #e7e2da 100%);
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes step-forward {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes step-back {
+  from {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes content-reveal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.step-forward {
+  animation: step-forward 260ms ease;
+}
+
+.step-back {
+  animation: step-back 260ms ease;
+}
+
+.content-reveal {
+  animation: content-reveal 200ms ease;
+}
+
+/* Dismissed gift-card bar stays out before paint so the header does not jump. */
+html[data-bam-announce='off'] [data-announcement-bar] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .step-forward,
+  .step-back {
+    animation: content-reveal 200ms ease;
+  }
+}
+
 a.text-pine:active,
 button.text-pine:active,
 a.text-brass:active,

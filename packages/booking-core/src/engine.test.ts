@@ -3,6 +3,7 @@ import { assertStoreInvariants } from './contract';
 import {
   BookingEngine,
   HOLD_TTL_MINUTES,
+  PAY_HOLD_MINUTES,
   PLACEHOLDER_TEST_DEPOSIT_CENTS,
   confirmationToken,
 } from './engine';
@@ -60,6 +61,8 @@ function engine(store = new MemoryStore(), production = false) {
     schedule,
     crewId: '11111111-1111-4111-8111-111111111111',
     depositBasisPoints: null,
+    displayDepositBasisPoints: 2500,
+    multiVehicleDiscountBasisPoints: 1000,
     production,
     allowPlaceholderCheckout: true,
     tokenSecret: 'local-dev-only-change-me',
@@ -67,6 +70,71 @@ function engine(store = new MemoryStore(), production = false) {
 }
 
 describe('booking engine', () => {
+  it('refuses a third vehicle on an online booking', async () => {
+    const result = await engine().createBooking({
+      idempotencyKey: '33333333-3333-4333-8333-333333333333',
+      holdId: 'hold',
+      sessionId: 'session',
+      serviceId: 'svc',
+      sizeClassId: 'car',
+      addonIds: [],
+      vehicles: [
+        { serviceId: 'a', sizeClassId: 'car', addonIds: [] },
+        { serviceId: 'b', sizeClassId: 'suv', addonIds: [] },
+        { serviceId: 'c', sizeClassId: 'truck', addonIds: [] },
+      ],
+      zip: '40502',
+      contact: {
+        firstName: 'Ada',
+        lastName: 'Guest',
+        email: 'ada@example.com',
+        phone: '8595550100',
+        smsConsent: false,
+        addressLine1: '10 Elm Street',
+        city: 'Lexington',
+      },
+      attribution: null,
+      now: new Date('2026-12-16T15:00:00.000Z'),
+    });
+    expect(result.ok).toBe(false);
+    if (!result.ok) expect(result.error).toBe('too_many_vehicles');
+  });
+
+  it('refuses to book a van even when the class is changed to a car', async () => {
+    const result = await engine().createBooking({
+      idempotencyKey: '44444444-4444-4444-8444-444444444444',
+      holdId: 'hold',
+      sessionId: 'session',
+      serviceId: 'svc',
+      sizeClassId: 'car',
+      addonIds: [],
+      vehicles: [
+        {
+          serviceId: 'svc',
+          sizeClassId: 'car',
+          addonIds: [],
+          year: 2024,
+          make: 'Ford',
+          model: 'Transit',
+        },
+      ],
+      zip: '40502',
+      contact: {
+        firstName: 'Ada',
+        lastName: 'Guest',
+        email: 'ada@example.com',
+        phone: '8595550100',
+        smsConsent: false,
+        addressLine1: '10 Elm Street',
+        city: 'Lexington',
+      },
+      attribution: null,
+      now: new Date('2026-12-16T15:00:00.000Z'),
+    });
+    expect(result.ok).toBe(false);
+    if (!result.ok) expect(result.error).toBe('quote_required');
+  });
+
   it('enforces hold overlap, booking idempotency, and webhook dedupe in memory', async () => {
     await assertStoreInvariants(new MemoryStore());
   });
@@ -74,7 +142,7 @@ describe('booking engine', () => {
   it('rejects a second customer for the same window and returns the same booking on retry', async () => {
     const store = new MemoryStore();
     const book = engine(store);
-    const now = new Date('2026-12-08T15:00:00.000Z');
+    const now = new Date();
     const open = await book.availability({ zip: '40502', now });
     expect(open.ok && open.inArea).toBe(true);
     if (!open.ok || !open.inArea) return;
@@ -219,7 +287,7 @@ describe('booking engine', () => {
 
     const closed = engine(new MemoryStore(), true);
     const open = await closed.availability({ zip: '90210', now });
-    expect(open.ok && open.inArea === false).toBe(true);
+    expect(open.ok && open.needsConfirmation && open.days.length > 0).toBe(true);
     const lexington = await closed.availability({ zip: '40502', now });
     expect(lexington.ok && lexington.inArea).toBe(true);
     if (!lexington.ok || !lexington.inArea) return;
@@ -262,5 +330,181 @@ describe('booking engine', () => {
     if (denied.ok) return;
     expect(denied.error).toBe('not_purchasable');
     expect(HOLD_TTL_MINUTES).toBe(10);
+    expect(PAY_HOLD_MINUTES).toBe(5);
+  });
+
+  it('holds a pay slot for 5 minutes, blocks another session, then frees it', async () => {
+    const priced: CatalogService[] = services.map((service) => ({
+      ...service,
+      prices: {
+        car: service.kind === 'package' ? 24900 : 5000,
+        suv: 24900,
+        truck: 24900,
+        large_suv: 24900,
+        large_truck: 24900,
+        minivan: 24900,
+      },
+    }));
+    const store = new MemoryStore();
+    const book = new BookingEngine({
+      store,
+      services: priced,
+      areas: [{ zip: '40502', city: 'Lexington', confirmed: false }],
+      schedule,
+      crewId: '11111111-1111-4111-8111-111111111111',
+      depositBasisPoints: 2500,
+      displayDepositBasisPoints: 2500,
+      multiVehicleDiscountBasisPoints: 1000,
+      production: false,
+      allowPlaceholderCheckout: true,
+      tokenSecret: 'local-dev-only-change-me',
+    });
+    const now = new Date();
+    const open = await book.availability({ zip: '40502', now });
+    if (!open.ok || !open.inArea) throw new Error('expected an open day');
+    const window = open.days.flatMap((day) => day.windows).find((item) => item.available);
+    expect(window).toBeTruthy();
+    if (!window) return;
+    const hold = await book.createHold({
+      sessionId: 'a',
+      zip: '40502',
+      serviceId: priced[0]!.id,
+      sizeClassId: 'car',
+      addonIds: [],
+      start: window.start,
+      end: window.end,
+      now,
+    });
+    expect(hold.ok).toBe(true);
+    if (!hold.ok) return;
+    const booked = await book.createBooking({
+      idempotencyKey: '11111111-1111-4111-8111-555555555555',
+      holdId: hold.hold.id,
+      sessionId: 'a',
+      serviceId: priced[0]!.id,
+      sizeClassId: 'car',
+      addonIds: [],
+      zip: '40502',
+      contact: {
+        firstName: 'Ada',
+        lastName: 'Guest',
+        email: 'ada@example.com',
+        phone: '8595550100',
+        smsConsent: false,
+        addressLine1: '10 Main Street',
+        city: 'Lexington',
+      },
+      attribution: null,
+      now,
+    });
+    expect(booked.ok).toBe(true);
+    if (!booked.ok || booked.ignored) return;
+    expect(booked.holdExpiresAt).toBe(new Date(now.getTime() + 5 * 60_000).toISOString());
+    const other = await book.createHold({
+      sessionId: 'b',
+      zip: '40502',
+      serviceId: priced[0]!.id,
+      sizeClassId: 'car',
+      addonIds: [],
+      start: window.start,
+      end: window.end,
+      now,
+    });
+    expect(other.ok).toBe(false);
+    const deposit = await book.prepareDeposit(booked.booking.id, booked.confirmationToken);
+    expect(deposit.ok).toBe(true);
+    await store.expireHolds(new Date(now.getTime() + 5 * 60_000 + 1000).toISOString());
+    const lateDeposit = await book.prepareDeposit(booked.booking.id, booked.confirmationToken);
+    expect(lateDeposit.ok).toBe(false);
+    if (lateDeposit.ok) return;
+    expect(lateDeposit.error).toBe('hold_expired');
+    const freed = await book.createHold({
+      sessionId: 'b',
+      zip: '40502',
+      serviceId: priced[0]!.id,
+      sizeClassId: 'car',
+      addonIds: [],
+      start: window.start,
+      end: window.end,
+      now: new Date(now.getTime() + 5 * 60_000 + 1000),
+    });
+    expect(freed.ok).toBe(true);
+  });
+
+  it('releases a pay hold so another session can take the slot', async () => {
+    const priced: CatalogService[] = services.map((service) => ({
+      ...service,
+      prices: {
+        car: 24900,
+        suv: 24900,
+        truck: 24900,
+        large_suv: 24900,
+        large_truck: 24900,
+        minivan: 24900,
+      },
+    }));
+    const store = new MemoryStore();
+    const book = new BookingEngine({
+      store,
+      services: priced,
+      areas: [{ zip: '40502', city: 'Lexington', confirmed: false }],
+      schedule,
+      crewId: '11111111-1111-4111-8111-111111111111',
+      depositBasisPoints: 2500,
+      displayDepositBasisPoints: 2500,
+      multiVehicleDiscountBasisPoints: 1000,
+      production: false,
+      allowPlaceholderCheckout: true,
+      tokenSecret: 'local-dev-only-change-me',
+    });
+    const now = new Date();
+    const open = await book.availability({ zip: '40502', now });
+    if (!open.ok || !open.inArea) throw new Error('expected an open day');
+    const window = open.days.flatMap((day) => day.windows).find((item) => item.available);
+    if (!window) throw new Error('expected a window');
+    const hold = await book.createHold({
+      sessionId: 'a',
+      zip: '40502',
+      serviceId: priced[0]!.id,
+      sizeClassId: 'car',
+      addonIds: [],
+      start: window.start,
+      end: window.end,
+      now,
+    });
+    if (!hold.ok) throw new Error('hold');
+    const booked = await book.createBooking({
+      idempotencyKey: '11111111-1111-4111-8111-666666666666',
+      holdId: hold.hold.id,
+      sessionId: 'a',
+      serviceId: priced[0]!.id,
+      sizeClassId: 'car',
+      addonIds: [],
+      zip: '40502',
+      contact: {
+        firstName: 'Ada',
+        lastName: 'Guest',
+        email: 'ada@example.com',
+        phone: '8595550100',
+        smsConsent: false,
+        addressLine1: '10 Main Street',
+        city: 'Lexington',
+      },
+      attribution: null,
+      now,
+    });
+    expect(booked.ok).toBe(true);
+    expect(await book.releaseHold(hold.hold.id, 'a', now)).toBe(true);
+    const next = await book.createHold({
+      sessionId: 'b',
+      zip: '40502',
+      serviceId: priced[0]!.id,
+      sizeClassId: 'car',
+      addonIds: [],
+      start: window.start,
+      end: window.end,
+      now,
+    });
+    expect(next.ok).toBe(true);
   });
 });

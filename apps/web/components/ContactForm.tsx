@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { cardClass, fieldClass, pillClass } from './design';
 
 export function ContactForm({ topic }: { topic: string }) {
   const [message, setMessage] = useState<string | null>(null);
@@ -8,7 +9,7 @@ export function ContactForm({ topic }: { topic: string }) {
 
   return (
     <form
-      className="grid gap-3 rounded-2xl border border-line bg-paper p-4"
+      className={`${cardClass} grid gap-3`}
       onSubmit={async (event) => {
         event.preventDefault();
         setPending(true);
@@ -32,49 +33,25 @@ export function ContactForm({ topic }: { topic: string }) {
     >
       <label className="grid gap-1 text-sm font-semibold">
         Name
-        <input
-          className="min-h-11 rounded-xl border border-line px-3 font-normal"
-          name="name"
-          required
-          autoComplete="name"
-        />
+        <input className={fieldClass} name="name" required autoComplete="name" />
       </label>
       <label className="grid gap-1 text-sm font-semibold">
         Email
-        <input
-          className="min-h-11 rounded-xl border border-line px-3 font-normal"
-          name="email"
-          type="email"
-          required
-          autoComplete="email"
-        />
+        <input className={fieldClass} name="email" type="email" required autoComplete="email" />
       </label>
       <label className="grid gap-1 text-sm font-semibold">
         Phone
-        <input
-          className="min-h-11 rounded-xl border border-line px-3 font-normal"
-          name="phone"
-          type="tel"
-          autoComplete="tel"
-        />
+        <input className={fieldClass} name="phone" type="tel" autoComplete="tel" />
       </label>
       <label className="grid gap-1 text-sm font-semibold">
         Message
-        <textarea
-          className="min-h-28 rounded-xl border border-line px-3 py-2 font-normal"
-          name="message"
-          required
-        />
+        <textarea className={`${fieldClass} min-h-28 py-3`} name="message" required />
       </label>
       <label className="absolute left-[-9999px]" aria-hidden="true">
         Company website
         <input name="companyWebsite" tabIndex={-1} autoComplete="off" />
       </label>
-      <button
-        className="min-h-11 rounded-full bg-pine px-5 font-semibold text-paper disabled:opacity-50"
-        type="submit"
-        disabled={pending}
-      >
+      <button className={`${pillClass} disabled:opacity-50`} type="submit" disabled={pending}>
         {pending ? 'Sending…' : 'Send'}
       </button>
       {message ? (

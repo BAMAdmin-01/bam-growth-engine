@@ -32,6 +32,8 @@ function isBlocking(status: ReservationRecord['status']): boolean {
 }
 
 export class MemoryStore implements BookingStore {
+  /** Access notes stay off the booking record so they are not returned or logged. */
+  private readonly accessNotes = new Map<string, string>();
   private reservations = new Map<string, ReservationRecord>();
   private bookings = new Map<string, BookingRecord>();
   private bookingsByKey = new Map<string, string>();
@@ -103,9 +105,14 @@ export class MemoryStore implements BookingStore {
 
   async releaseHold(holdId: string, sessionId: string, nowIso: string): Promise<boolean> {
     const hold = this.reservations.get(holdId);
-    if (!hold || hold.sessionId !== sessionId || hold.status !== 'held') return false;
+    if (!hold || hold.sessionId !== sessionId) return false;
+    if (hold.status !== 'held' && hold.status !== 'pending_payment') return false;
     hold.status = 'expired';
     hold.expiresAt = nowIso;
+    if (hold.bookingId) {
+      const booking = this.bookings.get(hold.bookingId);
+      if (booking?.status === 'pending_payment') booking.status = 'canceled';
+    }
     return true;
   }
 
@@ -152,6 +159,7 @@ export class MemoryStore implements BookingStore {
       serviceId: input.serviceId,
       sizeClassId: input.sizeClassId,
       addonIds: input.addonIds,
+      vehicles: input.vehicles ?? [],
       zip: input.zip,
       subtotalCents: input.subtotalCents,
       depositCents: input.depositCents,
@@ -167,6 +175,7 @@ export class MemoryStore implements BookingStore {
     };
     this.bookings.set(booking.id, booking);
     this.bookingsByKey.set(booking.idempotencyKey, booking.id);
+    if (input.accessInstructions) this.accessNotes.set(booking.id, input.accessInstructions);
     return { ok: true, booking, reused: false };
   }
 
@@ -288,6 +297,19 @@ export class MemoryStore implements BookingStore {
 
   async getStripeCustomerId(customerId: string): Promise<string | null> {
     return this.customers.get(customerId)?.stripeCustomerId ?? null;
+  }
+
+  async confirmCoveredDeposit(bookingId: string): Promise<boolean> {
+    const booking = this.bookings.get(bookingId);
+    if (!booking || booking.status !== 'pending_payment') return false;
+    booking.status = 'confirmed';
+    booking.depositStatus = 'covered_by_gift_card';
+    const reservation = this.reservations.get(booking.reservationId);
+    if (reservation) {
+      reservation.status = 'confirmed';
+      reservation.expiresAt = null;
+    }
+    return true;
   }
 
   async addWaitlist(input: {
