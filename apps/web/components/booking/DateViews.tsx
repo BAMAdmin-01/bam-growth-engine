@@ -24,7 +24,7 @@ function civilLabel(date: string, options: Intl.DateTimeFormatOptions): string {
   );
 }
 
-const weekdayHeadings = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const weekdayHeadings = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'];
 
 const weekdayType = 'font-sans text-[10px] font-semibold uppercase leading-none';
 
