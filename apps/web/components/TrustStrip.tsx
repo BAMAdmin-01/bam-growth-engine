@@ -9,6 +9,7 @@ const badges = [
   '500+ cars detailed',
   googleReviewCountPhrase(),
   '24-hour satisfaction guarantee',
+  'We bring water, power & equipment',
 ];
 
 /** Text badges only. IDA’s logo is not used. */

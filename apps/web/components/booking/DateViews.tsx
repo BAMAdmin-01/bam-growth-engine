@@ -10,6 +10,7 @@ import {
   arrivalVarianceNote,
   classifyArrivalDay,
   mondayOnOrBefore,
+  weekdayAbbrev,
   type DayAvailability,
 } from '@/lib/arrival-week';
 import type { DemoDay, DemoWindow } from '@/lib/demo-availability';
@@ -22,6 +23,10 @@ function civilLabel(date: string, options: Intl.DateTimeFormatOptions): string {
     new Date(Date.UTC(year ?? 2026, (month ?? 1) - 1, day ?? 1, 12)),
   );
 }
+
+const weekdayHeadings = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+
+const weekdayType = 'font-sans text-[10px] font-semibold uppercase leading-none';
 
 function rangeLabel(start: string, end: string): string {
   return `${civilLabel(start, { month: 'short', day: 'numeric' })} – ${civilLabel(end, { month: 'short', day: 'numeric' })}`;
@@ -215,8 +220,8 @@ function MonthGrid({
         prevLabel="Previous month"
         nextLabel="Next month"
       />
-      <div className="grid grid-cols-7 gap-1 text-center text-[10px] font-semibold uppercase">
-        {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((day) => (
+      <div className={`grid grid-cols-7 gap-1 text-center text-ink/45 ${weekdayType}`}>
+        {weekdayHeadings.map((day) => (
           <span key={day}>{day}</span>
         ))}
       </div>
@@ -258,7 +263,15 @@ function WeekRow({
       />
       <div role="radiogroup" aria-label="Days" className="grid grid-cols-7 gap-1">
         {Array.from({ length: 7 }, (_, index) => addCivilDays(weekStart, index)).map((date) => (
-          <DayCell key={date} date={date} inMonth mark={mark(date)} selected={selected === date} onPick={onPick} />
+          <DayCell
+            key={date}
+            date={date}
+            inMonth
+            weekday={weekdayAbbrev(date, schedule.timeZone)}
+            mark={mark(date)}
+            selected={selected === date}
+            onPick={onPick}
+          />
         ))}
       </div>
     </div>
@@ -283,7 +296,16 @@ function DayPager({
   return (
     <div className="grid gap-3">
       <Pager
-        label={civilLabel(date, { weekday: 'long', month: 'long', day: 'numeric' })}
+        label={
+          <span className="block">
+            <span className={`block text-ink/45 ${weekdayType}`}>
+              {weekdayAbbrev(date, schedule.timeZone)}
+            </span>
+            <span className="mt-0.5 block text-sm font-semibold normal-case">
+              {civilLabel(date, { month: 'long', day: 'numeric' })}
+            </span>
+          </span>
+        }
         onPrev={onPrev}
         onNext={onNext}
         prevLabel="Previous day"
@@ -310,7 +332,7 @@ function Pager({
   nextLabel,
   prevDisabled = false,
 }: {
-  label: string;
+  label: React.ReactNode;
   onPrev: () => void;
   onNext: () => void;
   prevLabel: string;
@@ -333,12 +355,14 @@ function Pager({
 function DayCell({
   date,
   inMonth,
+  weekday,
   mark,
   selected,
   onPick,
 }: {
   date: string;
   inMonth: boolean;
+  weekday?: string;
   mark: DayAvailability;
   selected: boolean;
   onPick: (date: string) => void;
@@ -352,13 +376,20 @@ function DayCell({
       aria-checked={selected}
       aria-label={`${civilLabel(date, { weekday: 'short', month: 'short', day: 'numeric' })} ${mark}`}
       disabled={!open}
-      className={`flex min-h-14 flex-col items-center justify-center rounded-xl text-sm ${
-        selected ? choiceOnClass : open ? choiceOffClass : 'border border-line bg-paper text-ink/35'
+      className={`flex min-h-14 flex-col items-center justify-center overflow-hidden rounded-xl px-0.5 text-sm leading-none ${
+        selected ? choiceOnClass : open ? choiceOffClass : 'border border-line bg-paper'
       } ${inMonth ? '' : 'opacity-40'}`}
       onClick={() => onPick(date)}
     >
-      <span className="font-semibold">{day}</span>
-      {mark === 'open' ? null : <span className="text-[10px] uppercase">{mark === 'full' ? 'Full' : 'Closed'}</span>}
+      {weekday ? (
+        <span className={`${weekdayType} ${selected ? 'text-paper' : 'text-ink/45'}`}>{weekday}</span>
+      ) : null}
+      <span className={`font-semibold ${open || selected ? '' : 'text-ink/50'}`}>{day}</span>
+      {mark === 'open' ? null : (
+        <span className="text-[10px] font-semibold uppercase leading-none text-ink/70">
+          {mark === 'full' ? 'Full' : 'Closed'}
+        </span>
+      )}
     </button>
   );
 }

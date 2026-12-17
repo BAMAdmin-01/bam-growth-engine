@@ -228,8 +228,12 @@ export function BookScreen(props: {
 
   return (
     <div className="flex min-h-screen flex-col bg-cream text-ink">
-      <p className="border-b border-line bg-paper px-4 py-2 text-center text-xs tracking-wide">
-        24-hour satisfaction guarantee · You don&apos;t need to be home
+      <p className="border-b border-line bg-paper px-3 py-2 text-center font-sans text-xs leading-snug">
+        <span className="inline-block">24-hour satisfaction guarantee</span>
+        {' · '}
+        <span className="inline-block">You don&apos;t need to be home</span>
+        {' · '}
+        <span className="inline-block">We bring water, power & equipment</span>
       </p>
       <header className="mx-auto flex w-full max-w-[960px] items-center justify-between gap-3 px-4 py-3">
         <a href="/" className="shrink-0">
@@ -812,6 +816,10 @@ function VehicleStep(props: {
         <li className="inline-flex items-center gap-1.5">
           <TrustCheck />
           24-hour satisfaction guarantee
+        </li>
+        <li className="inline-flex items-center gap-1.5">
+          <TrustCheck />
+          We bring water, power & equipment
         </li>
       </ul>
     </div>
@@ -1525,6 +1533,10 @@ function PayStep({
                 <li className="inline-flex items-center gap-1.5">
                   <TrustCheck />
                   24-hour satisfaction guarantee
+                </li>
+                <li className="inline-flex items-center gap-1.5">
+                  <TrustCheck />
+                  We bring water, power & equipment
                 </li>
               </ul>
               <p className="text-sm leading-relaxed">

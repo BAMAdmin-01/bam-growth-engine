@@ -81,6 +81,7 @@ test('a day tile selects that day’s arrival times', async ({ page }) => {
     await route.fulfill({ json: { resumeToken: 'draft', resumePath: '/book?resume=draft' } });
   });
   await page.goto('/book');
+  await expect(page.getByText('We bring water, power & equipment').first()).toBeVisible();
   const project = test.info().project.name === 'iphone' ? 'mobile' : 'desktop';
   const save = async (name: string) => {
     const path = shot(`${name}-${project}.png`);
@@ -143,6 +144,14 @@ test('a day tile selects that day’s arrival times', async ({ page }) => {
   await expect(
     page.getByText("Arrival times may vary slightly. We'll arrive as close to your selected time as possible."),
   ).toBeVisible();
+  const daysGroup = page.getByRole('radiogroup', { name: 'Days' });
+  await expect(daysGroup.getByText('MON', { exact: true })).toBeVisible();
+  await expect(daysGroup.getByText('SUN', { exact: true })).toBeVisible();
+  await page.getByRole('tab', { name: 'Month' }).click();
+  await expect(page.getByText('THU', { exact: true }).first()).toBeVisible();
+  await page.getByRole('tab', { name: 'Day' }).click();
+  await expect(page.getByText(/^(MON|TUE|WED|THU|FRI|SAT|SUN)$/).first()).toBeVisible();
+  await page.getByRole('tab', { name: 'Week' }).click();
   if (test.info().project.name === 'iphone') {
     const step = shot('step-6-after-mobile.png');
     if (step) await page.screenshot({ path: step, fullPage: true });

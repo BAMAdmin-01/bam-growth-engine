@@ -2,6 +2,11 @@ import { addCivilDays, formatCivilDate, weekdayOfCivilDate } from '@bam/booking-
 
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] as const;
 
+/** Three-letter weekday for the calendar, Monday-first labels are built by the view. */
+export function weekdayAbbrev(date: string, timeZone: string): string {
+  return (WEEKDAYS[weekdayOfCivilDate(date, timeZone)] ?? 'Sun').toUpperCase();
+}
+
 export type ArrivalDayNote = 'Closed' | 'Full' | null;
 
 export interface ArrivalDayTile {

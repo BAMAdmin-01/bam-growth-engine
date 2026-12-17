@@ -5,6 +5,7 @@ import {
   arrivalStartLabel,
   arrivalVarianceNote,
   arrivalWeek,
+  weekdayAbbrev,
   sundayOnOrBefore,
   weekRangeLabel,
 } from './arrival-week';
@@ -67,5 +68,11 @@ describe('arrival week', () => {
     expect(arrivalVarianceNote).toBe(
       "Arrival times may vary slightly. We'll arrive as close to your selected time as possible.",
     );
+  });
+
+  it('labels calendar days Monday through Sunday', () => {
+    expect(weekdayAbbrev('2026-12-14', schedule.timeZone)).toBe('MON');
+    expect(weekdayAbbrev('2026-12-19', schedule.timeZone)).toBe('SAT');
+    expect(weekdayAbbrev('2026-12-20', schedule.timeZone)).toBe('SUN');
   });
 });
