@@ -156,8 +156,13 @@ test('a day tile selects that day’s arrival times', async ({ page }) => {
     const step = shot('step-6-after-mobile.png');
     if (step) await page.screenshot({ path: step, fullPage: true });
   }
+  await expect(page.getByRole('button', { name: 'Previous week' })).toBeDisabled();
   const days = page.getByRole('radiogroup', { name: 'Days' });
-  const day = days.getByRole('radio').and(page.locator(':enabled')).first();
+  const enabledDays = days.getByRole('radio').and(page.locator(':enabled'));
+  for (let step = 0; step < 4 && (await enabledDays.count()) === 0; step += 1) {
+    await page.getByRole('button', { name: 'Next week' }).click();
+  }
+  const day = enabledDays.filter({ hasNotText: /SAT|SUN/ }).first();
   await day.click();
   await expect(day).toHaveAttribute('aria-checked', 'true');
   const times = page.getByRole('radiogroup', { name: 'Arrival time' });
@@ -165,7 +170,6 @@ test('a day tile selects that day’s arrival times', async ({ page }) => {
   const afternoon = times.getByRole('radio', { name: /2:30 pm|3:00 pm/ });
   await expect(afternoon).toBeVisible();
   await expect(afternoon).toBeDisabled();
-  await expect(page.getByRole('button', { name: 'Previous week' })).toBeDisabled();
   await save('step-time-days');
   const slot = test.info().project.name === 'iphone' ? 0 : 1;
   await page

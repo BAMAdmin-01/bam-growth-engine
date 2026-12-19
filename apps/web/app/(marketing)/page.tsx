@@ -6,11 +6,11 @@ import { FeaturedReviews, GoogleRatingLink, ReviewQuote } from '@/components/Rev
 import { ServiceSelector } from '@/components/ServiceSelector';
 import { TrustStrip } from '@/components/TrustStrip';
 import { BeforeAfter } from '@/components/BeforeAfter';
+import { beforeAfterPairs } from '@/content/before-after-pairs';
 import { BookNow } from '@/components/BookNow';
 import { cardClass, pillGhostClass } from '@/components/design';
 import {
   communityPhoto,
-  comparisons,
   heroPhoto,
   runnerVanPhoto,
   teamPortrait,
@@ -149,10 +149,10 @@ export default function HomePage() {
           Work from real visits
         </h2>
         <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink/75">
-          Drag the slider. Each pair is the same spot, before and after.
+          Drag the slider. Each pair is the same spot, before and after a Deluxe Interior visit.
         </p>
         <div id="results" className="mt-8">
-          <BeforeAfter pairs={comparisons} />
+          <BeforeAfter pairs={beforeAfterPairs} />
         </div>
       </section>
 
