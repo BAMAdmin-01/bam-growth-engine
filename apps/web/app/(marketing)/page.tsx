@@ -78,6 +78,16 @@ export default function HomePage() {
         ) : null}
       </section>
 
+      <section className="mx-auto max-w-5xl px-4 pb-12 md:pb-16">
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-pine">Results</p>
+        <h2 className="mt-3 font-serif text-4xl uppercase leading-none text-brand">
+          Work from real visits
+        </h2>
+        <div id="results" className="mt-6">
+          <BeforeAfter pairs={beforeAfterPairs} />
+        </div>
+      </section>
+
       <section data-section="credibility" className="mx-auto max-w-5xl px-4">
         <div className={cardClass}>
           <TrustStrip />
@@ -140,19 +150,6 @@ export default function HomePage() {
         </p>
         <div className="mt-8">
           <ServiceSelector />
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-5xl px-4 py-16 md:py-24">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-pine">Results</p>
-        <h2 className="mt-3 font-serif text-4xl uppercase leading-none text-brand">
-          Work from real visits
-        </h2>
-        <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink/75">
-          Drag the slider. Each pair is the same spot, before and after a Deluxe Interior visit.
-        </p>
-        <div id="results" className="mt-8">
-          <BeforeAfter pairs={beforeAfterPairs} />
         </div>
       </section>
 

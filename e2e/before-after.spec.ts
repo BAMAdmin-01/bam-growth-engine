@@ -1,13 +1,32 @@
 import { expect, test } from '@playwright/test';
 
-test('the before and after slider moves and switches pairs', async ({ page }) => {
+test('the before and after slider sits under the hero and switches the five areas', async ({
+  page,
+}) => {
   await page.goto('/');
-  const section = page.locator('#results');
-  await section.scrollIntoViewIfNeeded();
-  await expect(page.getByRole('heading', { name: /Work from real visits/i })).toBeVisible();
+  const hero = page.getByRole('heading', { level: 1 });
+  const results = page.locator('#results');
+  const how = page.getByText('How it works', { exact: true });
+  await expect(hero).toBeVisible();
+  await expect(results).toBeVisible();
+  const heroBox = await hero.boundingBox();
+  const resultsBox = await results.boundingBox();
+  const howBox = await how.boundingBox();
+  if (!heroBox || !resultsBox || !howBox) throw new Error('homepage sections are missing');
+  expect(resultsBox.y).toBeGreaterThan(heroBox.y);
+  expect(howBox.y).toBeGreaterThan(resultsBox.y);
 
-  const before = section.locator('[data-ba-before]');
-  const after = section.locator('[data-ba-after]');
+  await expect(page.getByRole('heading', { name: /Work from real visits/i })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'All', exact: true })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: '2018 Chevrolet Silverado', exact: true })).toHaveCount(
+    0,
+  );
+  await expect(results.getByRole('tab')).toHaveCount(5);
+  await expect(results.getByText('Drag to compare before and after')).toBeVisible();
+  await expect(results.getByRole('link', { name: 'Book Deluxe Interior' })).toHaveCount(0);
+
+  const before = results.locator('[data-ba-before]');
+  const after = results.locator('[data-ba-after]');
   await expect(before).toBeVisible();
   await expect(after).toBeVisible();
   await expect
@@ -17,7 +36,7 @@ test('the before and after slider moves and switches pairs', async ({ page }) =>
     .poll(async () => after.evaluate((image: HTMLImageElement) => image.naturalWidth))
     .toBeGreaterThan(0);
 
-  const slider = section.getByRole('slider');
+  const slider = results.getByRole('slider');
   await expect(slider).toHaveAttribute('aria-valuenow', '50');
   await slider.focus();
   await page.keyboard.press('ArrowRight');
@@ -49,15 +68,19 @@ test('the before and after slider moves and switches pairs', async ({ page }) =>
   const dragged = Number(await slider.getAttribute('aria-valuenow'));
   expect(dragged).toBeGreaterThan(60);
 
-  await section.getByRole('button', { name: '2023 Toyota Tacoma', exact: true }).click();
-  await expect(section.getByText('Driver front wide')).toBeVisible();
-  await section.getByRole('button', { name: 'Next pair' }).click();
-  await expect(section.getByText('Center console top-down')).toBeVisible();
-  await section.getByRole('button', { name: '2018 Chevrolet Silverado', exact: true }).click();
-  await section.getByRole('button', { name: '2018 Chevrolet Silverado, Driver seat' }).click();
-  await expect(section.getByText('Driver seat')).toBeVisible();
-  await expect(section.getByRole('link', { name: 'Book Deluxe Interior' })).toHaveAttribute(
-    'href',
-    '/book?service=interior-deluxe',
+  await results.getByRole('tab', { name: 'Center console' }).click();
+  await expect(slider).toHaveAttribute(
+    'aria-label',
+    'Compare before and after: 2023 Toyota Tacoma, Center console',
+  );
+  await results.getByRole('button', { name: 'Next pair' }).click();
+  await expect(slider).toHaveAttribute(
+    'aria-label',
+    'Compare before and after: 2018 Chevrolet Silverado, Driver seat',
+  );
+  await results.getByRole('tab', { name: 'Door panel' }).click();
+  await expect(slider).toHaveAttribute(
+    'aria-label',
+    'Compare before and after: 2023 Toyota Tacoma, Front door panel',
   );
 });

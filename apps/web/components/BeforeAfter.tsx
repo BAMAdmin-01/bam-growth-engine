@@ -1,44 +1,26 @@
 'use client';
 
 import Image from 'next/image';
-import { useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
-import {
-  beforeAfterPairs,
-  beforeAfterVehicles,
-  type BeforeAfterPair,
-  type BeforeAfterVehicleId,
-} from '@/content/before-after-pairs';
-
-type Filter = 'all' | BeforeAfterVehicleId;
+import { useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
+import { beforeAfterPairs, type BeforeAfterPair } from '@/content/before-after-pairs';
 
 function clamp(value: number): number {
   return Math.min(100, Math.max(0, Math.round(value)));
 }
 
 export function BeforeAfter({ pairs = beforeAfterPairs }: { pairs?: BeforeAfterPair[] }) {
-  const [filter, setFilter] = useState<Filter>('all');
   const [index, setIndex] = useState(0);
   const [position, setPosition] = useState(50);
   const frame = useRef<HTMLDivElement>(null);
   const dragging = useRef(false);
 
-  const visible = useMemo(
-    () => (filter === 'all' ? pairs : pairs.filter((pair) => pair.vehicleId === filter)),
-    [filter, pairs],
-  );
-  const pair = visible[index] ?? visible[0];
+  const pair = pairs[index] ?? pairs[0];
   if (!pair) return null;
 
   function show(nextIndex: number) {
-    const count = visible.length;
+    const count = pairs.length;
     if (count === 0) return;
     setIndex((nextIndex + count) % count);
-    setPosition(50);
-  }
-
-  function chooseFilter(next: Filter) {
-    setFilter(next);
-    setIndex(0);
     setPosition(50);
   }
 
@@ -91,25 +73,28 @@ export function BeforeAfter({ pairs = beforeAfterPairs }: { pairs?: BeforeAfterP
   }
 
   return (
-    <div className="grid gap-4 pb-20 md:pb-0">
-      <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by vehicle">
-        {beforeAfterVehicles.map((vehicle) => {
-          const on = filter === vehicle.id;
+    <div className="grid gap-4">
+      <div className="flex flex-wrap gap-2" role="tablist" aria-label="Choose an interior area">
+        {pairs.map((item, itemIndex) => {
+          const on = itemIndex === index;
           return (
             <button
-              key={vehicle.id}
+              key={item.id}
               type="button"
-              aria-pressed={on}
+              role="tab"
+              aria-selected={on}
               className={`min-h-11 rounded-full px-4 text-sm font-semibold ${
                 on ? 'bg-pine text-paper' : 'border border-line bg-paper text-ink'
               }`}
-              onClick={() => chooseFilter(vehicle.id)}
+              onClick={() => show(itemIndex)}
             >
-              {vehicle.label}
+              {item.tab}
             </button>
           );
         })}
       </div>
+
+      <p className="text-sm text-ink/70">Drag to compare before and after</p>
 
       <div className="mx-auto w-full max-w-[min(100%,calc(min(68vh,620px)*0.75))]">
         <div
@@ -174,7 +159,10 @@ export function BeforeAfter({ pairs = beforeAfterPairs }: { pairs?: BeforeAfterP
       <div className="flex items-start justify-between gap-3">
         <p className="text-sm leading-relaxed">
           <span className="font-semibold">{pair.vehicle}</span>
-          <span className="text-ink/70"> · {pair.service} · {pair.area}</span>
+          <span className="text-ink/70">
+            {' '}
+            · {pair.service} · {pair.area}
+          </span>
         </p>
         <div className="flex shrink-0 gap-2">
           <button
@@ -195,42 +183,6 @@ export function BeforeAfter({ pairs = beforeAfterPairs }: { pairs?: BeforeAfterP
           </button>
         </div>
       </div>
-
-      <div className="flex gap-2 overflow-x-auto pb-1" aria-label="Choose a pair">
-        {visible.map((item, itemIndex) => {
-          const on = itemIndex === index;
-          return (
-            <button
-              key={item.id}
-              type="button"
-              aria-pressed={on}
-              aria-label={`${item.vehicle}, ${item.area}`}
-              className={`relative h-20 w-16 shrink-0 overflow-hidden rounded-xl border ${
-                on ? 'border-pine ring-2 ring-pine' : 'border-line'
-              }`}
-              onClick={() => show(itemIndex)}
-            >
-              <Image
-                src={item.after.src}
-                alt={`${item.vehicle}, ${item.area}, after`}
-                width={item.after.width}
-                height={item.after.height}
-                className="h-full w-full object-cover"
-                sizes="64px"
-                loading="lazy"
-              />
-            </button>
-          );
-        })}
-      </div>
-
-      <a
-        data-cta="book"
-        href="/book?service=interior-deluxe"
-        className="inline-flex min-h-14 w-full items-center justify-center rounded-full bg-[#FFF212] px-5 text-base font-semibold text-pine hover:bg-[#F2E600] sm:w-auto sm:self-start sm:px-8"
-      >
-        Book Deluxe Interior
-      </a>
     </div>
   );
 }
