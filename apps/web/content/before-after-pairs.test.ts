@@ -13,15 +13,22 @@ describe('before and after pairs', () => {
       'silverado-01',
       'tacoma-02',
       'silverado-04',
-      'silverado-06',
-      'tacoma-06',
+      'tacoma-rear-seats',
+      'tacoma-passenger-dash',
     ]);
     expect(beforeAfterPairs.map((pair) => pair.area)).toEqual([
       'Driver floor & pedals',
       'Center console',
       'Driver seat',
+      'Rear seats & floor',
+      'Passenger dash & floor',
+    ]);
+    expect(beforeAfterPairs.map((pair) => pair.tab)).toEqual([
+      'Floor & pedals',
+      'Center console',
+      'Driver seat',
       'Rear seats',
-      'Front door panel',
+      'Dash & passenger',
     ]);
     const blob = JSON.stringify(beforeAfterPairs);
     expect(blob).not.toMatch(/urable|job number|customer/i);

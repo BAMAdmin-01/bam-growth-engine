@@ -78,9 +78,19 @@ test('the before and after slider sits under the hero and switches the five area
     'aria-label',
     'Compare before and after: 2018 Chevrolet Silverado, Driver seat',
   );
-  await results.getByRole('tab', { name: 'Door panel' }).click();
+  await results.getByRole('tab', { name: 'Rear seats' }).click();
   await expect(slider).toHaveAttribute(
     'aria-label',
-    'Compare before and after: 2023 Toyota Tacoma, Front door panel',
+    'Compare before and after: 2023 Toyota Tacoma, Rear seats & floor',
   );
+  await expect(before).toHaveAttribute('src', /tacoma-rear-seats-before/);
+  await expect(after).toHaveAttribute('src', /tacoma-rear-seats-after/);
+  await results.getByRole('tab', { name: 'Dash & passenger' }).click();
+  await expect(slider).toHaveAttribute(
+    'aria-label',
+    'Compare before and after: 2023 Toyota Tacoma, Passenger dash & floor',
+  );
+  await expect(before).toHaveAttribute('src', /tacoma-passenger-dash-before/);
+  await expect(after).toHaveAttribute('src', /tacoma-passenger-dash-after/);
+  await expect(results.getByRole('tab', { name: 'Door panel' })).toHaveCount(0);
 });
