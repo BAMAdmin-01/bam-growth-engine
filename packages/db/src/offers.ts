@@ -385,6 +385,12 @@ export function lowestPriceCents(prices: Prices): number | null {
   return Math.min(...amounts);
 }
 
+export function highestPriceCents(prices: Prices): number | null {
+  const amounts = Object.values(prices).filter((amount): amount is number => amount !== null);
+  if (amounts.length === 0) return null;
+  return Math.max(...amounts);
+}
+
 export function formatPrice(cents: number | null): string {
   if (cents === null) return 'Price on request';
   const dollars = Math.floor(cents / 100);

@@ -152,6 +152,9 @@ export const visitPhotos: SitePhoto[] = [
   raptorPhoto,
   blackwingHellcatPhoto,
   bmwVanPhoto,
+  mercedesCockpitPhoto,
+  escaladePhoto,
+  blackSuvFrontPhoto,
 ];
 
 export interface ComparisonPair {

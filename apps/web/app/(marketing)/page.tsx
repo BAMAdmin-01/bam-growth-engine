@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import { business, policies } from '@bam/db/catalog';
 import { JsonLd } from '@/components/JsonLd';
-import { FeaturedReviews } from '@/components/Reviews';
+import { ReviewCarousel } from '@/components/ReviewCarousel';
 import { BeforeAfter } from '@/components/BeforeAfter';
 import { beforeAfterPairs } from '@/content/before-after-pairs';
 import { BookNow } from '@/components/BookNow';
@@ -10,13 +10,13 @@ import { FaqAccordion } from '@/components/FaqAccordion';
 import { HomeServices } from '@/components/HomeServices';
 import { PhotoCarousel } from '@/components/PhotoCarousel';
 import {
-  communityPhoto,
   hellcatAndVanPhoto,
   hellcatWidebodyPhoto,
+  techBlackwingPhoto,
   visitPhotos,
 } from '@/content/photos';
 import { faqs } from '@/content/faq';
-import { googleReviewCountLabel, googleReviewLink } from '@bam/db/reviews';
+import { googleReviewCountPhrase, googleReviewLink, homepageReviews } from '@bam/db/reviews';
 import { faqSchema, localBusiness } from '@/lib/schema';
 
 export const metadata: Metadata = {
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
 };
 
 const heroStats = [
-  { value: '100+', label: 'Google reviews', href: googleReviewLink },
+  { value: '100+', label: '5-star Google reviews', href: googleReviewLink },
   { value: '500+', label: 'cars detailed' },
   { value: '24-hr', label: 'satisfaction guarantee' },
   { value: 'IDA', label: 'certified & insured' },
@@ -151,7 +151,7 @@ export default function HomePage() {
           <SectionHeader
             eyebrow="Services"
             title="Full details, with a clear starting price."
-            subtitle="The starting price is the car rate. You choose the vehicle when you book."
+            subtitle="Each card shows the starting car price and the full vehicle-size range. You choose the vehicle when you book."
           />
           <HomeServices />
           <div className="mt-10 flex justify-center">
@@ -213,7 +213,8 @@ export default function HomePage() {
               {
                 title: 'Trained in-house and IDA-certified technicians',
                 body: 'The person at your car is IDA-certified and trained in-house.',
-                photo: communityPhoto,
+                photo: techBlackwingPhoto,
+                imageClass: 'h-72 object-[center_32%] md:h-60 md:object-[center_38%]',
               },
               {
                 title: 'We bring water, power, and equipment',
@@ -235,7 +236,9 @@ export default function HomePage() {
                   alt={item.photo.alt}
                   width={item.photo.width}
                   height={item.photo.height}
-                  className="h-44 w-full rounded-3xl object-cover object-top md:h-52"
+                  className={`w-full rounded-3xl object-cover ${
+                    'imageClass' in item ? item.imageClass : 'h-52 object-center md:h-60'
+                  }`}
                   sizes="(max-width: 768px) 100vw, 320px"
                 />
                 <h3 className="mt-5 font-serif text-2xl uppercase leading-none">{item.title}</h3>
@@ -251,10 +254,10 @@ export default function HomePage() {
           <SectionHeader
             eyebrow="Reviews"
             title="What customers wrote"
-            subtitle={`${googleReviewCountLabel} Google reviews.`}
+            subtitle={`${googleReviewCountPhrase()}.`}
           />
-          <div className="mx-auto mt-8 max-w-3xl">
-            <FeaturedReviews limit={3} />
+          <div className="mt-8">
+            <ReviewCarousel reviews={homepageReviews} />
           </div>
           <div className="mt-8 flex justify-center">
             <BookNow tone="yellow" />

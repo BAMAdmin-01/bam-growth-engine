@@ -226,7 +226,7 @@ test('a gift card is issued on this site and can be entered at pay', async ({ pa
   await page.getByText('No travel fee').waitFor();
   await page.getByRole('button', { name: /^Continue →$/ }).click();
   await page
-    .getByRole('radio', { name: /7:30 am|11:00 am/ })
+    .getByRole('radio', { name: /7:30 am|11:00 am/, disabled: false })
     .first()
     .click();
   await page.getByRole('button', { name: /^Continue →$/ }).click();

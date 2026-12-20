@@ -6,6 +6,7 @@ export {
   formatFromPrice,
   formatPrice,
   giftCardMenu,
+  highestPriceCents,
   lowestPriceCents,
   maintenancePlans,
   packages,

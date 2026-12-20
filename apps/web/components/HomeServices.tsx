@@ -1,14 +1,27 @@
 import {
   formatPrice,
+  highestPriceCents,
   lowestPriceCents,
   services,
 } from '@bam/db/catalog';
 
+function dollars(cents: number): string {
+  const formatted = formatPrice(cents);
+  return formatted.endsWith('.00') ? formatted.slice(0, -3) : formatted;
+}
+
 function startingPrice(prices: (typeof services)[number]['prices']): string {
   const cents = lowestPriceCents(prices);
   if (cents === null) return 'Price on request';
-  const formatted = formatPrice(cents);
-  return formatted.endsWith('.00') ? `From ${formatted.slice(0, -3)}` : `From ${formatted}`;
+  return `From ${dollars(cents)}`;
+}
+
+function priceRange(prices: (typeof services)[number]['prices']): string | null {
+  const low = lowestPriceCents(prices);
+  const high = highestPriceCents(prices);
+  if (low === null || high === null) return null;
+  if (low === high) return dollars(low);
+  return `${dollars(low)}–${dollars(high)}`;
 }
 
 function listed(group: 'full' | 'interior' | 'exterior') {
@@ -24,21 +37,41 @@ export function HomeServices() {
 
   return (
     <div className="mt-8 md:mt-12">
-      <ul className="grid gap-4 md:grid-cols-3 md:gap-5">
+      <ul className="grid gap-4 md:grid-cols-3 md:items-stretch md:gap-5">
         {full.map((service) => {
           const featured = service.slug === 'deluxe';
+          const range = priceRange(service.prices);
           return (
             <li
               key={service.id}
+              data-service={service.slug}
+              data-recommended={featured ? 'true' : undefined}
               className={`flex flex-col rounded-3xl bg-paper px-4 py-5 shadow-[0_10px_30px_rgba(32,32,32,0.06)] md:px-5 md:py-6 ${
-                featured ? 'border-2 border-pine' : 'border border-line'
+                featured ? 'border-2 border-pine ring-2 ring-pine/15' : 'border border-line'
               }`}
             >
+              {featured ? (
+                <p className="mb-3 inline-flex w-fit rounded-full bg-pine px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-paper">
+                  RECOMMENDED
+                </p>
+              ) : (
+                <p className="mb-3 h-[1.625rem]" aria-hidden="true" />
+              )}
               <h3 className="font-serif text-2xl uppercase leading-none">{service.name}</h3>
               <p className="mt-4 text-3xl font-semibold">{startingPrice(service.prices)}</p>
+              {range ? (
+                <p className="mt-1 text-sm font-semibold text-ink/80">{range} by vehicle size</p>
+              ) : null}
+              <p className="mt-2 text-sm text-ink/70">{service.durationLabel}</p>
+              <p className="mt-3 text-sm leading-relaxed text-ink/80">{service.summary}</p>
               <ul className="mt-4 grid flex-1 gap-2 text-sm leading-relaxed text-ink/80">
-                {service.inclusions.slice(0, 5).map((item) => (
-                  <li key={item}>{item}</li>
+                {service.inclusions.map((item) => (
+                  <li key={item} className="flex gap-2">
+                    <span className="mt-0.5 text-pine" aria-hidden="true">
+                      ✓
+                    </span>
+                    {item}
+                  </li>
                 ))}
               </ul>
               <a

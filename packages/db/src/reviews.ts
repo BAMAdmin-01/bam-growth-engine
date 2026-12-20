@@ -4,8 +4,8 @@ export interface GoogleReview {
   author: string;
   rating: 5;
   text: string;
-  /** ISO date, YYYY-MM-DD. */
-  date: string;
+  /** ISO date, YYYY-MM-DD. Omitted when Bailey did not supply a date. */
+  date?: string;
   source: 'Google';
 }
 
@@ -23,14 +23,14 @@ export const googleReviewCountLabel = '100+';
 /** Display only. Average from the same widget. */
 export const googleRatingValue = 5;
 
-/** "5.0 · 100+ reviews on Google" */
+/** "5.0 · 100+ 5-star Google reviews" */
 export function googleRatingSummary(): string {
-  return `${googleRatingValue.toFixed(1)} · ${googleReviewCountLabel} reviews on Google`;
+  return `${googleRatingValue.toFixed(1)} · ${googleReviewCountLabel} 5-star Google reviews`;
 }
 
-/** "100+ five-star Google reviews" */
+/** "100+ 5-star Google reviews" */
 export function googleReviewCountPhrase(): string {
-  return `${googleReviewCountLabel} five-star Google reviews`;
+  return `${googleReviewCountLabel} 5-star Google reviews`;
 }
 
 export const featuredReviews: GoogleReview[] = [
@@ -88,6 +88,56 @@ export const featuredReviews: GoogleReview[] = [
     rating: 5,
     text: 'I couldn’t believe how well they removed the stains from my seats. The technician was incredibly polite, professional, and took the time to explain everything. You can tell BAM Mobile Detailing is an established company that truly cares about quality and customer service. I’ll definitely be using them again! 5 stars across the whole board!!',
     date: '2026-07-31',
+    source: 'Google',
+  },
+];
+
+/**
+ * Homepage carousel. Bailey supplied these seven 5-star Google reviews
+ * for this set. Wording is unchanged. Authors are first name and last initial.
+ * No dates: none were supplied with this set.
+ */
+export const homepageReviews: GoogleReview[] = [
+  {
+    author: 'Angelina D.',
+    rating: 5,
+    text: 'Incredible, would recommend to all friends and family! Absolutely stunning detail service!',
+    source: 'Google',
+  },
+  {
+    author: 'Manny G.',
+    rating: 5,
+    text: 'Did an amazing job got all stains that I didn’t think would come out my car looks brand new',
+    source: 'Google',
+  },
+  {
+    author: 'Erik K.',
+    rating: 5,
+    text: 'Great service, professional, courteous and the car looked fantastic!',
+    source: 'Google',
+  },
+  {
+    author: 'Henry J.',
+    rating: 5,
+    text: 'Professional, courteous, finished on time.',
+    source: 'Google',
+  },
+  {
+    author: 'Carlos C.',
+    rating: 5,
+    text: 'Great experience. Connor was very professional, explained the process in detail and did a great job.',
+    source: 'Google',
+  },
+  {
+    author: 'Makalila B.',
+    rating: 5,
+    text: 'Connor did an amazing job!! Showed up on time very efficient, super sweet!!',
+    source: 'Google',
+  },
+  {
+    author: 'Chloe F.',
+    rating: 5,
+    text: 'connor was amazing he is so friendly and got the job done quickly!! would love to book again!!',
     source: 'Google',
   },
 ];

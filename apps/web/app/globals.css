@@ -144,6 +144,36 @@ button.text-brass:hover {
   animation: content-reveal 200ms ease;
 }
 
+@keyframes bam-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.bam-marquee {
+  animation: bam-marquee 48s linear infinite;
+  will-change: transform;
+}
+
+.bam-marquee[data-paused='true'] {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bam-marquee {
+    animation: none;
+  }
+  .bam-marquee-copy {
+    display: none;
+  }
+  .bam-marquee-viewport {
+    overflow-x: auto;
+  }
+}
+
 /* Dismissed gift-card bar stays out before paint so the header does not jump. */
 html[data-bam-announce='off'] [data-announcement-bar] {
   display: none;

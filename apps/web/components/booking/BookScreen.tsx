@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { policies, services as catalogServices } from '@bam/db/catalog';
-import { googleReviewCountLabel, googleReviewLink } from '@bam/db/reviews';
+import { googleReviewCountPhrase, googleReviewLink } from '@bam/db/reviews';
 import { formatCents, type SizeClassId } from '@bam/booking-core/quote';
 import type { TravelAssessment } from '@bam/booking-core/travel';
 import { normalizeEmail, normalizePersonName, normalizePhone } from '@bam/booking-core';
@@ -811,7 +811,7 @@ function VehicleStep(props: {
       <ul className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
         <li className="inline-flex items-center gap-1.5">
           <TrustCheck />
-          100+ reviews
+          {googleReviewCountPhrase()}
         </li>
         <li className="inline-flex items-center gap-1.5">
           <TrustCheck />
@@ -1028,7 +1028,7 @@ function Hero({
       </ul>
       <p className="mt-4 font-sans text-sm font-semibold">
         <a className={selected ? 'underline' : 'text-pine underline'} href={googleReviewLink}>
-          {googleReviewCountLabel} Google reviews
+          {googleReviewCountPhrase()}
         </a>
       </p>
       <div className="mt-4 grid grid-cols-2 gap-2">
@@ -1528,7 +1528,7 @@ function PayStep({
               <ul className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
                 <li className="inline-flex items-center gap-1.5">
                   <TrustCheck />
-                  100+ reviews
+                  {googleReviewCountPhrase()}
                 </li>
                 <li className="inline-flex items-center gap-1.5">
                   <TrustCheck />
