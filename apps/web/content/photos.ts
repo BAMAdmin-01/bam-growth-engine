@@ -175,6 +175,6 @@ export const comparisons: ComparisonPair[] = [
 
 export const servicePhotos = {
   full: [landCruiserPhoto, bmwProfilePhoto],
-  interior: [camryCockpitPhoto, camryRearPhoto],
+  interior: [camryCockpitPhoto],
   exterior: [rav4Photo, tacomaPhoto],
 } as const;

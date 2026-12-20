@@ -22,7 +22,18 @@ describe('homepage layout', () => {
     expect(html).not.toContain('side job');
     expect(html).not.toContain('packages');
     expect(html).toContain('data-trust="plain"');
+    const trustStart = html.indexOf('data-trust="plain"');
+    const trust = html.slice(trustStart, html.indexOf('</p>', trustStart));
+    expect(trust).toContain('Insured');
+    expect(trust).toContain('100+ Google reviews');
+    expect(trust).not.toContain('BAM Mobile Detailing LLC');
+    expect(trust).not.toContain('✓');
     expect(html).toContain('data-carousel="detail-photos"');
+    expect(html).not.toContain('camry-rear-seats.webp');
+    expect(html).not.toContain('driveway-bmw-van.webp');
+    expect(html).not.toContain('van-rear-equipment.webp');
+    expect(html).not.toContain('community-booth.webp');
+    expect(html).toContain('rav4-reflections.webp');
     expect(html).toContain('Full details');
     expect(html).toContain('Interior only');
     expect(html).toContain('Exterior only');

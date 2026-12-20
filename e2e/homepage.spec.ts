@@ -11,7 +11,9 @@ test('the homepage shows the new layout, carousel, and booking links', async ({ 
 
   const trust = page.locator('[data-trust="plain"]');
   await expect(trust.getByText('Insured')).toBeVisible();
-  await expect(trust.locator('li').first()).not.toHaveClass(/rounded-full/);
+  await expect(trust.getByText('BAM Mobile Detailing LLC')).toHaveCount(0);
+  await expect(trust.getByText('✓')).toHaveCount(0);
+  await expect(trust).not.toHaveClass(/rounded-full/);
 
   const resultsBook = page.locator('#results').locator('xpath=following::a[@data-cta="book"][1]');
   await expect(resultsBook).toHaveAttribute('href', '/book');
@@ -24,7 +26,17 @@ test('the homepage shows the new layout, carousel, and booking links', async ({ 
 
   const carousel = page.locator('[data-carousel="detail-photos"]');
   await carousel.scrollIntoViewIfNeeded();
+  await expect(carousel.locator('img[src*="camry-rear-seats"]')).toHaveCount(0);
+  await expect(carousel.locator('img[src*="driveway-bmw-van"]')).toHaveCount(0);
+  await expect(carousel.getByRole('img')).toHaveCount(7);
   const track = carousel.getByRole('list', { name: 'Detail photos' });
+  if (test.info().project.name === 'desktop-safari') {
+    await page.mouse.move(0, 0);
+    const start = await track.evaluate((node) => node.scrollLeft);
+    await expect
+      .poll(async () => track.evaluate((node) => node.scrollLeft), { timeout: 8000 })
+      .toBeGreaterThan(start);
+  }
   const before = await track.evaluate((node) => node.scrollLeft);
   if (test.info().project.name === 'desktop-safari') {
     await carousel.getByRole('button', { name: 'Next photos' }).click();
@@ -45,4 +57,5 @@ test('the homepage shows the new layout, carousel, and booking links', async ({ 
     .getByRole('heading', { name: /What customers wrote/i })
     .locator('xpath=following::a[@data-cta="book"][1]');
   await expect(reviewBook).toHaveAttribute('href', '/book');
+  await expect(page.locator('[data-review-toast]')).toHaveCount(0);
 });

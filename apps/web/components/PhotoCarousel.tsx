@@ -1,24 +1,57 @@
 'use client';
 
 import Image from 'next/image';
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { SitePhoto } from '@/content/photos';
+
+const ROTATE_MS = 4500;
 
 export function PhotoCarousel({ photos }: { photos: SitePhoto[] }) {
   const track = useRef<HTMLUListElement>(null);
+  const [paused, setPaused] = useState(false);
 
   function move(direction: -1 | 1) {
     const node = track.current;
     if (!node) return;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const step = Math.min(node.clientWidth * 0.8, 420);
+    const atEnd = node.scrollLeft + node.clientWidth >= node.scrollWidth - 8;
+    const atStart = node.scrollLeft <= 8;
+    if (direction === 1 && atEnd) {
+      node.scrollTo({ left: 0, behavior: reduce ? 'auto' : 'smooth' });
+      return;
+    }
+    if (direction === -1 && atStart) {
+      node.scrollTo({ left: node.scrollWidth, behavior: reduce ? 'auto' : 'smooth' });
+      return;
+    }
     node.scrollBy({
-      left: direction * Math.min(node.clientWidth * 0.8, 420),
+      left: direction * step,
       behavior: reduce ? 'auto' : 'smooth',
     });
   }
 
+  useEffect(() => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (reduce.matches || paused || photos.length < 2) return;
+    const timer = window.setInterval(() => move(1), ROTATE_MS);
+    return () => window.clearInterval(timer);
+  }, [paused, photos.length]);
+
   return (
-    <div data-carousel="detail-photos">
+    <div
+      data-carousel="detail-photos"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocusCapture={() => setPaused(true)}
+      onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPaused(false);
+      }}
+      onTouchStart={() => setPaused(true)}
+      onTouchEnd={() => setPaused(false)}
+      onPointerDown={() => setPaused(true)}
+      onPointerUp={() => setPaused(false)}
+    >
       <div className="mb-4 hidden justify-end gap-2 md:flex">
         <button
           type="button"

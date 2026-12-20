@@ -14,9 +14,6 @@ import { cardClass, pillGhostClass } from '@/components/design';
 import {
   bmwProfilePhoto,
   camryCockpitPhoto,
-  camryRearPhoto,
-  communityPhoto,
-  drivewayVanPhoto,
   exteriorVwPhoto,
   heroPhoto,
   interiorRoguePhoto,
@@ -25,7 +22,6 @@ import {
   runnerVanPhoto,
   tacomaPhoto,
   teamPortrait,
-  vanEquipmentPhoto,
 } from '@/content/photos';
 import { faqs } from '@/content/faq';
 import { reviewLines } from '@bam/db/reviews';
@@ -42,10 +38,8 @@ const detailPhotos = [
   landCruiserPhoto,
   bmwProfilePhoto,
   camryCockpitPhoto,
-  camryRearPhoto,
   rav4Photo,
   tacomaPhoto,
-  drivewayVanPhoto,
   exteriorVwPhoto,
   interiorRoguePhoto,
 ];
@@ -207,10 +201,10 @@ export default function HomePage() {
         </h2>
         <div className="mt-10 grid gap-4 md:grid-cols-2">
           <Image
-            src={vanEquipmentPhoto.src}
-            alt={vanEquipmentPhoto.alt}
-            width={vanEquipmentPhoto.width}
-            height={vanEquipmentPhoto.height}
+            src={tacomaPhoto.src}
+            alt={tacomaPhoto.alt}
+            width={tacomaPhoto.width}
+            height={tacomaPhoto.height}
             className="h-80 w-full rounded-3xl object-cover shadow-[0_10px_30px_rgba(32,32,32,0.06)]"
             sizes="(max-width: 768px) 100vw, 480px"
           />
@@ -275,14 +269,6 @@ export default function HomePage() {
             Central Kentucky, at your curb.
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-ink/80">{policies.community}</p>
-          <Image
-            src={communityPhoto.src}
-            alt={communityPhoto.alt}
-            width={communityPhoto.width}
-            height={communityPhoto.height}
-            className="mt-6 h-96 w-full rounded-3xl object-cover object-top shadow-[0_10px_30px_rgba(32,32,32,0.06)]"
-            sizes="(max-width: 768px) 100vw, 480px"
-          />
         </div>
       </section>
 

@@ -13,7 +13,6 @@ const badges = [
 ];
 
 const homepageClaims = [
-  business.legalName,
   'Insured',
   'IDA-certified technicians',
   'Trained in-house',
@@ -31,32 +30,30 @@ export function TrustStrip({
   compact?: boolean;
   plain?: boolean;
 }) {
-  const items = plain ? homepageClaims : badges;
+  if (plain) {
+    return (
+      <p
+        data-section="credibility"
+        data-trust="plain"
+        className="max-w-3xl text-sm font-semibold leading-relaxed"
+      >
+        {homepageClaims.join(' · ')}
+      </p>
+    );
+  }
+
   return (
     <ul
       data-section="credibility"
-      data-trust={plain ? 'plain' : 'badges'}
-      className={
-        plain
-          ? 'flex flex-wrap items-center gap-x-5 gap-y-3'
-          : `flex flex-wrap gap-2 ${compact ? '' : 'mt-3'}`
-      }
+      data-trust="badges"
+      className={`flex flex-wrap gap-2 ${compact ? '' : 'mt-3'}`}
       aria-label="About BAM Mobile Detailing LLC"
     >
-      {items.map((badge) => (
+      {badges.map((badge) => (
         <li
           key={badge}
-          className={
-            plain
-              ? 'flex items-center gap-2 text-sm font-semibold'
-              : 'inline-flex min-h-11 items-center rounded-full bg-paper px-4 text-sm font-semibold shadow-sm'
-          }
+          className="inline-flex min-h-11 items-center rounded-full bg-paper px-4 text-sm font-semibold shadow-sm"
         >
-          {plain ? (
-            <span className="text-pine" aria-hidden="true">
-              ✓
-            </span>
-          ) : null}
           {badge}
         </li>
       ))}
