@@ -11,12 +11,14 @@ vi.mock('next/image', () => ({
 }));
 
 describe('homepage layout', () => {
-  it('keeps the slider, drops the vehicle selector, and adds the new sections', async () => {
+  it('keeps the slider and shows the centered bands, service cards, and Why BAM columns', async () => {
     const { default: HomePage } = await import('./page');
     const html = renderToStaticMarkup(createElement(HomePage) as ReactElement);
     expect(html).toContain('Work from real visits');
     expect(html).toContain('Floor &amp; pedals');
     expect(html).toContain('Dash &amp; passenger');
+    expect(html).toContain('Full details from $249');
+    expect(html).toContain('100+ Google reviews');
     expect(html).not.toContain('Pick the vehicle');
     expect(html).not.toContain('>Year<');
     expect(html).not.toContain('side job');
@@ -25,23 +27,26 @@ describe('homepage layout', () => {
     const trustStart = html.indexOf('data-trust="plain"');
     const trust = html.slice(trustStart, html.indexOf('</p>', trustStart));
     expect(trust).toContain('Insured');
-    expect(trust).toContain('100+ Google reviews');
     expect(trust).not.toContain('BAM Mobile Detailing LLC');
     expect(trust).not.toContain('✓');
+    expect(html).toContain('Essentials Detail');
+    expect(html).toContain('Deluxe Detail');
+    expect(html).toContain('BAM Detail');
+    expect(html).toContain('From $249');
+    expect(html).toContain('From $319');
+    expect(html).toContain('From $449');
+    expect(html).toContain('Only need half the detail?');
+    expect(html).toContain('Interior only');
+    expect(html).toContain('Exterior only');
+    expect(html).toContain('From $179');
+    expect(html).toContain('From $199');
+    expect(html).toContain('From $399');
+    expect(html).toContain('Trained in-house and IDA-certified technicians');
     expect(html).toContain('data-carousel="detail-photos"');
     expect(html).not.toContain('camry-rear-seats.webp');
     expect(html).not.toContain('driveway-bmw-van.webp');
-    expect(html).not.toContain('van-rear-equipment.webp');
-    expect(html).not.toContain('community-booth.webp');
-    expect(html).toContain('rav4-reflections.webp');
-    expect(html).toContain('Full details');
-    expect(html).toContain('Interior only');
-    expect(html).toContain('Exterior only');
-    expect(html).toContain('Starting price');
-    expect(html).toContain('Trained technicians');
-    expect(html).toContain('<details');
-    expect(html).toContain('100+ Google reviews');
     expect(html).not.toContain('five-star');
+    expect(html).not.toContain('data-review-toast');
     const bookLinks = html.match(/href="\/book"/g) ?? [];
     expect(bookLinks.length).toBeGreaterThanOrEqual(5);
   });

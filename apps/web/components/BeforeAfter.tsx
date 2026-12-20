@@ -8,7 +8,13 @@ function clamp(value: number): number {
   return Math.min(100, Math.max(0, Math.round(value)));
 }
 
-export function BeforeAfter({ pairs = beforeAfterPairs }: { pairs?: BeforeAfterPair[] }) {
+export function BeforeAfter({
+  pairs = beforeAfterPairs,
+  tone = 'light',
+}: {
+  pairs?: BeforeAfterPair[];
+  tone?: 'light' | 'dark';
+}) {
   const [index, setIndex] = useState(0);
   const [position, setPosition] = useState(50);
   const frame = useRef<HTMLDivElement>(null);
@@ -84,7 +90,13 @@ export function BeforeAfter({ pairs = beforeAfterPairs }: { pairs?: BeforeAfterP
               role="tab"
               aria-selected={on}
               className={`min-h-11 rounded-full px-4 text-sm font-semibold ${
-                on ? 'bg-pine text-paper' : 'border border-line bg-paper text-ink'
+                on
+                  ? tone === 'dark'
+                    ? 'bg-[#FFF212] text-ink'
+                    : 'bg-pine text-paper'
+                  : tone === 'dark'
+                    ? 'border border-paper/40 bg-transparent text-paper'
+                    : 'border border-line bg-paper text-ink'
               }`}
               onClick={() => show(itemIndex)}
             >
@@ -94,7 +106,9 @@ export function BeforeAfter({ pairs = beforeAfterPairs }: { pairs?: BeforeAfterP
         })}
       </div>
 
-      <p className="text-sm text-ink/70">Drag to compare before and after</p>
+      <p className={`text-sm ${tone === 'dark' ? 'text-paper/80' : 'text-ink/70'}`}>
+        Drag to compare before and after
+      </p>
 
       <div className="mx-auto w-full max-w-[min(100%,calc(min(68vh,620px)*0.75))]">
         <div
@@ -159,7 +173,7 @@ export function BeforeAfter({ pairs = beforeAfterPairs }: { pairs?: BeforeAfterP
       <div className="flex items-start justify-between gap-3">
         <p className="text-sm leading-relaxed">
           <span className="font-semibold">{pair.vehicle}</span>
-          <span className="text-ink/70">
+          <span className={tone === 'dark' ? 'text-paper/80' : 'text-ink/70'}>
             {' '}
             · {pair.service} · {pair.area}
           </span>

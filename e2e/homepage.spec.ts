@@ -18,11 +18,14 @@ test('the homepage shows the new layout, carousel, and booking links', async ({ 
   const resultsBook = page.locator('#results').locator('xpath=following::a[@data-cta="book"][1]');
   await expect(resultsBook).toHaveAttribute('href', '/book');
 
-  await expect(page.getByRole('heading', { name: /Three steps/i })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Full details' })).toBeVisible();
+  await expect(page.getByText('Full details from $249')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Essentials Detail' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Deluxe Detail' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'BAM Detail' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Only need half the detail/i })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Interior only' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Exterior only' })).toBeVisible();
-  await expect(page.getByText('Starting price').first()).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Three steps/i })).toBeVisible();
 
   const carousel = page.locator('[data-carousel="detail-photos"]');
   await carousel.scrollIntoViewIfNeeded();
@@ -48,9 +51,11 @@ test('the homepage shows the new layout, carousel, and booking links', async ({ 
     expect(await track.evaluate((node) => node.scrollLeft)).toBeGreaterThan(0);
   }
 
-  const why = page.getByText('Trained technicians', { exact: true });
-  await why.click();
-  await expect(page.getByText('The person at your car is IDA-certified and trained in-house.')).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: /Trained in-house and IDA-certified technicians/i }),
+  ).toBeVisible();
+  await expect(page.getByRole('heading', { name: /We bring water, power, and equipment/i })).toBeVisible();
+  await expect(page.getByRole('heading', { name: '24-hour satisfaction guarantee' })).toBeVisible();
 
   await expect(page.getByRole('heading', { name: /What customers wrote/i })).toBeVisible();
   const reviewBook = page

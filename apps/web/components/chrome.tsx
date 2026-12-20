@@ -119,7 +119,7 @@ export function SiteFooter({
   email: string;
 }) {
   return (
-    <footer className="mt-16 border-t border-line bg-paper text-ink">
+    <footer className="bg-[#16224A] pb-28 text-paper md:pb-0">
       <div className="mx-auto grid max-w-5xl gap-8 px-4 py-10 sm:grid-cols-3">
         <div>
           <p className="font-serif text-2xl">BAM</p>
@@ -127,9 +127,9 @@ export function SiteFooter({
             {legalName}. {city}, {region}.
           </p>
           <div className="mt-2 font-normal">
-            <GoogleRatingLink />
+            <GoogleRatingLink tone="paper" />
           </div>
-          <p className="mt-2 text-sm text-ink/70">{phoneSource}</p>
+          <p className="mt-2 text-sm text-paper/75">{phoneSource}</p>
           <a className="mt-2 inline-block text-sm underline" href={`tel:${phoneTel}`}>
             {phoneDisplay}
           </a>
