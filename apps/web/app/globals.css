@@ -24,6 +24,10 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    --bam-sticky-top: 5.5rem;
+  }
+  [id] {
+    scroll-margin-top: calc(var(--bam-sticky-top) + 0.5rem);
   }
   body {
     background: var(--color-cream);

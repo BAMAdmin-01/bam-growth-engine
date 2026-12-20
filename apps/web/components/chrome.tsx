@@ -20,13 +20,6 @@ export function SiteHeader({ phoneDisplay, phoneTel }: { phoneDisplay: string; p
   const [open, setOpen] = useState(false);
   return (
     <header className="bg-cream">
-      <p className="border-b border-line bg-paper px-3 py-2 text-center font-sans text-xs leading-snug">
-        <span className="inline-block">24-hour satisfaction guarantee</span>
-        {' · '}
-        <span className="inline-block">You don&apos;t need to be home</span>
-        {' · '}
-        <span className="inline-block">We bring water, power & equipment</span>
-      </p>
       <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3">
         <a href="/" className="min-w-0">
           <Image

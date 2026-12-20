@@ -8,6 +8,7 @@ import { ClarityRouteGuard } from '@/components/ClarityRouteGuard';
 import { GoogleTagManager } from '@/components/GoogleTagManager';
 import { AttributionCapture } from '@/components/AttributionCapture';
 import { AnnouncementBar } from '@/components/AnnouncementBar';
+import { GuaranteeStrip, StickyTopStrips } from '@/components/StickyTopStrips';
 import { SiteFooter, SiteHeader, StagingBanner } from '@/components/chrome';
 import { SiteFrame } from '@/components/SiteFrame';
 import { isProduction } from '@/lib/env';
@@ -53,7 +54,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SiteFrame
           header={
             <>
-              <AnnouncementBar />
+              <StickyTopStrips>
+                <AnnouncementBar />
+                <GuaranteeStrip />
+              </StickyTopStrips>
               <SiteHeader phoneDisplay={business.phoneDisplay} phoneTel={business.phoneTel} />
             </>
           }
