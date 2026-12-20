@@ -1,0 +1,48 @@
+import { expect, test } from '@playwright/test';
+
+test('the homepage shows the new layout, carousel, and booking links', async ({ page }) => {
+  await page.goto('/');
+
+  await expect(page.getByRole('heading', { name: /Work from real visits/i })).toBeVisible();
+  await expect(page.locator('#results').getByRole('tab')).toHaveCount(5);
+  await expect(page.getByLabel('Year')).toHaveCount(0);
+  await expect(page.getByRole('tab', { name: 'Full detailing' })).toHaveCount(0);
+  await expect(page.getByText(/side job/i)).toHaveCount(0);
+
+  const trust = page.locator('[data-trust="plain"]');
+  await expect(trust.getByText('Insured')).toBeVisible();
+  await expect(trust.locator('li').first()).not.toHaveClass(/rounded-full/);
+
+  const resultsBook = page.locator('#results').locator('xpath=following::a[@data-cta="book"][1]');
+  await expect(resultsBook).toHaveAttribute('href', '/book');
+
+  await expect(page.getByRole('heading', { name: /Three steps/i })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Full details' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Interior only' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Exterior only' })).toBeVisible();
+  await expect(page.getByText('Starting price').first()).toBeVisible();
+
+  const carousel = page.locator('[data-carousel="detail-photos"]');
+  await carousel.scrollIntoViewIfNeeded();
+  const track = carousel.getByRole('list', { name: 'Detail photos' });
+  const before = await track.evaluate((node) => node.scrollLeft);
+  if (test.info().project.name === 'desktop-safari') {
+    await carousel.getByRole('button', { name: 'Next photos' }).click();
+    await expect.poll(async () => track.evaluate((node) => node.scrollLeft)).toBeGreaterThan(before);
+  } else {
+    await track.evaluate((node) => {
+      node.scrollLeft = 180;
+    });
+    expect(await track.evaluate((node) => node.scrollLeft)).toBeGreaterThan(0);
+  }
+
+  const why = page.getByText('Trained technicians', { exact: true });
+  await why.click();
+  await expect(page.getByText('The person at your car is IDA-certified and trained in-house.')).toBeVisible();
+
+  await expect(page.getByRole('heading', { name: /What customers wrote/i })).toBeVisible();
+  const reviewBook = page
+    .getByRole('heading', { name: /What customers wrote/i })
+    .locator('xpath=following::a[@data-cta="book"][1]');
+  await expect(reviewBook).toHaveAttribute('href', '/book');
+});

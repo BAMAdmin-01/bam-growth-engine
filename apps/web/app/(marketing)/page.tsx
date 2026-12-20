@@ -3,16 +3,27 @@ import Image from 'next/image';
 import { business, policies } from '@bam/db/catalog';
 import { JsonLd } from '@/components/JsonLd';
 import { FeaturedReviews, GoogleRatingLink, ReviewQuote } from '@/components/Reviews';
-import { ServiceSelector } from '@/components/ServiceSelector';
 import { TrustStrip } from '@/components/TrustStrip';
 import { BeforeAfter } from '@/components/BeforeAfter';
 import { beforeAfterPairs } from '@/content/before-after-pairs';
 import { BookNow } from '@/components/BookNow';
+import { FaqAccordion } from '@/components/FaqAccordion';
+import { HomeServices } from '@/components/HomeServices';
+import { PhotoCarousel } from '@/components/PhotoCarousel';
 import { cardClass, pillGhostClass } from '@/components/design';
 import {
+  bmwProfilePhoto,
+  camryCockpitPhoto,
+  camryRearPhoto,
   communityPhoto,
+  drivewayVanPhoto,
+  exteriorVwPhoto,
   heroPhoto,
+  interiorRoguePhoto,
+  landCruiserPhoto,
+  rav4Photo,
   runnerVanPhoto,
+  tacomaPhoto,
   teamPortrait,
   vanEquipmentPhoto,
 } from '@/content/photos';
@@ -26,6 +37,45 @@ export const metadata: Metadata = {
     'Mobile car detailing at your home or workplace in Lexington, Kentucky. Book online. We bring water, power, and the equipment.',
   alternates: { canonical: '/' },
 };
+
+const detailPhotos = [
+  landCruiserPhoto,
+  bmwProfilePhoto,
+  camryCockpitPhoto,
+  camryRearPhoto,
+  rav4Photo,
+  tacomaPhoto,
+  drivewayVanPhoto,
+  exteriorVwPhoto,
+  interiorRoguePhoto,
+];
+
+const whyBam = [
+  {
+    question: 'Trained technicians',
+    answer: 'The person at your car is IDA-certified and trained in-house.',
+  },
+  {
+    question: 'We come to you',
+    answer: 'Home or work. You do not drive anywhere or give up the afternoon.',
+  },
+  {
+    question: 'A price you can see',
+    answer: 'The number follows the vehicle size. It is on the page before you book.',
+  },
+  {
+    question: 'Clear communication',
+    answer: 'You know who is coming, what was booked, and when the invoice arrives.',
+  },
+  {
+    question: 'Equipment on the van',
+    answer: 'Water, power, and the products ride with the technician.',
+  },
+  {
+    question: 'Locally owned',
+    answer: 'BAM Mobile Detailing LLC is a Lexington company.',
+  },
+];
 
 export default function HomePage() {
   return (
@@ -86,13 +136,14 @@ export default function HomePage() {
         <div id="results" className="mt-6">
           <BeforeAfter pairs={beforeAfterPairs} />
         </div>
+        <div className="mt-8">
+          <BookNow />
+        </div>
       </section>
 
       <section data-section="credibility" className="mx-auto max-w-5xl px-4">
-        <div className={cardClass}>
-          <TrustStrip />
-          <p className="mt-4 max-w-2xl text-sm leading-relaxed">{policies.guarantee}</p>
-        </div>
+        <TrustStrip plain />
+        <p className="mt-5 max-w-2xl text-sm leading-relaxed">{policies.guarantee}</p>
       </section>
 
       <section data-section="ease" className="mx-auto max-w-5xl px-4 py-16 md:py-24">
@@ -120,93 +171,67 @@ export default function HomePage() {
           ))}
         </ol>
         <p className="mt-8 max-w-2xl text-sm leading-relaxed">{policies.home}</p>
+        <div className="mt-8">
+          <BookNow />
+        </div>
       </section>
 
       <section id="services" className="mx-auto max-w-5xl px-4 py-16 md:py-24">
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-pine">Services</p>
         <h2 className="mt-3 max-w-2xl font-serif text-4xl uppercase leading-none text-brand">
-          Pick the vehicle. See the price.
+          Starting prices for each service.
         </h2>
         <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink/80">
-          Full, interior, or exterior. Each service says who it is for and what is included. Machine
-          polishing is only on the BAM service.
-        </p>
-        <p className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm font-semibold">
-          <a className="text-pine underline" href="/car-detailing">
-            Full detailing
-          </a>
-          <a className="text-pine underline" href="/interior-detailing">
-            Interior detailing
-          </a>
-          <a className="text-pine underline" href="/exterior-detailing">
-            Exterior detailing
-          </a>
-          <a className="text-pine underline" href="/maintenance-detailing">
-            Maintenance
-          </a>
-          <a className="text-pine underline" href="/gift-cards">
-            Gift cards
-          </a>
+          Full details, interior only, or exterior only. The starting price is the car rate. You
+          choose the vehicle when you book, and the price updates for that size.
         </p>
         <div className="mt-8">
-          <ServiceSelector />
+          <BookNow />
+        </div>
+        <HomeServices />
+        <div className="mt-16">
+          <h3 className="font-serif text-3xl uppercase leading-none text-brand">From the visits</h3>
+          <p className="mt-3 max-w-xl text-sm leading-relaxed text-ink/75">
+            Photographs from BAM detailing visits.
+          </p>
+          <div className="mt-6">
+            <PhotoCarousel photos={detailPhotos} />
+          </div>
         </div>
       </section>
 
       <section data-section="objection" className="mx-auto max-w-5xl px-4 py-16 md:py-24">
-        <div>
-          <p className="text-sm text-ink/70">Why BAM</p>
-          <h2 className="mt-3 max-w-xl font-serif text-4xl uppercase leading-none">
-            The visit should feel the same every time.
-          </h2>
-          <div className="mt-10 grid gap-4 md:grid-cols-2">
-            <Image
-              src={vanEquipmentPhoto.src}
-              alt={vanEquipmentPhoto.alt}
-              width={vanEquipmentPhoto.width}
-              height={vanEquipmentPhoto.height}
-              className="h-80 w-full rounded-3xl object-cover shadow-[0_10px_30px_rgba(32,32,32,0.06)]"
-              sizes="(max-width: 768px) 100vw, 480px"
-            />
-            <Image
-              src={runnerVanPhoto.src}
-              alt={runnerVanPhoto.alt}
-              width={runnerVanPhoto.width}
-              height={runnerVanPhoto.height}
-              className="h-80 w-full rounded-3xl object-cover shadow-[0_10px_30px_rgba(32,32,32,0.06)]"
-              sizes="(max-width: 768px) 100vw, 480px"
-            />
-          </div>
-          <dl className="mt-10 grid gap-8 md:grid-cols-2">
-            {[
-              [
-                'Trained technicians',
-                'The person at your car is IDA-certified and trained in-house.',
-              ],
-              [
-                'We come to you',
-                'Home or work. You do not drive anywhere or give up the afternoon.',
-              ],
-              [
-                'A price you can see',
-                'The number follows the vehicle size. It is on the page before you book.',
-              ],
-              [
-                'Clear communication',
-                'You know who is coming, what was booked, and when the invoice arrives.',
-              ],
-              ['Equipment on the van', 'Water, power, and the products ride with the technician.'],
-              [
-                'Locally owned',
-                'BAM Mobile Detailing LLC is a Lexington company, built for more than one van.',
-              ],
-            ].map(([title, body]) => (
-              <div key={title}>
-                <dt className="font-serif text-2xl uppercase">{title}</dt>
-                <dd className="mt-2 text-sm leading-relaxed text-ink/80">{body}</dd>
-              </div>
-            ))}
-          </dl>
+        <p className="text-sm text-ink/70">Why BAM</p>
+        <h2 className="mt-3 max-w-xl font-serif text-4xl uppercase leading-none">
+          The visit should feel the same every time.
+        </h2>
+        <div className="mt-10 grid gap-4 md:grid-cols-2">
+          <Image
+            src={vanEquipmentPhoto.src}
+            alt={vanEquipmentPhoto.alt}
+            width={vanEquipmentPhoto.width}
+            height={vanEquipmentPhoto.height}
+            className="h-80 w-full rounded-3xl object-cover shadow-[0_10px_30px_rgba(32,32,32,0.06)]"
+            sizes="(max-width: 768px) 100vw, 480px"
+          />
+          <Image
+            src={runnerVanPhoto.src}
+            alt={runnerVanPhoto.alt}
+            width={runnerVanPhoto.width}
+            height={runnerVanPhoto.height}
+            className="h-80 w-full rounded-3xl object-cover shadow-[0_10px_30px_rgba(32,32,32,0.06)]"
+            sizes="(max-width: 768px) 100vw, 480px"
+          />
+        </div>
+        <div className="mt-10">
+          <FaqAccordion items={whyBam} />
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-5xl px-4 py-16 md:py-24">
+        <h2 className="font-serif text-4xl uppercase leading-none text-brand">Questions</h2>
+        <div className="mt-8">
+          <FaqAccordion items={faqs} />
         </div>
       </section>
 
@@ -219,18 +244,21 @@ export default function HomePage() {
           <GoogleRatingLink />
         </div>
         <FeaturedReviews limit={3} />
+        <div className="mt-8">
+          <BookNow />
+        </div>
       </section>
 
       <section className="mx-auto grid max-w-5xl gap-10 px-4 py-16 md:grid-cols-2 md:py-24">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-pine">The crew</p>
           <h2 className="mt-3 font-serif text-4xl uppercase leading-none text-brand">
-            A company, not one person’s side job.
+            The people at your car.
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-ink/80">
             {business.founder} founded {business.legalName} in {business.city} in{' '}
             {business.foundedYear}. Connor, Hayden, and the technicians who come after them are the
-            people who do the work. The standard stays with the company when the schedule grows.
+            people who do the work.
           </p>
           <Image
             src={teamPortrait.src}
@@ -256,18 +284,6 @@ export default function HomePage() {
             sizes="(max-width: 768px) 100vw, 480px"
           />
         </div>
-      </section>
-
-      <section className="mx-auto max-w-5xl px-4 py-16 md:py-24">
-        <h2 className="font-serif text-4xl uppercase leading-none text-brand">Questions</h2>
-        <dl className={`${cardClass} mt-8 divide-y divide-line`}>
-          {faqs.map((faq) => (
-            <div key={faq.question} className="py-5">
-              <dt className="font-semibold">{faq.question}</dt>
-              <dd className="mt-2 max-w-3xl text-sm leading-relaxed text-ink/80">{faq.answer}</dd>
-            </div>
-          ))}
-        </dl>
       </section>
 
       <section className="mx-auto max-w-5xl px-4 pb-20">
