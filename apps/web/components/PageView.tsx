@@ -13,7 +13,7 @@ import { faqs } from '@/content/faq';
 import { findPath } from '@/content/paths';
 import { reviewLines } from '@bam/db/reviews';
 import Image from 'next/image';
-import { servicePhotos } from '@/content/photos';
+import { communityPhoto, servicePhotos, suburbanPhoto, techBlackwingPhoto } from '@/content/photos';
 import { ServiceGroup } from './ServiceGroup';
 import { GoogleRatingLink, MoreReviews, ReviewQuote } from './Reviews';
 import { TrustStrip } from './TrustStrip';
@@ -226,6 +226,14 @@ export function PageView({ path }: { path: string }) {
   if (path === '/service-areas') {
     return (
       <Shell kicker="Service area" title="Where we come to you" lede={policies.serviceArea}>
+        <Image
+          src={suburbanPhoto.src}
+          alt={suburbanPhoto.alt}
+          width={suburbanPhoto.width}
+          height={suburbanPhoto.height}
+          className="h-56 w-full rounded-3xl object-cover"
+          sizes="(max-width: 768px) 100vw, 720px"
+        />
         <ZipChecker />
         <ul className="grid gap-2 sm:grid-cols-2">
           {cityPages.map((city) => (
@@ -352,6 +360,22 @@ export function PageView({ path }: { path: string }) {
         <div className="mt-4" data-section="social-proof">
           <GoogleRatingLink />
         </div>
+        <Image
+          src={communityPhoto.src}
+          alt={communityPhoto.alt}
+          width={communityPhoto.width}
+          height={communityPhoto.height}
+          className="h-80 w-full rounded-3xl object-cover object-top"
+          sizes="(max-width: 768px) 100vw, 720px"
+        />
+        <Image
+          src={techBlackwingPhoto.src}
+          alt={techBlackwingPhoto.alt}
+          width={techBlackwingPhoto.width}
+          height={techBlackwingPhoto.height}
+          className="h-80 w-full rounded-3xl object-cover object-top"
+          sizes="(max-width: 768px) 100vw, 720px"
+        />
         <p>
           {business.founder} founded {business.legalName} in {business.city} in{' '}
           {business.foundedYear}. The technicians, including Connor and Hayden, do the work. BAM is

@@ -33,7 +33,9 @@ export function ServiceGroup({ group }: { group: 'full' | 'interior' | 'exterior
               alt={photo.alt}
               width={photo.width}
               height={photo.height}
-              className="h-56 w-full rounded-3xl object-cover shadow-[0_10px_30px_rgba(32,32,32,0.06)]"
+              className={`w-full rounded-3xl object-cover shadow-[0_10px_30px_rgba(32,32,32,0.06)] ${
+                photo.height > photo.width ? 'h-72' : 'h-56'
+              }`}
               sizes="(max-width: 768px) 100vw, 420px"
             />
           </li>

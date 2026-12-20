@@ -10,15 +10,10 @@ import { FaqAccordion } from '@/components/FaqAccordion';
 import { HomeServices } from '@/components/HomeServices';
 import { PhotoCarousel } from '@/components/PhotoCarousel';
 import {
-  bmwProfilePhoto,
-  camryCockpitPhoto,
-  exteriorVwPhoto,
-  interiorRoguePhoto,
-  landCruiserPhoto,
-  rav4Photo,
-  runnerVanPhoto,
-  tacomaPhoto,
-  teamPortrait,
+  communityPhoto,
+  hellcatAndVanPhoto,
+  hellcatWidebodyPhoto,
+  visitPhotos,
 } from '@/content/photos';
 import { faqs } from '@/content/faq';
 import { googleReviewCountLabel, googleReviewLink } from '@bam/db/reviews';
@@ -30,16 +25,6 @@ export const metadata: Metadata = {
     'Mobile car detailing at your home or workplace in Lexington, Kentucky. Book online. We bring water, power, and the equipment.',
   alternates: { canonical: '/' },
 };
-
-const detailPhotos = [
-  landCruiserPhoto,
-  bmwProfilePhoto,
-  camryCockpitPhoto,
-  rav4Photo,
-  tacomaPhoto,
-  exteriorVwPhoto,
-  interiorRoguePhoto,
-];
 
 const heroStats = [
   { value: '100+', label: 'Google reviews', href: googleReviewLink },
@@ -188,29 +173,18 @@ export default function HomePage() {
               {
                 title: 'Book online.',
                 body: 'Start with the ZIP, then the vehicle and the service, then a time. The price is on the screen before you pay the deposit.',
-                photo: rav4Photo,
               },
               {
                 title: 'We come to you.',
                 body: 'Home or work. The van carries water, power, and the equipment, so you do not set anything up.',
-                photo: runnerVanPhoto,
               },
               {
                 title: 'Enjoy the car.',
                 body: 'We finish the service and send the invoice electronically.',
-                photo: bmwProfilePhoto,
               },
             ].map((step, index) => (
               <li key={step.title} className="text-center">
-                <Image
-                  src={step.photo.src}
-                  alt={step.photo.alt}
-                  width={step.photo.width}
-                  height={step.photo.height}
-                  className="h-40 w-full rounded-3xl object-cover md:h-48"
-                  sizes="(max-width: 768px) 100vw, 320px"
-                />
-                <p className="mx-auto mt-5 grid h-12 w-12 place-items-center rounded-full bg-[#FFF212] font-serif text-2xl text-ink">
+                <p className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-[#FFF212] font-serif text-2xl text-ink">
                   {index + 1}
                 </p>
                 <h3 className="mt-4 font-serif text-2xl uppercase">{step.title}</h3>
@@ -239,17 +213,17 @@ export default function HomePage() {
               {
                 title: 'Trained in-house and IDA-certified technicians',
                 body: 'The person at your car is IDA-certified and trained in-house.',
-                photo: teamPortrait,
+                photo: communityPhoto,
               },
               {
                 title: 'We bring water, power, and equipment',
                 body: 'The van carries water, power, and the equipment.',
-                photo: runnerVanPhoto,
+                photo: hellcatAndVanPhoto,
               },
               {
                 title: '24-hour satisfaction guarantee',
                 body: policies.guarantee,
-                photo: tacomaPhoto,
+                photo: hellcatWidebodyPhoto,
               },
             ].map((item, index) => (
               <article
@@ -261,7 +235,7 @@ export default function HomePage() {
                   alt={item.photo.alt}
                   width={item.photo.width}
                   height={item.photo.height}
-                  className="h-44 w-full rounded-3xl object-cover md:h-52"
+                  className="h-44 w-full rounded-3xl object-cover object-top md:h-52"
                   sizes="(max-width: 768px) 100vw, 320px"
                 />
                 <h3 className="mt-5 font-serif text-2xl uppercase leading-none">{item.title}</h3>
@@ -296,7 +270,7 @@ export default function HomePage() {
             subtitle="Real cars, after the work."
           />
           <div className="mt-10">
-            <PhotoCarousel photos={detailPhotos} />
+            <PhotoCarousel photos={visitPhotos} />
           </div>
         </div>
       </section>
@@ -315,33 +289,12 @@ export default function HomePage() {
       </section>
 
       <section className="bg-cream px-4 py-10 md:py-24">
-        <div className="mx-auto grid max-w-5xl gap-8 md:grid-cols-2 md:gap-10">
-          <div className="text-center md:text-left">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-pine">The crew</p>
-            <h2 className="mt-3 font-serif text-3xl uppercase leading-none text-brand md:text-4xl">
-              The people at your car.
-            </h2>
-            <p className="mt-4 text-sm leading-relaxed text-ink/80">
-              {business.founder} founded {business.legalName} in {business.city} in{' '}
-              {business.foundedYear}. Connor, Hayden, and the technicians who come after them are the
-              people who do the work.
-            </p>
-            <Image
-              src={teamPortrait.src}
-              alt={teamPortrait.alt}
-              width={teamPortrait.width}
-              height={teamPortrait.height}
-              className="mt-6 h-64 w-full rounded-3xl object-cover object-top md:h-80"
-              sizes="(max-width: 768px) 100vw, 480px"
-            />
-          </div>
-          <div className="text-center md:text-left">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-pine">Service area</p>
-            <h2 className="mt-3 font-serif text-3xl uppercase leading-none text-brand md:text-4xl">
-              Central Kentucky, at your curb.
-            </h2>
-            <p className="mt-4 text-sm leading-relaxed text-ink/80">{policies.community}</p>
-          </div>
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-pine">Service area</p>
+          <h2 className="mt-3 font-serif text-3xl uppercase leading-none text-brand md:text-4xl">
+            Central Kentucky, at your curb.
+          </h2>
+          <p className="mt-4 text-sm leading-relaxed text-ink/80">{policies.community}</p>
         </div>
       </section>
 

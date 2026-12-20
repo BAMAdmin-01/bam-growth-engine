@@ -47,6 +47,11 @@ test('the homepage shows the new layout, carousel, and booking links', async ({ 
   await expect(carousel.locator('img[src*="camry-rear-seats"]')).toHaveCount(0);
   await expect(carousel.locator('img[src*="driveway-bmw-van"]')).toHaveCount(0);
   await expect(carousel.getByRole('img')).toHaveCount(7);
+  await expect(carousel.locator('img[src*="ghl-02-black-camaro"]')).toHaveCount(1);
+  await expect(page.locator('[data-section="ease"] img')).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: /The people at your car/i })).toHaveCount(0);
+  await expect(page.getByText(/Meet the team/i)).toHaveCount(0);
+  await expect(page.locator('[data-section="objection"] img[src*="bam-hellcat-widebody"]')).toHaveCount(1);
   const track = carousel.getByRole('list', { name: 'Detail photos' });
   if (test.info().project.name === 'desktop-safari') {
     await page.mouse.move(0, 0);

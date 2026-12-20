@@ -6,25 +6,13 @@ export interface SitePhoto {
   height: number;
 }
 
+const landscape = { width: 1600, height: 1200 } as const;
+const portrait = { width: 1200, height: 1600 } as const;
+
 export const heroPhoto: SitePhoto = {
-  src: '/images/hero-kia-telluride.webp',
-  alt: 'Dark blue Kia Telluride in the sun after an exterior detail.',
-  width: 1920,
-  height: 1600,
-};
-
-export const drivewayVanPhoto: SitePhoto = {
-  src: '/images/driveway-bmw-van.webp',
-  alt: 'Black BMW X5 in a home driveway, with a BAM van and equipment beside it.',
-  width: 2000,
-  height: 1500,
-};
-
-export const vanEquipmentPhoto: SitePhoto = {
-  src: '/images/van-rear-equipment.webp',
-  alt: 'A technician at the open rear doors of a BAM van, with products arranged inside.',
-  width: 1290,
-  height: 2173,
+  src: '/images/bam-hellcat-widebody.webp',
+  alt: 'Glossy black Widebody Hellcat Challenger after a detail.',
+  ...landscape,
 };
 
 export const teamPortrait: SitePhoto = {
@@ -41,68 +29,130 @@ export const communityPhoto: SitePhoto = {
   height: 2152,
 };
 
-export const landCruiserPhoto: SitePhoto = {
-  src: '/images/land-cruiser-trailer.webp',
-  alt: 'Black Toyota Land Cruiser with a BAM trailer and products behind it.',
-  width: 1800,
-  height: 1350,
+export const hellcatAndVanPhoto: SitePhoto = {
+  src: '/images/bam-hellcat-and-van.webp',
+  alt: 'Glossy black Widebody Hellcat fender and wheel, with the BAM van outside the garage.',
+  ...landscape,
 };
 
-export const runnerVanPhoto: SitePhoto = {
-  src: '/images/4runner-van-equipment.webp',
-  alt: 'White Toyota 4Runner with a BAM van open and products staged behind it.',
-  width: 1800,
-  height: 1350,
+export const techBlackwingPhoto: SitePhoto = {
+  src: '/images/bam-tech-blackwing-van.webp',
+  alt: 'A BAM technician wiping a black Cadillac, with the BAM van parked outside.',
+  ...portrait,
 };
 
-export const tacomaPhoto: SitePhoto = {
-  src: '/images/tacoma-front.webp',
-  alt: 'White Toyota Tacoma after an exterior detail.',
-  width: 1800,
-  height: 1350,
+export const blackwingHellcatPhoto: SitePhoto = {
+  src: '/images/bam-blackwing-hellcat-pair.webp',
+  alt: 'A glossy black Cadillac sedan and a black Widebody Hellcat parked side by side.',
+  ...landscape,
 };
 
-export const rav4Photo: SitePhoto = {
-  src: '/images/rav4-reflections.webp',
-  alt: 'Dark blue Toyota RAV4 with reflections in the paint after a detail.',
-  width: 1800,
-  height: 1350,
+export const hellcatWidebodyPhoto: SitePhoto = {
+  src: '/images/bam-hellcat-widebody.webp',
+  alt: 'Glossy black Widebody Hellcat Challenger with red brake calipers.',
+  ...landscape,
 };
 
-export const bmwProfilePhoto: SitePhoto = {
-  src: '/images/bmw-750-profile.webp',
-  alt: 'Black BMW sedan in profile, with a BAM technician beside the rear of the car.',
-  width: 1800,
-  height: 1350,
+export const blackSuvProfilePhoto: SitePhoto = {
+  src: '/images/ghl-01-black-suv-side-profile-glossy.webp',
+  alt: 'Black SUV in profile with glossy paint after an exterior detail.',
+  ...landscape,
 };
 
-export const camryCockpitPhoto: SitePhoto = {
-  src: '/images/camry-cockpit.webp',
-  alt: 'Clean Toyota Camry driver’s cockpit and steering wheel.',
-  width: 1600,
-  height: 1200,
+export const camaroPhoto: SitePhoto = {
+  src: '/images/ghl-02-black-camaro-front-three-quarter.webp',
+  alt: 'Black Camaro from the front three-quarter view after a detail.',
+  ...landscape,
 };
 
-export const camryRearPhoto: SitePhoto = {
-  src: '/images/camry-rear-seats.webp',
-  alt: 'Clean rear seats in a Toyota Camry after an interior detail.',
-  width: 1400,
-  height: 1867,
+export const redLexusPhoto: SitePhoto = {
+  src: '/images/ghl-03-red-lexus-rx-side.webp',
+  alt: 'Red Lexus SUV on a driveway after an exterior detail.',
+  ...landscape,
 };
 
-export const exteriorVwPhoto: SitePhoto = {
-  src: '/images/driveway-vw.webp',
-  alt: 'White Volkswagen sedan in a driveway, with a BAM van parked behind it.',
-  width: 1920,
-  height: 1440,
+export const escaladePhoto: SitePhoto = {
+  src: '/images/ghl-04-white-escalade-front-three-quarter.webp',
+  alt: 'White Escalade in a driveway, with the BAM van and equipment beside it.',
+  ...landscape,
 };
 
-export const interiorRoguePhoto: SitePhoto = {
-  src: '/images/interior-rogue.webp',
-  alt: 'Clean black leather seats in a Nissan Rogue after an interior detail.',
-  width: 1920,
-  height: 1440,
+export const suburbanPhoto: SitePhoto = {
+  src: '/images/ghl-05-silver-suburban-front-three-quarter.webp',
+  alt: 'Silver Suburban on a driveway after an exterior detail.',
+  ...landscape,
 };
+
+export const raptorPhoto: SitePhoto = {
+  src: '/images/ghl-06-black-ford-raptor.webp',
+  alt: 'Black Ford Raptor after an exterior detail.',
+  ...landscape,
+};
+
+export const f250Photo: SitePhoto = {
+  src: '/images/ghl-07-white-f250-tremor-front.webp',
+  alt: 'White Ford F-250 from the front after an exterior detail.',
+  ...landscape,
+};
+
+export const blackSuvFrontPhoto: SitePhoto = {
+  src: '/images/ghl-08-black-suv-front-three-quarter-glossy.webp',
+  alt: 'Black SUV from the front three-quarter view with glossy paint.',
+  ...landscape,
+};
+
+export const lexusSedanPhoto: SitePhoto = {
+  src: '/images/ghl-09-silver-lexus-sedan-profile.webp',
+  alt: 'Silver Lexus sedan in profile after an exterior detail.',
+  ...landscape,
+};
+
+export const mercedesCockpitPhoto: SitePhoto = {
+  src: '/images/ghl-10-mercedes-cream-interior-cockpit.webp',
+  alt: 'Clean cream leather cockpit in a Mercedes after an interior detail.',
+  ...landscape,
+};
+
+export const tellurideInteriorPhoto: SitePhoto = {
+  src: '/images/ghl-12-telluride-tan-leather-interior.webp',
+  alt: 'Clean tan leather front seats and console in a Telluride.',
+  ...landscape,
+};
+
+export const tellurideCaptainPhoto: SitePhoto = {
+  src: '/images/ghl-13-telluride-tan-captain-chairs.webp',
+  alt: 'Clean tan leather captain chairs in a Telluride.',
+  ...portrait,
+};
+
+export const teslaWidePhoto: SitePhoto = {
+  src: '/images/ghl-14-tesla-white-interior-wide.webp',
+  alt: 'Clean white seats and dash in a Tesla, seen from the rear.',
+  ...landscape,
+};
+
+export const whiteRearSeatsPhoto: SitePhoto = {
+  src: '/images/ghl-15-white-leather-rear-seats.webp',
+  alt: 'Clean white leather rear seats after an interior detail.',
+  ...portrait,
+};
+
+export const bmwVanPhoto: SitePhoto = {
+  src: '/images/ghl-16-bmw-cream-interior-bam-van.webp',
+  alt: 'Clean cream BMW cabin, with the BAM van parked outside.',
+  ...landscape,
+};
+
+/** Homepage carousel only. Other clean photos stay in /images for later pages. */
+export const visitPhotos: SitePhoto[] = [
+  hellcatAndVanPhoto,
+  tellurideInteriorPhoto,
+  camaroPhoto,
+  whiteRearSeatsPhoto,
+  raptorPhoto,
+  blackwingHellcatPhoto,
+  bmwVanPhoto,
+];
 
 export interface ComparisonPair {
   id: string;
@@ -174,7 +224,7 @@ export const comparisons: ComparisonPair[] = [
 ];
 
 export const servicePhotos = {
-  full: [landCruiserPhoto, bmwProfilePhoto],
-  interior: [camryCockpitPhoto],
-  exterior: [rav4Photo, tacomaPhoto],
+  full: [blackwingHellcatPhoto, blackSuvFrontPhoto],
+  interior: [tellurideInteriorPhoto, tellurideCaptainPhoto, whiteRearSeatsPhoto],
+  exterior: [camaroPhoto, raptorPhoto, hellcatWidebodyPhoto],
 } as const;
