@@ -52,8 +52,9 @@ describe('homepage layout', () => {
     expect(html).toContain('$249–$299');
     expect(html).toContain('$319–$379');
     expect(html).toContain('$449–$599');
-    expect(html).toContain('RECOMMENDED');
-    expect(html).toContain('data-recommended="true"');
+    expect(html).toContain('MOST POPULAR');
+    expect(html).toContain('data-popular="true"');
+    expect(html).not.toContain('RECOMMENDED');
     expect(html).toContain('Gtechniq 6-month ceramic sealant');
     expect(html).toContain('Cloth seats and carpets dry shampooed');
     expect(html).toContain('Leather seats exfoliated');

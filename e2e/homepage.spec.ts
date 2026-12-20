@@ -38,7 +38,7 @@ test('the homepage shows the new layout, carousel, and booking links', async ({ 
   await expect(page.getByRole('heading', { name: 'Deluxe Detail' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'BAM Detail' })).toBeVisible();
   const deluxe = page.locator('[data-service="deluxe"]');
-  await expect(deluxe.getByText('RECOMMENDED')).toBeVisible();
+  await expect(deluxe.getByText('MOST POPULAR')).toBeVisible();
   await expect(deluxe.getByText('From $319')).toBeVisible();
   await expect(deluxe.getByText('$319–$379 by vehicle size')).toBeVisible();
   await expect(deluxe.getByRole('listitem').filter({ hasText: 'Gtechniq 6-month ceramic sealant' })).toBeVisible();

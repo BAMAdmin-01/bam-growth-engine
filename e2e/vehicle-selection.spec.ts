@@ -230,6 +230,13 @@ test('a gift card is issued on this site and can be entered at pay', async ({ pa
     .first()
     .click();
   await page.getByRole('button', { name: /^Continue →$/ }).click();
+  if (await page.getByText('That arrival window was just taken. Please pick another one.').isVisible()) {
+    await page
+      .getByRole('radio', { name: /7:30 am|11:00 am/, disabled: false })
+      .nth(1)
+      .click();
+    await page.getByRole('button', { name: /^Continue →$/ }).click();
+  }
   await page.getByRole('button', { name: 'Have a gift card?' }).click();
   await page.getByRole('textbox', { name: 'Gift card code' }).fill(code.trim());
   await page.getByRole('button', { name: 'Apply gift card' }).click();

@@ -45,14 +45,14 @@ export function HomeServices() {
             <li
               key={service.id}
               data-service={service.slug}
-              data-recommended={featured ? 'true' : undefined}
+              data-popular={featured ? 'true' : undefined}
               className={`flex flex-col rounded-3xl bg-paper px-4 py-5 shadow-[0_10px_30px_rgba(32,32,32,0.06)] md:px-5 md:py-6 ${
                 featured ? 'border-2 border-pine ring-2 ring-pine/15' : 'border border-line'
               }`}
             >
               {featured ? (
                 <p className="mb-3 inline-flex w-fit rounded-full bg-pine px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-paper">
-                  RECOMMENDED
+                  MOST POPULAR
                 </p>
               ) : (
                 <p className="mb-3 h-[1.625rem]" aria-hidden="true" />
