@@ -80,7 +80,11 @@ export function BeforeAfter({
 
   return (
     <div className="grid gap-4">
-      <div className="flex flex-wrap gap-2" role="tablist" aria-label="Choose an interior area">
+      <div
+        className="-mx-4 flex flex-nowrap gap-2 overflow-x-auto px-4 pb-1 md:mx-0 md:flex-wrap md:justify-center md:overflow-visible md:px-0"
+        role="tablist"
+        aria-label="Choose an interior area"
+      >
         {pairs.map((item, itemIndex) => {
           const on = itemIndex === index;
           return (
@@ -89,7 +93,7 @@ export function BeforeAfter({
               type="button"
               role="tab"
               aria-selected={on}
-              className={`min-h-11 rounded-full px-4 text-sm font-semibold ${
+              className={`min-h-11 shrink-0 whitespace-nowrap rounded-full px-4 text-sm font-semibold ${
                 on
                   ? tone === 'dark'
                     ? 'bg-[#FFF212] text-ink'
@@ -181,7 +185,7 @@ export function BeforeAfter({
         <div className="flex shrink-0 gap-2">
           <button
             type="button"
-            className="grid h-11 w-11 place-items-center rounded-full border border-line bg-paper text-lg"
+            className="grid h-11 w-11 place-items-center rounded-full border border-line bg-paper text-2xl font-semibold leading-none text-[#111827]"
             aria-label="Previous pair"
             onClick={() => show(index - 1)}
           >
@@ -189,7 +193,7 @@ export function BeforeAfter({
           </button>
           <button
             type="button"
-            className="grid h-11 w-11 place-items-center rounded-full border border-line bg-paper text-lg"
+            className="grid h-11 w-11 place-items-center rounded-full border border-line bg-paper text-2xl font-semibold leading-none text-[#111827]"
             aria-label="Next pair"
             onClick={() => show(index + 1)}
           >

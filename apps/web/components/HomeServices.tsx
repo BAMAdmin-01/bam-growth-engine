@@ -23,14 +23,14 @@ export function HomeServices() {
   const exterior = listed('exterior');
 
   return (
-    <div className="mt-12">
-      <ul className="grid gap-5 md:grid-cols-3">
+    <div className="mt-8 md:mt-12">
+      <ul className="grid gap-4 md:grid-cols-3 md:gap-5">
         {full.map((service) => {
           const featured = service.slug === 'deluxe';
           return (
             <li
               key={service.id}
-              className={`flex flex-col rounded-3xl bg-paper px-5 py-6 shadow-[0_10px_30px_rgba(32,32,32,0.06)] ${
+              className={`flex flex-col rounded-3xl bg-paper px-4 py-5 shadow-[0_10px_30px_rgba(32,32,32,0.06)] md:px-5 md:py-6 ${
                 featured ? 'border-2 border-pine' : 'border border-line'
               }`}
             >
@@ -53,19 +53,19 @@ export function HomeServices() {
         })}
       </ul>
 
-      <div className="mt-14 text-center">
-        <h3 className="font-serif text-3xl uppercase leading-none text-brand">
+      <div className="mt-10 text-center md:mt-14">
+        <h3 className="font-serif text-2xl uppercase leading-none text-brand md:text-3xl">
           Only need half the detail?
         </h3>
       </div>
-      <div className="mt-8 grid gap-5 md:grid-cols-2">
+      <div className="mt-6 grid gap-4 md:mt-8 md:grid-cols-2 md:gap-5">
         {[
           { title: 'Interior only', items: interior },
           { title: 'Exterior only', items: exterior },
         ].map((panel) => (
           <section
             key={panel.title}
-            className="rounded-3xl border border-line bg-paper px-5 py-6 shadow-[0_10px_30px_rgba(32,32,32,0.06)]"
+            className="rounded-3xl border border-line bg-paper px-4 py-5 shadow-[0_10px_30px_rgba(32,32,32,0.06)] md:px-5 md:py-6"
           >
             <h4 className="font-serif text-2xl uppercase leading-none">{panel.title}</h4>
             <ul className="mt-5 grid gap-4">

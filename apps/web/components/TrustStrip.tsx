@@ -12,36 +12,8 @@ const badges = [
   'We bring water, power & equipment',
 ];
 
-const homepageClaims = [
-  'Insured',
-  'IDA-certified technicians',
-  'Trained in-house',
-  '500+ cars detailed',
-  '100+ Google reviews',
-  '24-hour satisfaction guarantee',
-  'We bring water, power & equipment',
-];
-
 /** Text badges only. IDA’s logo is not used. */
-export function TrustStrip({
-  compact = false,
-  plain = false,
-}: {
-  compact?: boolean;
-  plain?: boolean;
-}) {
-  if (plain) {
-    return (
-      <p
-        data-section="credibility"
-        data-trust="plain"
-        className="max-w-3xl text-sm font-semibold leading-relaxed"
-      >
-        {homepageClaims.join(' · ')}
-      </p>
-    );
-  }
-
+export function TrustStrip({ compact = false }: { compact?: boolean }) {
   return (
     <ul
       data-section="credibility"

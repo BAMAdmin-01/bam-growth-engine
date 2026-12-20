@@ -1,9 +1,8 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import { business, formatPrice, lowestPriceCents, policies, services } from '@bam/db/catalog';
+import { business, policies } from '@bam/db/catalog';
 import { JsonLd } from '@/components/JsonLd';
 import { FeaturedReviews } from '@/components/Reviews';
-import { TrustStrip } from '@/components/TrustStrip';
 import { BeforeAfter } from '@/components/BeforeAfter';
 import { beforeAfterPairs } from '@/content/before-after-pairs';
 import { BookNow } from '@/components/BookNow';
@@ -14,7 +13,6 @@ import {
   bmwProfilePhoto,
   camryCockpitPhoto,
   exteriorVwPhoto,
-  heroPhoto,
   interiorRoguePhoto,
   landCruiserPhoto,
   rav4Photo,
@@ -43,13 +41,12 @@ const detailPhotos = [
   interiorRoguePhoto,
 ];
 
-const essentials = services.find((service) => service.slug === 'essentials');
-const fullDetailFrom = (() => {
-  const cents = essentials ? lowestPriceCents(essentials.prices) : null;
-  if (cents === null) return 'Full details from $249';
-  const price = formatPrice(cents);
-  return `Full details from ${price.endsWith('.00') ? price.slice(0, -3) : price}`;
-})();
+const heroStats = [
+  { value: '100+', label: 'Google reviews', href: googleReviewLink },
+  { value: '500+', label: 'cars detailed' },
+  { value: '24-hr', label: 'satisfaction guarantee' },
+  { value: 'IDA', label: 'certified & insured' },
+] as const;
 
 function SectionHeader({
   eyebrow,
@@ -72,13 +69,13 @@ function SectionHeader({
         {eyebrow}
       </p>
       <h2
-        className={`mt-3 font-serif text-4xl uppercase leading-none sm:text-5xl ${
+        className={`mt-2 font-serif text-3xl uppercase leading-none sm:mt-3 sm:text-5xl ${
           tone === 'dark' ? 'text-paper' : 'text-brand'
         }`}
       >
         {title}
       </h2>
-      <p className={`mt-4 text-base leading-relaxed ${tone === 'dark' ? 'text-paper/85' : 'text-ink/80'}`}>
+      <p className={`mt-3 text-sm leading-relaxed sm:mt-4 sm:text-base ${tone === 'dark' ? 'text-paper/85' : 'text-ink/80'}`}>
         {subtitle}
       </p>
     </div>
@@ -91,45 +88,63 @@ export default function HomePage() {
       <JsonLd data={localBusiness()} />
       <JsonLd data={faqSchema(faqs)} />
 
-      <section data-section="lure" className="bg-cream px-4 pb-32 pt-8 md:pb-20 md:pt-16">
+      <section data-section="lure" className="bg-cream px-4 pb-5 pt-4 md:pb-16 md:pt-14">
         <div className="mx-auto flex max-w-[1100px] flex-col items-center text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-pine">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-pine sm:text-xs sm:tracking-[0.18em]">
             Mobile car detailing in {business.city}, {business.region}
           </p>
-          <h1 className="mt-3 max-w-3xl font-serif text-[2.15rem] uppercase leading-[0.92] text-brand sm:mt-4 sm:text-6xl">
-            A clean car. Without changing your plans.
+          <h1 className="mt-2 max-w-3xl font-serif text-[1.85rem] uppercase leading-[0.9] text-brand sm:mt-4 sm:text-6xl sm:leading-[0.92]">
+            DETAILING THAT COMES TO YOU.
           </h1>
-          <p className="mt-5 max-w-xl text-lg leading-relaxed">
-            Professional mobile detailing at your home or workplace. We bring the water, the power,
-            and the equipment.
+          <p className="mt-3 max-w-xl text-[15px] leading-snug sm:mt-5 sm:text-lg sm:leading-relaxed">
+            Book online in minutes. Our trained tech comes to you with water, power, and
+            equipment—you don&apos;t even need to be home.
           </p>
-          <div className="mt-8 flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row">
-            <BookNow tone="yellow" className="w-full sm:w-auto" />
-            <p className="text-sm font-semibold">{fullDetailFrom}</p>
-          </div>
-          <div className="mt-6">
-            <TrustStrip plain />
-          </div>
-          <figure className="mt-10 w-full">
-            <Image
-              src={heroPhoto.src}
-              alt={heroPhoto.alt}
-              width={heroPhoto.width}
-              height={heroPhoto.height}
-              priority
-              className="h-72 w-full rounded-3xl object-cover shadow-[0_10px_30px_rgba(32,32,32,0.06)] sm:h-[28rem]"
-              sizes="(max-width: 1100px) 100vw, 1100px"
-            />
-          </figure>
-          <p className="mt-5 scroll-mb-28 text-sm font-semibold md:scroll-mb-0">
-            <a className="underline" href={googleReviewLink} data-cta="google-reviews">
-              {googleReviewCountLabel} Google reviews
+          <div className="mt-4 grid w-full max-w-md grid-cols-2 gap-2 sm:mt-7 sm:gap-3">
+            <BookNow tone="yellow" className="w-full px-3" />
+            <a
+              data-cta="pricing"
+              href="#services"
+              className="inline-flex min-h-12 items-center justify-center rounded-full border border-pine bg-transparent px-3 text-sm font-semibold text-pine"
+            >
+              See pricing
             </a>
-          </p>
+          </div>
+          <div
+            data-section="credibility"
+            data-trust="stats"
+            className="mt-4 w-full max-w-3xl border-t border-ink/15 pt-4"
+          >
+            <ul className="grid grid-cols-2 gap-x-3 gap-y-3 sm:grid-cols-4 sm:gap-4">
+              {heroStats.map((stat) => (
+                <li key={stat.label} className="text-center">
+                  {'href' in stat ? (
+                    <a href={stat.href} data-cta="google-reviews" className="block">
+                      <span className="block text-2xl font-bold leading-none text-ink sm:text-3xl">
+                        {stat.value}
+                      </span>
+                      <span className="mt-1 block text-xs font-semibold leading-tight text-ink/80">
+                        {stat.label}
+                      </span>
+                    </a>
+                  ) : (
+                    <>
+                      <span className="block text-2xl font-bold leading-none text-ink sm:text-3xl">
+                        {stat.value}
+                      </span>
+                      <span className="mt-1 block text-xs font-semibold leading-tight text-ink/80">
+                        {stat.label}
+                      </span>
+                    </>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 
-      <section className="bg-pine px-4 py-16 text-paper md:py-24">
+      <section className="bg-pine px-4 py-8 text-paper md:py-24">
         <div className="mx-auto max-w-5xl">
           <SectionHeader
             tone="dark"
@@ -137,7 +152,7 @@ export default function HomePage() {
             title="Work from real visits"
             subtitle="Drag the slider. Each pair is the same spot, before and after."
           />
-          <div id="results" className="mt-10">
+          <div id="results" className="mt-6 md:mt-10">
             <BeforeAfter pairs={beforeAfterPairs} tone="dark" />
           </div>
           <div className="mt-8 flex justify-center">
@@ -146,7 +161,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="services" className="bg-paper px-4 py-16 md:py-24">
+      <section id="services" className="bg-paper px-4 py-10 md:py-24">
         <div className="mx-auto max-w-5xl">
           <SectionHeader
             eyebrow="Services"
@@ -160,7 +175,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section data-section="ease" className="bg-pine px-4 py-16 text-paper md:py-24">
+      <section data-section="ease" className="bg-pine px-4 py-10 text-paper md:py-24">
         <div className="mx-auto max-w-5xl">
           <SectionHeader
             tone="dark"
@@ -168,7 +183,7 @@ export default function HomePage() {
             title="Three steps. Then your day continues."
             subtitle="Book online, and we come to your home or workplace."
           />
-          <ol className="mt-12 grid gap-8 md:grid-cols-3">
+          <ol className="mt-8 grid gap-6 md:mt-12 md:grid-cols-3 md:gap-8">
             {[
               {
                 title: 'Book online.',
@@ -192,7 +207,7 @@ export default function HomePage() {
                   alt={step.photo.alt}
                   width={step.photo.width}
                   height={step.photo.height}
-                  className="h-48 w-full rounded-3xl object-cover"
+                  className="h-40 w-full rounded-3xl object-cover md:h-48"
                   sizes="(max-width: 768px) 100vw, 320px"
                 />
                 <p className="mx-auto mt-5 grid h-12 w-12 place-items-center rounded-full bg-[#FFF212] font-serif text-2xl text-ink">
@@ -212,14 +227,14 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section data-section="objection" className="bg-cream px-4 py-16 md:py-24">
+      <section data-section="objection" className="bg-cream px-4 py-10 md:py-24">
         <div className="mx-auto max-w-5xl">
           <SectionHeader
             eyebrow="Why BAM"
             title="The visit should feel the same every time."
             subtitle="Trained technicians, our own equipment, and a guarantee on the work."
           />
-          <div className="mt-12 grid gap-8 md:grid-cols-3 md:gap-0">
+          <div className="mt-8 grid gap-6 md:mt-12 md:grid-cols-3 md:gap-0">
             {[
               {
                 title: 'Trained in-house and IDA-certified technicians',
@@ -246,7 +261,7 @@ export default function HomePage() {
                   alt={item.photo.alt}
                   width={item.photo.width}
                   height={item.photo.height}
-                  className="h-52 w-full rounded-3xl object-cover"
+                  className="h-44 w-full rounded-3xl object-cover md:h-52"
                   sizes="(max-width: 768px) 100vw, 320px"
                 />
                 <h3 className="mt-5 font-serif text-2xl uppercase leading-none">{item.title}</h3>
@@ -257,7 +272,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section data-section="social-proof" className="bg-paper px-4 py-16 md:py-24">
+      <section data-section="social-proof" className="bg-paper px-4 py-10 md:py-24">
         <div className="mx-auto max-w-5xl">
           <SectionHeader
             eyebrow="Reviews"
@@ -273,7 +288,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="bg-cream px-4 py-16 md:py-24">
+      <section className="bg-cream px-4 py-10 md:py-24">
         <div className="mx-auto max-w-5xl">
           <SectionHeader
             eyebrow="From the visits"
@@ -286,7 +301,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="bg-paper px-4 py-16 md:py-24">
+      <section className="bg-paper px-4 py-10 md:py-24">
         <div className="mx-auto max-w-3xl">
           <SectionHeader
             eyebrow="Questions"
@@ -299,11 +314,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="bg-cream px-4 py-16 md:py-24">
-        <div className="mx-auto grid max-w-5xl gap-10 md:grid-cols-2">
+      <section className="bg-cream px-4 py-10 md:py-24">
+        <div className="mx-auto grid max-w-5xl gap-8 md:grid-cols-2 md:gap-10">
           <div className="text-center md:text-left">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-pine">The crew</p>
-            <h2 className="mt-3 font-serif text-4xl uppercase leading-none text-brand">
+            <h2 className="mt-3 font-serif text-3xl uppercase leading-none text-brand md:text-4xl">
               The people at your car.
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-ink/80">
@@ -316,13 +331,13 @@ export default function HomePage() {
               alt={teamPortrait.alt}
               width={teamPortrait.width}
               height={teamPortrait.height}
-              className="mt-6 h-80 w-full rounded-3xl object-cover object-top"
+              className="mt-6 h-64 w-full rounded-3xl object-cover object-top md:h-80"
               sizes="(max-width: 768px) 100vw, 480px"
             />
           </div>
           <div className="text-center md:text-left">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-pine">Service area</p>
-            <h2 className="mt-3 font-serif text-4xl uppercase leading-none text-brand">
+            <h2 className="mt-3 font-serif text-3xl uppercase leading-none text-brand md:text-4xl">
               Central Kentucky, at your curb.
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-ink/80">{policies.community}</p>
@@ -330,8 +345,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="bg-pine px-4 py-16 text-center text-paper md:py-20">
-        <h2 className="font-serif text-4xl uppercase leading-none sm:text-5xl">Book the visit.</h2>
+      <section className="bg-pine px-4 py-10 text-center text-paper md:py-20">
+        <h2 className="font-serif text-3xl uppercase leading-none sm:text-5xl">Book the visit.</h2>
         <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-paper/85">
           {policies.guarantee}
         </p>

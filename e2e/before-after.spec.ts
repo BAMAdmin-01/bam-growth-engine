@@ -22,6 +22,13 @@ test('the before and after slider sits under the hero and switches the five area
     0,
   );
   await expect(results.getByRole('tab')).toHaveCount(5);
+  const tabs = results.getByRole('tab');
+  const firstTab = await tabs.nth(0).boundingBox();
+  const lastTab = await tabs.nth(4).boundingBox();
+  if (!firstTab || !lastTab) throw new Error('before and after tabs are missing');
+  expect(Math.abs(firstTab.y - lastTab.y)).toBeLessThan(4);
+  const nextPair = results.getByRole('button', { name: 'Next pair' });
+  await expect(nextPair).toHaveCSS('color', 'rgb(17, 24, 39)');
   await expect(results.getByText('Drag to compare before and after')).toBeVisible();
   await expect(results.getByRole('link', { name: 'Book Deluxe Interior' })).toHaveCount(0);
 

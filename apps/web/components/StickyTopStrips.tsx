@@ -32,7 +32,7 @@ export function GuaranteeStrip() {
   return (
     <p
       data-guarantee-strip
-      className="border-b border-line bg-paper px-2 py-1 text-center font-sans text-[11px] leading-tight sm:px-3 sm:py-2 sm:text-xs sm:leading-snug"
+      className="border-b border-line bg-paper px-2 py-0.5 text-center font-sans text-[11px] leading-tight sm:px-3 sm:py-2 sm:text-xs sm:leading-snug"
     >
       <span className="inline-block">24-hour satisfaction guarantee</span>
       {' · '}

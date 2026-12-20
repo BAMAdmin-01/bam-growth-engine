@@ -20,7 +20,7 @@ export function SiteHeader({ phoneDisplay, phoneTel }: { phoneDisplay: string; p
   const [open, setOpen] = useState(false);
   return (
     <header className="bg-cream">
-      <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3">
+      <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-2 md:py-3">
         <a href="/" className="min-w-0">
           <Image
             src="/brand/logo-mark.webp"

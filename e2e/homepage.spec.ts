@@ -3,22 +3,37 @@ import { expect, test } from '@playwright/test';
 test('the homepage shows the new layout, carousel, and booking links', async ({ page }) => {
   await page.goto('/');
 
+  await expect(page.getByRole('heading', { level: 1, name: /Detailing that comes to you/i })).toBeVisible();
+  await expect(
+    page.getByText(
+      "Book online in minutes. Our trained tech comes to you with water, power, and equipment—you don't even need to be home.",
+    ),
+  ).toBeVisible();
+  await expect(page.getByRole('link', { name: 'See pricing' })).toHaveAttribute('href', '#services');
+  await expect(page.locator('[data-section="lure"] img')).toHaveCount(0);
   await expect(page.getByRole('heading', { name: /Work from real visits/i })).toBeVisible();
   await expect(page.locator('#results').getByRole('tab')).toHaveCount(5);
   await expect(page.getByLabel('Year')).toHaveCount(0);
   await expect(page.getByRole('tab', { name: 'Full detailing' })).toHaveCount(0);
   await expect(page.getByText(/side job/i)).toHaveCount(0);
 
-  const trust = page.locator('[data-trust="plain"]');
-  await expect(trust.getByText('Insured')).toBeVisible();
+  const trust = page.locator('[data-trust="stats"]');
+  await expect(trust.getByText('100+')).toBeVisible();
+  await expect(trust.getByText('Google reviews')).toBeVisible();
+  await expect(trust.getByText('500+')).toBeVisible();
+  await expect(trust.getByText('cars detailed')).toBeVisible();
+  await expect(trust.getByText('24-hr')).toBeVisible();
+  await expect(trust.getByText('satisfaction guarantee')).toBeVisible();
+  await expect(trust.getByText('IDA', { exact: true })).toBeVisible();
+  await expect(trust.getByText('certified & insured')).toBeVisible();
   await expect(trust.getByText('BAM Mobile Detailing LLC')).toHaveCount(0);
   await expect(trust.getByText('✓')).toHaveCount(0);
-  await expect(trust).not.toHaveClass(/rounded-full/);
+  await expect(trust.locator('.rounded-full')).toHaveCount(0);
 
   const resultsBook = page.locator('#results').locator('xpath=following::a[@data-cta="book"][1]');
   await expect(resultsBook).toHaveAttribute('href', '/book');
 
-  await expect(page.getByText('Full details from $249')).toBeVisible();
+  await expect(page.getByText('From $249').first()).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Essentials Detail' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Deluxe Detail' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'BAM Detail' })).toBeVisible();
