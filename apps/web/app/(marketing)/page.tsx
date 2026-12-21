@@ -30,7 +30,6 @@ export const metadata: Metadata = {
 
 const heroStats = [
   { value: '100+', label: '5-star Google reviews', href: googleReviewLink },
-  { value: 'Pay by text', label: 'Contactless option' },
   { value: '24-hr', label: 'Satisfaction guarantee', href: '/satisfaction-guarantee' },
   { value: 'IDA', label: 'certified & insured' },
 ] as const;
@@ -99,24 +98,24 @@ export default function HomePage() {
             data-trust="stats"
             className="mt-4 w-full max-w-3xl border-t border-ink/15 pt-4"
           >
-            <ul className="grid grid-cols-2 gap-x-3 gap-y-3 sm:grid-cols-4 sm:gap-4">
+            <ul className="grid grid-cols-3 gap-x-2 sm:gap-x-4">
               {heroStats.map((stat) => (
                 <li key={stat.label} className="text-center">
                   {'href' in stat ? (
                     <a href={stat.href} data-cta="google-reviews" className="block">
-                      <span className="block text-2xl font-bold leading-none text-ink sm:text-3xl">
+                      <span className="block text-xl font-bold leading-none text-ink sm:text-3xl">
                         {stat.value}
                       </span>
-                      <span className="mt-1 block text-xs font-semibold leading-tight text-ink/80">
+                      <span className="mt-1 block text-[11px] font-semibold leading-tight text-ink/80 sm:text-xs">
                         {stat.label}
                       </span>
                     </a>
                   ) : (
                     <>
-                      <span className="block text-2xl font-bold leading-none text-ink sm:text-3xl">
+                      <span className="block text-xl font-bold leading-none text-ink sm:text-3xl">
                         {stat.value}
                       </span>
-                      <span className="mt-1 block text-xs font-semibold leading-tight text-ink/80">
+                      <span className="mt-1 block text-[11px] font-semibold leading-tight text-ink/80 sm:text-xs">
                         {stat.label}
                       </span>
                     </>

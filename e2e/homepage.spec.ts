@@ -24,8 +24,14 @@ test('the homepage shows the new layout, carousel, and booking links', async ({ 
   const trust = page.locator('[data-trust="stats"]');
   await expect(trust.getByText('100+')).toBeVisible();
   await expect(trust.getByText('5-star Google reviews')).toBeVisible();
-  await expect(trust.getByText('Pay by text')).toBeVisible();
-  await expect(trust.getByText('Contactless option')).toBeVisible();
+  await expect(trust.getByText('Pay by text')).toHaveCount(0);
+  await expect(trust.getByText('Contactless option')).toHaveCount(0);
+  await expect(trust.locator('li')).toHaveCount(3);
+  const trustItems = trust.locator('li');
+  const firstTrust = await trustItems.nth(0).boundingBox();
+  const lastTrust = await trustItems.nth(2).boundingBox();
+  if (!firstTrust || !lastTrust) throw new Error('hero trust badges are missing');
+  expect(Math.abs(firstTrust.y - lastTrust.y)).toBeLessThan(4);
   await expect(trust.getByText('24-hr')).toBeVisible();
   await expect(trust.getByRole('link', { name: /Satisfaction guarantee/i })).toHaveAttribute(
     'href',

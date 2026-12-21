@@ -26,8 +26,6 @@ describe('homepage layout', () => {
     expect(html).toContain('The balance is electronically invoiced when the job is done.');
     expect(html).toContain('Get My Price');
     expect(html).toContain('5-star Google reviews');
-    expect(html).toContain('Pay by text');
-    expect(html).toContain('Contactless option');
     expect(html).toContain('satisfaction guarantee');
     expect(html).toContain('certified &amp; insured');
     expect(html).not.toContain('hero-kia-telluride.webp');
@@ -40,8 +38,8 @@ describe('homepage layout', () => {
     const trust = html.slice(trustStart, html.indexOf('</section>', trustStart));
     expect(trust).toContain('100+');
     expect(trust).toContain('5-star Google reviews');
-    expect(trust).toContain('Pay by text');
-    expect(trust).toContain('Contactless option');
+    expect(trust).not.toContain('Pay by text');
+    expect(trust).not.toContain('Contactless option');
     expect(trust).toContain('24-hr');
     expect(trust).toContain('Satisfaction guarantee');
     expect(trust).toContain('/satisfaction-guarantee');
