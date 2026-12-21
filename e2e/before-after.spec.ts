@@ -44,10 +44,17 @@ test('the before and after slider sits under the hero and switches the five area
     .toBeGreaterThan(0);
 
   const slider = results.getByRole('slider');
-  await expect(slider).toHaveAttribute('aria-valuenow', '50');
+  await expect(slider).toHaveAttribute(
+    'aria-label',
+    'Compare before and after: 2023 Toyota Tacoma, Passenger dash & floor',
+  );
+  await expect(before).toHaveAttribute('src', /tacoma-passenger-dash-before/);
+  await expect(after).toHaveAttribute('src', /tacoma-passenger-dash-after/);
+  await expect(slider).toHaveAttribute('aria-valuenow', '67');
+  await expect(slider).toHaveAttribute('aria-valuetext', '67% before');
   await slider.focus();
   await page.keyboard.press('ArrowRight');
-  await expect(slider).toHaveAttribute('aria-valuenow', '55');
+  await expect(slider).toHaveAttribute('aria-valuenow', '72');
   await page.keyboard.press('Home');
   await expect(slider).toHaveAttribute('aria-valuenow', '0');
   await page.keyboard.press('End');
@@ -80,11 +87,13 @@ test('the before and after slider sits under the hero and switches the five area
     'aria-label',
     'Compare before and after: 2023 Toyota Tacoma, Center console',
   );
+  await expect(slider).toHaveAttribute('aria-valuenow', '67');
   await results.getByRole('button', { name: 'Next pair' }).click();
   await expect(slider).toHaveAttribute(
     'aria-label',
     'Compare before and after: 2018 Chevrolet Silverado, Driver seat',
   );
+  await expect(slider).toHaveAttribute('aria-valuenow', '67');
   await results.getByRole('tab', { name: 'Rear seats' }).click();
   await expect(slider).toHaveAttribute(
     'aria-label',

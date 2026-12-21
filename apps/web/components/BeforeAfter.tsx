@@ -4,6 +4,9 @@ import Image from 'next/image';
 import { useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import { beforeAfterPairs, type BeforeAfterPair } from '@/content/before-after-pairs';
 
+/** Left side is Before. 67% keeps about two-thirds of the frame dirty. */
+const START_POSITION = 67;
+
 function clamp(value: number): number {
   return Math.min(100, Math.max(0, Math.round(value)));
 }
@@ -16,7 +19,7 @@ export function BeforeAfter({
   tone?: 'light' | 'dark';
 }) {
   const [index, setIndex] = useState(0);
-  const [position, setPosition] = useState(50);
+  const [position, setPosition] = useState(START_POSITION);
   const frame = useRef<HTMLDivElement>(null);
   const dragging = useRef(false);
   const swipeStart = useRef<{ x: number; y: number } | null>(null);
@@ -28,7 +31,7 @@ export function BeforeAfter({
     const count = pairs.length;
     if (count === 0) return;
     setIndex((nextIndex + count) % count);
-    setPosition(50);
+    setPosition(START_POSITION);
   }
 
   function positionFromClientX(clientX: number) {

@@ -10,25 +10,25 @@ const imageDir = resolve(root, 'public/images/before-after');
 describe('before and after pairs', () => {
   it('keeps five curated pairs and only those image files', () => {
     expect(beforeAfterPairs.map((pair) => pair.id)).toEqual([
+      'tacoma-passenger-dash',
       'silverado-01',
       'tacoma-02',
       'silverado-04',
       'tacoma-rear-seats',
-      'tacoma-passenger-dash',
     ]);
     expect(beforeAfterPairs.map((pair) => pair.area)).toEqual([
+      'Passenger dash & floor',
       'Driver floor & pedals',
       'Center console',
       'Driver seat',
       'Rear seats & floor',
-      'Passenger dash & floor',
     ]);
     expect(beforeAfterPairs.map((pair) => pair.tab)).toEqual([
+      'Dash & passenger',
       'Floor & pedals',
       'Center console',
       'Driver seat',
       'Rear seats',
-      'Dash & passenger',
     ]);
     const blob = JSON.stringify(beforeAfterPairs);
     expect(blob).not.toMatch(/urable|job number|customer/i);
