@@ -47,11 +47,21 @@ export function SiteHeader({ phoneDisplay, phoneTel }: { phoneDisplay: string; p
           <a className={pillGhostClass} href="/gift-cards">
             Gift cards
           </a>
+          <a
+            className={pillGhostClass}
+            href="/#pricing"
+            data-cta="pricing"
+          >
+            See pricing
+          </a>
           <a className={pillClass} href="/book" data-cta="book">
             Book now
           </a>
         </nav>
         <div className="flex items-center gap-2 md:hidden">
+          <a className={pillGhostClass} href="/#pricing" data-cta="pricing">
+            See pricing
+          </a>
           <a className={pillClass} href="/book" data-cta="book">
             Book now
           </a>

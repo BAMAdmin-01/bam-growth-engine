@@ -7,7 +7,8 @@ import { BeforeAfter } from '@/components/BeforeAfter';
 import { beforeAfterPairs } from '@/content/before-after-pairs';
 import { BookNow } from '@/components/BookNow';
 import { FaqAccordion } from '@/components/FaqAccordion';
-import { HomeServices } from '@/components/HomeServices';
+import { PricingBoard } from '@/components/PricingBoard';
+import { SeePricing } from '@/components/SeePricing';
 import { PhotoCarousel } from '@/components/PhotoCarousel';
 import {
   hellcatAndVanPhoto,
@@ -87,13 +88,7 @@ export default function HomePage() {
           </p>
           <div className="mt-4 grid w-full max-w-md grid-cols-2 gap-2 sm:mt-7 sm:gap-3">
             <BookNow tone="yellow" className="w-full px-3" />
-            <a
-              data-cta="pricing"
-              href="#services"
-              className="inline-flex min-h-12 items-center justify-center rounded-full border border-pine bg-transparent px-3 text-sm font-semibold text-pine"
-            >
-              See pricing
-            </a>
+            <SeePricing className="inline-flex min-h-12 items-center justify-center rounded-full border border-pine bg-transparent px-3 text-sm font-semibold text-pine" />
           </div>
           <div
             data-section="credibility"
@@ -148,14 +143,10 @@ export default function HomePage() {
 
       <section id="services" className="bg-paper px-4 py-10 md:py-24">
         <div className="mx-auto max-w-5xl">
-          <SectionHeader
-            eyebrow="Services"
-            title="Full details, with a clear starting price."
-            subtitle="Each card shows the starting car price and the full vehicle-size range. You choose the vehicle when you book."
-          />
-          <HomeServices />
-          <div className="mt-10 flex justify-center">
+          <PricingBoard />
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
             <BookNow tone="yellow" />
+            <SeePricing className="inline-flex min-h-12 items-center justify-center rounded-full border border-pine bg-transparent px-6 text-sm font-semibold text-pine" />
           </div>
         </div>
       </section>
@@ -308,6 +299,10 @@ export default function HomePage() {
         </p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <BookNow tone="yellow" />
+          <SeePricing
+            label="Get My Price"
+            className="inline-flex min-h-12 items-center justify-center rounded-full border border-paper px-6 text-sm font-semibold text-paper"
+          />
           <a
             data-cta="call"
             href={`tel:${business.phoneTel}`}

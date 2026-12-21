@@ -18,6 +18,7 @@ import { ServiceGroup } from './ServiceGroup';
 import { GoogleRatingLink, MoreReviews, ReviewQuote } from './Reviews';
 import { TrustStrip } from './TrustStrip';
 import { BookNow } from './BookNow';
+import { PricingBoard } from './PricingBoard';
 import { cardClass, displayClass } from './design';
 import { JsonLd } from './JsonLd';
 import { ContactForm } from './ContactForm';
@@ -52,6 +53,7 @@ export function PageView({ path }: { path: string }) {
   if (path === '/services') {
     return (
       <Shell kicker="Services" title={meta.title} lede={meta.description}>
+        <PricingBoard />
         <div className="grid gap-8">
           {(
             [

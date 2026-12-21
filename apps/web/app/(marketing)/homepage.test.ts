@@ -20,7 +20,11 @@ describe('homepage layout', () => {
     expect(html).toContain('DETAILING THAT COMES TO YOU.');
     expect(html).toContain('Our trained tech comes to you with water, power, and');
     expect(html).toContain('See pricing');
-    expect(html).toContain('href="#services"');
+    expect(html).toContain('href="#pricing"');
+    expect(html).toContain('id="pricing"');
+    expect(html).toContain('PICK YOUR VEHICLE. SEE YOUR PRICE.');
+    expect(html).toContain('The balance is electronically invoiced when the job is done.');
+    expect(html).toContain('Get My Price');
     expect(html).toContain('5-star Google reviews');
     expect(html).toContain('cars detailed');
     expect(html).toContain('satisfaction guarantee');

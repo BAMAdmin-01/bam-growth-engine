@@ -6,13 +6,23 @@ import { isProduction } from '@/lib/env';
 export default async function BookPage({
   searchParams,
 }: {
-  searchParams: Promise<{ service?: string; size?: string; resume?: string }>;
+  searchParams: Promise<{
+    service?: string;
+    size?: string;
+    year?: string;
+    make?: string;
+    model?: string;
+    resume?: string;
+  }>;
 }) {
-  const { service, size, resume } = await searchParams;
+  const { service, size, year, make, model, resume } = await searchParams;
   const mode = publishableMode(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY);
   const bookable = services.filter((item) => item.kind === 'package' && item.bookable);
   const initial = bookable.find((item) => item.slug === service);
   const initialSize = sizeClasses.find((item) => item.id === size);
+  const initialYear = year && /^\d{4}$/.test(year) ? Number(year) : null;
+  const initialMake = make?.trim() || null;
+  const initialModel = model?.trim() || null;
   return (
     <Checkout
       addons={services
@@ -27,6 +37,9 @@ export default async function BookPage({
       sizes={sizeClasses}
       initialServiceId={initial?.id ?? null}
       initialSizeId={initialSize?.id ?? null}
+      initialYear={initialYear}
+      initialMake={initialMake}
+      initialModel={initialModel}
       stripeMode={mode}
       publishableKey={
         mode === 'test' ? (process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY ?? null) : null

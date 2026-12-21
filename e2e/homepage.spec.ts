@@ -9,11 +9,15 @@ test('the homepage shows the new layout, carousel, and booking links', async ({ 
       "Book online in minutes. Our trained tech comes to you with water, power, and equipment—you don't even need to be home.",
     ),
   ).toBeVisible();
-  await expect(page.getByRole('link', { name: 'See pricing' })).toHaveAttribute('href', '#services');
+  const heroPricing = page.locator('[data-section="lure"] a[data-cta="pricing"]');
+  await expect(heroPricing).toHaveAttribute('href', '#pricing');
+  await heroPricing.click();
+  await expect(page.locator('#pricing-vehicle')).toBeFocused();
+  await expect(page.getByRole('heading', { name: /Pick your vehicle/i })).toBeVisible();
   await expect(page.locator('[data-section="lure"] img')).toHaveCount(0);
   await expect(page.getByRole('heading', { name: /Work from real visits/i })).toBeVisible();
   await expect(page.locator('#results').getByRole('tab')).toHaveCount(5);
-  await expect(page.getByLabel('Year')).toHaveCount(0);
+  await expect(page.getByLabel('Year, make, and model')).toHaveCount(1);
   await expect(page.getByRole('tab', { name: 'Full detailing' })).toHaveCount(0);
   await expect(page.getByText(/side job/i)).toHaveCount(0);
 
@@ -48,6 +52,26 @@ test('the homepage shows the new layout, carousel, and booking links', async ({ 
   await expect(page.getByText('$449–$599 by vehicle size')).toBeVisible();
   await expect(page.getByText('Hand wash, with wax on the paint')).toBeVisible();
   await expect(page.getByText('Single-step machine polish and paint enhancement')).toBeVisible();
+  await page.locator('#pricing-vehicle').fill('2022 BMW X5');
+  await page.getByRole('option', { name: /2022 BMW X5/ }).click();
+  await expect(deluxe.getByText('$339')).toBeVisible();
+  await expect(deluxe.getByText('for your 2022 BMW X5')).toBeVisible();
+  await expect(page.locator('[data-service="essentials"]').getByText('$269')).toBeVisible();
+  await expect(page.locator('[data-service="bam-detail"]').getByText('$499')).toBeVisible();
+  await expect(page.locator('[data-service="deluxe"] a[data-cta="book-service"]')).toHaveAttribute(
+    'href',
+    '/book?service=deluxe&size=suv&year=2022&make=BMW&model=X5',
+  );
+  await page.getByRole('button', { name: 'Clear' }).click();
+  await page.getByRole('button', { name: /Pick the closest size/ }).click();
+  await expect(page.getByRole('button', { name: 'Car', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Compact / Mid SUV' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Large / XL SUV' })).toBeVisible();
+  await page.getByRole('button', { name: 'Large / XL SUV' }).click();
+  await expect(deluxe.getByText('$359')).toBeVisible();
+  await expect(deluxe.getByText('for a Large / XL SUV')).toBeVisible();
+  await page.getByRole('button', { name: 'Clear' }).click();
+  await expect(deluxe.getByText('From $319')).toBeVisible();
   await expect(page.getByRole('heading', { name: /Only need half the detail/i })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Interior only' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Exterior only' })).toBeVisible();

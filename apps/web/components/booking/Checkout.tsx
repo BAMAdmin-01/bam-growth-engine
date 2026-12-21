@@ -108,6 +108,9 @@ export function Checkout({
   resumeToken: initialResume,
   initialServiceId = null,
   initialSizeId = null,
+  initialYear = null,
+  initialMake = null,
+  initialModel = null,
 }: {
   addons: Array<Choice & { priceLabel: string }>;
   sizes: Array<{ id: SizeClassId; name: string; description: string }>;
@@ -117,6 +120,9 @@ export function Checkout({
   resumeToken: string | null;
   initialServiceId?: string | null;
   initialSizeId?: SizeClassId | null;
+  initialYear?: number | null;
+  initialMake?: string | null;
+  initialModel?: string | null;
 }) {
   const [step, setStep] = useState(0);
   const [zip, setZip] = useState('');
@@ -125,6 +131,9 @@ export function Checkout({
   const [vehicles, setVehicles] = useState<VehicleDraft[]>([
     {
       ...blankVehicle(),
+      year: initialYear,
+      make: initialMake ?? '',
+      model: initialModel ?? '',
       serviceId: initialServiceId,
       sizeId: initialSizeId,
       serviceChosen: Boolean(initialServiceId),
@@ -724,6 +733,9 @@ export function Checkout({
     setVehicles([
       {
         ...blankVehicle(),
+        year: initialYear,
+        make: initialMake ?? '',
+        model: initialModel ?? '',
         serviceId: initialServiceId,
         sizeId: initialSizeId,
         serviceChosen: Boolean(initialServiceId),

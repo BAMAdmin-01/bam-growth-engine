@@ -1,9 +1,12 @@
+'use client';
+
 import {
   formatPrice,
   highestPriceCents,
   lowestPriceCents,
   services,
 } from '@bam/db/catalog';
+import { bookHref, priceCaption, type PricingChoice } from '@/lib/pricing-search';
 
 function dollars(cents: number): string {
   const formatted = formatPrice(cents);
@@ -24,16 +27,27 @@ function priceRange(prices: (typeof services)[number]['prices']): string | null 
   return `${dollars(low)}–${dollars(high)}`;
 }
 
+function livePrice(
+  prices: (typeof services)[number]['prices'],
+  choice: PricingChoice | null,
+): string {
+  if (!choice) return startingPrice(prices);
+  const cents = prices[choice.sizeId];
+  if (cents === null) return 'Price on request';
+  return dollars(cents);
+}
+
 function listed(group: 'full' | 'interior' | 'exterior') {
   return services.filter(
     (service) => service.group === group && service.kind === 'package' && service.bookable,
   );
 }
 
-export function HomeServices() {
+export function HomeServices({ choice = null }: { choice?: PricingChoice | null }) {
   const full = listed('full');
   const interior = listed('interior');
   const exterior = listed('exterior');
+  const caption = priceCaption(choice);
 
   return (
     <div className="mt-8 md:mt-12">
@@ -58,8 +72,10 @@ export function HomeServices() {
                 <p className="mb-3 h-[1.625rem]" aria-hidden="true" />
               )}
               <h3 className="font-serif text-2xl uppercase leading-none">{service.name}</h3>
-              <p className="mt-4 text-3xl font-semibold">{startingPrice(service.prices)}</p>
-              {range ? (
+              <p className="mt-4 text-3xl font-semibold">{livePrice(service.prices, choice)}</p>
+              {caption ? (
+                <p className="mt-1 text-sm font-semibold text-ink/80">{caption}</p>
+              ) : range ? (
                 <p className="mt-1 text-sm font-semibold text-ink/80">{range} by vehicle size</p>
               ) : null}
               <p className="mt-2 text-sm text-ink/70">{service.durationLabel}</p>
@@ -76,7 +92,7 @@ export function HomeServices() {
               </ul>
               <a
                 data-cta="book-service"
-                href={`/book?service=${service.slug}`}
+                href={bookHref(service.slug, choice)}
                 className="mt-6 inline-flex min-h-12 items-center justify-center rounded-full bg-[#FFF212] px-5 text-sm font-semibold text-ink"
               >
                 Book now
@@ -103,9 +119,21 @@ export function HomeServices() {
             <h4 className="font-serif text-2xl uppercase leading-none">{panel.title}</h4>
             <ul className="mt-5 grid gap-4">
               {panel.items.map((service) => (
-                <li key={service.id} className="flex items-baseline justify-between gap-3 border-t border-line pt-4">
-                  <span className="font-semibold">{service.name}</span>
-                  <span className="shrink-0 text-sm font-semibold">{startingPrice(service.prices)}</span>
+                <li key={service.id} className="border-t border-line pt-4">
+                  <div className="flex items-baseline justify-between gap-3">
+                    <span className="font-semibold">{service.name}</span>
+                    <span className="shrink-0 text-sm font-semibold">
+                      {livePrice(service.prices, choice)}
+                    </span>
+                  </div>
+                  {caption ? <p className="mt-1 text-xs font-semibold text-ink/70">{caption}</p> : null}
+                  <a
+                    data-cta="book-service"
+                    href={bookHref(service.slug, choice)}
+                    className="mt-2 inline-flex text-sm font-semibold text-pine underline"
+                  >
+                    Book now
+                  </a>
                 </li>
               ))}
             </ul>
