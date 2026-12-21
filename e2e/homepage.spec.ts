@@ -25,12 +25,14 @@ test('the homepage shows the new layout, carousel, and booking links', async ({ 
   await expect(trust.getByText('100+')).toBeVisible();
   await expect(trust.getByText('5-star Google reviews')).toBeVisible();
   await expect(trust.getByText('Pay by text')).toBeVisible();
+  await expect(trust.getByText('Contactless option')).toBeVisible();
+  await expect(trust.getByText('24-hr')).toBeVisible();
   await expect(trust.getByRole('link', { name: /Satisfaction guarantee/i })).toHaveAttribute(
     'href',
     '/satisfaction-guarantee',
   );
   await expect(trust.getByText('500+')).toHaveCount(0);
-  await expect(trust.getByText('24-hr')).toHaveCount(0);
+  await expect(page.locator('#services a[data-cta="book"]')).toHaveCount(1);
   await expect(trust.getByText('IDA', { exact: true })).toBeVisible();
   await expect(trust.getByText('certified & insured')).toBeVisible();
   await expect(trust.getByText('BAM Mobile Detailing LLC')).toHaveCount(0);

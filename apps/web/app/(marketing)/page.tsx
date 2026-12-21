@@ -30,8 +30,8 @@ export const metadata: Metadata = {
 
 const heroStats = [
   { value: '100+', label: '5-star Google reviews', href: googleReviewLink },
-  { value: 'Pay by text', label: 'Contactless — no need to be home' },
-  { value: 'Satisfaction guarantee', label: 'Read the guarantee', href: '/satisfaction-guarantee' },
+  { value: 'Pay by text', label: 'Contactless option' },
+  { value: '24-hr', label: 'Satisfaction guarantee', href: '/satisfaction-guarantee' },
   { value: 'IDA', label: 'certified & insured' },
 ] as const;
 
@@ -104,7 +104,7 @@ export default function HomePage() {
                 <li key={stat.label} className="text-center">
                   {'href' in stat ? (
                     <a href={stat.href} data-cta="google-reviews" className="block">
-                      <span className="block text-lg font-bold leading-tight text-ink sm:text-2xl">
+                      <span className="block text-2xl font-bold leading-none text-ink sm:text-3xl">
                         {stat.value}
                       </span>
                       <span className="mt-1 block text-xs font-semibold leading-tight text-ink/80">
@@ -113,7 +113,7 @@ export default function HomePage() {
                     </a>
                   ) : (
                     <>
-                      <span className="block text-lg font-bold leading-tight text-ink sm:text-2xl">
+                      <span className="block text-2xl font-bold leading-none text-ink sm:text-3xl">
                         {stat.value}
                       </span>
                       <span className="mt-1 block text-xs font-semibold leading-tight text-ink/80">
@@ -148,9 +148,6 @@ export default function HomePage() {
       <section id="services" className="bg-paper px-4 py-10 md:py-24">
         <div className="mx-auto max-w-5xl">
           <PricingBoard />
-          <div className="mt-10 flex justify-center">
-            <BookNow tone="yellow" />
-          </div>
         </div>
       </section>
 

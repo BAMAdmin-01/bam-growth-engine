@@ -27,7 +27,7 @@ describe('homepage layout', () => {
     expect(html).toContain('Get My Price');
     expect(html).toContain('5-star Google reviews');
     expect(html).toContain('Pay by text');
-    expect(html).toContain('Contactless');
+    expect(html).toContain('Contactless option');
     expect(html).toContain('satisfaction guarantee');
     expect(html).toContain('certified &amp; insured');
     expect(html).not.toContain('hero-kia-telluride.webp');
@@ -41,10 +41,12 @@ describe('homepage layout', () => {
     expect(trust).toContain('100+');
     expect(trust).toContain('5-star Google reviews');
     expect(trust).toContain('Pay by text');
+    expect(trust).toContain('Contactless option');
+    expect(trust).toContain('24-hr');
     expect(trust).toContain('Satisfaction guarantee');
     expect(trust).toContain('/satisfaction-guarantee');
     expect(trust).not.toContain('500+');
-    expect(trust).not.toContain('24-hr');
+    expect(trust).not.toContain('no need to be home');
     expect(trust).toContain('IDA');
     expect(trust).toContain('certified &amp; insured');
     expect(trust).not.toContain('BAM Mobile Detailing LLC');
