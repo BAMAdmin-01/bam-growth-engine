@@ -18,6 +18,7 @@ import {
 } from '@/content/photos';
 import { faqs } from '@/content/faq';
 import { googleReviewCountPhrase, googleReviewLink, homepageReviews } from '@bam/db/reviews';
+import { serviceAreaPages } from '@/content/service-area-pages';
 import { faqSchema, localBusiness } from '@/lib/schema';
 
 export const metadata: Metadata = {
@@ -29,8 +30,8 @@ export const metadata: Metadata = {
 
 const heroStats = [
   { value: '100+', label: '5-star Google reviews', href: googleReviewLink },
-  { value: '500+', label: 'cars detailed' },
-  { value: '24-hr', label: 'satisfaction guarantee' },
+  { value: 'Pay by text', label: 'Contactless — no need to be home' },
+  { value: 'Satisfaction guarantee', label: 'Read the guarantee', href: '/satisfaction-guarantee' },
   { value: 'IDA', label: 'certified & insured' },
 ] as const;
 
@@ -77,7 +78,10 @@ export default function HomePage() {
       <section data-section="lure" className="bg-cream px-4 pb-5 pt-4 md:pb-16 md:pt-14">
         <div className="mx-auto flex max-w-[1100px] flex-col items-center text-center">
           <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-pine sm:text-xs sm:tracking-[0.18em]">
-            Mobile car detailing in {business.city}, {business.region}
+            Mobile car detailing in{' '}
+            <span className="underline decoration-[#FFF212] decoration-2 underline-offset-4">
+              {business.city}, {business.region}
+            </span>
           </p>
           <h1 className="mt-2 max-w-3xl font-serif text-[1.85rem] uppercase leading-[0.9] text-brand sm:mt-4 sm:text-6xl sm:leading-[0.92]">
             DETAILING THAT COMES TO YOU.
@@ -100,7 +104,7 @@ export default function HomePage() {
                 <li key={stat.label} className="text-center">
                   {'href' in stat ? (
                     <a href={stat.href} data-cta="google-reviews" className="block">
-                      <span className="block text-2xl font-bold leading-none text-ink sm:text-3xl">
+                      <span className="block text-lg font-bold leading-tight text-ink sm:text-2xl">
                         {stat.value}
                       </span>
                       <span className="mt-1 block text-xs font-semibold leading-tight text-ink/80">
@@ -109,7 +113,7 @@ export default function HomePage() {
                     </a>
                   ) : (
                     <>
-                      <span className="block text-2xl font-bold leading-none text-ink sm:text-3xl">
+                      <span className="block text-lg font-bold leading-tight text-ink sm:text-2xl">
                         {stat.value}
                       </span>
                       <span className="mt-1 block text-xs font-semibold leading-tight text-ink/80">
@@ -144,9 +148,8 @@ export default function HomePage() {
       <section id="services" className="bg-paper px-4 py-10 md:py-24">
         <div className="mx-auto max-w-5xl">
           <PricingBoard />
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
+          <div className="mt-10 flex justify-center">
             <BookNow tone="yellow" />
-            <SeePricing className="inline-flex min-h-12 items-center justify-center rounded-full border border-pine bg-transparent px-6 text-sm font-semibold text-pine" />
           </div>
         </div>
       </section>
@@ -250,6 +253,17 @@ export default function HomePage() {
           <div className="mt-8">
             <ReviewCarousel reviews={homepageReviews} />
           </div>
+          <p className="mt-6 text-center">
+            <a
+              className="text-sm font-semibold text-pine underline"
+              href={googleReviewLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cta="google-reviews"
+            >
+              Read all on Google →
+            </a>
+          </p>
           <div className="mt-8 flex justify-center">
             <BookNow tone="yellow" />
           </div>
@@ -272,8 +286,8 @@ export default function HomePage() {
       <section className="bg-paper px-4 py-10 md:py-24">
         <div className="mx-auto max-w-3xl">
           <SectionHeader
-            eyebrow="Questions"
-            title="Answers before you book."
+            eyebrow="Good questions"
+            title="Know before you book"
             subtitle="Deposit, weather, and what the visit includes."
           />
           <div className="mt-8">
@@ -282,13 +296,46 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="bg-pine px-4 py-10 text-center text-paper md:py-16">
+        <div className="mx-auto max-w-3xl">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#FFF212]">
+            Questions
+          </p>
+          <h2 className="mt-3 font-serif text-3xl uppercase leading-none md:text-4xl">
+            ANY ADDITIONAL QUESTIONS?
+          </h2>
+          <p className="mt-4 text-sm leading-relaxed text-paper/90">
+            <a className="underline" href={`sms:${business.smsTel}`}>
+              Text us here during business hours
+            </a>{' '}
+            or email us at{' '}
+            <a className="underline" href={`mailto:${business.email}`}>
+              {business.email}
+            </a>
+            .
+          </p>
+        </div>
+      </section>
+
       <section className="bg-cream px-4 py-10 md:py-24">
-        <div className="mx-auto max-w-3xl text-center">
+        <div className="mx-auto max-w-5xl text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-pine">Service area</p>
           <h2 className="mt-3 font-serif text-3xl uppercase leading-none text-brand md:text-4xl">
             Central Kentucky, at your curb.
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-ink/80">{policies.community}</p>
+          <ul className="mt-6 flex flex-wrap justify-center gap-2">
+            {serviceAreaPages.map((area) => (
+              <li key={area.slug}>
+                <a
+                  href={`/service-areas/${area.slug}`}
+                  className="inline-flex min-h-11 items-center rounded-full border border-line bg-paper px-4 text-sm font-semibold text-ink"
+                >
+                  {area.name}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

@@ -1,7 +1,6 @@
 import { notFound } from 'next/navigation';
 import {
   business,
-  cityPages,
   formatFromPrice,
   lowestPriceCents,
   maintenancePlans,
@@ -19,6 +18,8 @@ import { GoogleRatingLink, MoreReviews, ReviewQuote } from './Reviews';
 import { TrustStrip } from './TrustStrip';
 import { BookNow } from './BookNow';
 import { PricingBoard } from './PricingBoard';
+import { SeePricing } from './SeePricing';
+import { findServiceAreaPage, serviceAreaPages } from '@/content/service-area-pages';
 import { cardClass, displayClass } from './design';
 import { JsonLd } from './JsonLd';
 import { ContactForm } from './ContactForm';
@@ -238,13 +239,14 @@ export function PageView({ path }: { path: string }) {
         />
         <ZipChecker />
         <ul className="grid gap-2 sm:grid-cols-2">
-          {cityPages.map((city) => (
-            <li key={city.slug}>
+          {serviceAreaPages.map((area) => (
+            <li key={area.slug}>
               <a
                 className="flex min-h-14 items-center rounded-3xl bg-paper px-4 text-ink shadow-[0_10px_30px_rgba(32,32,32,0.06)]"
-                href={`/service-areas/${city.slug}`}
+                href={`/service-areas/${area.slug}`}
               >
-                {city.name}, KY
+                {area.name}
+                {area.kind === 'neighborhood' ? ', Lexington' : ', KY'}
               </a>
             </li>
           ))}
@@ -255,17 +257,26 @@ export function PageView({ path }: { path: string }) {
 
   if (path.startsWith('/service-areas/')) {
     const slug = path.split('/').pop() ?? '';
-    const city = cityPages.find((item) => item.slug === slug);
-    if (!city) notFound();
+    const area = findServiceAreaPage(slug);
+    if (!area) notFound();
     return (
-      <Shell kicker="City page" title={meta.title} lede={meta.description}>
-        <JsonLd data={serviceSchema(`Mobile detailing in ${city.name}`, meta.description, path)} />
-        <JsonLd data={breadcrumb(path, city.name)} />
+      <Shell kicker={area.kind === 'neighborhood' ? 'Lexington neighborhood' : 'City page'} title={meta.title} lede={meta.description}>
+        <JsonLd data={serviceSchema(`Mobile detailing in ${area.name}`, meta.description, path)} />
+        <JsonLd data={breadcrumb(path, area.name)} />
         <p>
-          {policies.serviceArea} In {city.name}, we come to your home or workplace.{' '}
+          We come to your home or workplace in {area.name}
+          {area.kind === 'neighborhood' ? ', Lexington' : ''}. {area.feeLabel}
+          {area.miles != null ? ` Audited drive distance: ${area.miles} miles.` : ''}{' '}
           {policies.zipListed}
         </p>
-        <BookNow />
+        <div className="flex flex-wrap gap-3">
+          <BookNow />
+          <SeePricing
+            href="/#pricing"
+            label="Get My Price"
+            className="inline-flex min-h-12 items-center justify-center rounded-full border border-pine px-6 text-sm font-semibold text-pine"
+          />
+        </div>
       </Shell>
     );
   }
@@ -387,9 +398,20 @@ export function PageView({ path }: { path: string }) {
     );
   }
 
-  if (path === '/guarantee') {
+  if (path === '/guarantee' || path === '/satisfaction-guarantee') {
     return (
-      <Shell title="24-hour satisfaction guarantee" lede={policies.guarantee}>
+      <Shell title="Satisfaction guarantee" lede={policies.guarantee}>
+        <p>
+          If anything was missed, contact us within 24 hours of completion. Call{' '}
+          <a className="underline" href={`tel:${business.phoneTel}`}>
+            {business.phoneDisplay}
+          </a>
+          , text that same number during business hours, or email{' '}
+          <a className="underline" href={`mailto:${business.email}`}>
+            {business.email}
+          </a>
+          .
+        </p>
         <BookNow />
       </Shell>
     );

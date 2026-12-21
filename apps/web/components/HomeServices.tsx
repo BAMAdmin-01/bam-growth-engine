@@ -1,6 +1,7 @@
 'use client';
 
 import {
+  addons,
   formatPrice,
   highestPriceCents,
   lowestPriceCents,
@@ -81,7 +82,27 @@ export function HomeServices({ choice = null }: { choice?: PricingChoice | null 
               <p className="mt-2 text-sm text-ink/70">{service.durationLabel}</p>
               <p className="mt-3 text-sm leading-relaxed text-ink/80">{service.summary}</p>
               <ul className="mt-4 grid flex-1 gap-2 text-sm leading-relaxed text-ink/80">
-                {service.inclusions.map((item) => (
+                {service.slug === 'deluxe' ? (
+                  <li className="font-semibold text-ink">Everything in Essentials +</li>
+                ) : null}
+                {service.slug === 'bam-detail' ? (
+                  <li className="font-semibold text-ink">Everything in Deluxe +</li>
+                ) : null}
+                {(service.slug === 'deluxe'
+                  ? [
+                      'Gtechniq 6-month ceramic sealant',
+                      'Dash, panels, and console cleaned, with UV protectant',
+                      'Cloth seats and carpets dry shampooed',
+                      'Leather seats exfoliated',
+                    ]
+                  : service.slug === 'bam-detail'
+                    ? [
+                        'Single-step machine polish and paint enhancement',
+                        'Full interior steam clean and cabin decontamination',
+                        'Cloth seats and carpets shampooed with heated extraction and steam',
+                      ]
+                    : service.inclusions
+                ).map((item) => (
                   <li key={item} className="flex gap-2">
                     <span className="mt-0.5 text-pine" aria-hidden="true">
                       ✓
@@ -140,6 +161,49 @@ export function HomeServices({ choice = null }: { choice?: PricingChoice | null 
           </section>
         ))}
       </div>
+
+      <section className="mt-12 md:mt-16" aria-labelledby="upgrades-heading">
+        <p className="text-center text-xs font-semibold uppercase tracking-[0.18em] text-pine">
+          Upgrades
+        </p>
+        <h3
+          id="upgrades-heading"
+          className="mt-2 text-center font-serif text-2xl uppercase leading-none text-brand md:text-3xl"
+        >
+          Add an upgrade when you book.
+        </h3>
+        <p className="mx-auto mt-3 max-w-2xl text-center text-sm leading-relaxed text-ink/80">
+          Upgrades can be added during online booking. Ceramic sealant is offered with Essentials
+          Detail, because Deluxe and BAM services already include it.
+        </p>
+        <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+          {addons
+            .filter((addon) => addon.bookable)
+            .map((addon) => (
+              <li
+                key={addon.id}
+                className="flex items-start justify-between gap-3 rounded-3xl border border-line bg-paper px-4 py-4"
+              >
+                <span>
+                  <span className="block font-semibold">{addon.name}</span>
+                  <span className="mt-1 block text-sm text-ink/70">{addon.summary}</span>
+                </span>
+                <span className="shrink-0 text-sm font-semibold">
+                  {dollars(addon.prices.car ?? 0)}
+                </span>
+              </li>
+            ))}
+        </ul>
+        <div className="mt-6 flex justify-center">
+          <a
+            data-cta="book"
+            href="/book"
+            className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#FFF212] px-6 text-sm font-semibold text-ink"
+          >
+            Book now
+          </a>
+        </div>
+      </section>
     </div>
   );
 }

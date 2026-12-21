@@ -24,10 +24,13 @@ test('the homepage shows the new layout, carousel, and booking links', async ({ 
   const trust = page.locator('[data-trust="stats"]');
   await expect(trust.getByText('100+')).toBeVisible();
   await expect(trust.getByText('5-star Google reviews')).toBeVisible();
-  await expect(trust.getByText('500+')).toBeVisible();
-  await expect(trust.getByText('cars detailed')).toBeVisible();
-  await expect(trust.getByText('24-hr')).toBeVisible();
-  await expect(trust.getByText('satisfaction guarantee')).toBeVisible();
+  await expect(trust.getByText('Pay by text')).toBeVisible();
+  await expect(trust.getByRole('link', { name: /Satisfaction guarantee/i })).toHaveAttribute(
+    'href',
+    '/satisfaction-guarantee',
+  );
+  await expect(trust.getByText('500+')).toHaveCount(0);
+  await expect(trust.getByText('24-hr')).toHaveCount(0);
   await expect(trust.getByText('IDA', { exact: true })).toBeVisible();
   await expect(trust.getByText('certified & insured')).toBeVisible();
   await expect(trust.getByText('BAM Mobile Detailing LLC')).toHaveCount(0);
@@ -51,7 +54,12 @@ test('the homepage shows the new layout, carousel, and booking links', async ({ 
   await expect(page.getByText('$249–$299 by vehicle size')).toBeVisible();
   await expect(page.getByText('$449–$599 by vehicle size')).toBeVisible();
   await expect(page.getByText('Hand wash, with wax on the paint')).toBeVisible();
+  await expect(page.getByText('Everything in Essentials +')).toBeVisible();
+  await expect(page.getByText('Everything in Deluxe +')).toBeVisible();
   await expect(page.getByText('Single-step machine polish and paint enhancement')).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Add an upgrade when you book/i })).toBeVisible();
+  await expect(page.getByText('Pet Hair Removal', { exact: true })).toBeVisible();
+  await expect(page.locator('#services a[data-cta="pricing"]')).toHaveCount(0);
   await page.locator('#pricing-vehicle').fill('2022 BMW X5');
   await page.getByRole('option', { name: /2022 BMW X5/ }).click();
   await expect(deluxe.getByText('$339')).toBeVisible();
@@ -106,6 +114,10 @@ test('the homepage shows the new layout, carousel, and booking links', async ({ 
 
   await expect(page.getByRole('heading', { name: /What customers wrote/i })).toBeVisible();
   await expect(page.getByText('100+ 5-star Google reviews.', { exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Read all on Google →' })).toHaveAttribute(
+    'href',
+    'https://search.google.com/local/reviews?placeid=ChIJB56UkpZFiKoR8GWke6RgKPE',
+  );
   const reviews = page.locator('[data-carousel="google-reviews"]');
   await reviews.scrollIntoViewIfNeeded();
   await expect(reviews.getByText('Angelina D.')).toHaveCount(2);

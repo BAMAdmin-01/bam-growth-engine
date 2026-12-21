@@ -22,7 +22,7 @@ export function StickyTopStrips({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <div ref={ref} data-sticky-top className="sticky top-0 z-40">
+    <div ref={ref} data-sticky-top className="z-40 md:sticky md:top-0">
       {children}
     </div>
   );

@@ -47,34 +47,21 @@ export function SiteHeader({ phoneDisplay, phoneTel }: { phoneDisplay: string; p
           <a className={pillGhostClass} href="/gift-cards">
             Gift cards
           </a>
-          <a
-            className={pillGhostClass}
-            href="/#pricing"
-            data-cta="pricing"
-          >
-            See pricing
-          </a>
-          <a className={pillClass} href="/book" data-cta="book">
-            Book now
-          </a>
         </nav>
-        <div className="flex items-center gap-2 md:hidden">
-          <a className={pillGhostClass} href="/#pricing" data-cta="pricing">
-            See pricing
-          </a>
-          <a className={pillClass} href="/book" data-cta="book">
-            Book now
-          </a>
-          <button
-            type="button"
-            className={pillGhostClass}
-            aria-expanded={open}
-            aria-controls="mobile-nav"
-            onClick={() => setOpen((value) => !value)}
-          >
-            {open ? 'Close' : 'Menu'}
-          </button>
-        </div>
+        <button
+          type="button"
+          className="grid h-11 w-11 place-items-center rounded-full border border-line bg-paper md:hidden"
+          aria-expanded={open}
+          aria-controls="mobile-nav"
+          aria-label={open ? 'Close menu' : 'Open menu'}
+          onClick={() => setOpen((value) => !value)}
+        >
+          <span className="flex w-5 flex-col gap-1.5" aria-hidden="true">
+            <span className="block h-0.5 w-full bg-ink" />
+            <span className="block h-0.5 w-full bg-ink" />
+            <span className="block h-0.5 w-full bg-ink" />
+          </span>
+        </button>
       </div>
       {open ? (
         <nav
@@ -97,6 +84,11 @@ export function SiteHeader({ phoneDisplay, phoneTel }: { phoneDisplay: string; p
             <li>
               <a href={`tel:${phoneTel}`} className="block rounded-xl px-2 py-3 text-lg text-pine">
                 Call {phoneDisplay}
+              </a>
+            </li>
+            <li>
+              <a href="/#pricing" className="block rounded-xl px-2 py-3 text-lg text-pine">
+                See pricing
               </a>
             </li>
             <li>

@@ -19,6 +19,7 @@ export function BeforeAfter({
   const [position, setPosition] = useState(50);
   const frame = useRef<HTMLDivElement>(null);
   const dragging = useRef(false);
+  const swipeStart = useRef<{ x: number; y: number } | null>(null);
 
   const pair = pairs[index] ?? pairs[0];
   if (!pair) return null;
@@ -38,6 +39,7 @@ export function BeforeAfter({
 
   function onPointerDown(event: PointerEvent<HTMLDivElement>) {
     dragging.current = true;
+    swipeStart.current = null;
     try {
       event.currentTarget.setPointerCapture(event.pointerId);
     } catch {
@@ -80,6 +82,28 @@ export function BeforeAfter({
 
   return (
     <div className="grid gap-4">
+      <div className="flex items-center justify-center gap-3">
+        <button
+          type="button"
+          className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-paper text-3xl font-semibold leading-none text-[#111827] shadow-sm"
+          aria-label="Previous pair"
+          onClick={() => show(index - 1)}
+        >
+          ‹
+        </button>
+        <p className={`text-sm font-semibold ${tone === 'dark' ? 'text-paper' : 'text-ink'}`}>
+          {index + 1} of {pairs.length}
+        </p>
+        <button
+          type="button"
+          className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-paper text-3xl font-semibold leading-none text-[#111827] shadow-sm"
+          aria-label="Next pair"
+          onClick={() => show(index + 1)}
+        >
+          ›
+        </button>
+      </div>
+
       <div
         className="-mx-4 flex flex-nowrap gap-2 overflow-x-auto px-4 pb-1 md:mx-0 md:flex-wrap md:justify-center md:overflow-visible md:px-0"
         role="tablist"
@@ -110,11 +134,30 @@ export function BeforeAfter({
         })}
       </div>
 
-      <p className={`text-sm ${tone === 'dark' ? 'text-paper/80' : 'text-ink/70'}`}>
-        Drag to compare before and after
+      <p className={`text-center text-sm ${tone === 'dark' ? 'text-paper/80' : 'text-ink/70'}`}>
+        Drag to compare before and after. Swipe sideways or use the arrows to see the next area.
       </p>
 
-      <div className="mx-auto w-full max-w-[min(100%,calc(min(68vh,620px)*0.75))]">
+      <div
+        className="mx-auto w-full max-w-[min(100%,calc(min(68vh,620px)*0.75))]"
+        onPointerDown={(event) => {
+          if ((event.target as HTMLElement).closest('[role="slider"]')) {
+            swipeStart.current = null;
+            return;
+          }
+          swipeStart.current = { x: event.clientX, y: event.clientY };
+        }}
+        onPointerUp={(event) => {
+          const start = swipeStart.current;
+          swipeStart.current = null;
+          if (!start || dragging.current) return;
+          if ((event.target as HTMLElement).closest('[role="slider"]')) return;
+          const dx = event.clientX - start.x;
+          const dy = event.clientY - start.y;
+          if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy)) return;
+          show(dx < 0 ? index + 1 : index - 1);
+        }}
+      >
         <div
           ref={frame}
           role="slider"
@@ -182,24 +225,9 @@ export function BeforeAfter({
             · {pair.service} · {pair.area}
           </span>
         </p>
-        <div className="flex shrink-0 gap-2">
-          <button
-            type="button"
-            className="grid h-11 w-11 place-items-center rounded-full border border-line bg-paper text-2xl font-semibold leading-none text-[#111827]"
-            aria-label="Previous pair"
-            onClick={() => show(index - 1)}
-          >
-            ‹
-          </button>
-          <button
-            type="button"
-            className="grid h-11 w-11 place-items-center rounded-full border border-line bg-paper text-2xl font-semibold leading-none text-[#111827]"
-            aria-label="Next pair"
-            onClick={() => show(index + 1)}
-          >
-            ›
-          </button>
-        </div>
+        <p className={`text-sm font-semibold ${tone === 'dark' ? 'text-[#FFF212]' : 'text-pine'}`}>
+          {pair.tab}
+        </p>
       </div>
     </div>
   );

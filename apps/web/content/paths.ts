@@ -1,4 +1,5 @@
 import { googleRatingSummary } from '@bam/db/reviews';
+import { serviceAreaPages } from './service-area-pages';
 
 export interface PublicPath {
   path: string;
@@ -86,72 +87,11 @@ export const publicPaths: PublicPath[] = [
     description:
       'We come to Lexington, Richmond, Nicholasville, Georgetown, Versailles, Winchester, Mt. Sterling, and surrounding Central Kentucky communities.',
   },
-  {
-    path: '/service-areas/georgetown-ky',
-    title: 'Mobile detailing in Georgetown, Kentucky',
-    description:
-      'Mobile detailing in Georgetown. We come to your home or workplace and confirm the address when you book.',
-  },
-  {
-    path: '/service-areas/nicholasville-ky',
-    title: 'Mobile detailing in Nicholasville, Kentucky',
-    description:
-      'Mobile detailing in Nicholasville. We come to your home or workplace and confirm the address when you book.',
-  },
-  {
-    path: '/service-areas/richmond-ky',
-    title: 'Mobile detailing in Richmond, Kentucky',
-    description:
-      'Mobile detailing in Richmond. We come to your home or workplace and confirm the address when you book.',
-  },
-  {
-    path: '/service-areas/berea-ky',
-    title: 'Mobile detailing in Berea, Kentucky',
-    description:
-      'Mobile detailing in Berea. We come to your home or workplace and confirm the address when you book.',
-  },
-  {
-    path: '/service-areas/versailles-ky',
-    title: 'Mobile detailing in Versailles, Kentucky',
-    description:
-      'Mobile detailing in Versailles. We come to your home or workplace and confirm the address when you book.',
-  },
-  {
-    path: '/service-areas/winchester-ky',
-    title: 'Mobile detailing in Winchester, Kentucky',
-    description:
-      'Mobile detailing in Winchester. We come to your home or workplace and confirm the address when you book.',
-  },
-  {
-    path: '/service-areas/paris-ky',
-    title: 'Mobile detailing in Paris, Kentucky',
-    description:
-      'Mobile detailing in Paris. We come to your home or workplace and confirm the address when you book.',
-  },
-  {
-    path: '/service-areas/wilmore-ky',
-    title: 'Mobile detailing in Wilmore, Kentucky',
-    description:
-      'Mobile detailing in Wilmore. We come to your home or workplace and confirm the address when you book.',
-  },
-  {
-    path: '/service-areas/midway-ky',
-    title: 'Mobile detailing in Midway, Kentucky',
-    description:
-      'Mobile detailing in Midway. We come to your home or workplace and confirm the address when you book.',
-  },
-  {
-    path: '/service-areas/frankfort-ky',
-    title: 'Mobile detailing in Frankfort, Kentucky',
-    description:
-      'Mobile detailing in Frankfort. We come to your home or workplace and confirm the address when you book.',
-  },
-  {
-    path: '/service-areas/mount-sterling-ky',
-    title: 'Mobile detailing in Mt. Sterling, Kentucky',
-    description:
-      'Mobile detailing in Mt. Sterling. We come to your home or workplace and confirm the address when you book.',
-  },
+  ...serviceAreaPages.map((page) => ({
+    path: `/service-areas/${page.slug}`,
+    title: page.title,
+    description: page.description,
+  })),
   {
     path: '/gift-cards',
     title: 'Gift cards',
@@ -201,6 +141,12 @@ export const publicPaths: PublicPath[] = [
     title: 'Guarantee',
     description:
       'If you have a concern about the quality of your service, contact us within 24 hours of completion and we’ll address it and make it right.',
+  },
+  {
+    path: '/satisfaction-guarantee',
+    title: 'Satisfaction guarantee',
+    description:
+      'BAM stands behind the work. If something was missed, contact us within 24 hours of completion and we will make it right.',
   },
   {
     path: '/first-responders-veterans',
