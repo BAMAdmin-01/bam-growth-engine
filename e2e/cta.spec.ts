@@ -181,10 +181,12 @@ test('Get Results Like These preselects Deluxe Interior and keeps vehicle and ZI
   await page.getByRole('radio', { name: 'Ford', exact: true }).click();
   await page.getByRole('radio', { name: 'F-150', exact: true }).click();
   await page.getByRole('radio', { name: '2026' }).click();
-  await page.getByRole('button', { name: /^Continue →$/ }).click();
+  await page.getByRole('button', { name: /^Next$/ }).click();
   await page.getByRole('textbox', { name: 'Full name' }).fill('Bailey Test');
   await page.getByRole('textbox', { name: 'Mobile' }).fill('8595550100');
   await page.getByRole('textbox', { name: 'Email' }).fill('bailey@example.com');
-  await page.getByRole('button', { name: /^Continue →$/ }).click();
-  await expect(page.getByRole('button', { name: /Continue with Deluxe Interior/ })).toBeVisible();
+  await page.getByRole('button', { name: /^Next$/ }).click();
+  await page.getByText('Only need half the detail?').click();
+  await expect(page.getByRole('button', { name: /Deluxe Interior/ })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('button', { name: 'Next', exact: true })).toBeEnabled();
 });

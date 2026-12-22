@@ -33,6 +33,7 @@ const cyberion = localFont({
 
 export const viewport: Viewport = {
   themeColor: '#364E9B',
+  viewportFit: 'cover',
 };
 
 export function generateMetadata(): Metadata {

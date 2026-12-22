@@ -99,7 +99,7 @@ test('booking progress survives leaving /book and Start over clears it', async (
   await page.getByRole('radio', { name: 'F-150', exact: true }).click();
   await page.getByRole('radio', { name: '2026' }).click();
   await expect(page.getByText('Priced as Truck')).toBeVisible();
-  await page.getByRole('button', { name: /^Continue →$/ }).click();
+  await page.getByRole('button', { name: /^Next$/ }).click();
   await page.getByRole('textbox', { name: 'Full name' }).fill('Bailey Test');
   await page.getByRole('textbox', { name: 'Mobile' }).fill('8595550100');
   await page.getByRole('textbox', { name: 'Email' }).fill('bailey@example.com');

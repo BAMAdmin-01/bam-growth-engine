@@ -196,8 +196,6 @@ export function BookScreen(props: {
 }) {
   const copy = stepCopy[props.stepId] ?? stepCopy.vehicle;
   const vehicle = props.vehicles[props.active] ?? props.vehicles[0];
-  const service = catalogServices.find((item) => item.id === vehicle?.serviceId);
-  const servicePrice = service && vehicle?.sizeId ? service.prices[vehicle.sizeId] : null;
   const [halfOpen, setHalfOpen] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
   const stepMotion = useRef<'forward' | 'back'>('forward');
@@ -207,11 +205,9 @@ export function BookScreen(props: {
   const [promo, setPromo] = useState('');
   const [promoMessage, setPromoMessage] = useState<string | null>(null);
   const continueLabel =
-    props.stepId === 'service' && service
-      ? `Continue with ${service.name}${servicePrice != null ? ` · ${dollars(servicePrice)}` : ''} →`
-      : props.quoteVan && props.stepId === 'vehicle'
-        ? 'Request a quote →'
-        : 'Continue →';
+    props.quoteVan && props.stepId === 'vehicle' ? 'Request a quote' : 'Next';
+  const showStickyBar = !props.quoteSaved && props.stepId !== 'review';
+  const subtotalLabel = props.totalCents == null ? '—' : dollars(props.totalCents);
   if (props.stepIndex !== previousStep.current) {
     stepMotion.current = props.stepIndex > previousStep.current ? 'forward' : 'back';
     previousStep.current = props.stepIndex;
@@ -278,7 +274,7 @@ export function BookScreen(props: {
           </AppLink>
         </div>
       </header>
-      <div className="mx-auto w-full max-w-[960px] flex-1 px-4">
+      <div className={`mx-auto w-full max-w-[960px] flex-1 px-4 ${showStickyBar ? 'pb-28' : ''}`}>
         <div className="flex items-center gap-3">
           <ol className="grid flex-1 grid-cols-7 gap-1" aria-label="Checkout steps">
             {Array.from({ length: props.stepCount }, (_, index) => (
@@ -392,18 +388,30 @@ export function BookScreen(props: {
           )}
         </main>
       </div>
-      {props.quoteSaved || props.stepId === 'review' ? null : (
-        <div className="mt-6 bg-cream px-4 pt-2 pb-4">
-          <button
-            type="button"
-            className={`${continueButtonClass} mx-auto max-w-[960px]`}
-            disabled={props.continueDisabled || props.pending}
-            onClick={props.onContinue}
-          >
-            {props.pending ? 'Saving…' : continueLabel}
-          </button>
+      {showStickyBar ? (
+        <div
+          data-booking-bar=""
+          className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-paper px-4 pt-3 shadow-[0_-8px_24px_rgba(32,32,32,0.08)]"
+          style={{ paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom))' }}
+        >
+          <div className="mx-auto flex max-w-[960px] items-center justify-between gap-4">
+            <div className="min-w-[5.5rem]">
+              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink/60">Subtotal</p>
+              <p className="text-xl font-semibold leading-none" data-booking-subtotal="">
+                {subtotalLabel}
+              </p>
+            </div>
+            <button
+              type="button"
+              className="inline-flex min-h-12 min-w-[8.5rem] items-center justify-center rounded-full bg-[#FFF212] px-6 text-base font-semibold text-ink hover:bg-[#F2E600] active:bg-[#E0D400] disabled:bg-[#F6F1A8] disabled:text-ink/40"
+              disabled={props.continueDisabled || props.pending}
+              onClick={props.onContinue}
+            >
+              {props.pending ? 'Saving…' : continueLabel}
+            </button>
+          </div>
         </div>
-      )}
+      ) : null}
       {confirmReset ? (
         <div
           className="fixed inset-0 z-50 grid place-items-center bg-ink/40 px-4"

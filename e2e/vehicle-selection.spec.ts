@@ -97,7 +97,7 @@ test('a day tile selects that day’s arrival times', async ({ page }) => {
     const step = shot('step-1-after-mobile.png');
     if (step) await page.screenshot({ path: step, fullPage: true });
   }
-  await page.getByRole('button', { name: /^Continue →$/ }).click();
+  await page.getByRole('button', { name: /^Next$/ }).click();
   await page.getByRole('textbox', { name: 'Full name' }).fill('Bailey Test');
   await page.getByRole('textbox', { name: 'Mobile' }).fill('8595550100');
   await page.getByRole('textbox', { name: 'Email' }).fill('bailey@example.com');
@@ -106,7 +106,7 @@ test('a day tile selects that day’s arrival times', async ({ page }) => {
     const step = shot('step-2-after-mobile.png');
     if (step) await page.screenshot({ path: step, fullPage: true });
   }
-  await page.getByRole('button', { name: /^Continue →$/ }).click();
+  await page.getByRole('button', { name: /^Next$/ }).click();
   await expect(page.getByText('Only need half the detail?')).toBeVisible();
   await expect(page.getByText('Most popular')).toBeVisible();
   await save('step-service');
@@ -117,7 +117,7 @@ test('a day tile selects that day’s arrival times', async ({ page }) => {
   await page.getByText('Only need half the detail?').click();
   await page.getByRole('button', { name: /Essentials Interior/ }).click();
   await page.getByRole('button', { name: /Essentials Detail/ }).click();
-  await page.getByRole('button', { name: /Continue with Essentials Detail/ }).click();
+  await page.getByRole('button', { name: /Next/ }).click();
   await save('step-addons');
   if (test.info().project.name === 'iphone') {
     const step = shot('step-4-after-mobile.png');
@@ -126,7 +126,7 @@ test('a day tile selects that day’s arrival times', async ({ page }) => {
   await expect(page.getByRole('button', { name: /Ceramic Sealant/ })).toBeVisible();
   await expect(page.getByText("It's Wrecked")).toHaveCount(0);
   await expect(page.getByRole('button', { name: /Hot Mess/ })).toContainText('$40');
-  await page.getByRole('button', { name: /^Continue →$/ }).click();
+  await page.getByRole('button', { name: /^Next$/ }).click();
   await page.getByRole('textbox', { name: 'Street address' }).fill('100 East Main Street');
   await page.getByRole('textbox', { name: 'City' }).fill('Lexington');
   await page.getByRole('textbox', { name: 'ZIP code' }).fill('40502');
@@ -136,7 +136,7 @@ test('a day tile selects that day’s arrival times', async ({ page }) => {
     const step = shot('step-5-after-mobile.png');
     if (step) await page.screenshot({ path: step, fullPage: true });
   }
-  await page.getByRole('button', { name: /^Continue →$/ }).click();
+  await page.getByRole('button', { name: /^Next$/ }).click();
   await save('step-time');
   await expect(page.getByRole('radio', { name: /7:30 am|11:00 am/ }).first()).toBeVisible();
   await expect(page.getByText('Estimated finish')).toHaveCount(0);
@@ -176,7 +176,7 @@ test('a day tile selects that day’s arrival times', async ({ page }) => {
     .getByRole('radio', { name: /7:30 am|11:00 am/ })
     .nth(slot)
     .click();
-  await page.getByRole('button', { name: /^Continue →$/ }).click();
+  await page.getByRole('button', { name: /^Next$/ }).click();
   await expect(page.getByRole('heading', { name: /Lock in your detail/i })).toBeVisible();
   await expect(page.getByText("We're holding your slot", { exact: true })).toBeVisible();
   await expect(page.getByText(/^\d:\d\d$/)).toBeVisible();
@@ -213,29 +213,29 @@ test('a gift card is issued on this site and can be entered at pay', async ({ pa
   await page.getByRole('radio', { name: 'Ford', exact: true }).click();
   await page.getByRole('radio', { name: 'F-150', exact: true }).click();
   await page.getByRole('radio', { name: '2026' }).click();
-  await page.getByRole('button', { name: /^Continue →$/ }).click();
+  await page.getByRole('button', { name: /^Next$/ }).click();
   await page.getByRole('textbox', { name: 'Full name' }).fill('Bailey Test');
   await page.getByRole('textbox', { name: 'Mobile' }).fill('8595550100');
   await page.getByRole('textbox', { name: 'Email' }).fill('bailey@example.com');
-  await page.getByRole('button', { name: /^Continue →$/ }).click();
-  await page.getByRole('button', { name: /Continue with/ }).click();
-  await page.getByRole('button', { name: /^Continue →$/ }).click();
+  await page.getByRole('button', { name: /^Next$/ }).click();
+  await page.getByRole('button', { name: /Next/ }).click();
+  await page.getByRole('button', { name: /^Next$/ }).click();
   await page.getByRole('textbox', { name: 'Street address' }).fill('100 East Main Street');
   await page.getByRole('textbox', { name: 'City' }).fill('Lexington');
   await page.getByRole('textbox', { name: 'ZIP code' }).fill('40502');
   await page.getByText('No travel fee').waitFor();
-  await page.getByRole('button', { name: /^Continue →$/ }).click();
+  await page.getByRole('button', { name: /^Next$/ }).click();
   await page
     .getByRole('radio', { name: /7:30 am|11:00 am/, disabled: false })
     .first()
     .click();
-  await page.getByRole('button', { name: /^Continue →$/ }).click();
+  await page.getByRole('button', { name: /^Next$/ }).click();
   if (await page.getByText('That arrival window was just taken. Please pick another one.').isVisible()) {
     await page
       .getByRole('radio', { name: /7:30 am|11:00 am/, disabled: false })
       .nth(1)
       .click();
-    await page.getByRole('button', { name: /^Continue →$/ }).click();
+    await page.getByRole('button', { name: /^Next$/ }).click();
   }
   await page.getByRole('button', { name: 'Have a gift card?' }).click();
   await page.getByRole('textbox', { name: 'Gift card code' }).fill(code.trim());
