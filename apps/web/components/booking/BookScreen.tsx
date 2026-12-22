@@ -1017,6 +1017,7 @@ function Hero({
         </span>
         <span className="mt-2 block text-lg font-semibold">{dollars(price)}</span>
         <span className="mt-1 block text-sm">{duration} · We come to you</span>
+        <span className="mt-2 block text-sm opacity-80">{service.audience}</span>
       </button>
       <ul className="mt-4 grid gap-2 text-sm">
         {service.inclusions.map((line) => (
@@ -1087,7 +1088,7 @@ function SmallService({
     >
       <span className="font-serif text-2xl leading-none">{service.name}</span>
       <span className="mt-1 block text-sm">{dollars(price)}</span>
-      <span className="mt-1 block text-sm opacity-80">{service.summary}</span>
+      <span className="mt-1 block text-sm opacity-80">{service.audience}</span>
     </button>
   );
 }
@@ -1121,7 +1122,7 @@ function Half({
               <span className="font-serif text-xl leading-none">{service.name}</span>
               <span className="shrink-0 text-sm font-semibold">{dollars(price)}</span>
             </span>
-            <span className="mt-1 block opacity-80">{service.summary}</span>
+            <span className="mt-1 block opacity-80">{service.audience}</span>
           </button>
         );
       })}

@@ -55,7 +55,7 @@ export function SiteHeader({ phoneDisplay, phoneTel }: { phoneDisplay: string; p
             data-cta="book"
             data-bam-client-nav="1"
           >
-            Get Pricing & Availability
+            Book Now
           </AppLink>
         </nav>
         <button
@@ -114,7 +114,7 @@ export function SiteHeader({ phoneDisplay, phoneTel }: { phoneDisplay: string; p
                 className="mt-2 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[#FFF212] px-6 text-sm font-semibold text-ink"
                 onClick={() => setOpen(false)}
               >
-                Get Pricing & Availability
+                Book Now
               </AppLink>
             </li>
           </ul>
@@ -252,7 +252,7 @@ export function MobileBookBar() {
         Call Us
       </a>
       <AppLink data-cta="sticky-book" data-bam-client-nav="1" href="/book" className={`${pillClass} flex-1`}>
-        Pricing & Availability
+        Book Now
       </AppLink>
     </div>
   );

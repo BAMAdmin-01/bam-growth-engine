@@ -9,7 +9,7 @@ test('the homepage shows the new layout, carousel, and booking links', async ({ 
       "Book online in minutes. Our trained tech comes to you with water, power, and equipment—you don't even need to be home.",
     ),
   ).toBeVisible();
-  await expect(page.locator('[data-section="lure"]').getByRole('link', { name: 'Get Pricing & Availability' })).toHaveAttribute(
+  await expect(page.locator('[data-section="lure"]').getByRole('link', { name: 'Book Now' })).toHaveAttribute(
     'href',
     '/book',
   );
@@ -130,7 +130,7 @@ test('the homepage shows the new layout, carousel, and booking links', async ({ 
     await expect(page.getByText(question, { exact: true })).toBeVisible();
   }
   await expect(page.getByText("What if I'm not satisfied with my detail?")).toHaveCount(0);
-  await expect(page.getByRole('link', { name: 'Get Pricing & Availability' }).first()).toHaveAttribute(
+  await expect(page.getByRole('link', { name: 'Book Now' }).first()).toHaveAttribute(
     'href',
     '/book',
   );
@@ -142,10 +142,17 @@ test('the homepage shows the new layout, carousel, and booking links', async ({ 
     'https://search.google.com/local/reviews?placeid=ChIJB56UkpZFiKoR8GWke6RgKPE',
   );
   const reviews = page.locator('[data-section="social-proof"]');
-  await expect(reviews.getByText('Manny G.')).toBeVisible();
+  await expect(reviews.locator('[data-carousel="google-reviews"]')).toBeVisible();
   await expect(reviews.getByText('Angelina D.')).toBeVisible();
-  await expect(reviews.getByText('Henry J.')).toBeVisible();
-  await expect(reviews.getByText('Erik K.')).toHaveCount(0);
+  await expect(reviews.getByRole('button', { name: 'Next reviews' })).toBeVisible();
+  await reviews.getByRole('button', { name: 'Next reviews' }).click();
+  await expect(page.getByText('Best for well-kept vehicles that need a thorough interior and exterior refresh.')).toBeVisible();
+  await expect(page.getByText('Best for family vehicles, stains, buildup, or vehicles that need a deeper clean.')).toBeVisible();
+  await expect(
+    page.getByText(
+      'Our most comprehensive service for a deeply cleaned, polished, showroom-style finish, inside and out.',
+    ),
+  ).toBeVisible();
   await expect(page.getByRole('heading', { name: /Any additional questions/i })).toHaveCount(0);
   await expect(page.getByRole('link', { name: 'Check My ZIP Code' })).toHaveAttribute('href', '#zip-code');
   await page.locator('#zip-code').fill('40502');

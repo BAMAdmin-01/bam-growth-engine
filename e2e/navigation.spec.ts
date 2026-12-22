@@ -30,6 +30,14 @@ test('browser back restores the previous scroll position', async ({ page }) => {
   await page.goto('/');
   await page.evaluate(() => window.scrollTo({ top: 1400, behavior: 'auto' }));
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(800);
+  await expect
+    .poll(async () => {
+      const first = await page.evaluate(() => window.scrollY);
+      await page.waitForTimeout(120);
+      const second = await page.evaluate(() => window.scrollY);
+      return Math.abs(second - first);
+    })
+    .toBeLessThan(2);
   const before = await page.evaluate(() => window.scrollY);
   await leaveHome(page);
   await expect(page).toHaveURL(test.info().project.name === 'iphone' ? /\/faq$/ : /\/reviews$/);

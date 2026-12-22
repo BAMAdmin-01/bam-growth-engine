@@ -24,7 +24,8 @@ describe('homepage layout', () => {
     expect(html).toContain('id="pricing"');
     expect(html).toContain('PICK YOUR VEHICLE. SEE YOUR PRICE.');
     expect(html).toContain('The balance is electronically invoiced when the job is done.');
-    expect(html).toContain('Get Pricing &amp; Availability');
+    expect(html).toContain('Book Now');
+    expect(html).not.toContain('Get Pricing &amp; Availability');
     expect(html).toContain('5-star Google reviews');
     expect(html).toContain('satisfaction guarantee');
     expect(html).toContain('certified &amp; insured');
@@ -78,7 +79,8 @@ describe('homepage layout', () => {
     expect(html).toContain('Is a deposit required to book?');
     expect(html).toContain('Do you remove pet hair?');
     expect(html).toContain('Pet Hair Removal is a $50 upgrade.');
-    expect(html).toContain('Get Pricing &amp; Availability');
+    expect(html).toContain('Book Now');
+    expect(html).not.toContain('Get Pricing &amp; Availability');
     expect(html).toContain('Prices shown are for cars. Standalone services start at $179.');
     expect(html).not.toContain("What if I&#x27;m not satisfied with my detail?");
     expect(html).not.toContain('How do I pay?');
@@ -105,13 +107,20 @@ describe('homepage layout', () => {
     expect(html).toContain('Standalone services start at $179.');
     expect(html).toContain('Trained in-house and IDA-certified technicians');
     expect(html).not.toContain('data-carousel="detail-photos"');
-    expect(html).not.toContain('data-carousel="google-reviews"');
+    expect(html).toContain('data-carousel="google-reviews"');
     expect(html).toContain('TRUSTED BY CENTRAL KENTUCKY.');
+    expect(html).toContain('Best for well-kept vehicles that need a thorough interior and exterior refresh.');
+    expect(html).toContain('Best for family vehicles, stains, buildup, or vehicles that need a deeper clean.');
+    expect(html).toContain(
+      'Our most comprehensive service for a deeply cleaned, polished, showroom-style finish, inside and out.',
+    );
     expect(html).toContain('Angelina D.');
     expect(html).toContain('Incredible, would recommend to all friends and family! Absolutely stunning detail service!');
     expect(html).toContain('Manny G.');
-    expect(html).toContain('Henry J.');
-    expect(html).not.toContain('Erik K.');
+    expect(html).toContain('Debbie R.');
+    expect(html).toContain('Wes P.');
+    expect(html).not.toContain('Henry J.');
+    expect(html).not.toContain('2026-12-01');
     expect(html).toContain('A CLEANER CAR. MORE TIME FOR YOU.');
     expect(html).toContain('BOOK IN MINUTES.');
     expect(html).toContain('PROFESSIONAL DETAILING. WITHOUT THE GUESSWORK.');

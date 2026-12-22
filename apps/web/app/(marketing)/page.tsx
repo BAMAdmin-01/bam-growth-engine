@@ -8,6 +8,7 @@ import { AppLink } from '@/components/AppLink';
 import { BookNow } from '@/components/BookNow';
 import { FaqAccordion } from '@/components/FaqAccordion';
 import { PricingBoard } from '@/components/PricingBoard';
+import { ReviewCarousel } from '@/components/ReviewCarousel';
 import { SeePricing } from '@/components/SeePricing';
 import { ZipChecker } from '@/components/ZipChecker';
 import {
@@ -64,12 +65,6 @@ const surroundingNames = [
   'Paris',
   'Mount Sterling',
 ];
-
-const homepageReviewCards = [
-  homepageReviews.find((review) => review.author === 'Manny G.'),
-  homepageReviews.find((review) => review.author === 'Angelina D.'),
-  homepageReviews.find((review) => review.author === 'Henry J.'),
-].filter((review) => review != null);
 
 function SectionHeader({
   eyebrow,
@@ -153,7 +148,7 @@ export default function HomePage() {
             equipment—you don&apos;t even need to be home.
           </p>
           <div className="mt-4 grid w-full max-w-md grid-cols-2 gap-2 sm:mt-6 sm:gap-3">
-            <BookNow tone="yellow" label="Get Pricing & Availability" className="w-full px-3" />
+            <BookNow tone="yellow" label="Book Now" className="w-full px-3" />
             <SeePricing className="inline-flex min-h-12 items-center justify-center rounded-full border border-pine bg-transparent px-3 text-sm font-semibold text-pine" />
           </div>
           <div
@@ -214,18 +209,7 @@ export default function HomePage() {
           <p className="mt-3 text-center text-sm font-semibold text-ink">
             {googleRatingValue.toFixed(1)} · {googleReviewCountPhrase()}
           </p>
-          <ul className="mt-6 grid gap-4 md:grid-cols-3">
-            {homepageReviewCards.map((review) => (
-              <li key={review.author} className="rounded-3xl border border-line bg-paper px-4 py-5">
-                <p className="text-sm tracking-wide text-[#FFF212]" aria-label="5 out of 5 stars">
-                  ★★★★★
-                </p>
-                <p className="mt-3 text-sm leading-relaxed text-ink/85">{review.text}</p>
-                <p className="mt-4 text-sm font-semibold">{review.author}</p>
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-pine">Google review</p>
-              </li>
-            ))}
-          </ul>
+          <ReviewCarousel reviews={homepageReviews} />
           <p className="mt-6 text-center">
             <a
               className="text-sm font-semibold text-pine underline"
@@ -366,7 +350,7 @@ export default function HomePage() {
             .
           </p>
           <div className="mt-6 flex justify-center">
-            <BookNow tone="yellow" label="Get Pricing & Availability" />
+            <BookNow tone="yellow" label="Book Now" />
           </div>
         </div>
       </section>
@@ -381,7 +365,7 @@ export default function HomePage() {
         </p>
         <p className="mx-auto mt-3 max-w-2xl text-sm text-paper/85">24-hour satisfaction guarantee.</p>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-          <BookNow tone="yellow" label="Get Pricing & Availability" />
+          <BookNow tone="yellow" label="Book Now" />
           <a
             data-cta="call"
             href={`sms:${business.smsTel}`}

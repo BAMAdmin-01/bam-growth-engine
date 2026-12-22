@@ -2,7 +2,7 @@ import { AppLink } from './AppLink';
 import { pillClass } from './design';
 
 export function BookNow({
-  label = 'Book now',
+  label = 'Book Now',
   className = '',
   tone = 'ink',
 }: {

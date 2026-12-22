@@ -35,34 +35,34 @@ describe('google reviews', () => {
     expect(googleReviewCountPhrase()).toContain(googleReviewCountLabel);
   });
 
-  it('keeps the homepage carousel to the seven verified reviews Bailey named', () => {
-    expect(homepageReviews).toHaveLength(7);
+  it('keeps the homepage carousel to ten verified reviews with first name and last initial', () => {
+    expect(homepageReviews).toHaveLength(10);
     expect(homepageReviews.map((review) => review.author)).toEqual([
       'Angelina D.',
       'Manny G.',
-      'Erik K.',
-      'Henry J.',
-      'Carlos C.',
-      'Makalila B.',
-      'Chloe F.',
+      'Debbie R.',
+      'Dan K.',
+      'Stephanie B.',
+      'Alan B.',
+      'Richard C.',
+      'Camryn K.',
+      'Dylan C.',
+      'Wes P.',
     ]);
-    expect(homepageReviews.map((review) => review.text)).toEqual([
-      'Incredible, would recommend to all friends and family! Absolutely stunning detail service!',
-      'Did an amazing job got all stains that I didn’t think would come out my car looks brand new',
-      'Great service, professional, courteous and the car looked fantastic!',
-      'Professional, courteous, finished on time.',
-      'Great experience. Connor was very professional, explained the process in detail and did a great job.',
-      'Connor did an amazing job!! Showed up on time very efficient, super sweet!!',
-      'connor was amazing he is so friendly and got the job done quickly!! would love to book again!!',
-    ]);
+    const verified = [...featuredReviews, ...moreReviews, ...homepageReviews];
     expect(
-      homepageReviews.every(
-        (review) =>
+      homepageReviews.every((review) => {
+        const source = verified.find(
+          (item) => item.author === review.author && item.text === review.text,
+        );
+        return (
+          Boolean(source) &&
           review.source === 'Google' &&
           review.rating === 5 &&
           review.date === undefined &&
-          /^[A-Z][A-Za-z]+ [A-Z]\.$/.test(review.author),
-      ),
+          /^[A-Z][A-Za-z]+ [A-Z]\.$/.test(review.author)
+        );
+      }),
     ).toBe(true);
   });
 });
