@@ -178,7 +178,7 @@ export function SiteHeader({ phoneDisplay, phoneTel }: { phoneDisplay: string; p
   const [open, setOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   return (
-    <header className="bg-cream md:sticky md:top-0 md:z-40">
+    <header className="bg-cream md:sticky md:top-0 md:z-40 md:border-b md:border-line">
       <div className="mx-auto grid max-w-6xl grid-cols-[1fr_auto_1fr] items-center gap-3 px-4 py-2 md:py-3">
         <AppLink href="/" data-bam-client-nav="1" className="min-w-0 justify-self-start">
           <Image
