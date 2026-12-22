@@ -152,7 +152,7 @@ test('the homepage shows the new layout, carousel, and booking links', async ({ 
   await expect(deluxe.getByText('From $319')).toBeVisible();
   await expect(page.getByRole('heading', { name: /Three steps/i })).toBeVisible();
   await expect(
-    page.getByText('Walk out to a spotless vehicle—the remaining invoice is sent via text when the job is done.'),
+    page.getByText('Walk out to a freshly detailed vehicle—the remaining invoice is sent via text when the job is done.'),
   ).toBeVisible();
   await expect(page.locator('[data-carousel="detail-photos"]')).toHaveCount(0);
   await expect(page.locator('[data-section="objection"] img[src*="bam-tech-blackwing-van"]')).toHaveCount(1);

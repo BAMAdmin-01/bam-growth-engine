@@ -130,9 +130,10 @@ describe('homepage layout', () => {
     expect(html).toContain('A CLEANER CAR. MORE TIME FOR YOU.');
     expect(html).toContain('BOOK IN MINUTES.');
     expect(html).toContain(
-      'Walk out to a spotless vehicle—the remaining invoice is sent via text when the job is done.',
+      'Walk out to a freshly detailed vehicle—the remaining invoice is sent via text when the job is done.',
     );
     expect(html).not.toContain('Get back to a freshly detailed vehicle without interrupting your day.');
+    expect(html).not.toContain('spotless vehicle');
     expect(html).toContain('PROFESSIONAL DETAILING. WITHOUT THE GUESSWORK.');
     expect(html).toContain('Google review');
     expect(html).toContain('100+ 5-star Google reviews');

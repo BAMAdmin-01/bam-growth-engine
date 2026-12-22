@@ -239,7 +239,7 @@ export default function HomePage() {
               },
               {
                 title: 'ENJOY THE RESULTS.',
-                body: 'Walk out to a spotless vehicle—the remaining invoice is sent via text when the job is done.',
+                body: 'Walk out to a freshly detailed vehicle—the remaining invoice is sent via text when the job is done.',
               },
             ].map((step, index) => (
               <li key={step.title} className="text-center">
