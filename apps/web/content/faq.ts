@@ -31,6 +31,10 @@ export const faqs: Array<{ question: string; answer: string }> = [
   { question: 'Can I buy a gift card?', answer: policies.giftCards },
   { question: 'Do you offer a military or first responder discount?', answer: policies.veterans },
   { question: 'What if I am not happy with the work?', answer: policies.guarantee },
+  {
+    question: "What if I'm not satisfied with my detail?",
+    answer: policies.guarantee,
+  },
 ];
 
 /** Homepage FAQ only. The full list stays on /faq. */
@@ -64,9 +68,8 @@ export const homepageFaqs: Array<{
     answer: `${policies.deposit} ${policies.payment} ${policies.cancellation}`,
   },
   {
-    question: "What if I'm not satisfied with my detail?",
-    answer: policies.guarantee,
-    linkHref: '/satisfaction-guarantee',
-    linkLabel: 'Read the satisfaction guarantee',
+    question: 'Do you remove pet hair?',
+    answer:
+      'Yes, as an add-on when the cabin needs it. It is not included in Essentials or Deluxe. Pet Hair Removal is a $50 upgrade.',
   },
 ];

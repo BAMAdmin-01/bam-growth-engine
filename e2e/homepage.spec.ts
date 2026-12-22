@@ -128,12 +128,12 @@ test('the homepage shows the new layout, carousel, and booking links', async ({ 
     'What areas do you serve?',
     'What happens if it rains?',
     'Is a deposit required to book?',
-    "What if I'm not satisfied with my detail?",
+    'Do you remove pet hair?',
   ];
   for (const question of faqQuestions) {
     await expect(page.getByText(question, { exact: true })).toBeVisible();
   }
-  await expect(page.getByText('Do you remove pet hair?')).toHaveCount(0);
+  await expect(page.getByText("What if I'm not satisfied with my detail?")).toHaveCount(0);
   await expect(page.getByRole('link', { name: 'Get Pricing & Availability' })).toHaveAttribute(
     'href',
     '/book',

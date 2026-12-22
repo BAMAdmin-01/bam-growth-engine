@@ -73,10 +73,11 @@ describe('homepage layout', () => {
     expect(html).toContain('What areas do you serve?');
     expect(html).toContain('What happens if it rains?');
     expect(html).toContain('Is a deposit required to book?');
-    expect(html).toContain("What if I&#x27;m not satisfied with my detail?");
+    expect(html).toContain('Do you remove pet hair?');
+    expect(html).toContain('Pet Hair Removal is a $50 upgrade.');
     expect(html).toContain('Get Pricing &amp; Availability');
     expect(html).toContain('Prices shown are for cars. Standalone services start at $179.');
-    expect(html).not.toContain('Do you remove pet hair?');
+    expect(html).not.toContain("What if I&#x27;m not satisfied with my detail?");
     expect(html).not.toContain('How do I pay?');
     expect(html).not.toContain('Can I buy a gift card?');
     expect(html).not.toContain('Do you offer a military or first responder discount?');
