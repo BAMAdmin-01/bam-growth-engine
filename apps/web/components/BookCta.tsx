@@ -11,18 +11,21 @@ export function BookCta({
   label,
   sectionId,
   className = '',
+  serviceSlug,
 }: {
   label: string;
   sectionId: string;
   className?: string;
+  serviceSlug?: string;
 }) {
-  const [href, setHref] = useState('/book');
+  const fallback = serviceSlug ? `/book?service=${serviceSlug}` : '/book';
+  const [href, setHref] = useState(fallback);
   useEffect(() => {
-    const refresh = () => setHref(homepageBookHref());
+    const refresh = () => setHref(homepageBookHref(serviceSlug));
     refresh();
     window.addEventListener('bam-zip-checked', refresh);
     return () => window.removeEventListener('bam-zip-checked', refresh);
-  }, []);
+  }, [serviceSlug]);
   return (
     <AppLink
       href={href}

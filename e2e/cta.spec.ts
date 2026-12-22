@@ -21,6 +21,10 @@ test('homepage sections use the specified CTAs and keep booking state', async ({
   const results = page.locator('[data-section="real_cars_real_results"]');
   await expectPrimary(results.getByRole('link', { name: 'Get Results Like These' }));
   await expect(results.getByRole('link', { name: 'Book Now' })).toHaveCount(0);
+  await expect(results.getByRole('link', { name: 'Get Results Like These' })).toHaveAttribute(
+    'href',
+    /service=interior-deluxe/,
+  );
 
   const pricing = page.locator('[data-section="upfront_pricing"]');
   await expect(pricing.getByRole('link', { name: 'Book Now' })).toHaveCount(3);
@@ -127,4 +131,60 @@ test('cta_click is recorded separately from booking_start', async ({ page }) => 
   await page.goto('/book');
   const again = await page.evaluate(() => JSON.parse(sessionStorage.getItem('bam-analytics-log') ?? '[]'));
   expect(again.filter((event: { event: string }) => event.event === 'booking_start')).toHaveLength(1);
+});
+
+test('Get Results Like These preselects Deluxe Interior and keeps vehicle and ZIP', async ({
+  page,
+}) => {
+  await page.route('**/api/vehicle-models**', async (route) => {
+    const make = new URL(route.request().url()).searchParams.get('make');
+    const models = make === 'Ford' ? ['F-150', 'Mustang'] : [];
+    await route.fulfill({ json: { models, unavailable: false } });
+  });
+  await page.goto('/');
+  await page.getByRole('button', { name: "Don't see your vehicle? Pick the closest size." }).click();
+  await page.getByRole('button', { name: 'Compact / Mid SUV' }).click();
+  await page.locator('#zip-code').fill('40502');
+  await page.getByRole('button', { name: 'Check My ZIP Code' }).click();
+  await expect(page.locator('[data-section="service_area"]').getByRole('status')).toContainText(
+    'free within 25 miles',
+  );
+  await page
+    .locator('[data-section="real_cars_real_results"]')
+    .getByRole('link', { name: 'Get Results Like These' })
+    .click();
+  await expect(page).toHaveURL(/service=interior-deluxe/);
+  await expect(page).toHaveURL(/size=suv/);
+  await expect(page).toHaveURL(/zip=40502/);
+  const log = await page.evaluate(() => JSON.parse(sessionStorage.getItem('bam-analytics-log') ?? '[]'));
+  expect(log).toEqual(
+    expect.arrayContaining([
+      expect.objectContaining({
+        event: 'cta_click',
+        section_id: 'real_cars_real_results',
+        cta_text: 'Get Results Like These',
+        cta_type: 'primary',
+      }),
+    ]),
+  );
+  await expect
+    .poll(async () =>
+      page.evaluate(() => {
+        const events = JSON.parse(sessionStorage.getItem('bam-analytics-log') ?? '[]') as Array<{
+          event: string;
+          source_section_id?: string;
+        }>;
+        return events.find((event) => event.event === 'booking_start')?.source_section_id ?? '';
+      }),
+    )
+    .toBe('real_cars_real_results');
+  await page.getByRole('radio', { name: 'Ford', exact: true }).click();
+  await page.getByRole('radio', { name: 'F-150', exact: true }).click();
+  await page.getByRole('radio', { name: '2026' }).click();
+  await page.getByRole('button', { name: /^Continue →$/ }).click();
+  await page.getByRole('textbox', { name: 'Full name' }).fill('Bailey Test');
+  await page.getByRole('textbox', { name: 'Mobile' }).fill('8595550100');
+  await page.getByRole('textbox', { name: 'Email' }).fill('bailey@example.com');
+  await page.getByRole('button', { name: /^Continue →$/ }).click();
+  await expect(page.getByRole('button', { name: /Continue with Deluxe Interior/ })).toBeVisible();
 });

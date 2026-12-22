@@ -184,8 +184,9 @@ export function SiteHeader({ phoneDisplay, phoneTel }: { phoneDisplay: string; p
           <Image
             src="/brand/logo-mark.webp"
             alt="BAM Mobile Detailing"
-            width={56}
-            height={48}
+            width={68}
+            height={58}
+            className="h-[3.35rem] w-auto"
             priority
           />
         </AppLink>

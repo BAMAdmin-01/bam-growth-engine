@@ -18,7 +18,9 @@ test('the homepage shows the new layout, carousel, and booking links', async ({ 
   await heroPricing.click();
   await expect(page.locator('#pricing-vehicle')).toBeFocused();
   await expect(page.getByRole('heading', { name: /Pick your vehicle/i })).toBeVisible();
-  await expect(page.locator('[data-section="hero"] img')).toHaveCount(0);
+  await expect(
+    page.locator('[data-section="hero"] img[src*="bam-hero-van"]').filter({ visible: true }),
+  ).toBeVisible();
   await expect(page.getByRole('heading', { name: /Real cars. Real results/i })).toBeVisible();
   await expect(page.locator('#results').getByText('1 of 3')).toBeVisible();
   await expect(page.getByLabel('Year, make, and model')).toHaveCount(1);
@@ -50,7 +52,7 @@ test('the homepage shows the new layout, carousel, and booking links', async ({ 
   await expect(trust.locator('.rounded-full')).toHaveCount(0);
 
   const resultsBook = page.locator('#results').locator('xpath=following::a[@data-cta="book"][1]');
-  await expect(resultsBook).toHaveAttribute('href', '/book');
+  await expect(resultsBook).toHaveAttribute('href', /\/book\?service=interior-deluxe/);
 
   await expect(page.getByText('From $249').first()).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Essentials Detail' })).toBeVisible();
@@ -165,6 +167,14 @@ test('the homepage shows the new layout, carousel, and booking links', async ({ 
   await expect(page.getByRole('heading', { name: '24-hour satisfaction guarantee' })).toBeVisible();
 
   await expect(page.getByText('Prices shown are for cars. Standalone services start at $179.')).toBeVisible();
+  await page.getByRole('button', { name: "Don't see your vehicle? Pick the closest size." }).click();
+  await page.getByRole('button', { name: 'Compact / Mid SUV' }).click();
+  await expect(page.getByText('Prices shown are for SUVs. Standalone services start at $199.')).toBeVisible();
+  await page.getByRole('button', { name: 'Truck', exact: true }).click();
+  await expect(page.getByText('Prices shown are for trucks. Standalone services start at $199.')).toBeVisible();
+  await page.getByRole('button', { name: 'Minivan' }).click();
+  await expect(page.getByText('Prices shown are for minivans. Standalone services start at $249.')).toBeVisible();
+  await page.mouse.move(0, 0);
   const faqQuestions = [
     'Which detailing service should I book?',
     'Do I need to be home or provide anything?',

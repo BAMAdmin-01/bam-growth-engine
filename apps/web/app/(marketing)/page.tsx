@@ -16,6 +16,7 @@ import {
   hellcatAndVanPhoto,
   hellcatWidebodyPhoto,
   techBlackwingPhoto,
+  bamHeroVanPhoto,
 } from '@/content/photos';
 import { homepageFaqs } from '@/content/faq';
 import {
@@ -134,14 +135,15 @@ export default function HomePage() {
       <JsonLd data={faqSchema(homepageFaqs)} />
 
       <section data-section="hero" className="bg-cream px-4 pb-5 pt-4 md:pb-12 md:pt-12">
-        <div className="mx-auto flex max-w-[1100px] flex-col items-center text-center">
+        <div className="mx-auto grid max-w-[1100px] items-center gap-5 md:grid-cols-2 md:gap-10">
+          <div className="flex flex-col items-center text-center md:items-start md:text-left">
           <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-pine sm:text-xs sm:tracking-[0.18em]">
             Mobile car detailing in{' '}
             <span className="underline decoration-[#FFF212] decoration-2 underline-offset-4">
               {business.city}, {business.region}
             </span>
           </p>
-          <h1 className="mt-2 max-w-3xl font-serif text-[1.85rem] uppercase leading-[0.9] text-brand sm:mt-4 sm:text-6xl sm:leading-[0.92]">
+          <h1 className="mt-2 max-w-3xl font-serif text-[1.85rem] uppercase leading-[0.9] text-brand sm:mt-4 sm:text-5xl sm:leading-[0.92] lg:text-6xl">
             DETAILING THAT COMES TO YOU.
           </h1>
           <p className="mt-3 max-w-xl text-[15px] leading-snug sm:mt-5 sm:text-lg sm:leading-relaxed">
@@ -154,10 +156,21 @@ export default function HomePage() {
               className={`${ctaClass('secondary')} w-full px-3`}
             />
           </div>
+          <div className="mt-4 w-full md:hidden">
+            <Image
+              src={bamHeroVanPhoto.src}
+              alt={bamHeroVanPhoto.alt}
+              width={bamHeroVanPhoto.width}
+              height={bamHeroVanPhoto.height}
+              className="aspect-[3/2] h-auto max-h-40 w-full rounded-3xl object-cover"
+              sizes="100vw"
+              priority
+            />
+          </div>
           <div
             data-section="credibility"
             data-trust="stats"
-            className="mt-4 w-full max-w-3xl border-t border-ink/15 pt-4"
+            className="mt-4 w-full border-t border-ink/15 pt-4"
           >
             <ul className="grid grid-cols-3 gap-x-2 sm:gap-x-4">
               {heroStats.map((stat) => (
@@ -185,6 +198,18 @@ export default function HomePage() {
               ))}
             </ul>
           </div>
+          </div>
+          <div className="hidden md:block">
+            <Image
+              src={bamHeroVanPhoto.src}
+              alt={bamHeroVanPhoto.alt}
+              width={bamHeroVanPhoto.width}
+              height={bamHeroVanPhoto.height}
+              className="aspect-[3/2] h-auto w-full rounded-3xl object-cover"
+              sizes="(max-width: 1100px) 46vw, 520px"
+              priority
+            />
+          </div>
         </div>
       </section>
 
@@ -195,7 +220,11 @@ export default function HomePage() {
             <BeforeAfter pairs={beforeAfterPairs} tone="dark" />
           </div>
           <div className="mt-6 flex justify-center">
-            <BookCta label="Get Results Like These" sectionId="real_cars_real_results" />
+            <BookCta
+              label="Get Results Like These"
+              sectionId="real_cars_real_results"
+              serviceSlug="interior-deluxe"
+            />
           </div>
         </div>
       </section>

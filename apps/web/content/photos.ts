@@ -15,6 +15,13 @@ export const heroPhoto: SitePhoto = {
   ...landscape,
 };
 
+export const bamHeroVanPhoto: SitePhoto = {
+  src: '/images/bam-hero-van.webp',
+  alt: 'A BAM technician opening the rear door of the branded BAM van on a residential street.',
+  width: 1290,
+  height: 860,
+};
+
 export const teamPortrait: SitePhoto = {
   src: '/images/team-polo.webp',
   alt: 'A BAM technician in a blue polo, standing in front of the company van.',
