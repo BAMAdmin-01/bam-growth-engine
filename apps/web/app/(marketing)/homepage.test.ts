@@ -129,6 +129,10 @@ describe('homepage layout', () => {
     expect(html).not.toContain('2026-12-01');
     expect(html).toContain('A CLEANER CAR. MORE TIME FOR YOU.');
     expect(html).toContain('BOOK IN MINUTES.');
+    expect(html).toContain(
+      'Walk out to a spotless vehicle—the remaining invoice is sent via text when the job is done.',
+    );
+    expect(html).not.toContain('Get back to a freshly detailed vehicle without interrupting your day.');
     expect(html).toContain('PROFESSIONAL DETAILING. WITHOUT THE GUESSWORK.');
     expect(html).toContain('Google review');
     expect(html).toContain('100+ 5-star Google reviews');
