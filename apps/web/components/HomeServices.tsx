@@ -66,6 +66,10 @@ function keyInclusions(service: (typeof services)[number]): string[] {
   return extras.length > 0 ? extras : service.inclusions.slice(0, 4);
 }
 
+function showsEveryInclusion(service: (typeof services)[number]): boolean {
+  return service.slug === 'essentials' || service.slug === 'interior';
+}
+
 export function HomeServices({ choice = null }: { choice?: PricingChoice | null }) {
   const [group, setGroup] = useState<Group>('full');
   const [open, setOpen] = useState<string | null>(null);
@@ -106,6 +110,7 @@ export function HomeServices({ choice = null }: { choice?: PricingChoice | null 
           const featured = service.slug === 'deluxe';
           const range = priceRange(service.prices);
           const expanded = open === service.slug;
+          const showAll = showsEveryInclusion(service);
           return (
             <li
               key={service.id}
@@ -146,7 +151,7 @@ export function HomeServices({ choice = null }: { choice?: PricingChoice | null 
                 {service.slug === 'bam-exterior' ? (
                   <li className="font-semibold text-ink">Everything in Deluxe Exterior +</li>
                 ) : null}
-                {(expanded ? service.inclusions : keyInclusions(service)).map((item) => (
+                {(expanded || showAll ? service.inclusions : keyInclusions(service)).map((item) => (
                   <li key={item} className="flex gap-2">
                     <span className="mt-0.5 text-pine" aria-hidden="true">
                       ✓
@@ -155,13 +160,15 @@ export function HomeServices({ choice = null }: { choice?: PricingChoice | null 
                   </li>
                 ))}
               </ul>
-              <button
-                type="button"
-                className="mt-3 text-left text-sm font-semibold text-pine underline"
-                onClick={() => setOpen(expanded ? null : service.slug)}
-              >
-                {expanded ? 'Hide full inclusions' : 'View full inclusions'}
-              </button>
+              {showAll ? null : (
+                <button
+                  type="button"
+                  className="mt-3 text-left text-sm font-semibold text-pine underline"
+                  onClick={() => setOpen(expanded ? null : service.slug)}
+                >
+                  {expanded ? 'Hide full inclusions' : 'View full inclusions'}
+                </button>
+              )}
               <AppLink
                 data-cta="book-service"
                 data-bam-client-nav="1"

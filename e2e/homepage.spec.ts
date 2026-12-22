@@ -56,6 +56,20 @@ test('the homepage shows the new layout, carousel, and booking links', async ({ 
   await expect(page.getByRole('heading', { name: 'Essentials Detail' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Deluxe Detail' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'BAM Detail' })).toBeVisible();
+  const essentials = page.locator('[data-service="essentials"]');
+  await expect(essentials.getByRole('button', { name: 'View full inclusions' })).toHaveCount(0);
+  for (const inclusion of [
+    'Hand wash, with wax on the paint',
+    'Wheels and tires cleaned',
+    'Tires dressed',
+    'Interior vacuum',
+    'Air blowout of cup holders and crevices',
+    'Dash, panels, and console cleaned',
+    'Windows inside and out',
+    'Door jambs cleaned',
+  ]) {
+    await expect(essentials.getByRole('listitem').filter({ hasText: inclusion })).toBeVisible();
+  }
   const deluxe = page.locator('[data-service="deluxe"]');
   await expect(deluxe.getByText('MOST POPULAR')).toBeVisible();
   await expect(deluxe.getByText('From $319')).toBeVisible();
@@ -93,6 +107,18 @@ test('the homepage shows the new layout, carousel, and booking links', async ({ 
   await page.getByRole('tab', { name: 'Interior Only' }).click();
   await expect(page.getByRole('heading', { name: 'Essentials Interior' })).toBeVisible();
   await expect(page.locator('[data-service="interior"]').getByText('for your 2022 BMW X5')).toBeVisible();
+  const essentialsInterior = page.locator('[data-service="interior"]');
+  await expect(essentialsInterior.getByRole('button', { name: 'View full inclusions' })).toHaveCount(0);
+  for (const inclusion of [
+    'Interior vacuum',
+    'Air blowout of cup holders and crevices',
+    'Dash, panels, and console cleaned',
+    'Interior windows cleaned',
+    'Door jambs cleaned',
+  ]) {
+    await expect(essentialsInterior.getByRole('listitem').filter({ hasText: inclusion })).toBeVisible();
+  }
+  await expect(page.locator('[data-service="interior-deluxe"]').getByRole('button', { name: 'View full inclusions' })).toBeVisible();
   await page.getByRole('tab', { name: 'Full Detail' }).click();
   await expect(deluxe.getByText('for your 2022 BMW X5')).toBeVisible();
   await page.getByRole('button', { name: 'Clear' }).click();

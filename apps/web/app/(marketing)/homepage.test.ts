@@ -98,6 +98,8 @@ describe('homepage layout', () => {
     expect(html).toContain('Cloth seats &amp; carpets shampooed');
     expect(html).toContain('Leather seats exfoliated');
     expect(html).toContain('Hand wash, with wax on the paint');
+    expect(html).toContain('Door jambs cleaned');
+    expect(html).toContain('Windows inside and out');
     expect(html).toContain('Single-step machine polish and paint enhancement');
     expect(html).toContain('Full interior steam clean &amp; cabin decontamination');
     expect(html).not.toContain('heated extraction');
