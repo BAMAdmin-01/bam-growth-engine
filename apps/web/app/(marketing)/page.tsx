@@ -162,7 +162,7 @@ export default function HomePage() {
               alt={bamHeroVanPhoto.alt}
               width={bamHeroVanPhoto.width}
               height={bamHeroVanPhoto.height}
-              className="aspect-[3/2] h-auto max-h-40 w-full rounded-3xl object-cover"
+              className="aspect-video h-auto w-full rounded-3xl object-cover object-center"
               sizes="100vw"
               priority
             />
