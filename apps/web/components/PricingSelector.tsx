@@ -134,6 +134,9 @@ export function PricingSelector({
           Enter your year, make, and model and every price updates to your vehicle. 25% deposit holds
           your time; the balance is electronically invoiced when the job is done.
         </p>
+        <p className="mt-3 text-sm font-semibold text-ink sm:text-base">
+          Prices shown are for cars. Standalone services start at $179.
+        </p>
       </div>
 
       <div className="relative mx-auto mt-6 max-w-2xl">

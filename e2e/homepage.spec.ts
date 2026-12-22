@@ -120,6 +120,25 @@ test('the homepage shows the new layout, carousel, and booking links', async ({ 
   await expect(page.getByRole('heading', { name: /We bring water, power, and equipment/i })).toBeVisible();
   await expect(page.getByRole('heading', { name: '24-hour satisfaction guarantee' })).toBeVisible();
 
+  await expect(page.getByText('Prices shown are for cars. Standalone services start at $179.')).toBeVisible();
+  const faqQuestions = [
+    'Which detailing service should I book?',
+    'Do I need to be home or provide anything?',
+    'How long does a detail take?',
+    'What areas do you serve?',
+    'What happens if it rains?',
+    'Is a deposit required to book?',
+    "What if I'm not satisfied with my detail?",
+  ];
+  for (const question of faqQuestions) {
+    await expect(page.getByText(question, { exact: true })).toBeVisible();
+  }
+  await expect(page.getByText('Do you remove pet hair?')).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Get Pricing & Availability' })).toHaveAttribute(
+    'href',
+    '/book',
+  );
+
   await expect(page.getByRole('heading', { name: /What customers wrote/i })).toBeVisible();
   await expect(page.getByText('100+ 5-star Google reviews.', { exact: true })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Read all on Google →' })).toHaveAttribute(

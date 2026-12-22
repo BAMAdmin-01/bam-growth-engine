@@ -16,7 +16,7 @@ import {
   techBlackwingPhoto,
   visitPhotos,
 } from '@/content/photos';
-import { faqs } from '@/content/faq';
+import { homepageFaqs } from '@/content/faq';
 import { googleReviewCountPhrase, googleReviewLink, homepageReviews } from '@bam/db/reviews';
 import { serviceAreaPages } from '@/content/service-area-pages';
 import { faqSchema, localBusiness } from '@/lib/schema';
@@ -72,7 +72,7 @@ export default function HomePage() {
   return (
     <main id="content">
       <JsonLd data={localBusiness()} />
-      <JsonLd data={faqSchema(faqs)} />
+      <JsonLd data={faqSchema(homepageFaqs)} />
 
       <section data-section="lure" className="bg-cream px-4 pb-5 pt-4 md:pb-16 md:pt-14">
         <div className="mx-auto flex max-w-[1100px] flex-col items-center text-center">
@@ -287,7 +287,10 @@ export default function HomePage() {
             subtitle="Deposit, weather, and what the visit includes."
           />
           <div className="mt-8">
-            <FaqAccordion items={faqs} />
+            <FaqAccordion items={homepageFaqs} />
+          </div>
+          <div className="mt-8 flex justify-center">
+            <BookNow tone="yellow" label="Get Pricing & Availability" />
           </div>
         </div>
       </section>

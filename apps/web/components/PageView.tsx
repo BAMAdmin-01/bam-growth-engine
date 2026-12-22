@@ -167,6 +167,14 @@ export function PageView({ path }: { path: string }) {
             text={group === 'interior' ? reviewLines.stains.text : reviewLines.results.text}
           />
         </div>
+        {group === 'interior' ? (
+          <div className="mt-6">
+            <h2 className="font-serif text-2xl uppercase">Do you remove pet hair?</h2>
+            <p className="mt-2 text-sm leading-relaxed text-ink/80">
+              Yes, as an add-on when the cabin needs it. It is not included in Essentials or Deluxe.
+            </p>
+          </div>
+        ) : null}
         {path === '/exterior-detailing' ? (
           <p className="text-sm">
             Exterior Essentials is not available to book online. Call if that is the visit you want.
