@@ -159,6 +159,16 @@ export function BeforeAfter({
             width={pair.after.width}
             height={pair.after.height}
             className="pointer-events-none absolute inset-0 h-full w-full object-contain"
+            style={
+              pair.alignAfter
+                ? {
+                    transformOrigin: '0 0',
+                    transform: `matrix(${pair.alignAfter.a}, ${pair.alignAfter.c}, ${pair.alignAfter.b}, ${pair.alignAfter.d}, 0, 0)`,
+                    left: `${pair.alignAfter.tx * 100}%`,
+                    top: `${pair.alignAfter.ty * 100}%`,
+                  }
+                : undefined
+            }
             sizes="(max-width: 768px) 100vw, 480px"
             draggable={false}
             priority
@@ -206,8 +216,7 @@ export function BeforeAfter({
         <p className="text-sm leading-relaxed">
           <span className="font-semibold">{pair.vehicle}</span>
           <span className={tone === 'dark' ? 'text-paper/80' : 'text-ink/70'}>
-            {' '}
-            · {pair.service} · {pair.area}
+            {pair.service ? ` · ${pair.service}` : ''} · {pair.area}
           </span>
         </p>
         <p className={`text-sm font-semibold ${tone === 'dark' ? 'text-[#FFF212]' : 'text-pine'}`}>

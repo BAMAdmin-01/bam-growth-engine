@@ -19,6 +19,20 @@ test('full detailing landing page prices, inclusions, and booking carry through'
   await expect(page.getByRole('heading', { name: 'Essentials Detail' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Deluxe Detail' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'BAM Detail' })).toBeVisible();
+  const results = page.locator('#results');
+  await expect(results.getByText('1 of 4')).toBeVisible();
+  await expect(results.getByRole('slider')).toHaveAttribute(
+    'aria-label',
+    'Compare before and after: Range Rover, Driver seat & floor',
+  );
+  await expect(results.locator('[data-ba-before]')).toHaveAttribute('src', /range-rover-interior-before/);
+  await expect(results.locator('[data-ba-after]')).toHaveAttribute('src', /range-rover-interior-after/);
+  await expect
+    .poll(async () => results.locator('[data-ba-before]').evaluate((image: HTMLImageElement) => image.naturalWidth))
+    .toBeGreaterThan(0);
+  await expect
+    .poll(async () => results.locator('[data-ba-after]').evaluate((image: HTMLImageElement) => image.naturalWidth))
+    .toBeGreaterThan(0);
   const interiorPhoto = page.locator('[data-section="professional_detailing"] [data-photo="bmw-red-leather-interior"]');
   await expect(interiorPhoto).toBeVisible();
   await expect(interiorPhoto).toHaveAttribute('src', /bmw-red-leather-interior/);

@@ -14,7 +14,7 @@ import { JsonLd } from '@/components/JsonLd';
 import { ReviewCarousel } from '@/components/ReviewCarousel';
 import { SeePricing } from '@/components/SeePricing';
 import { ServicePricingBoard } from '@/components/ServicePricingBoard';
-import { beforeAfterPairs } from '@/content/before-after-pairs';
+import { fullDetailingBeforeAfterPairs } from '@/content/before-after-pairs';
 import { fullDetailingFaqs } from '@/content/faq';
 import { bamHeroVanPhoto, bmwRedLeatherInteriorPhoto } from '@/content/photos';
 import { ctaClass } from '@/lib/cta-styles';
@@ -138,7 +138,7 @@ export function FullDetailingLanding() {
             </h2>
           </div>
           <div id="results" className="mt-6">
-            <BeforeAfter pairs={beforeAfterPairs} tone="dark" />
+            <BeforeAfter pairs={fullDetailingBeforeAfterPairs} tone="dark" />
           </div>
           <div className="mt-6 flex justify-center">
             <BookCta

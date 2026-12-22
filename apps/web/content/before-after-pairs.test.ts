@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { beforeAfterPairs } from './before-after-pairs';
+import { beforeAfterPairs, fullDetailingBeforeAfterPairs } from './before-after-pairs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const imageDir = resolve(root, 'public/images/before-after');
@@ -40,5 +40,20 @@ describe('before and after pairs', () => {
     for (const file of kept) expect(files).toContain(file);
     const source = readFileSync(resolve(root, 'content/before-after-pairs.ts'), 'utf8');
     expect(source).not.toMatch(/urable|job number/i);
+  });
+
+  it('leads the Full Detailing page with the Range Rover pair and keeps the homepage pairs', () => {
+    expect(fullDetailingBeforeAfterPairs.map((pair) => pair.id)).toEqual([
+      'range-rover-interior',
+      'tacoma-passenger-dash',
+      'tacoma-rear-seats',
+      'silverado-04',
+    ]);
+    const rangeRover = fullDetailingBeforeAfterPairs[0];
+    expect(rangeRover?.service).toBeNull();
+    expect(existsSync(resolve(root, 'public', rangeRover?.before.src.slice(1) ?? ''))).toBe(true);
+    expect(existsSync(resolve(root, 'public', rangeRover?.after.src.slice(1) ?? ''))).toBe(true);
+    expect(existsSync(resolve(root, 'public/images/range-rover-interior-before.jpg'))).toBe(true);
+    expect(existsSync(resolve(root, 'public/images/range-rover-interior-after.jpg'))).toBe(true);
   });
 });

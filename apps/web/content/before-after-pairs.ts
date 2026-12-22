@@ -1,4 +1,4 @@
-export type BeforeAfterVehicleId = '2018-chevrolet-silverado' | '2023-toyota-tacoma';
+export type BeforeAfterVehicleId = '2018-chevrolet-silverado' | '2023-toyota-tacoma' | 'range-rover';
 
 export interface BeforeAfterImage {
   src: string;
@@ -7,15 +7,26 @@ export interface BeforeAfterImage {
   height: 1600;
 }
 
+/** Maps the after photo onto the before photo. Translations are fractions of the frame. */
+export interface BeforeAfterAlign {
+  a: number;
+  b: number;
+  c: number;
+  d: number;
+  tx: number;
+  ty: number;
+}
+
 export interface BeforeAfterPair {
   id: string;
   vehicleId: BeforeAfterVehicleId;
-  vehicle: '2018 Chevrolet Silverado' | '2023 Toyota Tacoma';
-  service: 'Deluxe Interior';
+  vehicle: string;
+  service: string | null;
   area: string;
   tab: string;
   before: BeforeAfterImage;
   after: BeforeAfterImage;
+  alignAfter?: BeforeAfterAlign;
 }
 
 const vehicles = {
@@ -25,7 +36,7 @@ const vehicles = {
 
 function pair(
   id: string,
-  vehicleId: BeforeAfterVehicleId,
+  vehicleId: keyof typeof vehicles,
   area: string,
   tab: string,
 ): BeforeAfterPair {
@@ -58,4 +69,37 @@ export const beforeAfterPairs: BeforeAfterPair[] = [
   pair('tacoma-passenger-dash', '2023-toyota-tacoma', 'Passenger dash & floor', 'Dash & passenger'),
   pair('tacoma-rear-seats', '2023-toyota-tacoma', 'Rear seats & floor', 'Rear seats'),
   pair('silverado-04', '2018-chevrolet-silverado', 'Driver seat', 'Driver seat'),
+];
+
+/** Full Detailing page only. The Range Rover pair leads; homepage pairs stay unchanged. */
+export const fullDetailingBeforeAfterPairs: BeforeAfterPair[] = [
+  {
+    id: 'range-rover-interior',
+    vehicleId: 'range-rover',
+    vehicle: 'Range Rover',
+    service: null,
+    area: 'Driver seat & floor',
+    tab: 'Driver seat',
+    before: {
+      src: '/images/range-rover-interior-before.webp',
+      alt: 'Range Rover driver seat and floor before detailing, with a muddy mat and dusty sill.',
+      width: 1200,
+      height: 1600,
+    },
+    after: {
+      src: '/images/range-rover-interior-after.webp',
+      alt: 'The same Range Rover driver seat and floor after detailing, with a clean mat and sill.',
+      width: 1200,
+      height: 1600,
+    },
+    alignAfter: {
+      a: 1.43846,
+      b: -0.04756,
+      c: 0.04756,
+      d: 1.43846,
+      tx: -0.11664,
+      ty: -0.31741,
+    },
+  },
+  ...beforeAfterPairs,
 ];
