@@ -10,6 +10,7 @@ import { AttributionCapture } from '@/components/AttributionCapture';
 import { AnnouncementBar } from '@/components/AnnouncementBar';
 import { GuaranteeStrip, StickyTopStrips } from '@/components/StickyTopStrips';
 import { SiteFooter, SiteHeader, StagingBanner } from '@/components/chrome';
+import { NavigationClient } from '@/components/NavigationClient';
 import { SiteFrame } from '@/components/SiteFrame';
 import { isProduction } from '@/lib/env';
 import { resolveGtm } from '@/lib/gtm';
@@ -50,6 +51,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Script id="bam-announce-dismiss" strategy="beforeInteractive">
           {`try{if(sessionStorage.getItem('bam-gift-announcement-dismissed')==='1')document.documentElement.setAttribute('data-bam-announce','off')}catch(e){}`}
         </Script>
+        <NavigationClient />
         <StagingBanner show={!isProduction()} />
         <SiteFrame
           header={

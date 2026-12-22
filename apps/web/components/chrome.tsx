@@ -1,10 +1,12 @@
 'use client';
 
 import Image from 'next/image';
+import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 import { business } from '@bam/db/catalog';
 import { GoogleRatingLink } from '@/components/Reviews';
-import { pillClass, pillGhostClass } from '@/components/design';
+import { AppLink } from '@/components/AppLink';
+import { pillClass } from '@/components/design';
 const links = [
   { href: '/car-detailing', label: 'Full' },
   { href: '/interior-detailing', label: 'Interior' },
@@ -19,9 +21,9 @@ const links = [
 export function SiteHeader({ phoneDisplay, phoneTel }: { phoneDisplay: string; phoneTel: string }) {
   const [open, setOpen] = useState(false);
   return (
-    <header className="bg-cream">
+    <header className="bg-cream md:sticky md:top-0 md:z-40">
       <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-2 md:py-3">
-        <a href="/" className="min-w-0">
+        <AppLink href="/" data-bam-client-nav="1" className="min-w-0">
           <Image
             src="/brand/logo-mark.webp"
             alt="BAM Mobile Detailing"
@@ -29,7 +31,7 @@ export function SiteHeader({ phoneDisplay, phoneTel }: { phoneDisplay: string; p
             height={48}
             priority
           />
-        </a>
+        </AppLink>
         <nav
           className="hidden flex-wrap items-center justify-end gap-x-4 gap-y-2 text-sm md:flex"
           aria-label="Primary"
@@ -37,16 +39,24 @@ export function SiteHeader({ phoneDisplay, phoneTel }: { phoneDisplay: string; p
           {links
             .filter((link) => link.href !== '/gift-cards')
             .map((link) => (
-              <a key={link.href} href={link.href} className="text-ink">
+              <AppLink key={link.href} href={link.href} data-bam-client-nav="1" className="text-ink">
                 {link.label}
-              </a>
+              </AppLink>
             ))}
           <a href={`tel:${phoneTel}`} className="text-ink">
             {phoneDisplay}
           </a>
-          <a className={pillGhostClass} href="/gift-cards">
+          <AppLink className="text-ink" href="/gift-cards" data-bam-client-nav="1">
             Gift cards
-          </a>
+          </AppLink>
+          <AppLink
+            className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#FFF212] px-5 text-sm font-semibold text-ink"
+            href="/book"
+            data-cta="book"
+            data-bam-client-nav="1"
+          >
+            Get Pricing & Availability
+          </AppLink>
         </nav>
         <button
           type="button"
@@ -72,13 +82,14 @@ export function SiteHeader({ phoneDisplay, phoneTel }: { phoneDisplay: string; p
           <ul className="grid gap-1">
             {links.map((link) => (
               <li key={link.href}>
-                <a
+                <AppLink
                   href={link.href}
+                  data-bam-client-nav="1"
                   className="block rounded-xl px-2 py-3 text-lg text-pine"
                   onClick={() => setOpen(false)}
                 >
                   {link.label}
-                </a>
+                </AppLink>
               </li>
             ))}
             <li>
@@ -87,14 +98,24 @@ export function SiteHeader({ phoneDisplay, phoneTel }: { phoneDisplay: string; p
               </a>
             </li>
             <li>
-              <a href="/#pricing" className="block rounded-xl px-2 py-3 text-lg text-pine">
+              <AppLink
+                href="/#pricing"
+                data-bam-client-nav="1"
+                className="block rounded-xl px-2 py-3 text-lg text-pine"
+                onClick={() => setOpen(false)}
+              >
                 See pricing
-              </a>
+              </AppLink>
             </li>
             <li>
-              <a href="/book" className={`${pillClass} mt-2 w-full`}>
-                Book now
-              </a>
+              <AppLink
+                href="/book"
+                data-bam-client-nav="1"
+                className="mt-2 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[#FFF212] px-6 text-sm font-semibold text-ink"
+                onClick={() => setOpen(false)}
+              >
+                Get Pricing & Availability
+              </AppLink>
             </li>
           </ul>
         </nav>
@@ -143,44 +164,39 @@ export function SiteFooter({
           <p className="font-semibold">Visit</p>
           <ul className="mt-2 space-y-1">
             <li>
-              <a className="underline" href="/car-detailing">
+              <AppLink className="underline" href="/car-detailing" data-bam-client-nav="1">
                 Full detailing
-              </a>
+              </AppLink>
             </li>
             <li>
-              <a className="underline" href="/interior-detailing">
+              <AppLink className="underline" href="/interior-detailing" data-bam-client-nav="1">
                 Interior detailing
-              </a>
+              </AppLink>
             </li>
             <li>
-              <a className="underline" href="/exterior-detailing">
+              <AppLink className="underline" href="/exterior-detailing" data-bam-client-nav="1">
                 Exterior detailing
-              </a>
+              </AppLink>
             </li>
             <li>
-              <a className="underline" href="/maintenance-detailing">
-                Maintenance
-              </a>
-            </li>
-            <li>
-              <a className="underline" href="/gift-cards">
+              <AppLink className="underline" href="/gift-cards" data-bam-client-nav="1">
                 Gift cards
-              </a>
+              </AppLink>
             </li>
             <li>
-              <a className="underline" href="/service-areas">
+              <AppLink className="underline" href="/service-areas" data-bam-client-nav="1">
                 Service area
-              </a>
+              </AppLink>
             </li>
             <li>
-              <a className="underline" href="/faq">
+              <AppLink className="underline" href="/faq" data-bam-client-nav="1">
                 FAQ
-              </a>
+              </AppLink>
             </li>
             <li>
-              <a className="underline" href="/contact-us">
+              <AppLink className="underline" href="/contact-us" data-bam-client-nav="1">
                 Contact
-              </a>
+              </AppLink>
             </li>
           </ul>
         </div>
@@ -188,24 +204,24 @@ export function SiteFooter({
           <p className="font-semibold">Policies</p>
           <ul className="mt-2 space-y-1">
             <li>
-              <a className="underline" href="/privacy-policy">
+              <AppLink className="underline" href="/privacy-policy" data-bam-client-nav="1">
                 Privacy
-              </a>
+              </AppLink>
             </li>
             <li>
-              <a className="underline" href="/terms-of-service">
+              <AppLink className="underline" href="/terms-of-service" data-bam-client-nav="1">
                 Terms
-              </a>
+              </AppLink>
             </li>
             <li>
-              <a className="underline" href="/cancellation-policy">
+              <AppLink className="underline" href="/cancellation-policy" data-bam-client-nav="1">
                 Cancellation
-              </a>
+              </AppLink>
             </li>
             <li>
-              <a className="underline" href="/accessibility">
+              <AppLink className="underline" href="/accessibility" data-bam-client-nav="1">
                 Accessibility
-              </a>
+              </AppLink>
             </li>
           </ul>
         </div>
@@ -224,6 +240,8 @@ export function StagingBanner({ show }: { show: boolean }) {
 }
 
 export function MobileBookBar() {
+  const path = usePathname();
+  if (path === '/book' || path.startsWith('/gift-cards') || path.startsWith('/admin')) return null;
   return (
     <div className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-3 border-t border-line bg-paper px-4 py-3 shadow-[0_-8px_24px_rgba(32,32,32,0.06)] md:hidden">
       <a
@@ -231,11 +249,11 @@ export function MobileBookBar() {
         href={`tel:${business.phoneTel}`}
         className="text-sm font-semibold text-ink"
       >
-        Call
+        Call Us
       </a>
-      <a data-cta="sticky-book" href="/book" className={`${pillClass} flex-1`}>
-        Book now
-      </a>
+      <AppLink data-cta="sticky-book" data-bam-client-nav="1" href="/book" className={`${pillClass} flex-1`}>
+        Pricing & Availability
+      </AppLink>
     </div>
   );
 }

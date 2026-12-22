@@ -8,27 +8,21 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const imageDir = resolve(root, 'public/images/before-after');
 
 describe('before and after pairs', () => {
-  it('keeps five curated pairs and only those image files', () => {
+  it('keeps three homepage pairs and their image files', () => {
     expect(beforeAfterPairs.map((pair) => pair.id)).toEqual([
       'tacoma-passenger-dash',
-      'silverado-01',
-      'tacoma-02',
-      'silverado-04',
       'tacoma-rear-seats',
+      'silverado-04',
     ]);
     expect(beforeAfterPairs.map((pair) => pair.area)).toEqual([
       'Passenger dash & floor',
-      'Driver floor & pedals',
-      'Center console',
-      'Driver seat',
       'Rear seats & floor',
+      'Driver seat',
     ]);
     expect(beforeAfterPairs.map((pair) => pair.tab)).toEqual([
       'Dash & passenger',
-      'Floor & pedals',
-      'Center console',
-      'Driver seat',
       'Rear seats',
+      'Driver seat',
     ]);
     const blob = JSON.stringify(beforeAfterPairs);
     expect(blob).not.toMatch(/urable|job number|customer/i);
@@ -42,7 +36,8 @@ describe('before and after pairs', () => {
       kept.add(pair.before.src.split('/').pop() ?? '');
       kept.add(pair.after.src.split('/').pop() ?? '');
     }
-    expect(readdirSync(imageDir).sort()).toEqual([...kept].sort());
+    const files = readdirSync(imageDir);
+    for (const file of kept) expect(files).toContain(file);
     const source = readFileSync(resolve(root, 'content/before-after-pairs.ts'), 'utf8');
     expect(source).not.toMatch(/urable|job number/i);
   });

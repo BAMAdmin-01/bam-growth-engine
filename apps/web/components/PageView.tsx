@@ -3,7 +3,6 @@ import {
   business,
   formatFromPrice,
   lowestPriceCents,
-  maintenancePlans,
   policies,
   services,
   sizeClasses,
@@ -99,6 +98,10 @@ export function PageView({ path }: { path: string }) {
           Machine polishing is part of the BAM detail and BAM exterior services. A separate ceramic
           coating that lasts for years is not on the menu. Fleet work is arranged by phone.
         </p>
+        <p>
+          Need pet hair removal, stain treatment, odor removal or additional protection? Customize
+          your detail during booking.
+        </p>
       </Shell>
     );
   }
@@ -175,6 +178,10 @@ export function PageView({ path }: { path: string }) {
             </p>
           </div>
         ) : null}
+        <p className="text-sm leading-relaxed text-ink/80">
+          Need pet hair removal, stain treatment, odor removal or additional protection? Customize
+          your detail during booking.
+        </p>
         {path === '/exterior-detailing' ? (
           <p className="text-sm">
             Exterior Essentials is not available to book online. Call if that is the visit you want.
@@ -201,26 +208,8 @@ export function PageView({ path }: { path: string }) {
 
   if (path === '/maintenance-detailing') {
     return (
-      <Shell kicker="Memberships" title={meta.title} lede={meta.description}>
-        <ul className="grid gap-3">
-          {maintenancePlans.map((plan) => (
-            <li key={plan.id} className={cardClass} data-section="result">
-              <h2 className="font-serif text-2xl uppercase">{plan.name}</h2>
-              <p className="mt-1 font-semibold">From ${(plan.amountCents / 100).toFixed(2)}</p>
-              <p className="mt-1 text-sm">
-                {plan.durationLabel}. {plan.frequency}.
-              </p>
-              <ul className="mt-2 list-disc pl-5 text-sm">
-                {plan.inclusions.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-              <p className="mt-2 text-sm">
-                This is a starting price and is not in online booking yet. Call to set it up.
-              </p>
-            </li>
-          ))}
-        </ul>
+      <Shell kicker="Maintenance" title={meta.title} lede="Maintenance plans are not listed on this site yet.">
+        <p>Call {business.phoneDisplay} if you want a repeat visit. Online booking is for single details.</p>
       </Shell>
     );
   }
@@ -234,7 +223,7 @@ export function PageView({ path }: { path: string }) {
     );
   }
 
-  if (path === '/service-areas') {
+  if (path === '/service-areas' || path === '/service-area') {
     return (
       <Shell kicker="Service area" title="Where we come to you" lede={policies.serviceArea}>
         <Image

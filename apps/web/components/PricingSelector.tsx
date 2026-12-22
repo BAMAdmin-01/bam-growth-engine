@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import type { SizeClassId } from '@bam/booking-core/quote';
+import { formatPrice, startingAtCents } from '@bam/db/catalog';
 import {
   choiceFromHit,
   choiceFromSize,
@@ -38,6 +39,11 @@ export function PricingSelector({
       inputRef.current?.focus();
     }
   }, []);
+
+  useEffect(() => {
+    if (!choice) return;
+    if (choice.make && choice.model) setQuery(choice.label);
+  }, [choice]);
 
   useEffect(() => {
     const { year, text } = parseVehicleQuery(query);
@@ -135,7 +141,8 @@ export function PricingSelector({
           your time; the balance is electronically invoiced when the job is done.
         </p>
         <p className="mt-3 text-sm font-semibold text-ink sm:text-base">
-          Prices shown are for cars. Standalone services start at $179.
+          Prices shown are for cars. Standalone services start at{' '}
+          {formatPrice(startingAtCents).replace(/\.00$/, '')}.
         </p>
       </div>
 

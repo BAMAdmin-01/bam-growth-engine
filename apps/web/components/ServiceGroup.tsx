@@ -5,6 +5,7 @@ import {
   lowestPriceCents,
   policies,
   services,
+  serviceDurationLabel,
   sizeClasses,
   type ServiceOffer,
 } from '@bam/db/catalog';
@@ -61,7 +62,7 @@ export function ServiceGroup({ group }: { group: 'full' | 'interior' | 'exterior
                 <td className="p-3 font-semibold">
                   {formatFromPrice(lowestPriceCents(service.prices))}
                 </td>
-                <td className="p-3">{service.durationLabel}</td>
+                <td className="p-3">{serviceDurationLabel(service.slug)}</td>
                 <td className="p-3">{service.audience}</td>
               </tr>
             ))}
@@ -92,7 +93,7 @@ function ServiceBlock({ service }: { service: ServiceOffer }) {
         {formatFromPrice(lowestPriceCents(service.prices))}
       </p>
       <p className="mt-1 text-sm">
-        {service.durationLabel.replace('hours', 'hr').replace('hour', 'hr')} · We come to you
+        {serviceDurationLabel(service.slug)} · We come to you
       </p>
       <p className="mt-2 text-sm">{service.summary}</p>
       <ul className="mt-4 grid gap-2 text-sm">
@@ -119,7 +120,7 @@ function ServiceBlock({ service }: { service: ServiceOffer }) {
           How it works
         </summary>
         <p className="mt-1 text-sm">
-          {service.result} {service.durationLabel}. {policies.home} {policies.water}
+          {service.result} {serviceDurationLabel(service.slug)}. {policies.home} {policies.water}
           {polish ? ` ${policies.polishWeather}` : ''}
         </p>
       </details>
@@ -138,6 +139,7 @@ function ServiceBlock({ service }: { service: ServiceOffer }) {
           </tbody>
         </table>
       </details>
+      <p className="mt-3 text-sm text-ink/70">{policies.headliner}</p>
       <a
         data-cta="book-service"
         data-service={service.slug}

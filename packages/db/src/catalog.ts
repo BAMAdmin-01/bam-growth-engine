@@ -18,6 +18,7 @@ export {
 export type { ServiceOffer } from './offers';
 export {
   realtimeWindowsForDuration,
+  serviceDurationLabel,
   serviceDurationMatrix,
   serviceDurationMatrixCsv,
   visitDurationMinutes,
@@ -244,7 +245,7 @@ export const policies = {
     'That ZIP is outside the list we have so far. We will confirm we can reach you before the visit.',
   veterans: 'Military and first responder discounts are available. Ask when you book.',
   giftCards:
-    'Gift cards never expire and can be used toward any detailing service. Buy one on this site. There is no bonus and no sale price.',
+    'Gift cards never expire and can be used toward any detailing service. Buy one on this site.',
   guarantee:
     'We stand behind our work. If you have a concern about the quality of your service, contact us within 24 hours of completion and we’ll address it and make it right.',
   community:

@@ -2,22 +2,26 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import { business, policies } from '@bam/db/catalog';
 import { JsonLd } from '@/components/JsonLd';
-import { ReviewCarousel } from '@/components/ReviewCarousel';
 import { BeforeAfter } from '@/components/BeforeAfter';
 import { beforeAfterPairs } from '@/content/before-after-pairs';
+import { AppLink } from '@/components/AppLink';
 import { BookNow } from '@/components/BookNow';
 import { FaqAccordion } from '@/components/FaqAccordion';
 import { PricingBoard } from '@/components/PricingBoard';
 import { SeePricing } from '@/components/SeePricing';
-import { PhotoCarousel } from '@/components/PhotoCarousel';
+import { ZipChecker } from '@/components/ZipChecker';
 import {
   hellcatAndVanPhoto,
   hellcatWidebodyPhoto,
   techBlackwingPhoto,
-  visitPhotos,
 } from '@/content/photos';
 import { homepageFaqs } from '@/content/faq';
-import { googleReviewCountPhrase, googleReviewLink, homepageReviews } from '@bam/db/reviews';
+import {
+  googleRatingValue,
+  googleReviewCountPhrase,
+  googleReviewLink,
+  homepageReviews,
+} from '@bam/db/reviews';
 import { serviceAreaPages } from '@/content/service-area-pages';
 import { faqSchema, localBusiness } from '@/lib/schema';
 
@@ -34,37 +38,96 @@ const heroStats = [
   { value: 'IDA', label: 'certified & insured' },
 ] as const;
 
+const neighborhoodNames = [
+  'Chevy Chase',
+  'Beaumont',
+  'Hamburg',
+  'Andover',
+  'Hartland',
+  'Lansdowne',
+  'Palomar',
+  'Masterson Station',
+  'Kenwick',
+  'Ashland Park',
+  'Firebrook',
+  'Downtown Lexington',
+];
+
+const surroundingNames = [
+  'Nicholasville',
+  'Georgetown',
+  'Richmond',
+  'Winchester',
+  'Versailles',
+  'Wilmore',
+  'Midway',
+  'Paris',
+  'Mount Sterling',
+];
+
+const homepageReviewCards = [
+  homepageReviews.find((review) => review.author === 'Manny G.'),
+  homepageReviews.find((review) => review.author === 'Angelina D.'),
+  homepageReviews.find((review) => review.author === 'Henry J.'),
+].filter((review) => review != null);
+
 function SectionHeader({
   eyebrow,
   title,
   subtitle,
   tone = 'light',
 }: {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
-  subtitle: string;
+  subtitle?: string;
   tone?: 'light' | 'dark';
 }) {
   return (
     <div className="mx-auto max-w-2xl text-center">
-      <p
-        className={`text-xs font-semibold uppercase tracking-[0.18em] ${
-          tone === 'dark' ? 'text-[#FFF212]' : 'text-pine'
-        }`}
-      >
-        {eyebrow}
-      </p>
+      {eyebrow ? (
+        <p
+          className={`text-xs font-semibold uppercase tracking-[0.18em] ${
+            tone === 'dark' ? 'text-[#FFF212]' : 'text-pine'
+          }`}
+        >
+          {eyebrow}
+        </p>
+      ) : null}
       <h2
-        className={`mt-2 font-serif text-3xl uppercase leading-none sm:mt-3 sm:text-5xl ${
+        className={`mt-2 font-serif text-3xl uppercase leading-none sm:text-5xl ${
           tone === 'dark' ? 'text-paper' : 'text-brand'
         }`}
       >
         {title}
       </h2>
-      <p className={`mt-3 text-sm leading-relaxed sm:mt-4 sm:text-base ${tone === 'dark' ? 'text-paper/85' : 'text-ink/80'}`}>
-        {subtitle}
-      </p>
+      {subtitle ? (
+        <p className={`mt-3 text-sm leading-relaxed sm:text-base ${tone === 'dark' ? 'text-paper/85' : 'text-ink/80'}`}>
+          {subtitle}
+        </p>
+      ) : null}
     </div>
+  );
+}
+
+function AreaBubbles({ names }: { names: string[] }) {
+  return (
+    <ul className="mt-3 flex flex-wrap justify-center gap-2">
+      {names.map((name) => {
+        const area = serviceAreaPages.find((page) => page.name === name);
+        if (!area) return null;
+        return (
+          <li key={area.slug}>
+            <AppLink
+              href={`/service-areas/${area.slug}`}
+              data-bam-client-nav="1"
+              className="inline-flex min-h-11 items-center rounded-full border border-line bg-paper px-4 text-sm font-semibold text-ink"
+            >
+              {area.name}
+            </AppLink>
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 
@@ -74,7 +137,7 @@ export default function HomePage() {
       <JsonLd data={localBusiness()} />
       <JsonLd data={faqSchema(homepageFaqs)} />
 
-      <section data-section="lure" className="bg-cream px-4 pb-5 pt-4 md:pb-16 md:pt-14">
+      <section data-section="lure" className="bg-cream px-4 pb-5 pt-4 md:pb-12 md:pt-12">
         <div className="mx-auto flex max-w-[1100px] flex-col items-center text-center">
           <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-pine sm:text-xs sm:tracking-[0.18em]">
             Mobile car detailing in{' '}
@@ -89,8 +152,8 @@ export default function HomePage() {
             Book online in minutes. Our trained tech comes to you with water, power, and
             equipment—you don&apos;t even need to be home.
           </p>
-          <div className="mt-4 grid w-full max-w-md grid-cols-2 gap-2 sm:mt-7 sm:gap-3">
-            <BookNow tone="yellow" className="w-full px-3" />
+          <div className="mt-4 grid w-full max-w-md grid-cols-2 gap-2 sm:mt-6 sm:gap-3">
+            <BookNow tone="yellow" label="Get Pricing & Availability" className="w-full px-3" />
             <SeePricing className="inline-flex min-h-12 items-center justify-center rounded-full border border-pine bg-transparent px-3 text-sm font-semibold text-pine" />
           </div>
           <div
@@ -127,50 +190,72 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="bg-pine px-4 py-8 text-paper md:py-24">
+      <section className="bg-pine px-4 py-8 text-paper md:py-16">
         <div className="mx-auto max-w-5xl">
-          <SectionHeader
-            tone="dark"
-            eyebrow="Results"
-            title="Work from real visits"
-            subtitle="Drag the slider. Each pair is the same spot, before and after."
-          />
-          <div id="results" className="mt-6 md:mt-10">
+          <SectionHeader tone="dark" title="REAL CARS. REAL RESULTS." />
+          <div id="results" className="mt-6">
             <BeforeAfter pairs={beforeAfterPairs} tone="dark" />
           </div>
-          <div className="mt-8 flex justify-center">
-            <BookNow tone="yellow" />
-          </div>
         </div>
       </section>
 
-      <section id="services" className="bg-paper px-4 py-10 md:py-24">
+      <section id="services" className="bg-paper px-4 py-8 md:py-16">
         <div className="mx-auto max-w-5xl">
           <PricingBoard />
+          <p className="mx-auto mt-6 max-w-2xl text-center text-sm leading-relaxed text-ink/70">
+            {policies.headliner}
+          </p>
         </div>
       </section>
 
-      <section data-section="ease" className="bg-pine px-4 py-10 text-paper md:py-24">
+      <section data-section="social-proof" className="bg-cream px-4 py-8 md:py-16">
         <div className="mx-auto max-w-5xl">
-          <SectionHeader
-            tone="dark"
-            eyebrow="How it works"
-            title="Three steps. Then your day continues."
-            subtitle="Book online, and we come to your home or workplace."
-          />
-          <ol className="mt-8 grid gap-6 md:mt-12 md:grid-cols-3 md:gap-8">
+          <SectionHeader title="TRUSTED BY CENTRAL KENTUCKY." />
+          <p className="mt-3 text-center text-sm font-semibold text-ink">
+            {googleRatingValue.toFixed(1)} · {googleReviewCountPhrase()}
+          </p>
+          <ul className="mt-6 grid gap-4 md:grid-cols-3">
+            {homepageReviewCards.map((review) => (
+              <li key={review.author} className="rounded-3xl border border-line bg-paper px-4 py-5">
+                <p className="text-sm tracking-wide text-[#FFF212]" aria-label="5 out of 5 stars">
+                  ★★★★★
+                </p>
+                <p className="mt-3 text-sm leading-relaxed text-ink/85">{review.text}</p>
+                <p className="mt-4 text-sm font-semibold">{review.author}</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-pine">Google review</p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 text-center">
+            <a
+              className="text-sm font-semibold text-pine underline"
+              href={googleReviewLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cta="google-reviews"
+            >
+              Read all on Google →
+            </a>
+          </p>
+        </div>
+      </section>
+
+      <section data-section="ease" className="bg-pine px-4 py-8 text-paper md:py-16">
+        <div className="mx-auto max-w-5xl">
+          <SectionHeader tone="dark" title="THREE STEPS. THEN YOUR DAY CONTINUES." />
+          <ol className="mt-8 grid gap-6 md:grid-cols-3 md:gap-8">
             {[
               {
-                title: 'Book online.',
-                body: 'Start with the ZIP, then the vehicle and the service, then a time. The price is on the screen before you pay the deposit.',
+                title: 'BOOK IN MINUTES.',
+                body: 'Choose your vehicle, service and appointment time. Reserve with a 25% deposit.',
               },
               {
-                title: 'We come to you.',
-                body: 'Home or work. The van carries water, power, and the equipment, so you do not set anything up.',
+                title: 'WE COME TO YOU.',
+                body: 'Home or work, we bring our own water, power and professional equipment.',
               },
               {
-                title: 'Enjoy the car.',
-                body: 'We finish the service and send the invoice electronically.',
+                title: 'ENJOY THE RESULTS.',
+                body: 'Get back to a freshly detailed vehicle without interrupting your day.',
               },
             ].map((step, index) => (
               <li key={step.title} className="text-center">
@@ -182,23 +267,13 @@ export default function HomePage() {
               </li>
             ))}
           </ol>
-          <p className="mx-auto mt-8 max-w-2xl text-center text-sm leading-relaxed text-paper/85">
-            {policies.home}
-          </p>
-          <div className="mt-8 flex justify-center">
-            <BookNow tone="yellow" />
-          </div>
         </div>
       </section>
 
-      <section data-section="objection" className="bg-cream px-4 py-10 md:py-24">
+      <section data-section="objection" className="bg-cream px-4 py-8 md:py-16">
         <div className="mx-auto max-w-5xl">
-          <SectionHeader
-            eyebrow="Why BAM"
-            title="The visit should feel the same every time."
-            subtitle="Trained technicians, our own equipment, and a guarantee on the work."
-          />
-          <div className="mt-8 grid gap-6 md:mt-12 md:grid-cols-3 md:gap-0">
+          <SectionHeader title="PROFESSIONAL DETAILING. WITHOUT THE GUESSWORK." />
+          <div className="mt-8 grid gap-6 md:grid-cols-3 md:gap-0">
             {[
               {
                 title: 'Trained in-house and IDA-certified technicians',
@@ -239,122 +314,80 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section data-section="social-proof" className="bg-paper px-4 py-10 md:py-24">
-        <div className="mx-auto max-w-5xl">
-          <SectionHeader
-            eyebrow="Reviews"
-            title="What customers wrote"
-            subtitle={`${googleReviewCountPhrase()}.`}
-          />
-          <div className="mt-8">
-            <ReviewCarousel reviews={homepageReviews} />
-          </div>
-          <p className="mt-6 text-center">
-            <a
-              className="text-sm font-semibold text-pine underline"
-              href={googleReviewLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-cta="google-reviews"
-            >
-              Read all on Google →
-            </a>
+      <section className="bg-paper px-4 py-8 md:py-16">
+        <div className="mx-auto max-w-5xl text-center">
+          <SectionHeader title="CENTRAL KENTUCKY, AT YOUR CURB." />
+          <h3 className="mt-8 text-xs font-semibold uppercase tracking-[0.18em] text-pine">
+            LEXINGTON NEIGHBORHOODS
+          </h3>
+          <AreaBubbles names={neighborhoodNames} />
+          <h3 className="mt-8 text-xs font-semibold uppercase tracking-[0.18em] text-pine">
+            SURROUNDING COMMUNITIES
+          </h3>
+          <AreaBubbles names={surroundingNames} />
+          <p className="mx-auto mt-6 max-w-2xl text-sm leading-relaxed text-ink/80">
+            Don&apos;t see your area? We serve additional communities throughout Central Kentucky.
           </p>
-          <div className="mt-8 flex justify-center">
-            <BookNow tone="yellow" />
+          <div id="zip-check" className="mx-auto mt-4 max-w-xl text-left">
+            <ZipChecker />
+          </div>
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
+            <a
+              href="#zip-code"
+              className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#FFF212] px-6 text-sm font-semibold text-ink"
+            >
+              Check My ZIP Code
+            </a>
+            <AppLink className="text-sm font-semibold text-pine underline" href="/service-area" data-bam-client-nav="1">
+              View All Service Areas
+            </AppLink>
           </div>
         </div>
       </section>
 
-      <section className="bg-cream px-4 py-10 md:py-24">
-        <div className="mx-auto max-w-5xl">
-          <SectionHeader
-            eyebrow="From the visits"
-            title="Photographs from BAM visits."
-            subtitle="Real cars, after the work."
-          />
-          <div className="mt-10">
-            <PhotoCarousel photos={visitPhotos} />
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-paper px-4 py-10 md:py-24">
+      <section className="bg-cream px-4 py-8 md:py-16">
         <div className="mx-auto max-w-3xl">
-          <SectionHeader
-            eyebrow="Good questions"
-            title="Know before you book"
-            subtitle="Deposit, weather, and what the visit includes."
-          />
-          <div className="mt-8">
+          <SectionHeader eyebrow="Good questions" title="Know before you book" />
+          <div className="mt-6">
             <FaqAccordion items={homepageFaqs} />
           </div>
-          <div className="mt-8 flex justify-center">
+          <p className="mt-6 text-center text-sm leading-relaxed text-ink/80">
+            <a className="font-semibold text-pine underline" href={`tel:${business.phoneTel}`}>
+              Call
+            </a>
+            {' or '}
+            <a className="font-semibold text-pine underline" href={`sms:${business.smsTel}`}>
+              text {business.phoneDisplay}
+            </a>
+            {' or email '}
+            <a className="font-semibold text-pine underline" href={`mailto:${business.email}`}>
+              {business.email}
+            </a>
+            .
+          </p>
+          <div className="mt-6 flex justify-center">
             <BookNow tone="yellow" label="Get Pricing & Availability" />
           </div>
         </div>
       </section>
 
       <section className="bg-pine px-4 py-10 text-center text-paper md:py-16">
-        <div className="mx-auto max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#FFF212]">
-            Questions
-          </p>
-          <h2 className="mt-3 font-serif text-3xl uppercase leading-none md:text-4xl">
-            ANY ADDITIONAL QUESTIONS?
-          </h2>
-          <p className="mt-4 text-sm leading-relaxed text-paper/90">
-            <a className="underline" href={`sms:${business.smsTel}`}>
-              Text us here during business hours
-            </a>{' '}
-            or email us at{' '}
-            <a className="underline" href={`mailto:${business.email}`}>
-              {business.email}
-            </a>
-            .
-          </p>
-        </div>
-      </section>
-
-      <section className="bg-cream px-4 py-10 md:py-24">
-        <div className="mx-auto max-w-5xl text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-pine">Service area</p>
-          <h2 className="mt-3 font-serif text-3xl uppercase leading-none text-brand md:text-4xl">
-            Central Kentucky, at your curb.
-          </h2>
-          <p className="mt-4 text-sm leading-relaxed text-ink/80">{policies.community}</p>
-          <ul className="mt-6 flex flex-wrap justify-center gap-2">
-            {serviceAreaPages.map((area) => (
-              <li key={area.slug}>
-                <a
-                  href={`/service-areas/${area.slug}`}
-                  className="inline-flex min-h-11 items-center rounded-full border border-line bg-paper px-4 text-sm font-semibold text-ink"
-                >
-                  {area.name}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className="bg-pine px-4 py-10 text-center text-paper md:py-20">
-        <h2 className="font-serif text-3xl uppercase leading-none sm:text-5xl">Book the visit.</h2>
+        <h2 className="font-serif text-3xl uppercase leading-none sm:text-5xl">
+          A CLEANER CAR. MORE TIME FOR YOU.
+        </h2>
         <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-paper/85">
-          {policies.guarantee}
+          Choose your service, see your price, and book your mobile detail in minutes. We&apos;ll take
+          care of the rest.
         </p>
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-          <BookNow tone="yellow" />
-          <SeePricing
-            label="Get My Price"
-            className="inline-flex min-h-12 items-center justify-center rounded-full border border-paper px-6 text-sm font-semibold text-paper"
-          />
+        <p className="mx-auto mt-3 max-w-2xl text-sm text-paper/85">24-hour satisfaction guarantee.</p>
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+          <BookNow tone="yellow" label="Get Pricing & Availability" />
           <a
             data-cta="call"
-            href={`tel:${business.phoneTel}`}
+            href={`sms:${business.smsTel}`}
             className="inline-flex min-h-12 items-center justify-center rounded-full border border-paper px-6 text-sm font-semibold text-paper"
           >
-            Call {business.phoneDisplay}
+            Call or Text Us
           </a>
         </div>
       </section>

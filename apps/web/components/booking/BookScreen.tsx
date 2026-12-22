@@ -1,8 +1,9 @@
 'use client';
 
 import Image from 'next/image';
+import { AppLink } from '@/components/AppLink';
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
-import { policies, services as catalogServices } from '@bam/db/catalog';
+import { addons as catalogAddons, formatPrice, policies, serviceDurationLabel, services as catalogServices } from '@bam/db/catalog';
 import { googleReviewCountPhrase, googleReviewLink } from '@bam/db/reviews';
 import { formatCents, type SizeClassId } from '@bam/booking-core/quote';
 import type { TravelAssessment } from '@bam/booking-core/travel';
@@ -236,7 +237,7 @@ export function BookScreen(props: {
         <span className="inline-block">We bring water, power & equipment</span>
       </p>
       <header className="mx-auto flex w-full max-w-[960px] items-center justify-between gap-3 px-4 py-3">
-        <a href="/" className="shrink-0">
+        <AppLink href="/" data-bam-client-nav="1" className="shrink-0">
           <Image
             src="/brand/logo-mark.webp"
             alt="BAM Mobile Detailing"
@@ -244,7 +245,7 @@ export function BookScreen(props: {
             height={48}
             priority
           />
-        </a>
+        </AppLink>
         <div className="flex items-center gap-2">
           <button
             type="button"
@@ -268,12 +269,13 @@ export function BookScreen(props: {
               Start over
             </button>
           ) : null}
-          <a
+          <AppLink
             className="inline-flex min-h-11 items-center rounded-full border border-line bg-paper px-4 text-sm font-semibold shadow-sm"
             href="/gift-cards"
+            data-bam-client-nav="1"
           >
             Gift cards
-          </a>
+          </AppLink>
         </div>
       </header>
       <div className="mx-auto w-full max-w-[960px] flex-1 px-4">
@@ -994,7 +996,7 @@ function Hero({
 }) {
   const price = vehicle.sizeId ? service.prices[vehicle.sizeId] : null;
   const selected = vehicle.serviceId === service.id;
-  const duration = service.durationLabel.replace('hours', 'hr').replace('hour', 'hr');
+  const duration = serviceDurationLabel(service.slug, vehicle.sizeId);
   return (
     <article className={selected ? 'rounded-3xl bg-pine p-4 text-paper' : card}>
       <button
@@ -1053,7 +1055,14 @@ function Hero({
           <figcaption className="mt-1 text-xs">After</figcaption>
         </figure>
       </div>
-      <p className="mt-4 text-sm">Pet hair removal isn&apos;t included. Add it for $50.</p>
+      <p className="mt-4 text-sm">
+        Pet hair removal isn&apos;t included. Add it for{' '}
+        {formatPrice(catalogAddons.find((item) => item.slug === 'pet-hair')?.prices.car ?? null).replace(
+          /\.00$/,
+          '',
+        )}
+        .
+      </p>
     </article>
   );
 }
@@ -1129,7 +1138,7 @@ function AddonsStep(props: {
   const slug =
     catalogServices.find((service) => service.id === props.vehicle.serviceId)?.slug ?? '';
   const visible = props.addons.filter(
-    (addon) => !slug || addonOfferedWithService(addon.slug, slug),
+    (addon) => !slug || addonOfferedWithService(addon.slug, slug, props.vehicle.sizeId),
   );
   return (
     <div className="grid gap-4">

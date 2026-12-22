@@ -5,7 +5,7 @@ import { services } from './offers';
  * Working defaults from the Urable price durations (discovery, Dec 15 2026)
  * and the live shop card times. Bailey set pet hair and leather to 30 minutes
  * on 2026-12-15. Headlight restoration is 0 in Urable, so it adds no time.
- * Technician count and buffer are still unset.
+ * Headlight restoration is 45 minutes. Technician count and buffer are still unset.
  */
 export type DurationStatus = 'working_default' | 'needs_owner_input';
 
@@ -87,7 +87,7 @@ const bySlug: Record<string, Record<SizeClassId, ServiceDurationCell>> = {
   'uv-dressing': same(30),
   'ceramic-sealant': same(30),
   'truck-bed': same(45),
-  'headlight-restoration': same(0),
+  'headlight-restoration': same(45),
   'pet-hair': baileyRow(30),
   'leather-conditioning': baileyRow(30),
 };
@@ -130,6 +130,32 @@ export function visitDurationMinutes(
 export function realtimeWindowsForDuration(minutes: number | null): [] {
   void minutes;
   return [];
+}
+
+export function formatDurationMinutes(minutes: number): string {
+  const hours = Math.floor(minutes / 60);
+  const rest = minutes % 60;
+  if (hours === 0) return `${rest} min`;
+  if (rest === 0) return hours === 1 ? '1 hr' : `${hours} hr`;
+  return `${hours} hr ${rest} min`;
+}
+
+/** Size-aware label. Without a size, show the Urable range across vehicle sizes. */
+export function serviceDurationLabel(slug: string, sizeId?: SizeClassId | null): string {
+  const row = serviceDurationMatrix[slug];
+  if (!row) return 'Duration varies';
+  if (sizeId) {
+    const minutes = row[sizeId]?.minutes;
+    return minutes == null ? 'Duration varies' : formatDurationMinutes(minutes);
+  }
+  const values = SIZE_CLASS_IDS.map((id) => row[id]?.minutes).filter(
+    (minutes): minutes is number => minutes != null,
+  );
+  if (values.length === 0) return 'Duration varies';
+  const min = Math.min(...values);
+  const max = Math.max(...values);
+  if (min === max) return formatDurationMinutes(min);
+  return `${formatDurationMinutes(min)}–${formatDurationMinutes(max)}`;
 }
 
 export function serviceDurationMatrixCsv(): string {

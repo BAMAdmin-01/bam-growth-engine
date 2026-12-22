@@ -61,9 +61,8 @@ describe('catalog prices', () => {
     expect(exterior?.prices.suv).toBe(20900);
   });
 
-  it('keeps maintenance as a single published price, not a size matrix', () => {
-    expect(maintenancePlans.map((plan) => plan.amountCents)).toEqual([9900, 14900]);
-    expect(maintenancePlans.every((plan) => plan.sized === false)).toBe(true);
+  it('keeps maintenance plans unpublished', () => {
+    expect(maintenancePlans).toEqual([]);
   });
 
   it('marks every demo ZIP unconfirmed', () => {
@@ -92,14 +91,31 @@ describe('catalog prices', () => {
     const deluxe = services.find((service) => service.slug === 'deluxe');
     const bam = services.find((service) => service.slug === 'bam-detail');
     expect(deluxe?.inclusions.join(' ')).not.toMatch(/polish/i);
-    expect(deluxe?.inclusions.join(' ')).toMatch(/dry shampooed/i);
+    expect(deluxe?.inclusions).toContain('Cloth seats & carpets shampooed');
+    expect(deluxe?.inclusions.join(' ')).not.toMatch(/dry shampoo/i);
     expect(deluxe?.inclusions.join(' ')).not.toMatch(/heated extraction/i);
     const deluxeInterior = services.find((service) => service.slug === 'interior-deluxe');
-    expect(deluxeInterior?.inclusions.join(' ')).toMatch(/dry shampoo/i);
+    expect(deluxeInterior?.inclusions).toContain('Cloth seats & carpets shampooed');
+    expect(deluxeInterior?.inclusions.join(' ')).not.toMatch(/dry shampoo/i);
     expect(deluxeInterior?.inclusions.join(' ')).not.toMatch(/heated extraction/i);
+    expect(JSON.stringify(services)).not.toMatch(/dry shampoo/i);
+    expect(
+      JSON.stringify(services.filter((service) => service.kind === 'package')),
+    ).not.toMatch(/heated extraction/i);
     expect(deluxe?.summary).toMatch(/not included/i);
+    expect(bam?.inclusions).toContain('Cloth seats & carpets shampooed & steam cleaned');
+    expect(bam?.inclusions).toContain('Full interior steam clean & cabin decontamination');
     expect(bam?.inclusions.join(' ')).toMatch(/machine polish/i);
-    expect(bam?.inclusions.join(' ')).toMatch(/heated extraction/i);
+    expect(bam?.inclusions.join(' ')).not.toMatch(/heated extraction/i);
+    expect(services.find((service) => service.slug === 'stain-odor')?.summary).toMatch(
+      /heated extraction/i,
+    );
+    expect(policies.giftCards).toMatch(/never expire/);
+    expect(policies.giftCards).not.toMatch(/no bonus|no sale price/i);
+    expect(policies.headliner).toMatch(/Headliner cleaning is not included/);
+    expect(services.find((service) => service.slug === 'headlight-restoration')?.durationMin).toBe(
+      45,
+    );
     expect(services.find((service) => service.slug === 'pet-hair')?.group).toBe('addon');
     expect(services.find((service) => service.slug === 'hot-mess')?.prices.car).toBe(4000);
     expect(services.find((service) => service.slug === 'its-wrecked')).toBeUndefined();

@@ -94,7 +94,9 @@ export function quoteSelection(input: {
     reasons.push('addon_not_bookable');
   }
   if (
-    input.addons.some((addon) => !addonOfferedWithService(addon.slug, input.packageService.slug))
+    input.addons.some(
+      (addon) => !addonOfferedWithService(addon.slug, input.packageService.slug, input.sizeClassId),
+    )
   ) {
     reasons.push('addon_not_offered');
   }

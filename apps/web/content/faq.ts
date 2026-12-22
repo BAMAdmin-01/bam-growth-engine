@@ -1,17 +1,39 @@
-import { policies } from '@bam/db/catalog';
+import { addons, formatPrice, policies, serviceDurationLabel, services } from '@bam/db/catalog';
+
+function catalogService(slug: string) {
+  const service = services.find((item) => item.slug === slug);
+  if (!service) throw new Error(`Missing catalog service ${slug}`);
+  return service;
+}
+
+function dollars(cents: number | null): string {
+  const formatted = formatPrice(cents);
+  return formatted.endsWith('.00') ? formatted.slice(0, -3) : formatted;
+}
+
+const essentials = catalogService('essentials');
+const deluxe = catalogService('deluxe');
+const bamDetail = catalogService('bam-detail');
+const essentialsInterior = catalogService('interior');
+const petHair = addons.find((item) => item.slug === 'pet-hair');
+if (!petHair) throw new Error('Missing catalog add-on pet-hair');
+
+const whichServiceAnswer = `${essentials.name}: ${essentials.summary} ${deluxe.name}: ${deluxe.summary} ${bamDetail.name}: ${bamDetail.summary} Interior-only and exterior-only are there when you do not need both.`;
+
+const durationAnswer = `${essentialsInterior.name} is ${serviceDurationLabel(essentialsInterior.slug)}. ${essentials.name} is ${serviceDurationLabel(essentials.slug)} for a car and ${serviceDurationLabel(essentials.slug, 'suv')} for larger vehicles. ${deluxe.name} is ${serviceDurationLabel(deluxe.slug)}. ${bamDetail.name} is ${serviceDurationLabel(bamDetail.slug)}.`;
+
+const petHairAnswer = `Yes, as an add-on when the cabin needs it. It is not included in ${essentials.name} or ${deluxe.name}. ${petHair.name} is a ${dollars(petHair.prices.car)} upgrade.`;
 
 export const faqs: Array<{ question: string; answer: string }> = [
   { question: 'Do I need to be home?', answer: policies.home },
   { question: 'Do I need to provide water or power?', answer: policies.water },
   {
     question: 'How long does it take?',
-    answer:
-      'An interior essentials visit is about 2 hours. A full essentials detail is about 2 hours 40 minutes. Deluxe is about 3 hours. The BAM detail is about 5 hours. A larger vehicle can take longer.',
+    answer: durationAnswer,
   },
   {
     question: 'Which service should I book?',
-    answer:
-      'Essentials is a wash, wax, and a standard interior clean. Deluxe goes deeper inside, with a dry shampoo on cloth seats and carpets, and protects the paint with a sealant. It does not include machine polishing. The BAM detail and BAM exterior add that polish. Interior-only and exterior-only are there when you do not need both. Pet hair is an add-on.',
+    answer: whichServiceAnswer,
   },
   {
     question: 'What if the weather is bad?',
@@ -19,8 +41,7 @@ export const faqs: Array<{ question: string; answer: string }> = [
   },
   {
     question: 'Do you remove pet hair?',
-    answer:
-      'Yes, as an add-on when the cabin needs it. It is not included in Essentials or Deluxe.',
+    answer: petHairAnswer,
   },
   {
     question: 'What is the deposit?',
@@ -46,17 +67,16 @@ export const homepageFaqs: Array<{
 }> = [
   {
     question: 'Which detailing service should I book?',
-    answer:
-      'Essentials is a wash, wax, and a standard interior clean. Deluxe goes deeper inside, with a dry shampoo on cloth seats and carpets, and protects the paint with a sealant. It does not include machine polishing. The BAM detail and BAM exterior add that polish. Interior-only and exterior-only are there when you do not need both. Pet hair is an add-on.',
+    answer: whichServiceAnswer,
   },
   {
     question: 'Do I need to be home or provide anything?',
-    answer: `${policies.home} ${policies.water}`,
+    answer:
+      'You do not need to be home, as long as we can access the vehicle. Leave any instructions for gates, keys, or parking. We bring our own water, power, and equipment. You do not hook up a hose or an outlet.',
   },
   {
     question: 'How long does a detail take?',
-    answer:
-      'An interior essentials visit is about 2 hours. A full essentials detail is about 2 hours 40 minutes. Deluxe is about 3 hours. The BAM detail is about 5 hours. A larger vehicle can take longer.',
+    answer: durationAnswer,
   },
   { question: 'What areas do you serve?', answer: policies.serviceArea },
   {
@@ -69,7 +89,6 @@ export const homepageFaqs: Array<{
   },
   {
     question: 'Do you remove pet hair?',
-    answer:
-      'Yes, as an add-on when the cabin needs it. It is not included in Essentials or Deluxe. Pet Hair Removal is a $50 upgrade.',
+    answer: petHairAnswer,
   },
 ];

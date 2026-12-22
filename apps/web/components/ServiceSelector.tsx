@@ -7,6 +7,7 @@ import {
   formatPrice,
   lowestPriceCents,
   services,
+  serviceDurationLabel,
   sizeClasses,
 } from '@bam/db/catalog';
 import type { SizeClassId } from '@bam/booking-core/quote';
@@ -268,8 +269,7 @@ export function ServiceSelector() {
                 </p>
                 <p className="mt-1 text-3xl font-semibold">{price}</p>
                 <p className="mt-2 text-sm text-ink/70">
-                  {service.durationLabel.replace('hours', 'hr').replace('hour', 'hr')} · We come to
-                  you
+                  {serviceDurationLabel(service.slug, sizeId || null)} · We come to you
                 </p>
                 <a
                   data-cta="book-service"

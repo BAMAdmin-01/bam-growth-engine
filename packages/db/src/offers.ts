@@ -53,7 +53,7 @@ export const services: ServiceOffer[] = [
     bookable: true,
     pricedOnUrable: true,
     durationMin: 160,
-    durationLabel: 'About 2 hours 40 minutes',
+    durationLabel: 'About 2 hours 40 minutes–3 hours',
     audience: 'Daily drivers that need the whole car brought back in one visit.',
     result:
       'The paint is hand washed and waxed, the wheels are dressed, and the cabin is vacuumed and wiped down so you can get back in without a dusty wheel.',
@@ -83,7 +83,7 @@ export const services: ServiceOffer[] = [
     kind: 'package',
     group: 'full',
     summary:
-      'The Essentials clean, plus a Gtechniq 6-month ceramic sealant. Cloth seats and carpets are dry shampooed, not extracted. Machine polishing is not included. Pet hair removal is an add-on.',
+      'The Essentials clean, plus a Gtechniq 6-month ceramic sealant and cloth seats and carpets shampooed. Machine polishing is not included. Pet hair removal is an add-on.',
     bookable: true,
     pricedOnUrable: true,
     popular: true,
@@ -91,7 +91,7 @@ export const services: ServiceOffer[] = [
     durationLabel: 'About 3 hours',
     audience: 'Owners who want the clean to last longer than the next rain.',
     result:
-      'Paint sealed for about six months, leather exfoliated, and cloth seats and carpets dry shampooed instead of extracted.',
+      'Paint sealed for about six months, cloth seats and carpets shampooed, and leather exfoliated.',
     inclusions: [
       'Hand wash',
       'Wheels and tires cleaned',
@@ -102,7 +102,7 @@ export const services: ServiceOffer[] = [
       'Dash, panels, and console cleaned, with UV protectant',
       'Windows inside and out',
       'Door jambs cleaned',
-      'Cloth seats and carpets dry shampooed',
+      'Cloth seats & carpets shampooed',
       'Leather seats exfoliated',
     ],
     prices: {
@@ -121,14 +121,14 @@ export const services: ServiceOffer[] = [
     kind: 'package',
     group: 'full',
     summary:
-      'The Deluxe clean, plus one machine-polish step and a steamed cabin. Cloth seats and carpets are shampooed with heated extraction. Machine polishing needs dry conditions and temperatures above 40°F.',
+      'The Deluxe clean, plus one machine-polish step and a steamed cabin. Cloth seats and carpets are shampooed and steam cleaned. Machine polishing needs dry conditions and temperatures above 40°F.',
     bookable: true,
     pricedOnUrable: true,
     durationMin: 300,
     durationLabel: 'About 5 hours',
     audience: 'Paint that looks tired in the sun and a cabin that needs a steam, not a wipe.',
     result:
-      'Clearer paint after a single polish pass, Gtechniq sealant on top, and seats and carpets that have been shampooed with heated extraction and steam.',
+      'Clearer paint after a single polish pass, Gtechniq sealant on top, and seats and carpets that have been shampooed and steam cleaned.',
     inclusions: [
       'Hand wash',
       'Wheels and tires cleaned',
@@ -137,11 +137,11 @@ export const services: ServiceOffer[] = [
       'Single-step machine polish and paint enhancement',
       'Interior vacuum',
       'Air blowout of cup holders and crevices',
-      'Full interior steam clean and cabin decontamination',
+      'Full interior steam clean & cabin decontamination',
       'Dash, panels, and console cleaned, with UV protectant',
       'Windows inside and out',
       'Door jambs cleaned',
-      'Cloth seats and carpets shampooed with heated extraction and steam',
+      'Cloth seats & carpets shampooed & steam cleaned',
       'Leather seats exfoliated',
     ],
     prices: {
@@ -164,7 +164,7 @@ export const services: ServiceOffer[] = [
     bookable: true,
     pricedOnUrable: true,
     durationMin: 120,
-    durationLabel: 'About 2 hours',
+    durationLabel: 'About 2–3 hours',
     audience: 'Cabins that are dusty and fingerprinted, not stained through.',
     result:
       'Dust out of the crevices, glass you can see through, and plastics that do not feel grimy. Seats are vacuumed, not shampooed.',
@@ -191,21 +191,21 @@ export const services: ServiceOffer[] = [
     kind: 'package',
     group: 'interior',
     summary:
-      'The Essentials interior, plus a dry shampoo on cloth seats and carpets, leather exfoliated, and UV protectant on the panels. Pet hair removal is an add-on.',
+      'The Essentials interior, plus shampoo on cloth seats and carpets, leather exfoliated, and UV protectant on the panels. Pet hair removal is an add-on.',
     bookable: true,
     pricedOnUrable: true,
     durationMin: 180,
-    durationLabel: 'About 3 hours',
+    durationLabel: 'About 3–4 hours',
     audience: 'Family cars, light mess, and leather that has gone dull.',
     result:
-      'Cloth seats and carpets dry shampooed, leather exfoliated, and UV protectant on the dash and panels.',
+      'Cloth seats and carpets shampooed, leather exfoliated, and UV protectant on the dash and panels.',
     inclusions: [
       'Interior vacuum',
       'Air blowout of cup holders and crevices',
       'Dash, panels, and console cleaned, with UV protectant',
       'Interior windows cleaned',
       'Door jambs cleaned',
-      'Cloth seats and carpets dry shampooed',
+      'Cloth seats & carpets shampooed',
       'Leather seats exfoliated',
     ],
     prices: {
@@ -292,6 +292,7 @@ export const services: ServiceOffer[] = [
     'Headlight Restoration',
     9900,
     'Both headlights. For lenses that have gone cloudy.',
+    { durationMin: 45, durationLabel: 'About 45 minutes' },
   ),
   addon(
     '20000000-0000-4000-8000-000000000006',
@@ -358,7 +359,7 @@ function addon(
   name: string,
   cents: number,
   summary: string,
-  extra?: { popular?: boolean },
+  extra?: { popular?: boolean; durationMin?: number; durationLabel?: string },
 ): ServiceOffer {
   return {
     id,
@@ -370,8 +371,8 @@ function addon(
     bookable: true,
     pricedOnUrable: true,
     popular: extra?.popular,
-    durationMin: null,
-    durationLabel: 'Added to the visit',
+    durationMin: extra?.durationMin ?? null,
+    durationLabel: extra?.durationLabel ?? 'Added to the visit',
     audience: 'Only if the car needs it.',
     result: summary,
     inclusions: [summary],
@@ -407,41 +408,21 @@ export const packages = services.filter((service) => service.kind === 'package')
 export const addons = services.filter((service) => service.kind === 'addon');
 
 /** Lowest Urable package price. Interior essentials, car. */
-export const startingAtCents = 17900;
+export const startingAtCents =
+  services.find((service) => service.slug === 'interior')?.prices.car ?? 17900;
 
-export const maintenancePlans = [
-  {
-    id: '30000000-0000-4000-8000-000000000001',
-    slug: 'maintenance-biweekly',
-    name: 'Bi-weekly maintenance',
-    amountCents: 9900,
-    durationLabel: 'Typically 1–2 hours',
-    frequency: 'Every two weeks',
-    source: 'website' as const,
-    sized: false,
-    inclusions: [
-      'Vacuum floors, trunk, and cloth seats',
-      'Wipe floor mats, leather, console, cup holders, crevices, and vents',
-      'Clean interior trim, plastics, door jambs, and glass inside and out',
-      'Foam-cannon wash and two-bucket hand wash',
-      'Hand-wash wheels and tires, no-sling tire dressing, spray wax',
-    ],
-  },
-  {
-    id: '30000000-0000-4000-8000-000000000002',
-    slug: 'maintenance-monthly',
-    name: 'Monthly maintenance',
-    amountCents: 14900,
-    durationLabel: 'Typically 1–2 hours',
-    frequency: 'Monthly',
-    source: 'website' as const,
-    sized: false,
-    inclusions: [
-      'The bi-weekly interior and exterior steps',
-      'Paint decontamination for light bugs, tar, and grime',
-    ],
-  },
-];
+/** Maintenance plans stay unpublished until Bailey builds the dedicated page. */
+export const maintenancePlans: Array<{
+  id: string;
+  slug: string;
+  name: string;
+  amountCents: number;
+  durationLabel: string;
+  frequency: string;
+  source: 'website';
+  sized: false;
+  inclusions: string[];
+}> = [];
 
 export const giftCardMenu = [
   { name: 'Deluxe Interior Detail card', listCents: 25900, saleCents: 23310 },

@@ -9,14 +9,18 @@ test('the homepage shows the new layout, carousel, and booking links', async ({ 
       "Book online in minutes. Our trained tech comes to you with water, power, and equipment—you don't even need to be home.",
     ),
   ).toBeVisible();
+  await expect(page.locator('[data-section="lure"]').getByRole('link', { name: 'Get Pricing & Availability' })).toHaveAttribute(
+    'href',
+    '/book',
+  );
   const heroPricing = page.locator('[data-section="lure"] a[data-cta="pricing"]');
   await expect(heroPricing).toHaveAttribute('href', '#pricing');
   await heroPricing.click();
   await expect(page.locator('#pricing-vehicle')).toBeFocused();
   await expect(page.getByRole('heading', { name: /Pick your vehicle/i })).toBeVisible();
   await expect(page.locator('[data-section="lure"] img')).toHaveCount(0);
-  await expect(page.getByRole('heading', { name: /Work from real visits/i })).toBeVisible();
-  await expect(page.locator('#results').getByRole('tab')).toHaveCount(5);
+  await expect(page.getByRole('heading', { name: /Real cars. Real results/i })).toBeVisible();
+  await expect(page.locator('#results').getByText('1 of 3')).toBeVisible();
   await expect(page.getByLabel('Year, make, and model')).toHaveCount(1);
   await expect(page.getByRole('tab', { name: 'Full detailing' })).toHaveCount(0);
   await expect(page.getByText(/side job/i)).toHaveCount(0);
@@ -38,7 +42,7 @@ test('the homepage shows the new layout, carousel, and booking links', async ({ 
     '/satisfaction-guarantee',
   );
   await expect(trust.getByText('500+')).toHaveCount(0);
-  await expect(page.locator('#services a[data-cta="book"]')).toHaveCount(1);
+  await expect(page.getByRole('tab', { name: 'Full Detail' })).toBeVisible();
   await expect(trust.getByText('IDA', { exact: true })).toBeVisible();
   await expect(trust.getByText('certified & insured')).toBeVisible();
   await expect(trust.getByText('BAM Mobile Detailing LLC')).toHaveCount(0);
@@ -57,16 +61,24 @@ test('the homepage shows the new layout, carousel, and booking links', async ({ 
   await expect(deluxe.getByText('From $319')).toBeVisible();
   await expect(deluxe.getByText('$319–$379 by vehicle size')).toBeVisible();
   await expect(deluxe.getByRole('listitem').filter({ hasText: 'Gtechniq 6-month ceramic sealant' })).toBeVisible();
-  await expect(deluxe.getByRole('listitem').filter({ hasText: 'Cloth seats and carpets dry shampooed' })).toBeVisible();
+  await expect(deluxe.getByText(/dry shampoo/i)).toHaveCount(0);
+  await expect(deluxe.getByRole('listitem').filter({ hasText: 'Cloth seats & carpets shampooed' })).toBeVisible();
   await expect(deluxe.getByRole('listitem').filter({ hasText: 'Leather seats exfoliated' })).toBeVisible();
+  await expect(page.getByText(/heated extraction/i)).toHaveCount(0);
+  await deluxe.getByRole('button', { name: 'View full inclusions' }).click();
+  await expect(deluxe.getByRole('listitem').filter({ hasText: 'Hand wash' })).toBeVisible();
+  await deluxe.getByRole('button', { name: 'Hide full inclusions' }).click();
   await expect(page.getByText('$249–$299 by vehicle size')).toBeVisible();
   await expect(page.getByText('$449–$599 by vehicle size')).toBeVisible();
   await expect(page.getByText('Hand wash, with wax on the paint')).toBeVisible();
   await expect(page.getByText('Everything in Essentials +')).toBeVisible();
   await expect(page.getByText('Everything in Deluxe +')).toBeVisible();
   await expect(page.getByText('Single-step machine polish and paint enhancement')).toBeVisible();
-  await expect(page.getByRole('heading', { name: /Add an upgrade when you book/i })).toBeVisible();
-  await expect(page.getByText('Pet Hair Removal', { exact: true })).toBeVisible();
+  await expect(
+    page.getByText(
+      'Need pet hair removal, stain treatment, odor removal or additional protection? Customize your detail during booking.',
+    ),
+  ).toBeVisible();
   await expect(page.locator('#services a[data-cta="pricing"]')).toHaveCount(0);
   await page.locator('#pricing-vehicle').fill('2022 BMW X5');
   await page.getByRole('option', { name: /2022 BMW X5/ }).click();
@@ -78,6 +90,11 @@ test('the homepage shows the new layout, carousel, and booking links', async ({ 
     'href',
     '/book?service=deluxe&size=suv&year=2022&make=BMW&model=X5',
   );
+  await page.getByRole('tab', { name: 'Interior Only' }).click();
+  await expect(page.getByRole('heading', { name: 'Essentials Interior' })).toBeVisible();
+  await expect(page.locator('[data-service="interior"]').getByText('for your 2022 BMW X5')).toBeVisible();
+  await page.getByRole('tab', { name: 'Full Detail' }).click();
+  await expect(deluxe.getByText('for your 2022 BMW X5')).toBeVisible();
   await page.getByRole('button', { name: 'Clear' }).click();
   await page.getByRole('button', { name: /Pick the closest size/ }).click();
   await expect(page.getByRole('button', { name: 'Car', exact: true })).toBeVisible();
@@ -88,31 +105,10 @@ test('the homepage shows the new layout, carousel, and booking links', async ({ 
   await expect(deluxe.getByText('for a Large / XL SUV')).toBeVisible();
   await page.getByRole('button', { name: 'Clear' }).click();
   await expect(deluxe.getByText('From $319')).toBeVisible();
-  await expect(page.getByRole('heading', { name: /Only need half the detail/i })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Interior only' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Exterior only' })).toBeVisible();
   await expect(page.getByRole('heading', { name: /Three steps/i })).toBeVisible();
-
-  const carousel = page.locator('[data-carousel="detail-photos"]');
-  await carousel.scrollIntoViewIfNeeded();
-  await expect(carousel.locator('img[src*="camry-rear-seats"]')).toHaveCount(0);
-  await expect(carousel.locator('img[src*="driveway-bmw-van"]')).toHaveCount(0);
-  await expect(carousel.getByRole('img')).toHaveCount(10);
-  await expect(carousel.locator('img[src*="ghl-02-black-camaro"]')).toHaveCount(2);
-  await expect(carousel.locator('img[src*="ghl-11-tesla"]')).toHaveCount(0);
-  await expect(page.locator('[data-section="ease"] img')).toHaveCount(0);
-  await expect(page.getByRole('heading', { name: /The people at your car/i })).toHaveCount(0);
-  await expect(page.getByText(/Meet the team/i)).toHaveCount(0);
+  await expect(page.locator('[data-carousel="detail-photos"]')).toHaveCount(0);
   await expect(page.locator('[data-section="objection"] img[src*="bam-tech-blackwing-van"]')).toHaveCount(1);
   await expect(page.locator('[data-section="objection"] img[src*="bam-hellcat-widebody"]')).toHaveCount(1);
-  const track = carousel.locator('.bam-marquee');
-  await page.mouse.move(0, 0);
-  const start = await track.evaluate((node) => getComputedStyle(node).transform);
-  await expect
-    .poll(async () => track.evaluate((node) => getComputedStyle(node).transform), { timeout: 8000 })
-    .not.toBe(start);
-  await carousel.hover();
-  await expect(track).toHaveAttribute('data-paused', 'true');
 
   await expect(
     page.getByRole('heading', { name: /Trained in-house and IDA-certified technicians/i }),
@@ -134,41 +130,27 @@ test('the homepage shows the new layout, carousel, and booking links', async ({ 
     await expect(page.getByText(question, { exact: true })).toBeVisible();
   }
   await expect(page.getByText("What if I'm not satisfied with my detail?")).toHaveCount(0);
-  await expect(page.getByRole('link', { name: 'Get Pricing & Availability' })).toHaveAttribute(
+  await expect(page.getByRole('link', { name: 'Get Pricing & Availability' }).first()).toHaveAttribute(
     'href',
     '/book',
   );
 
-  await expect(page.getByRole('heading', { name: /What customers wrote/i })).toBeVisible();
-  await expect(page.getByText('100+ 5-star Google reviews.', { exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Trusted by Central Kentucky/i })).toBeVisible();
+  await expect(page.locator('[data-section="social-proof"]').getByText('100+ 5-star Google reviews')).toBeVisible();
   await expect(page.getByRole('link', { name: 'Read all on Google →' })).toHaveAttribute(
     'href',
     'https://search.google.com/local/reviews?placeid=ChIJB56UkpZFiKoR8GWke6RgKPE',
   );
-  const reviews = page.locator('[data-carousel="google-reviews"]');
-  await reviews.scrollIntoViewIfNeeded();
-  await expect(reviews.getByText('Angelina D.')).toHaveCount(2);
-  await expect(reviews.getByText('Incredible, would recommend to all friends and family! Absolutely stunning detail service!')).toHaveCount(2);
-  await expect(reviews.getByText('Manny G.')).toHaveCount(2);
-  await expect(reviews.getByText('Erik K.')).toHaveCount(2);
-  await expect(reviews.getByText('Henry J.')).toHaveCount(2);
-  await expect(reviews.getByText('Carlos C.')).toHaveCount(2);
-  await expect(reviews.getByText('Makalila B.')).toHaveCount(2);
-  await expect(reviews.getByText('Chloe F.')).toHaveCount(2);
-  await expect(reviews.getByText('Google review').first()).toBeVisible();
-  await expect(reviews.getByLabel('5 out of 5 stars').first()).toBeVisible();
-  await expect(reviews.getByText(/2026-/)).toHaveCount(0);
-  const reviewTrack = reviews.locator('.bam-marquee');
-  await page.mouse.move(0, 0);
-  const reviewStart = await reviewTrack.evaluate((node) => getComputedStyle(node).transform);
-  await expect
-    .poll(async () => reviewTrack.evaluate((node) => getComputedStyle(node).transform), { timeout: 8000 })
-    .not.toBe(reviewStart);
-  await reviews.hover();
-  await expect(reviewTrack).toHaveAttribute('data-paused', 'true');
-  const reviewBook = page
-    .getByRole('heading', { name: /What customers wrote/i })
-    .locator('xpath=following::a[@data-cta="book"][1]');
-  await expect(reviewBook).toHaveAttribute('href', '/book');
+  const reviews = page.locator('[data-section="social-proof"]');
+  await expect(reviews.getByText('Manny G.')).toBeVisible();
+  await expect(reviews.getByText('Angelina D.')).toBeVisible();
+  await expect(reviews.getByText('Henry J.')).toBeVisible();
+  await expect(reviews.getByText('Erik K.')).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: /Any additional questions/i })).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Check My ZIP Code' })).toHaveAttribute('href', '#zip-code');
+  await page.locator('#zip-code').fill('40502');
+  await page.getByRole('button', { name: 'Check', exact: true }).click();
+  await expect(page.getByRole('status')).toBeVisible();
+  await expect(page.getByRole('heading', { name: /A cleaner car/i })).toBeVisible();
   await expect(page.locator('[data-review-toast]')).toHaveCount(0);
 });

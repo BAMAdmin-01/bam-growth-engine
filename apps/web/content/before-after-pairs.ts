@@ -53,11 +53,9 @@ function pair(
   };
 }
 
-/** Five same-angle interior pairs. Captions name the vehicle, service, and area only. */
+/** Three homepage pairs. Captions name the vehicle, service, and area only. */
 export const beforeAfterPairs: BeforeAfterPair[] = [
   pair('tacoma-passenger-dash', '2023-toyota-tacoma', 'Passenger dash & floor', 'Dash & passenger'),
-  pair('silverado-01', '2018-chevrolet-silverado', 'Driver floor & pedals', 'Floor & pedals'),
-  pair('tacoma-02', '2023-toyota-tacoma', 'Center console', 'Center console'),
-  pair('silverado-04', '2018-chevrolet-silverado', 'Driver seat', 'Driver seat'),
   pair('tacoma-rear-seats', '2023-toyota-tacoma', 'Rear seats & floor', 'Rear seats'),
+  pair('silverado-04', '2018-chevrolet-silverado', 'Driver seat', 'Driver seat'),
 ];

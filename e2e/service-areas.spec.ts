@@ -5,7 +5,10 @@ test('every service-area bubble opens a real page', async ({ page, request }) =>
   const hrefs = await page.locator('a[href^="/service-areas/"]').evaluateAll((nodes) =>
     nodes.map((node) => (node as HTMLAnchorElement).getAttribute('href') ?? ''),
   );
-  expect(hrefs.length).toBeGreaterThan(50);
+  expect(hrefs.length).toBeGreaterThan(15);
+  expect(hrefs.length).toBeLessThan(30);
+  const allAreas = await request.get('/service-area');
+  expect(allAreas.status()).toBe(200);
   expect(new Set(hrefs).size).toBe(hrefs.length);
   for (const href of hrefs) {
     const response = await request.get(href);

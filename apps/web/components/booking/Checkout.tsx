@@ -211,8 +211,19 @@ export function Checkout({
             zipOk?: boolean;
             vehicles?: VehicleDraft[];
             savedContact?: { name: string; phone: string; email: string } | null;
+            contactName?: string;
+            contactPhone?: string;
+            contactEmail?: string;
             followUp?: boolean;
             marketing?: boolean;
+            address?: string;
+            address2?: string;
+            region?: string;
+            addressZip?: string;
+            city?: string;
+            present?: 'yes' | 'no' | null;
+            picked?: DemoWindow | null;
+            active?: number;
           };
           if (typeof saved.step === 'number') setStep(saved.step);
           if (typeof saved.zip === 'string') setZip(saved.zip);
@@ -229,14 +240,25 @@ export function Checkout({
               })),
             );
           }
+          if (typeof saved.active === 'number') setActive(saved.active);
           if (saved.savedContact) {
             setSavedContact(saved.savedContact);
             setContactName(saved.savedContact.name);
             setContactPhone(saved.savedContact.phone);
             setContactEmail(saved.savedContact.email);
           }
+          if (typeof saved.contactName === 'string') setContactName(saved.contactName);
+          if (typeof saved.contactPhone === 'string') setContactPhone(saved.contactPhone);
+          if (typeof saved.contactEmail === 'string') setContactEmail(saved.contactEmail);
           if (saved.followUp) setFollowUp(true);
           if (saved.marketing) setMarketing(true);
+          if (typeof saved.address === 'string') setAddress(saved.address);
+          if (typeof saved.address2 === 'string') setAddress2(saved.address2);
+          if (typeof saved.region === 'string') setRegion(saved.region);
+          if (typeof saved.addressZip === 'string') setAddressZip(saved.addressZip);
+          if (typeof saved.city === 'string') setCity(saved.city);
+          if (saved.present === 'yes' || saved.present === 'no') setPresent(saved.present);
+          if (saved.picked) setPicked(saved.picked);
         }
       } catch {
         sessionStorage.removeItem('bam-checkout-progress');
@@ -250,9 +272,49 @@ export function Checkout({
     if (!hydrated || initialResume) return;
     sessionStorage.setItem(
       'bam-checkout-progress',
-      JSON.stringify({ step, zip, zipOk, vehicles, savedContact, followUp, marketing }),
+      JSON.stringify({
+        step,
+        zip,
+        zipOk,
+        vehicles,
+        savedContact,
+        contactName,
+        contactPhone,
+        contactEmail,
+        followUp,
+        marketing,
+        address,
+        address2,
+        region,
+        addressZip,
+        city,
+        present,
+        picked,
+        active,
+      }),
     );
-  }, [hydrated, initialResume, step, zip, zipOk, vehicles, savedContact, followUp, marketing]);
+  }, [
+    hydrated,
+    initialResume,
+    step,
+    zip,
+    zipOk,
+    vehicles,
+    savedContact,
+    contactName,
+    contactPhone,
+    contactEmail,
+    followUp,
+    marketing,
+    address,
+    address2,
+    region,
+    addressZip,
+    city,
+    present,
+    picked,
+    active,
+  ]);
 
   useEffect(() => {
     document.getElementById('step-title')?.focus();
@@ -767,6 +829,7 @@ export function Checkout({
     setZip('');
     setZipOk(false);
     lastZipLookup.current = '';
+    sessionStorage.removeItem('bam-checkout-progress');
   }
 
   function selectService(service: (typeof bookable)[number]) {
@@ -777,7 +840,7 @@ export function Checkout({
         : vehicle.addonIds
     ).filter((id) => {
       const slug = addons.find((item) => item.id === id)?.slug;
-      return !slug || addonOfferedWithService(slug, service.slug);
+      return !slug || addonOfferedWithService(slug, service.slug, vehicle.sizeId);
     });
     updateVehicle({ serviceId: service.id, serviceChosen: true, addonIds });
     track('service_selected', { service: service.slug });

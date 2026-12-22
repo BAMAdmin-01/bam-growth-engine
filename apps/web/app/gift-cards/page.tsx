@@ -7,7 +7,7 @@ import { escaladePhoto } from '@/content/photos';
 export const metadata: Metadata = {
   title: 'Gift cards',
   description:
-    'Gift cards never expire and can be used toward any detailing service. Buy one on this site. There is no bonus and no sale price.',
+    'Gift cards never expire and can be used toward any detailing service. Buy one on this site.',
   robots: { index: false, follow: false },
 };
 

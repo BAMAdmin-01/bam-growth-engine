@@ -112,38 +112,8 @@ export function BeforeAfter({
         </button>
       </div>
 
-      <div
-        className="-mx-4 flex flex-nowrap gap-2 overflow-x-auto px-4 pb-1 md:mx-0 md:flex-wrap md:justify-center md:overflow-visible md:px-0"
-        role="tablist"
-        aria-label="Choose an interior area"
-      >
-        {pairs.map((item, itemIndex) => {
-          const on = itemIndex === index;
-          return (
-            <button
-              key={item.id}
-              type="button"
-              role="tab"
-              aria-selected={on}
-              className={`min-h-11 shrink-0 whitespace-nowrap rounded-full px-4 text-sm font-semibold ${
-                on
-                  ? tone === 'dark'
-                    ? 'bg-[#FFF212] text-ink'
-                    : 'bg-pine text-paper'
-                  : tone === 'dark'
-                    ? 'border border-paper/40 bg-transparent text-paper'
-                    : 'border border-line bg-paper text-ink'
-              }`}
-              onClick={() => show(itemIndex)}
-            >
-              {item.tab}
-            </button>
-          );
-        })}
-      </div>
-
       <p className={`text-center text-sm ${tone === 'dark' ? 'text-paper/80' : 'text-ink/70'}`}>
-        Drag to compare before and after. Swipe sideways or use the arrows to see the next area.
+        Drag to compare. {pair.tab}
       </p>
 
       <div

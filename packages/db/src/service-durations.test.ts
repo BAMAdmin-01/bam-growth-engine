@@ -7,6 +7,7 @@ import {
   realtimeWindowsForDuration,
   serviceDurationMatrix,
   serviceDurationMatrixCsv,
+  serviceDurationLabel,
   visitDurationMinutes,
 } from './service-durations';
 
@@ -31,7 +32,11 @@ describe('service duration matrix', () => {
       source: 'bailey-2026-12-15',
     });
     expect(serviceDurationMatrix['leather-conditioning']?.suv?.minutes).toBe(30);
-    expect(serviceDurationMatrix['headlight-restoration']?.car?.minutes).toBe(0);
+    expect(serviceDurationMatrix['headlight-restoration']?.car?.minutes).toBe(45);
+    expect(serviceDurationLabel('essentials', 'car')).toBe('2 hr 40 min');
+    expect(serviceDurationLabel('essentials', 'suv')).toBe('3 hr');
+    expect(serviceDurationLabel('interior')).toBe('2 hr–3 hr');
+    expect(serviceDurationLabel('interior-deluxe')).toBe('3 hr–4 hr');
     for (const size of SIZE_CLASS_IDS) {
       expect(realtimeWindowsForDuration(serviceDurationMatrix.deluxe?.[size]?.minutes ?? null)).toEqual(
         [],

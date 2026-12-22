@@ -22,6 +22,7 @@ export function ZipChecker() {
       <label className="grid flex-1 gap-1 text-sm font-semibold">
         ZIP code
         <input
+          id="zip-code"
           name="zip"
           inputMode="numeric"
           autoComplete="postal-code"

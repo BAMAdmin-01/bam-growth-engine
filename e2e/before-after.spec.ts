@@ -6,7 +6,7 @@ test('the before and after slider sits under the hero and switches the five area
   await page.goto('/');
   const hero = page.getByRole('heading', { level: 1 });
   const results = page.locator('#results');
-  const how = page.getByText('How it works', { exact: true });
+  const how = page.getByRole('heading', { name: /Three steps/i });
   await expect(hero).toBeVisible();
   await expect(results).toBeVisible();
   const heroBox = await hero.boundingBox();
@@ -16,20 +16,16 @@ test('the before and after slider sits under the hero and switches the five area
   expect(resultsBox.y).toBeGreaterThan(heroBox.y);
   expect(howBox.y).toBeGreaterThan(resultsBox.y);
 
-  await expect(page.getByRole('heading', { name: /Work from real visits/i })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Real cars. Real results/i })).toBeVisible();
   await expect(page.getByRole('button', { name: 'All', exact: true })).toHaveCount(0);
   await expect(page.getByRole('button', { name: '2018 Chevrolet Silverado', exact: true })).toHaveCount(
     0,
   );
-  await expect(results.getByRole('tab')).toHaveCount(5);
-  const tabs = results.getByRole('tab');
-  const firstTab = await tabs.nth(0).boundingBox();
-  const lastTab = await tabs.nth(4).boundingBox();
-  if (!firstTab || !lastTab) throw new Error('before and after tabs are missing');
-  expect(Math.abs(firstTab.y - lastTab.y)).toBeLessThan(4);
+  await expect(results.getByRole('tab')).toHaveCount(0);
+  await expect(results.getByText('1 of 3')).toBeVisible();
   const nextPair = results.getByRole('button', { name: 'Next pair' });
   await expect(nextPair).toHaveCSS('color', 'rgb(17, 24, 39)');
-  await expect(results.getByText('Drag to compare before and after')).toBeVisible();
+  await expect(results.getByText('Drag to compare')).toBeVisible();
   await expect(results.getByRole('link', { name: 'Book Deluxe Interior' })).toHaveCount(0);
 
   const before = results.locator('[data-ba-before]');
@@ -82,33 +78,24 @@ test('the before and after slider sits under the hero and switches the five area
   const dragged = Number(await slider.getAttribute('aria-valuenow'));
   expect(dragged).toBeGreaterThan(60);
 
-  await results.getByRole('tab', { name: 'Center console' }).click();
+  await results.getByRole('button', { name: 'Next pair' }).click();
   await expect(slider).toHaveAttribute(
     'aria-label',
-    'Compare before and after: 2023 Toyota Tacoma, Center console',
+    'Compare before and after: 2023 Toyota Tacoma, Rear seats & floor',
   );
   await expect(slider).toHaveAttribute('aria-valuenow', '67');
+  await expect(before).toHaveAttribute('src', /tacoma-rear-seats-before/);
   await results.getByRole('button', { name: 'Next pair' }).click();
   await expect(slider).toHaveAttribute(
     'aria-label',
     'Compare before and after: 2018 Chevrolet Silverado, Driver seat',
   );
   await expect(slider).toHaveAttribute('aria-valuenow', '67');
-  await results.getByRole('tab', { name: 'Rear seats' }).click();
+  await results.getByRole('button', { name: 'Previous pair' }).click();
   await expect(slider).toHaveAttribute(
     'aria-label',
     'Compare before and after: 2023 Toyota Tacoma, Rear seats & floor',
   );
-  await expect(before).toHaveAttribute('src', /tacoma-rear-seats-before/);
-  await expect(after).toHaveAttribute('src', /tacoma-rear-seats-after/);
-  await results.getByRole('tab', { name: 'Dash & passenger' }).click();
-  await expect(slider).toHaveAttribute(
-    'aria-label',
-    'Compare before and after: 2023 Toyota Tacoma, Passenger dash & floor',
-  );
-  await expect(before).toHaveAttribute('src', /tacoma-passenger-dash-before/);
-  await expect(after).toHaveAttribute('src', /tacoma-passenger-dash-after/);
-  await expect(results.getByRole('tab', { name: 'Door panel' })).toHaveCount(0);
 });
 
 test('desktop mouse drag moves the before and after split', async ({ page }) => {
@@ -149,6 +136,6 @@ test('desktop mouse drag moves the before and after split', async ({ page }) => 
   await expect(slider).toHaveAttribute('aria-valuenow', '67');
   await expect(slider).toHaveAttribute(
     'aria-label',
-    'Compare before and after: 2018 Chevrolet Silverado, Driver floor & pedals',
+    'Compare before and after: 2023 Toyota Tacoma, Rear seats & floor',
   );
 });

@@ -82,6 +82,12 @@ export const publicPaths: PublicPath[] = [
     description: 'Fleet detailing for businesses. Tell us how many vehicles and where they park.',
   },
   {
+    path: '/service-area',
+    title: 'All service areas',
+    description:
+      'Lexington neighborhoods and surrounding Central Kentucky communities BAM comes to, with travel confirmed from the ZIP.',
+  },
+  {
     path: '/service-areas',
     title: 'Service area',
     description:
@@ -96,7 +102,7 @@ export const publicPaths: PublicPath[] = [
     path: '/gift-cards',
     title: 'Gift cards',
     description:
-      'Gift cards never expire and can be used toward any detailing service. Buy one on this site. There is no bonus and no sale price.',
+      'Gift cards never expire and can be used toward any detailing service. Buy one on this site.',
   },
   {
     path: '/reviews',
