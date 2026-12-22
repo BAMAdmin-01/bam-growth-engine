@@ -5,7 +5,7 @@ test('the top bars scroll away and the desktop nav can stay pinned', async ({ pa
   const sticky = page.locator('[data-sticky-top]');
   await expect(sticky).toBeVisible();
   await expect(page.locator('[data-announcement-bar]')).toBeVisible();
-  await expect(page.locator('[data-guarantee-strip]')).toContainText('24-hour satisfaction guarantee');
+  await expect(page.locator('[data-guarantee-strip]')).toContainText('24hr guarantee');
   await expect(page.locator('[data-guarantee-strip]')).toContainText('We bring water, power & equipment');
 
   await page.evaluate(() => window.scrollTo(0, 1400));

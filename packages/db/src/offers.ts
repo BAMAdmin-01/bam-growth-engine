@@ -121,7 +121,7 @@ export const services: ServiceOffer[] = [
     kind: 'package',
     group: 'full',
     summary:
-      'The Deluxe clean, plus one machine-polish step and a steamed cabin. Cloth seats and carpets are shampooed and steam cleaned. Machine polishing needs dry conditions and temperatures above 40°F.',
+      'The Deluxe clean, plus machine-applied wax and a steamed cabin. Cloth seats and carpets are shampooed and steam cleaned.',
     bookable: true,
     pricedOnUrable: true,
     durationMin: 300,
@@ -129,13 +129,13 @@ export const services: ServiceOffer[] = [
     audience:
       'Our most comprehensive service for a deeply cleaned, polished, showroom-style finish, inside and out.',
     result:
-      'Clearer paint after a single polish pass, Gtechniq sealant on top, and seats and carpets that have been shampooed and steam cleaned.',
+      'Machine-applied wax, Gtechniq sealant on top, and seats and carpets that have been shampooed and steam cleaned.',
     inclusions: [
       'Hand wash',
       'Wheels and tires cleaned',
       'Tires dressed',
       'Gtechniq 6-month ceramic sealant',
-      'Single-step machine polish and paint enhancement',
+      'Machine-applied wax',
       'Interior vacuum',
       'Air blowout of cup holders and crevices',
       'Full interior steam clean & cabin decontamination',

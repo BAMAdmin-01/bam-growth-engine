@@ -96,8 +96,9 @@ export function PageView({ path }: { path: string }) {
           ))}
         </ul>
         <p>
-          Machine polishing is part of the BAM detail and BAM exterior services. A separate ceramic
-          coating that lasts for years is not on the menu. Fleet work is arranged by phone.
+          BAM Detail includes machine-applied wax. Machine polishing is part of BAM Exterior. A
+          separate ceramic coating that lasts for years is not on the menu. Fleet work is arranged by
+          phone.
         </p>
         <p>
           Need pet hair removal, stain treatment, odor removal or additional protection? Customize
@@ -210,7 +211,7 @@ export function PageView({ path }: { path: string }) {
       <Shell kicker="Not offered" title={meta.title} lede={meta.description}>
         <p>
           {path === '/paint-correction'
-            ? 'Machine polishing is included in the BAM detail and BAM exterior services. A separate paint-correction menu is not offered.'
+            ? 'BAM Detail includes machine-applied wax. Machine polishing is part of BAM Exterior. A separate paint-correction menu is not offered.'
             : 'A multi-year ceramic coating is not offered. Deluxe and BAM services include a six-month ceramic sealant where listed.'}
         </p>
         <a className="font-semibold text-pine underline" href="/car-detailing">

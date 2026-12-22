@@ -70,19 +70,22 @@ describe('condition recommendations', () => {
     expect(result.whyBySlug['interior-deluxe']).toBe(offer('interior-deluxe').summary);
   });
 
-  it('sends swirls and dull paint to BAM, the services with machine polish', () => {
+  it('sends swirls and dull paint to BAM, with machine-applied wax on BAM Detail', () => {
     const result = recommendForConditions({ ...none, paint: true }, services);
     expect(result.tier).toBe('bam');
     expect(result.primarySlug).toBe('bam-detail');
     expect(result.serviceSlugs).toEqual(['bam-detail', 'bam-exterior']);
-    expect(result.machinePolish).toBe(true);
+    expect(result.machinePolish).toBe(false);
     expect(offer('bam-detail').name).toBe('BAM Detail');
     expect(offer('bam-detail').prices.car).toBe(44900);
+    expect(offer('bam-detail').inclusions).toContain('Machine-applied wax');
+    expect(offer('bam-detail').inclusions.join(' ')).not.toMatch(/machine polish|paint enhancement/i);
+    expect(offer('bam-detail').summary).not.toMatch(/machine polish|40°F/i);
     expect(offer('bam-exterior').name).toBe('BAM Exterior');
     expect(offer('bam-exterior').prices.car).toBe(39900);
+    expect(offer('bam-exterior').inclusions.join(' ')).toMatch(/Single-step machine polish/);
+    expect(offer('bam-exterior').summary).toMatch(/40°F/);
     for (const slug of result.serviceSlugs) {
-      expect(offer(slug).inclusions.join(' ')).toMatch(/Single-step machine polish/);
-      expect(offer(slug).summary).toMatch(/40°F/);
       expect(result.whyBySlug[slug]).toBe(offer(slug).summary);
     }
   });

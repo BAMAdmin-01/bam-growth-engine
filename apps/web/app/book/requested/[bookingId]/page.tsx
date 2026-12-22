@@ -120,7 +120,7 @@ export default function RequestedPage({ params }: { params: Promise<{ bookingId:
           </p>
         )}
         <ul className="grid gap-1 text-sm">
-          <li>24-hour satisfaction guarantee</li>
+          <li>24hr guarantee</li>
           <li>You don&apos;t need to be home</li>
         </ul>
         <p className="text-sm">{policies.payment}</p>

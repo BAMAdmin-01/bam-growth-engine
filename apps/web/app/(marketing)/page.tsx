@@ -35,7 +35,7 @@ export const metadata: Metadata = {
 
 const heroStats = [
   { value: '100+', label: '5-star Google reviews', href: googleReviewLink },
-  { value: '24-hr', label: 'Satisfaction guarantee', href: '/satisfaction-guarantee' },
+  { value: '24hr', label: 'Guarantee', href: '/satisfaction-guarantee' },
   { value: 'IDA', label: 'certified & insured' },
 ] as const;
 
@@ -194,7 +194,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="services" className="bg-paper px-4 py-8 md:py-16">
+      <section id="services" className="bg-[#F5F3EC] px-4 py-8 md:py-16">
         <div className="mx-auto max-w-5xl">
           <PricingBoard />
           <p className="mx-auto mt-6 max-w-2xl text-center text-sm leading-relaxed text-ink/70">

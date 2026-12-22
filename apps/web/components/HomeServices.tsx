@@ -57,12 +57,22 @@ const previousService: Record<string, string> = {
   'bam-exterior': 'exterior',
 };
 
+function alreadyCovered(previous: string[], inclusion: string): boolean {
+  const current = inclusion.toLowerCase();
+  return previous.some((item) => {
+    const prior = item.toLowerCase();
+    if (prior === current) return true;
+    if (prior.startsWith(current) && /[\s,]/.test(prior.charAt(current.length))) return true;
+    return prior.includes('window') && current.includes('window') && prior.includes('inside and out');
+  });
+}
+
 function keyInclusions(service: (typeof services)[number]): string[] {
   const previousSlug = previousService[service.slug];
   if (!previousSlug) return service.inclusions.slice(0, 4);
   const previous = services.find((item) => item.slug === previousSlug);
   if (!previous) return service.inclusions;
-  const extras = service.inclusions.filter((item) => !previous.inclusions.includes(item));
+  const extras = service.inclusions.filter((item) => !alreadyCovered(previous.inclusions, item));
   return extras.length > 0 ? extras : service.inclusions.slice(0, 4);
 }
 
@@ -116,8 +126,10 @@ export function HomeServices({ choice = null }: { choice?: PricingChoice | null 
               key={service.id}
               data-service={service.slug}
               data-popular={featured ? 'true' : undefined}
-              className={`flex flex-col rounded-3xl bg-paper px-4 py-5 shadow-[0_10px_30px_rgba(32,32,32,0.06)] md:px-5 md:py-6 ${
-                featured ? 'border-2 border-pine ring-2 ring-pine/15' : 'border border-line'
+              className={`flex flex-col rounded-3xl bg-white px-4 py-5 md:px-5 md:py-6 ${
+                featured
+                  ? 'border-2 border-[#364E9B] shadow-[0_16px_36px_rgba(54,78,155,0.2)]'
+                  : 'border border-[#cfc8b8] shadow-[0_12px_28px_rgba(32,32,32,0.1)]'
               }`}
             >
               {featured ? (

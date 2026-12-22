@@ -34,7 +34,7 @@ export function GuaranteeStrip() {
       data-guarantee-strip
       className="border-b border-line bg-paper px-2 py-0.5 text-center font-sans text-[11px] leading-tight sm:px-3 sm:py-2 sm:text-xs sm:leading-snug"
     >
-      <span className="inline-block">24-hour satisfaction guarantee</span>
+      <span className="inline-block">24hr guarantee</span>
       {' · '}
       <span className="inline-block">You don&apos;t need to be home</span>
       {' · '}

@@ -78,14 +78,14 @@ export function ServiceGroup({ group }: { group: 'full' | 'interior' | 'exterior
       <p className="text-sm">{policies.payment}</p>
       <p className="text-sm">{policies.guarantee}</p>
       <p className="text-sm">{policies.veterans}</p>
-      {group !== 'interior' ? <p className="text-sm">{policies.polishWeather}</p> : null}
+      {group === 'exterior' ? <p className="text-sm">{policies.polishWeather}</p> : null}
       <BookNow />
     </div>
   );
 }
 
 function ServiceBlock({ service }: { service: ServiceOffer }) {
-  const polish = service.slug === 'bam-detail' || service.slug === 'bam-exterior';
+  const polish = service.slug === 'bam-exterior';
   return (
     <article className={cardClass} data-section="result">
       <h3 className="font-serif text-3xl uppercase leading-none">{service.name}</h3>

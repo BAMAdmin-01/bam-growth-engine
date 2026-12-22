@@ -30,7 +30,7 @@ export const publicPaths: PublicPath[] = [
     path: '/car-detailing',
     title: 'Car detailing',
     description:
-      'Full mobile detailing in Lexington. Wax on Essentials. Sealant on Deluxe. Machine polish on the BAM detail.',
+      'Full mobile detailing in Lexington. Wax on Essentials. Sealant on Deluxe. Machine-applied wax on the BAM detail.',
   },
   {
     path: '/interior-detailing',
@@ -59,7 +59,7 @@ export const publicPaths: PublicPath[] = [
     path: '/paint-correction',
     title: 'Paint correction',
     description:
-      'Machine polishing is part of the BAM detail and BAM exterior. A separate correction menu is not offered.',
+      'BAM Detail includes machine-applied wax. Machine polishing is part of BAM Exterior. A separate correction menu is not offered.',
   },
   {
     path: '/headlight-restoration',

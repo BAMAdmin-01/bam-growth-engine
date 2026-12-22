@@ -105,8 +105,12 @@ describe('catalog prices', () => {
     expect(deluxe?.summary).toMatch(/not included/i);
     expect(bam?.inclusions).toContain('Cloth seats & carpets shampooed & steam cleaned');
     expect(bam?.inclusions).toContain('Full interior steam clean & cabin decontamination');
-    expect(bam?.inclusions.join(' ')).toMatch(/machine polish/i);
+    expect(bam?.inclusions).toContain('Machine-applied wax');
+    expect(bam?.inclusions.join(' ')).not.toMatch(/machine polish|paint enhancement/i);
     expect(bam?.inclusions.join(' ')).not.toMatch(/heated extraction/i);
+    expect(services.find((service) => service.slug === 'bam-exterior')?.inclusions).toContain(
+      'Single-step machine polish and paint enhancement',
+    );
     expect(services.find((service) => service.slug === 'stain-odor')?.summary).toMatch(
       /heated extraction/i,
     );

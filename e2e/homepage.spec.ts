@@ -36,8 +36,8 @@ test('the homepage shows the new layout, carousel, and booking links', async ({ 
   const lastTrust = await trustItems.nth(2).boundingBox();
   if (!firstTrust || !lastTrust) throw new Error('hero trust badges are missing');
   expect(Math.abs(firstTrust.y - lastTrust.y)).toBeLessThan(4);
-  await expect(trust.getByText('24-hr')).toBeVisible();
-  await expect(trust.getByRole('link', { name: /Satisfaction guarantee/i })).toHaveAttribute(
+  await expect(trust.getByText('24hr')).toBeVisible();
+  await expect(trust.getByRole('link', { name: /Guarantee/i })).toHaveAttribute(
     'href',
     '/satisfaction-guarantee',
   );
@@ -78,6 +78,8 @@ test('the homepage shows the new layout, carousel, and booking links', async ({ 
   await expect(deluxe.getByText(/dry shampoo/i)).toHaveCount(0);
   await expect(deluxe.getByRole('listitem').filter({ hasText: 'Cloth seats & carpets shampooed' })).toBeVisible();
   await expect(deluxe.getByRole('listitem').filter({ hasText: 'Leather seats exfoliated' })).toBeVisible();
+  await expect(deluxe.getByRole('listitem').filter({ hasText: 'Dash, panels, and console cleaned, with UV protectant' })).toBeVisible();
+  await expect(deluxe.getByRole('listitem').filter({ hasText: /^Hand wash$/ })).toHaveCount(0);
   await expect(page.getByText(/heated extraction/i)).toHaveCount(0);
   await deluxe.getByRole('button', { name: 'View full inclusions' }).click();
   await expect(deluxe.getByRole('listitem').filter({ hasText: 'Hand wash' })).toBeVisible();
@@ -87,7 +89,12 @@ test('the homepage shows the new layout, carousel, and booking links', async ({ 
   await expect(page.getByText('Hand wash, with wax on the paint')).toBeVisible();
   await expect(page.getByText('Everything in Essentials +')).toBeVisible();
   await expect(page.getByText('Everything in Deluxe +')).toBeVisible();
-  await expect(page.getByText('Single-step machine polish and paint enhancement')).toBeVisible();
+  const bamDetail = page.locator('[data-service="bam-detail"]');
+  await expect(bamDetail.getByRole('listitem').filter({ hasText: 'Machine-applied wax' })).toBeVisible();
+  await expect(bamDetail.getByRole('listitem').filter({ hasText: 'Full interior steam clean & cabin decontamination' })).toBeVisible();
+  await expect(bamDetail.getByRole('listitem').filter({ hasText: 'Cloth seats & carpets shampooed & steam cleaned' })).toBeVisible();
+  await expect(bamDetail.getByRole('listitem').filter({ hasText: /^Hand wash$/ })).toHaveCount(0);
+  await expect(page.getByText('Single-step machine polish and paint enhancement')).toHaveCount(0);
   await expect(
     page.getByText(
       'Need pet hair removal, stain treatment, odor removal or additional protection? Customize your detail during booking.',
@@ -118,7 +125,19 @@ test('the homepage shows the new layout, carousel, and booking links', async ({ 
   ]) {
     await expect(essentialsInterior.getByRole('listitem').filter({ hasText: inclusion })).toBeVisible();
   }
-  await expect(page.locator('[data-service="interior-deluxe"]').getByRole('button', { name: 'View full inclusions' })).toBeVisible();
+  const deluxeInterior = page.locator('[data-service="interior-deluxe"]');
+  await expect(deluxeInterior.getByRole('button', { name: 'View full inclusions' })).toBeVisible();
+  await expect(deluxeInterior.getByRole('listitem').filter({ hasText: 'Dash, panels, and console cleaned, with UV protectant' })).toBeVisible();
+  await expect(deluxeInterior.getByRole('listitem').filter({ hasText: 'Cloth seats & carpets shampooed' })).toBeVisible();
+  await expect(deluxeInterior.getByRole('listitem').filter({ hasText: 'Leather seats exfoliated' })).toBeVisible();
+  await expect(deluxeInterior.getByRole('listitem').filter({ hasText: /^Interior vacuum$/ })).toHaveCount(0);
+  await page.getByRole('tab', { name: 'Exterior Only' }).click();
+  const bamExterior = page.locator('[data-service="bam-exterior"]');
+  await expect(bamExterior.getByRole('listitem').filter({ hasText: 'Gtechniq 6-month ceramic sealant' })).toBeVisible();
+  await expect(bamExterior.getByRole('listitem').filter({ hasText: 'Single-step machine polish and paint enhancement' })).toBeVisible();
+  await expect(bamExterior.getByRole('listitem').filter({ hasText: 'Exterior windows cleaned' })).toHaveCount(0);
+  await bamExterior.getByRole('button', { name: 'View full inclusions' }).click();
+  await expect(bamExterior.getByRole('listitem').filter({ hasText: 'Exterior windows cleaned' })).toBeVisible();
   await page.getByRole('tab', { name: 'Full Detail' }).click();
   await expect(deluxe.getByText('for your 2022 BMW X5')).toBeVisible();
   await page.getByRole('button', { name: 'Clear' }).click();

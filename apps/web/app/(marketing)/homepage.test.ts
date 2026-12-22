@@ -27,7 +27,7 @@ describe('homepage layout', () => {
     expect(html).toContain('Book Now');
     expect(html).not.toContain('Get Pricing &amp; Availability');
     expect(html).toContain('5-star Google reviews');
-    expect(html).toContain('satisfaction guarantee');
+    expect(html).toContain('24-hour satisfaction guarantee');
     expect(html).toContain('certified &amp; insured');
     expect(html).not.toContain('hero-kia-telluride.webp');
     expect(html).not.toContain('Pick the vehicle');
@@ -41,8 +41,10 @@ describe('homepage layout', () => {
     expect(trust).toContain('5-star Google reviews');
     expect(trust).not.toContain('Pay by text');
     expect(trust).not.toContain('Contactless option');
-    expect(trust).toContain('24-hr');
-    expect(trust).toContain('Satisfaction guarantee');
+    expect(trust).toContain('24hr');
+    expect(trust).toContain('Guarantee');
+    expect(trust).not.toContain('24-hr');
+    expect(trust).not.toContain('Satisfaction guarantee');
     expect(trust).toContain('/satisfaction-guarantee');
     expect(trust).not.toContain('500+');
     expect(trust).not.toContain('no need to be home');
@@ -100,7 +102,8 @@ describe('homepage layout', () => {
     expect(html).toContain('Hand wash, with wax on the paint');
     expect(html).toContain('Door jambs cleaned');
     expect(html).toContain('Windows inside and out');
-    expect(html).toContain('Single-step machine polish and paint enhancement');
+    expect(html).toContain('Machine-applied wax');
+    expect(html).not.toContain('Single-step machine polish and paint enhancement');
     expect(html).toContain('Full interior steam clean &amp; cabin decontamination');
     expect(html).not.toContain('heated extraction');
     expect(html).toContain('Headliner cleaning is not included');

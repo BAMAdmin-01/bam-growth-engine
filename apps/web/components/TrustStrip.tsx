@@ -8,7 +8,7 @@ const badges = [
   'Trained in-house',
   '500+ cars detailed',
   googleReviewCountPhrase(),
-  '24-hour satisfaction guarantee',
+  '24hr guarantee',
   'We bring water, power & equipment',
 ];
 
