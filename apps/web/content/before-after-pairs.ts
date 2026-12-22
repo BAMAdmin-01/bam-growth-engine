@@ -1,4 +1,8 @@
-export type BeforeAfterVehicleId = '2018-chevrolet-silverado' | '2023-toyota-tacoma' | 'range-rover';
+export type BeforeAfterVehicleId =
+  | '2018-chevrolet-silverado'
+  | '2023-toyota-tacoma'
+  | 'range-rover'
+  | 'subaru';
 
 export interface BeforeAfterImage {
   src: string;
@@ -71,7 +75,7 @@ export const beforeAfterPairs: BeforeAfterPair[] = [
   pair('silverado-04', '2018-chevrolet-silverado', 'Driver seat', 'Driver seat'),
 ];
 
-/** Full Detailing page only. The Range Rover pair leads; homepage pairs stay unchanged. */
+/** Full Detailing page only. New interior pairs lead; homepage pairs stay unchanged. */
 export const fullDetailingBeforeAfterPairs: BeforeAfterPair[] = [
   {
     id: 'range-rover-interior',
@@ -99,6 +103,26 @@ export const fullDetailingBeforeAfterPairs: BeforeAfterPair[] = [
       d: 1.43846,
       tx: -0.11664,
       ty: -0.31741,
+    },
+  },
+  {
+    id: 'subaru-footwell',
+    vehicleId: 'subaru',
+    vehicle: 'Subaru',
+    service: null,
+    area: 'Driver footwell',
+    tab: 'Driver footwell',
+    before: {
+      src: '/images/subaru-footwell-before.webp',
+      alt: 'Subaru driver footwell before detailing, with leaves and dirt on the mat and carpet.',
+      width: 1200,
+      height: 1600,
+    },
+    after: {
+      src: '/images/subaru-footwell-after.webp',
+      alt: 'The same Subaru driver footwell after detailing, with a clean mat and carpet.',
+      width: 1200,
+      height: 1600,
     },
   },
   ...beforeAfterPairs,

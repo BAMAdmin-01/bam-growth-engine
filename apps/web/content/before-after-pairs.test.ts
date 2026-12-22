@@ -42,18 +42,25 @@ describe('before and after pairs', () => {
     expect(source).not.toMatch(/urable|job number/i);
   });
 
-  it('leads the Full Detailing page with the Range Rover pair and keeps the homepage pairs', () => {
+  it('leads the Full Detailing page with the new interior pairs and keeps the homepage pairs', () => {
     expect(fullDetailingBeforeAfterPairs.map((pair) => pair.id)).toEqual([
       'range-rover-interior',
+      'subaru-footwell',
       'tacoma-passenger-dash',
       'tacoma-rear-seats',
       'silverado-04',
     ]);
     const rangeRover = fullDetailingBeforeAfterPairs[0];
+    const subaru = fullDetailingBeforeAfterPairs[1];
     expect(rangeRover?.service).toBeNull();
+    expect(subaru?.service).toBeNull();
     expect(existsSync(resolve(root, 'public', rangeRover?.before.src.slice(1) ?? ''))).toBe(true);
     expect(existsSync(resolve(root, 'public', rangeRover?.after.src.slice(1) ?? ''))).toBe(true);
+    expect(existsSync(resolve(root, 'public', subaru?.before.src.slice(1) ?? ''))).toBe(true);
+    expect(existsSync(resolve(root, 'public', subaru?.after.src.slice(1) ?? ''))).toBe(true);
     expect(existsSync(resolve(root, 'public/images/range-rover-interior-before.jpg'))).toBe(true);
     expect(existsSync(resolve(root, 'public/images/range-rover-interior-after.jpg'))).toBe(true);
+    expect(existsSync(resolve(root, 'public/images/subaru-footwell-before.jpg'))).toBe(true);
+    expect(existsSync(resolve(root, 'public/images/subaru-footwell-after.jpg'))).toBe(true);
   });
 });

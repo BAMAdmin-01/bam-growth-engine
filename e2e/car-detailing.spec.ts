@@ -20,7 +20,7 @@ test('full detailing landing page prices, inclusions, and booking carry through'
   await expect(page.getByRole('heading', { name: 'Deluxe Detail' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'BAM Detail' })).toBeVisible();
   const results = page.locator('#results');
-  await expect(results.getByText('1 of 4')).toBeVisible();
+  await expect(results.getByText('1 of 5')).toBeVisible();
   await expect(results.getByRole('slider')).toHaveAttribute(
     'aria-label',
     'Compare before and after: Range Rover, Driver seat & floor',
@@ -30,6 +30,17 @@ test('full detailing landing page prices, inclusions, and booking carry through'
   await expect
     .poll(async () => results.locator('[data-ba-before]').evaluate((image: HTMLImageElement) => image.naturalWidth))
     .toBeGreaterThan(0);
+  await expect
+    .poll(async () => results.locator('[data-ba-after]').evaluate((image: HTMLImageElement) => image.naturalWidth))
+    .toBeGreaterThan(0);
+  await results.getByRole('button', { name: 'Next pair' }).click();
+  await expect(results.getByText('2 of 5')).toBeVisible();
+  await expect(results.getByRole('slider')).toHaveAttribute(
+    'aria-label',
+    'Compare before and after: Subaru, Driver footwell',
+  );
+  await expect(results.locator('[data-ba-before]')).toHaveAttribute('src', /subaru-footwell-before/);
+  await expect(results.locator('[data-ba-after]')).toHaveAttribute('src', /subaru-footwell-after/);
   await expect
     .poll(async () => results.locator('[data-ba-after]').evaluate((image: HTMLImageElement) => image.naturalWidth))
     .toBeGreaterThan(0);
