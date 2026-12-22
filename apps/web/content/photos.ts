@@ -16,10 +16,10 @@ export const heroPhoto: SitePhoto = {
 };
 
 export const bamHeroVanPhoto: SitePhoto = {
-  src: '/images/bam-hero-van.webp',
-  alt: 'A BAM technician opening the rear door of the branded BAM van on a residential street.',
-  width: 1290,
-  height: 860,
+  src: '/images/bam-hero-van-driveway.webp',
+  alt: 'BAM Mobile Detailing van parked in a residential driveway in Lexington, KY',
+  width: 1521,
+  height: 1014,
 };
 
 export const teamPortrait: SitePhoto = {

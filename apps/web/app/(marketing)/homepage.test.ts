@@ -90,7 +90,7 @@ describe('homepage layout', () => {
     expect(html).toContain('Book Now');
     expect(html).not.toContain('Get Pricing &amp; Availability');
     expect(html).toContain('Prices shown are for cars. Standalone services start at $179.');
-    expect(html).toContain('bam-hero-van.webp');
+    expect(html).toContain('bam-hero-van-driveway.webp');
     expect(html).not.toContain('van-rear-equipment.webp');
     expect(html).toContain('/book?service=interior-deluxe');
     expect(html).not.toContain("What if I&#x27;m not satisfied with my detail?");

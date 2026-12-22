@@ -19,7 +19,7 @@ test('the homepage shows the new layout, carousel, and booking links', async ({ 
   await expect(page.locator('#pricing-vehicle')).toBeFocused();
   await expect(page.getByRole('heading', { name: /Pick your vehicle/i })).toBeVisible();
   await expect(
-    page.locator('[data-section="hero"] img[src*="bam-hero-van"]').filter({ visible: true }),
+    page.locator('[data-section="hero"] img[src*="bam-hero-van-driveway"]').filter({ visible: true }),
   ).toBeVisible();
   await expect(page.getByRole('heading', { name: /Real cars. Real results/i })).toBeVisible();
   await expect(page.locator('#results').getByText('1 of 3')).toBeVisible();
