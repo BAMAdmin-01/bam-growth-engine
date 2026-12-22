@@ -5,9 +5,7 @@ import { dispatchMarketingEvent } from '@/lib/dispatch-marketing-event';
 import type { MarketingEventName } from '@/lib/marketing-events';
 
 const ctaEvent: Record<string, MarketingEventName> = {
-  book: 'booking_started',
   'book-service': 'service_selected',
-  'sticky-book': 'booking_started',
   pricing: 'pricing_viewed',
   call: 'phone_or_text_click',
   text: 'phone_or_text_click',

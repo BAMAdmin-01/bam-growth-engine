@@ -19,7 +19,7 @@ describe('homepage layout', () => {
     expect(html).toContain('1 of 3');
     expect(html).toContain('DETAILING THAT COMES TO YOU.');
     expect(html).toContain('Our trained tech comes to you with water, power, and');
-    expect(html).toContain('See pricing');
+    expect(html).toContain('See Pricing');
     expect(html).toContain('href="#pricing"');
     expect(html).toContain('id="pricing"');
     expect(html).toContain('PICK YOUR VEHICLE. SEE YOUR PRICE.');
@@ -71,7 +71,13 @@ describe('homepage layout', () => {
     );
     expect(html).toContain('Full Detail');
     expect(html).toContain('View full inclusions');
-    expect(html).toContain('Read all on Google');
+    expect(html).toContain('Read All Reviews on Google');
+    expect(html).toContain('Get Results Like These');
+    expect(html).toContain('Book Your Detail');
+    expect(html).toContain('Schedule Your Detail');
+    expect(html).toContain('Book With Confidence');
+    expect(html).toContain('Contact Us');
+    expect(html).toContain('href="/contact-us"');
     expect(html).toContain('Know before you book');
     expect(html).toContain('Which detailing service should I book?');
     expect(html).toContain('Do I need to be home or provide anything?');

@@ -13,9 +13,11 @@ export default async function BookPage({
     make?: string;
     model?: string;
     resume?: string;
+    zip?: string;
   }>;
 }) {
-  const { service, size, year, make, model, resume } = await searchParams;
+  const { service, size, year, make, model, resume, zip } = await searchParams;
+  const initialZip = zip && /^\d{5}$/.test(zip) ? zip : null;
   const mode = publishableMode(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY);
   const bookable = services.filter((item) => item.kind === 'package' && item.bookable);
   const initial = bookable.find((item) => item.slug === service);
@@ -40,6 +42,7 @@ export default async function BookPage({
       initialYear={initialYear}
       initialMake={initialMake}
       initialModel={initialModel}
+      initialZip={initialZip}
       stripeMode={mode}
       publishableKey={
         mode === 'test' ? (process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY ?? null) : null

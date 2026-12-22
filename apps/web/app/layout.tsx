@@ -7,6 +7,7 @@ import { Analytics } from '@/components/Analytics';
 import { ClarityRouteGuard } from '@/components/ClarityRouteGuard';
 import { GoogleTagManager } from '@/components/GoogleTagManager';
 import { AttributionCapture } from '@/components/AttributionCapture';
+import { CtaTracker } from '@/components/CtaTracker';
 import { AnnouncementBar } from '@/components/AnnouncementBar';
 import { GuaranteeStrip, StickyTopStrips } from '@/components/StickyTopStrips';
 import { SiteFooter, SiteHeader, StagingBanner } from '@/components/chrome';
@@ -76,6 +77,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           }
         >
           <AttributionCapture />
+          <CtaTracker />
           <GoogleTagManager />
           <Analytics
             enabled={isProduction() && process.env.NEXT_PUBLIC_ANALYTICS_ENABLED === 'true'}

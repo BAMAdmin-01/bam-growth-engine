@@ -10,16 +10,23 @@ export function focusPricingSearch() {
 
 export function SeePricing({
   href = '#pricing',
-  label = 'See pricing',
+  label = 'See Pricing',
   className = '',
+  sectionId = 'hero',
 }: {
   href?: string;
   label?: string;
   className?: string;
+  sectionId?: string;
 }) {
   return (
     <a
       data-cta="pricing"
+      data-cta-track="1"
+      data-cta-section={sectionId}
+      data-cta-text={label}
+      data-cta-type="secondary"
+      data-cta-destination="#pricing"
       href={href}
       className={className}
       onClick={(event) => {

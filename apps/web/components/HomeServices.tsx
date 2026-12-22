@@ -4,7 +4,8 @@ import { useLayoutEffect, useState } from 'react';
 import { readPricingTab, writePricingTab, type PricingTab } from '@/lib/pricing-session';
 import { highestPriceCents, lowestPriceCents, serviceDurationLabel, services } from '@bam/db/catalog';
 import { AppLink } from '@/components/AppLink';
-import { bookHref, priceCaption, type PricingChoice } from '@/lib/pricing-search';
+import { serviceBookHref } from '@/lib/booking-href';
+import { priceCaption, type PricingChoice } from '@/lib/pricing-search';
 import { formatPrice } from '@bam/db/catalog';
 
 type Group = PricingTab;
@@ -83,9 +84,14 @@ function showsEveryInclusion(service: (typeof services)[number]): boolean {
 export function HomeServices({ choice = null }: { choice?: PricingChoice | null }) {
   const [group, setGroup] = useState<Group>('full');
   const [open, setOpen] = useState<string | null>(null);
+  const [zipTick, setZipTick] = useState(0);
 
   useLayoutEffect(() => {
     setGroup(readPricingTab());
+    setZipTick((value) => value + 1);
+    const refresh = () => setZipTick((value) => value + 1);
+    window.addEventListener('bam-zip-checked', refresh);
+    return () => window.removeEventListener('bam-zip-checked', refresh);
   }, []);
   const caption = priceCaption(choice);
   const items = listed(group);
@@ -184,10 +190,17 @@ export function HomeServices({ choice = null }: { choice?: PricingChoice | null 
               <AppLink
                 data-cta="book-service"
                 data-bam-client-nav="1"
-                href={bookHref(service.slug, choice)}
+                data-cta-track="1"
+                data-cta-section="upfront_pricing"
+                data-cta-text="Book Now"
+                data-cta-type="primary"
+                data-cta-destination={
+                  zipTick > 0 ? serviceBookHref(service.slug, choice) : `/book?service=${service.slug}`
+                }
+                href={zipTick > 0 ? serviceBookHref(service.slug, choice) : `/book?service=${service.slug}`}
                 className="mt-6 inline-flex min-h-12 items-center justify-center rounded-full bg-[#FFF212] px-5 text-sm font-semibold text-ink"
               >
-                Book now
+                Book Now
               </AppLink>
             </li>
           );

@@ -9,16 +9,16 @@ test('the homepage shows the new layout, carousel, and booking links', async ({ 
       "Book online in minutes. Our trained tech comes to you with water, power, and equipment—you don't even need to be home.",
     ),
   ).toBeVisible();
-  await expect(page.locator('[data-section="lure"]').getByRole('link', { name: 'Book Now' })).toHaveAttribute(
+  await expect(page.locator('[data-section="hero"]').getByRole('link', { name: 'Book Now' })).toHaveAttribute(
     'href',
     '/book',
   );
-  const heroPricing = page.locator('[data-section="lure"] a[data-cta="pricing"]');
+  const heroPricing = page.locator('[data-section="hero"] a[data-cta="pricing"]');
   await expect(heroPricing).toHaveAttribute('href', '#pricing');
   await heroPricing.click();
   await expect(page.locator('#pricing-vehicle')).toBeFocused();
   await expect(page.getByRole('heading', { name: /Pick your vehicle/i })).toBeVisible();
-  await expect(page.locator('[data-section="lure"] img')).toHaveCount(0);
+  await expect(page.locator('[data-section="hero"] img')).toHaveCount(0);
   await expect(page.getByRole('heading', { name: /Real cars. Real results/i })).toBeVisible();
   await expect(page.locator('#results').getByText('1 of 3')).toBeVisible();
   await expect(page.getByLabel('Year, make, and model')).toHaveCount(1);
@@ -155,8 +155,8 @@ test('the homepage shows the new layout, carousel, and booking links', async ({ 
     page.getByText('Walk out to a freshly detailed vehicle—the remaining invoice is sent via text when the job is done.'),
   ).toBeVisible();
   await expect(page.locator('[data-carousel="detail-photos"]')).toHaveCount(0);
-  await expect(page.locator('[data-section="objection"] img[src*="bam-tech-blackwing-van"]')).toHaveCount(1);
-  await expect(page.locator('[data-section="objection"] img[src*="bam-hellcat-widebody"]')).toHaveCount(1);
+  await expect(page.locator('[data-section="professional_detailing"] img[src*="bam-tech-blackwing-van"]')).toHaveCount(1);
+  await expect(page.locator('[data-section="professional_detailing"] img[src*="bam-hellcat-widebody"]')).toHaveCount(1);
 
   await expect(
     page.getByRole('heading', { name: /Trained in-house and IDA-certified technicians/i }),
@@ -184,12 +184,12 @@ test('the homepage shows the new layout, carousel, and booking links', async ({ 
   );
 
   await expect(page.getByRole('heading', { name: /Trusted by Central Kentucky/i })).toBeVisible();
-  await expect(page.locator('[data-section="social-proof"]').getByText('5.0 · 100+ 5-star Google reviews')).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Read all on Google →' })).toHaveAttribute(
+  await expect(page.locator('[data-section="trusted_by_central_kentucky"]').getByText('5.0 · 100+ 5-star Google reviews')).toBeVisible();
+  await expect(page.locator('[data-section="trusted_by_central_kentucky"]').getByRole('link', { name: 'Read All Reviews on Google', exact: true })).toHaveAttribute(
     'href',
     'https://search.google.com/local/reviews?placeid=ChIJB56UkpZFiKoR8GWke6RgKPE',
   );
-  const reviews = page.locator('[data-section="social-proof"]');
+  const reviews = page.locator('[data-section="trusted_by_central_kentucky"]');
   const carousel = reviews.locator('[data-carousel="google-reviews"]');
   await expect(carousel).toBeVisible();
   await expect(reviews.getByText('Angelina D.').first()).toBeVisible();
@@ -209,10 +209,10 @@ test('the homepage shows the new layout, carousel, and booking links', async ({ 
     ),
   ).toBeVisible();
   await expect(page.getByRole('heading', { name: /Any additional questions/i })).toHaveCount(0);
-  await expect(page.getByRole('link', { name: 'Check My ZIP Code' })).toHaveAttribute('href', '#zip-code');
+  await expect(page.getByRole('button', { name: 'Check My ZIP Code' })).toBeVisible();
   await page.locator('#zip-code').fill('40502');
-  await page.getByRole('button', { name: 'Check', exact: true }).click();
-  await expect(page.getByRole('status')).toBeVisible();
+  await page.getByRole('button', { name: 'Check My ZIP Code' }).click();
+  await expect(page.getByRole('status')).toContainText('free within 25 miles');
   await expect(page.getByRole('heading', { name: /A cleaner car/i })).toBeVisible();
   await expect(page.locator('[data-review-toast]')).toHaveCount(0);
 });

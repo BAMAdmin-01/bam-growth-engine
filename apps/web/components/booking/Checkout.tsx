@@ -28,6 +28,11 @@ import {
 import { checkoutSteps } from '@/lib/checkout-steps';
 import { type DemoDay, type DemoWindow } from '@/lib/demo-availability';
 import { dispatchMarketingEvent } from '@/lib/dispatch-marketing-event';
+import {
+  clearBookingStart,
+  recordBookingComplete,
+  recordBookingStart,
+} from '@/lib/cta-analytics';
 import { chooseListedMake, chooseYear, reconcileLoadedModels } from '@/lib/vehicle-selection';
 import type { MarketingEventName } from '@/lib/marketing-events';
 import { BookScreen } from './BookScreen';
@@ -111,6 +116,7 @@ export function Checkout({
   initialYear = null,
   initialMake = null,
   initialModel = null,
+  initialZip = null,
 }: {
   addons: Array<Choice & { priceLabel: string }>;
   sizes: Array<{ id: SizeClassId; name: string; description: string }>;
@@ -123,9 +129,10 @@ export function Checkout({
   initialYear?: number | null;
   initialMake?: string | null;
   initialModel?: string | null;
+  initialZip?: string | null;
 }) {
   const [step, setStep] = useState(0);
-  const [zip, setZip] = useState('');
+  const [zip, setZip] = useState(initialZip ?? '');
   const [zipOk, setZipOk] = useState(false);
   const [zipMessage, setZipMessage] = useState<string | null>(null);
   const [vehicles, setVehicles] = useState<VehicleDraft[]>([
@@ -201,6 +208,7 @@ export function Checkout({
 
   useEffect(() => {
     track('booking_started', { step: 'vehicle' });
+    recordBookingStart();
     if (!initialResume) {
       try {
         const raw = sessionStorage.getItem('bam-checkout-progress');
@@ -260,6 +268,7 @@ export function Checkout({
           if (saved.present === 'yes' || saved.present === 'no') setPresent(saved.present);
           if (saved.picked) setPicked(saved.picked);
         }
+        if (initialZip) setZip(initialZip);
       } catch {
         sessionStorage.removeItem('bam-checkout-progress');
       }
@@ -830,6 +839,7 @@ export function Checkout({
     setZipOk(false);
     lastZipLookup.current = '';
     sessionStorage.removeItem('bam-checkout-progress');
+    clearBookingStart();
   }
 
   function selectService(service: (typeof bookable)[number]) {
@@ -1151,6 +1161,7 @@ export function Checkout({
           if (!response.ok || !booking) return;
           track('deposit_succeeded', { test: true });
           track('booking_confirmed', { test: true });
+          recordBookingComplete();
           openRequested(booking.id);
         });
       }}
@@ -1161,6 +1172,7 @@ export function Checkout({
         if (!booking) return;
         track('deposit_succeeded', { test: true });
         track('booking_confirmed', { test: true });
+        recordBookingComplete();
         openRequested(booking.id, processing === true);
       }}
     />

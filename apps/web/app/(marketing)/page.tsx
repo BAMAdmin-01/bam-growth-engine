@@ -5,7 +5,8 @@ import { JsonLd } from '@/components/JsonLd';
 import { BeforeAfter } from '@/components/BeforeAfter';
 import { beforeAfterPairs } from '@/content/before-after-pairs';
 import { AppLink } from '@/components/AppLink';
-import { BookNow } from '@/components/BookNow';
+import { BookCta } from '@/components/BookCta';
+import { ctaClass } from '@/lib/cta-styles';
 import { FaqAccordion } from '@/components/FaqAccordion';
 import { PricingBoard } from '@/components/PricingBoard';
 import { ReviewCarousel } from '@/components/ReviewCarousel';
@@ -132,7 +133,7 @@ export default function HomePage() {
       <JsonLd data={localBusiness()} />
       <JsonLd data={faqSchema(homepageFaqs)} />
 
-      <section data-section="lure" className="bg-cream px-4 pb-5 pt-4 md:pb-12 md:pt-12">
+      <section data-section="hero" className="bg-cream px-4 pb-5 pt-4 md:pb-12 md:pt-12">
         <div className="mx-auto flex max-w-[1100px] flex-col items-center text-center">
           <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-pine sm:text-xs sm:tracking-[0.18em]">
             Mobile car detailing in{' '}
@@ -148,8 +149,10 @@ export default function HomePage() {
             equipment—you don&apos;t even need to be home.
           </p>
           <div className="mt-4 grid w-full max-w-md grid-cols-2 gap-2 sm:mt-6 sm:gap-3">
-            <BookNow tone="yellow" label="Book Now" className="w-full px-3" />
-            <SeePricing className="inline-flex min-h-12 items-center justify-center rounded-full border border-pine bg-transparent px-3 text-sm font-semibold text-pine" />
+            <BookCta label="Book Now" sectionId="hero" className="w-full px-3" />
+            <SeePricing
+              className={`${ctaClass('secondary')} w-full px-3`}
+            />
           </div>
           <div
             data-section="credibility"
@@ -185,16 +188,19 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="bg-pine px-4 py-8 text-paper md:py-16">
+      <section data-section="real_cars_real_results" className="bg-pine px-4 py-8 text-paper md:py-16">
         <div className="mx-auto max-w-5xl">
           <SectionHeader tone="dark" title="REAL CARS. REAL RESULTS." />
           <div id="results" className="mt-6">
             <BeforeAfter pairs={beforeAfterPairs} tone="dark" />
           </div>
+          <div className="mt-6 flex justify-center">
+            <BookCta label="Get Results Like These" sectionId="real_cars_real_results" />
+          </div>
         </div>
       </section>
 
-      <section id="services" className="bg-[#F5F3EC] px-4 py-8 md:py-16">
+      <section id="services" data-section="upfront_pricing" className="bg-[#F5F3EC] px-4 py-8 md:py-16">
         <div className="mx-auto max-w-5xl">
           <PricingBoard />
           <p className="mx-auto mt-6 max-w-2xl text-center text-sm leading-relaxed text-ink/70">
@@ -203,28 +209,34 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="reviews" data-section="social-proof" className="bg-cream px-4 py-8 md:py-16">
+      <section id="reviews" data-section="trusted_by_central_kentucky" className="bg-cream px-4 py-8 md:py-16">
         <div className="mx-auto max-w-5xl">
           <SectionHeader title="TRUSTED BY CENTRAL KENTUCKY." />
           <p className="mt-3 text-center text-sm font-semibold text-ink">
             {googleRatingValue.toFixed(1)} · {googleReviewCountPhrase()}
           </p>
           <ReviewCarousel reviews={homepageReviews} />
-          <p className="mt-6 text-center">
+          <div className="mt-6 flex flex-col items-center gap-3">
+            <BookCta label="Book Your Detail" sectionId="trusted_by_central_kentucky" />
             <a
               className="text-sm font-semibold text-pine underline"
               href={googleReviewLink}
               target="_blank"
               rel="noopener noreferrer"
               data-cta="google-reviews"
+              data-cta-track="1"
+              data-cta-section="trusted_by_central_kentucky"
+              data-cta-text="Read All Reviews on Google"
+              data-cta-type="text_link"
+              data-cta-destination={googleReviewLink}
             >
-              Read all on Google →
+              Read All Reviews on Google
             </a>
-          </p>
+          </div>
         </div>
       </section>
 
-      <section data-section="ease" className="bg-pine px-4 py-8 text-paper md:py-16">
+      <section data-section="three_steps" className="bg-pine px-4 py-8 text-paper md:py-16">
         <div className="mx-auto max-w-5xl">
           <SectionHeader tone="dark" title="THREE STEPS. THEN YOUR DAY CONTINUES." />
           <ol className="mt-8 grid gap-6 md:grid-cols-3 md:gap-8">
@@ -251,10 +263,13 @@ export default function HomePage() {
               </li>
             ))}
           </ol>
+          <div className="mt-6 flex justify-center">
+            <BookCta label="Schedule Your Detail" sectionId="three_steps" />
+          </div>
         </div>
       </section>
 
-      <section data-section="objection" className="bg-cream px-4 py-8 md:py-16">
+      <section data-section="professional_detailing" className="bg-cream px-4 py-8 md:py-16">
         <div className="mx-auto max-w-5xl">
           <SectionHeader title="PROFESSIONAL DETAILING. WITHOUT THE GUESSWORK." />
           <div className="mt-8 grid gap-6 md:grid-cols-3 md:gap-0">
@@ -295,10 +310,13 @@ export default function HomePage() {
               </article>
             ))}
           </div>
+          <div className="mt-6 flex justify-center">
+            <BookCta label="Book With Confidence" sectionId="professional_detailing" />
+          </div>
         </div>
       </section>
 
-      <section id="service-area" className="bg-paper px-4 py-8 md:py-16">
+      <section id="service-area" data-section="service_area" className="bg-paper px-4 py-8 md:py-16">
         <div className="mx-auto max-w-5xl text-center">
           <SectionHeader title="CENTRAL KENTUCKY, AT YOUR CURB." />
           <h3 className="mt-8 text-xs font-semibold uppercase tracking-[0.18em] text-pine">
@@ -315,47 +333,48 @@ export default function HomePage() {
           <div id="zip-check" className="mx-auto mt-4 max-w-xl text-left">
             <ZipChecker />
           </div>
-          <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
-            <a
-              href="#zip-code"
-              className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#FFF212] px-6 text-sm font-semibold text-ink"
+          <p className="mt-4 text-center">
+            <AppLink
+              className="text-sm font-semibold text-pine underline"
+              href="/service-area"
+              data-bam-client-nav="1"
+              data-cta-track="1"
+              data-cta-section="service_area"
+              data-cta-text="View All Service Areas"
+              data-cta-type="text_link"
+              data-cta-destination="/service-area"
             >
-              Check My ZIP Code
-            </a>
-            <AppLink className="text-sm font-semibold text-pine underline" href="/service-area" data-bam-client-nav="1">
               View All Service Areas
             </AppLink>
-          </div>
+          </p>
         </div>
       </section>
 
-      <section className="bg-cream px-4 py-8 md:py-16">
+      <section data-section="faq" className="bg-cream px-4 py-8 md:py-16">
         <div className="mx-auto max-w-3xl">
           <SectionHeader eyebrow="Good questions" title="Know before you book" />
           <div className="mt-6">
             <FaqAccordion items={homepageFaqs} />
           </div>
-          <p className="mt-6 text-center text-sm leading-relaxed text-ink/80">
-            <a className="font-semibold text-pine underline" href={`tel:${business.phoneTel}`}>
-              Call
-            </a>
-            {' or '}
-            <a className="font-semibold text-pine underline" href={`sms:${business.smsTel}`}>
-              text {business.phoneDisplay}
-            </a>
-            {' or email '}
-            <a className="font-semibold text-pine underline" href={`mailto:${business.email}`}>
-              {business.email}
-            </a>
-            .
-          </p>
-          <div className="mt-6 flex justify-center">
-            <BookNow tone="yellow" label="Book Now" />
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <BookCta label="Book Now" sectionId="faq" />
+            <AppLink
+              href="/contact-us"
+              data-bam-client-nav="1"
+              data-cta-track="1"
+              data-cta-section="faq"
+              data-cta-text="Contact Us"
+              data-cta-type="secondary"
+              data-cta-destination="/contact-us"
+              className={ctaClass('secondary')}
+            >
+              Contact Us
+            </AppLink>
           </div>
         </div>
       </section>
 
-      <section className="bg-pine px-4 py-10 text-center text-paper md:py-16">
+      <section data-section="final_cta" className="bg-pine px-4 py-10 text-center text-paper md:py-16">
         <h2 className="font-serif text-3xl uppercase leading-none sm:text-5xl">
           A CLEANER CAR. MORE TIME FOR YOU.
         </h2>
@@ -365,11 +384,16 @@ export default function HomePage() {
         </p>
         <p className="mx-auto mt-3 max-w-2xl text-sm text-paper/85">24-hour satisfaction guarantee.</p>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-          <BookNow tone="yellow" label="Book Now" />
+          <BookCta label="Book Now" sectionId="final_cta" />
           <a
             data-cta="call"
-            href={`sms:${business.smsTel}`}
-            className="inline-flex min-h-12 items-center justify-center rounded-full border border-paper px-6 text-sm font-semibold text-paper"
+            href={`tel:${business.phoneTel}`}
+            data-cta-track="1"
+            data-cta-section="final_cta"
+            data-cta-text="Call or Text Us"
+            data-cta-type="secondary"
+            data-cta-destination={`tel:${business.phoneTel}`}
+            className={ctaClass('secondary', 'dark')}
           >
             Call or Text Us
           </a>
