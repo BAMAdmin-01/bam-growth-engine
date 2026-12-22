@@ -12,7 +12,7 @@ async function leaveHome(page: import('@playwright/test').Page) {
   const link =
     test.info().project.name === 'iphone'
       ? page.locator('footer').getByRole('link', { name: 'FAQ' })
-      : page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Reviews' });
+      : page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Gift Cards' });
   await link.dispatchEvent('click');
 }
 
@@ -21,7 +21,7 @@ test('fresh internal navigation lands at the top', async ({ page }) => {
   await page.evaluate(() => window.scrollTo({ top: 1400, behavior: 'auto' }));
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(800);
   await leaveHome(page);
-  await expect(page).toHaveURL(test.info().project.name === 'iphone' ? /\/faq$/ : /\/reviews$/);
+  await expect(page).toHaveURL(test.info().project.name === 'iphone' ? /\/faq$/ : /\/gift-cards$/);
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
 });
@@ -40,7 +40,7 @@ test('browser back restores the previous scroll position', async ({ page }) => {
     .toBeLessThan(2);
   const before = await page.evaluate(() => window.scrollY);
   await leaveHome(page);
-  await expect(page).toHaveURL(test.info().project.name === 'iphone' ? /\/faq$/ : /\/reviews$/);
+  await expect(page).toHaveURL(test.info().project.name === 'iphone' ? /\/faq$/ : /\/gift-cards$/);
   await page.goBack();
   await expect(page).toHaveURL(/\/$/);
   await expect
@@ -54,17 +54,17 @@ test('the /#pricing anchor lands on the pricing section', async ({ page }) => {
   const pricing = page.locator('#pricing');
   await expect(pricing).toBeVisible();
   await expect(page.getByRole('heading', { name: /Pick your vehicle/i })).toBeVisible();
-  const box = await pricing.boundingBox();
-  if (!box) throw new Error('pricing section is missing');
-  const viewport = page.viewportSize();
-  if (!viewport) throw new Error('viewport is missing');
-  expect(box.y).toBeGreaterThan(-2);
-  expect(box.y).toBeLessThan(viewport.height);
-  const header = page.locator('header');
-  const headerBox = await header.boundingBox();
-  if (headerBox && test.info().project.name !== 'iphone') {
-    expect(box.y + 4).toBeGreaterThanOrEqual(headerBox.y + headerBox.height);
-  }
+  await expect
+    .poll(async () => {
+      const box = await pricing.boundingBox();
+      const viewport = page.viewportSize();
+      if (!box || !viewport) return false;
+      if (box.y <= -2 || box.y >= viewport.height) return false;
+      if (test.info().project.name === 'iphone') return true;
+      const headerBox = await page.locator('header').boundingBox();
+      return !headerBox || box.y + 4 >= headerBox.y + headerBox.height;
+    })
+    .toBe(true);
 });
 
 test('vehicle choice and category tab persist after leaving and coming back', async ({ page }) => {
@@ -78,7 +78,7 @@ test('vehicle choice and category tab persist after leaving and coming back', as
   await expect(page.getByRole('tab', { name: 'Interior Only' })).toHaveAttribute('aria-selected', 'true');
   await expect(page.locator('[data-service="interior"]').getByText('for your 2022 BMW X5')).toBeVisible();
   await leaveHome(page);
-  await expect(page).toHaveURL(test.info().project.name === 'iphone' ? /\/faq$/ : /\/reviews$/);
+  await expect(page).toHaveURL(test.info().project.name === 'iphone' ? /\/faq$/ : /\/gift-cards$/);
   await page.goBack();
   await expect(page).toHaveURL(/\/$/);
   await expect(page.getByRole('tab', { name: 'Interior Only' })).toHaveAttribute('aria-selected', 'true');

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, type ReactNode } from 'react';
+import { useRef, useState, type ReactNode } from 'react';
 
 export function Marquee({
   carousel,
@@ -16,8 +16,10 @@ export function Marquee({
   copy: ReactNode;
 }) {
   const [paused, setPaused] = useState(false);
-  const pause = () => setPaused(true);
-  const resume = () => setPaused(false);
+  const hovering = useRef(false);
+  const focused = useRef(false);
+  const touching = useRef(false);
+  const sync = () => setPaused(hovering.current || focused.current || touching.current);
 
   return (
     <div
@@ -25,18 +27,48 @@ export function Marquee({
       className="bam-marquee-viewport overflow-hidden"
       tabIndex={0}
       aria-label={label}
-      onMouseEnter={pause}
-      onMouseLeave={resume}
-      onFocusCapture={pause}
-      onBlurCapture={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) resume();
+      onMouseEnter={() => {
+        hovering.current = true;
+        sync();
       }}
-      onTouchStart={pause}
-      onTouchEnd={resume}
-      onTouchCancel={resume}
-      onPointerDown={pause}
-      onPointerUp={resume}
-      onPointerCancel={resume}
+      onMouseLeave={() => {
+        hovering.current = false;
+        sync();
+      }}
+      onFocusCapture={() => {
+        focused.current = true;
+        sync();
+      }}
+      onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+          focused.current = false;
+          sync();
+        }
+      }}
+      onTouchStart={() => {
+        touching.current = true;
+        sync();
+      }}
+      onTouchEnd={() => {
+        touching.current = false;
+        sync();
+      }}
+      onTouchCancel={() => {
+        touching.current = false;
+        sync();
+      }}
+      onPointerDown={() => {
+        touching.current = true;
+        sync();
+      }}
+      onPointerUp={() => {
+        touching.current = false;
+        sync();
+      }}
+      onPointerCancel={() => {
+        touching.current = false;
+        sync();
+      }}
     >
       <div
         className="bam-marquee flex w-max"

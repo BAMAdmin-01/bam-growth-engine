@@ -108,6 +108,7 @@ describe('homepage layout', () => {
     expect(html).toContain('Trained in-house and IDA-certified technicians');
     expect(html).not.toContain('data-carousel="detail-photos"');
     expect(html).toContain('data-carousel="google-reviews"');
+    expect(html).toContain('bam-marquee');
     expect(html).toContain('TRUSTED BY CENTRAL KENTUCKY.');
     expect(html).toContain('Best for well-kept vehicles that need a thorough interior and exterior refresh.');
     expect(html).toContain('Best for family vehicles, stains, buildup, or vehicles that need a deeper clean.');

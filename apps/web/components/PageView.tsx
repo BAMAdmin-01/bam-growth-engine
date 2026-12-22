@@ -6,6 +6,7 @@ import {
   policies,
   services,
   sizeClasses,
+  formatPrice,
 } from '@bam/db/catalog';
 import { faqs } from '@/content/faq';
 import { findPath } from '@/content/paths';
@@ -170,14 +171,8 @@ export function PageView({ path }: { path: string }) {
             text={group === 'interior' ? reviewLines.stains.text : reviewLines.results.text}
           />
         </div>
-        {group === 'interior' ? (
-          <div className="mt-6">
-            <h2 className="font-serif text-2xl uppercase">Do you remove pet hair?</h2>
-            <p className="mt-2 text-sm leading-relaxed text-ink/80">
-              Yes, as an add-on when the cabin needs it. It is not included in Essentials or Deluxe.
-            </p>
-          </div>
-        ) : null}
+        {group === 'interior' ? <InteriorSpecialty /> : null}
+        {group === 'exterior' ? <ExteriorSpecialty /> : null}
         <p className="text-sm leading-relaxed text-ink/80">
           Need pet hair removal, stain treatment, odor removal or additional protection? Customize
           your detail during booking.
@@ -187,6 +182,25 @@ export function PageView({ path }: { path: string }) {
             Exterior Essentials is not available to book online. Call if that is the visit you want.
           </p>
         ) : null}
+      </Shell>
+    );
+  }
+
+  if (
+    path === '/pet-hair-removal' ||
+    path === '/headlight-restoration' ||
+    path === '/stain-odor-removal'
+  ) {
+    const slug =
+      path === '/pet-hair-removal'
+        ? 'pet-hair'
+        : path === '/headlight-restoration'
+          ? 'headlight-restoration'
+          : 'stain-odor';
+    return (
+      <Shell kicker="Add-on" title={meta.title} lede={meta.description}>
+        <AddonFacts slug={slug} />
+        <BookNow />
       </Shell>
     );
   }
@@ -465,5 +479,77 @@ export function PageView({ path }: { path: string }) {
         </p>
       ) : null}
     </Shell>
+  );
+}
+
+function catalogAddon(slug: string) {
+  const addon = services.find((service) => service.slug === slug && service.kind === 'addon');
+  if (!addon) throw new Error(`Missing catalog add-on ${slug}`);
+  return addon;
+}
+
+function AddonFacts({ slug }: { slug: string }) {
+  const addon = catalogAddon(slug);
+  const price = formatPrice(addon.prices.car).replace(/\.00$/, '');
+  return (
+    <div className={cardClass}>
+      <h2 className="font-serif text-2xl uppercase">{addon.name}</h2>
+      <p className="mt-2 text-sm leading-relaxed text-ink/80">{addon.summary}</p>
+      <p className="mt-2 text-sm font-semibold">{price}</p>
+      <p className="mt-1 text-sm text-ink/70">{addon.durationLabel}</p>
+    </div>
+  );
+}
+
+function SpecialtyBlock({
+  id,
+  title,
+  slug,
+}: {
+  id: string;
+  title: string;
+  slug: string;
+}) {
+  const addon = catalogAddon(slug);
+  const price = formatPrice(addon.prices.car).replace(/\.00$/, '');
+  return (
+    <section id={id} className="mt-6">
+      <h2 className="font-serif text-2xl uppercase">{title}</h2>
+      <p className="mt-2 text-sm leading-relaxed text-ink/80">{addon.summary}</p>
+      <p className="mt-1 text-sm font-semibold">
+        {addon.name} is {price}.
+      </p>
+    </section>
+  );
+}
+
+function InteriorSpecialty() {
+  return (
+    <div className="mt-8">
+      <h2 className="font-serif text-3xl uppercase text-brand">Interior specialty</h2>
+      <SpecialtyBlock id="pet-hair" title="Pet Hair Removal" slug="pet-hair" />
+      <SpecialtyBlock id="carpet-upholstery" title="Carpet & Upholstery" slug="shampooing" />
+      <SpecialtyBlock id="stain-removal" title="Stain Removal" slug="stain-odor" />
+      <section id="odor" className="mt-6">
+        <h2 className="font-serif text-2xl uppercase">Odor</h2>
+        <p className="mt-2 text-sm leading-relaxed text-ink/80">
+          {catalogAddon('air-purification').summary}
+        </p>
+        <p className="mt-1 text-sm font-semibold">
+          {catalogAddon('air-purification').name} is{' '}
+          {formatPrice(catalogAddon('air-purification').prices.car).replace(/\.00$/, '')}.
+        </p>
+      </section>
+    </div>
+  );
+}
+
+function ExteriorSpecialty() {
+  return (
+    <div className="mt-8">
+      <h2 className="font-serif text-3xl uppercase text-brand">Exterior specialty</h2>
+      <SpecialtyBlock id="headlight-restoration" title="Headlight Restoration" slug="headlight-restoration" />
+      <SpecialtyBlock id="ceramic-sealant" title="Ceramic Sealant" slug="ceramic-sealant" />
+    </div>
   );
 }

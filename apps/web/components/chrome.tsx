@@ -7,22 +7,121 @@ import { business } from '@bam/db/catalog';
 import { GoogleRatingLink } from '@/components/Reviews';
 import { AppLink } from '@/components/AppLink';
 import { pillClass } from '@/components/design';
-const links = [
-  { href: '/car-detailing', label: 'Full' },
-  { href: '/interior-detailing', label: 'Interior' },
-  { href: '/exterior-detailing', label: 'Exterior' },
-  { href: '/pricing', label: 'Pricing' },
-  { href: '/service-areas', label: 'Areas' },
-  { href: '/reviews', label: 'Reviews' },
-  { href: '/gift-cards', label: 'Gift cards' },
-  { href: '/about', label: 'About' },
+const sectionLinks = [
+  { href: '/#pricing', label: 'Pricing' },
+  { href: '/#reviews', label: 'Reviews' },
+  { href: '/#service-area', label: 'Service Areas' },
 ];
+
+const serviceMenu = [
+  { href: '/car-detailing', label: 'Full Detailing' },
+  {
+    href: '/interior-detailing',
+    label: 'Interior Detailing',
+    items: [
+      { href: '/pet-hair-removal', label: 'Pet Hair Removal' },
+      { href: '/interior-detailing#carpet-upholstery', label: 'Carpet & Upholstery' },
+      { href: '/stain-odor-removal', label: 'Stain Removal' },
+      { href: '/interior-detailing#odor', label: 'Odor & Mold Remediation' },
+    ],
+  },
+  {
+    href: '/exterior-detailing',
+    label: 'Exterior Detailing',
+    items: [
+      { href: '/headlight-restoration', label: 'Headlight Restoration' },
+      { href: '/exterior-detailing#ceramic-sealant', label: 'Ceramic Sealant' },
+    ],
+  },
+] as const;
+
+function PhoneButton({ phoneDisplay, phoneTel }: { phoneDisplay: string; phoneTel: string }) {
+  return (
+    <a
+      href={`tel:${phoneTel}`}
+      className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-paper px-3 text-sm font-semibold text-ink"
+    >
+      <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4 fill-current">
+        <path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.4 21 3 13.6 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8Z" />
+      </svg>
+      {phoneDisplay}
+    </a>
+  );
+}
+
+function ServicesDropdown() {
+  const [open, setOpen] = useState(false);
+  return (
+    <div
+      className="relative"
+      onMouseEnter={() => setOpen(true)}
+      onMouseLeave={() => setOpen(false)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setOpen(false);
+      }}
+    >
+      <button
+        type="button"
+        className="text-ink"
+        aria-expanded={open}
+        aria-haspopup="true"
+        aria-controls="services-menu"
+        onClick={() => setOpen((value) => !value)}
+        onKeyDown={(event) => {
+          if (event.key === 'Escape') setOpen(false);
+          if (event.key === 'ArrowDown') {
+            event.preventDefault();
+            setOpen(true);
+          }
+        }}
+      >
+        Services
+      </button>
+      {open ? (
+        <div
+          id="services-menu"
+          role="menu"
+          className="absolute left-0 top-full z-50 mt-2 w-72 rounded-3xl border border-line bg-paper p-3 shadow-[0_10px_30px_rgba(32,32,32,0.08)]"
+        >
+          {serviceMenu.map((item) => (
+            <div key={item.href} className="py-1">
+              <AppLink
+                role="menuitem"
+                href={item.href}
+                data-bam-client-nav="1"
+                className="block rounded-xl px-3 py-2 text-sm font-semibold text-ink"
+                onClick={() => setOpen(false)}
+              >
+                {item.label}
+              </AppLink>
+              {'items' in item
+                ? item.items.map((child) => (
+                    <AppLink
+                      key={child.href}
+                      role="menuitem"
+                      href={child.href}
+                      data-bam-client-nav="1"
+                      className="block rounded-xl px-5 py-1.5 text-sm text-ink/80"
+                      onClick={() => setOpen(false)}
+                    >
+                      {child.label}
+                    </AppLink>
+                  ))
+                : null}
+            </div>
+          ))}
+        </div>
+      ) : null}
+    </div>
+  );
+}
 
 export function SiteHeader({ phoneDisplay, phoneTel }: { phoneDisplay: string; phoneTel: string }) {
   const [open, setOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
   return (
     <header className="bg-cream md:sticky md:top-0 md:z-40">
-      <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-2 md:py-3">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2 md:py-3">
         <AppLink href="/" data-bam-client-nav="1" className="min-w-0">
           <Image
             src="/brand/logo-mark.webp"
@@ -33,21 +132,18 @@ export function SiteHeader({ phoneDisplay, phoneTel }: { phoneDisplay: string; p
           />
         </AppLink>
         <nav
-          className="hidden flex-wrap items-center justify-end gap-x-4 gap-y-2 text-sm md:flex"
+          className="hidden flex-nowrap items-center justify-end gap-x-4 text-sm md:flex"
           aria-label="Primary"
         >
-          {links
-            .filter((link) => link.href !== '/gift-cards')
-            .map((link) => (
-              <AppLink key={link.href} href={link.href} data-bam-client-nav="1" className="text-ink">
-                {link.label}
-              </AppLink>
-            ))}
-          <a href={`tel:${phoneTel}`} className="text-ink">
-            {phoneDisplay}
-          </a>
-          <AppLink className="text-ink" href="/gift-cards" data-bam-client-nav="1">
-            Gift cards
+          <ServicesDropdown />
+          {sectionLinks.map((link) => (
+            <AppLink key={link.href} href={link.href} data-bam-client-nav="1" className="text-ink">
+              {link.label}
+            </AppLink>
+          ))}
+          <PhoneButton phoneDisplay={phoneDisplay} phoneTel={phoneTel} />
+          <AppLink className="text-ink/70" href="/gift-cards" data-bam-client-nav="1">
+            Gift Cards
           </AppLink>
           <AppLink
             className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#FFF212] px-5 text-sm font-semibold text-ink"
@@ -80,7 +176,48 @@ export function SiteHeader({ phoneDisplay, phoneTel }: { phoneDisplay: string; p
           aria-label="Mobile"
         >
           <ul className="grid gap-1">
-            {links.map((link) => (
+            <li>
+              <button
+                type="button"
+                className="flex min-h-12 w-full items-center justify-between rounded-xl px-2 py-3 text-left text-lg text-pine"
+                aria-expanded={servicesOpen}
+                aria-controls="mobile-services"
+                onClick={() => setServicesOpen((value) => !value)}
+              >
+                Services
+                <span aria-hidden="true">{servicesOpen ? '–' : '+'}</span>
+              </button>
+              {servicesOpen ? (
+                <ul id="mobile-services" className="mb-2 grid gap-1 pl-3">
+                  {serviceMenu.map((item) => (
+                    <li key={item.href}>
+                      <AppLink
+                        href={item.href}
+                        data-bam-client-nav="1"
+                        className="block rounded-xl px-2 py-2 text-base text-pine"
+                        onClick={() => setOpen(false)}
+                      >
+                        {item.label}
+                      </AppLink>
+                      {'items' in item
+                        ? item.items.map((child) => (
+                            <AppLink
+                              key={child.href}
+                              href={child.href}
+                              data-bam-client-nav="1"
+                              className="block rounded-xl px-4 py-2 text-sm text-pine"
+                              onClick={() => setOpen(false)}
+                            >
+                              {child.label}
+                            </AppLink>
+                          ))
+                        : null}
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+            </li>
+            {sectionLinks.map((link) => (
               <li key={link.href}>
                 <AppLink
                   href={link.href}
@@ -93,19 +230,27 @@ export function SiteHeader({ phoneDisplay, phoneTel }: { phoneDisplay: string; p
               </li>
             ))}
             <li>
-              <a href={`tel:${phoneTel}`} className="block rounded-xl px-2 py-3 text-lg text-pine">
-                Call {phoneDisplay}
-              </a>
-            </li>
-            <li>
               <AppLink
-                href="/#pricing"
+                href="/about"
                 data-bam-client-nav="1"
                 className="block rounded-xl px-2 py-3 text-lg text-pine"
                 onClick={() => setOpen(false)}
               >
-                See pricing
+                About
               </AppLink>
+            </li>
+            <li>
+              <AppLink
+                href="/gift-cards"
+                data-bam-client-nav="1"
+                className="block rounded-xl px-2 py-3 text-lg text-pine"
+                onClick={() => setOpen(false)}
+              >
+                Gift Cards
+              </AppLink>
+            </li>
+            <li className="px-2 py-2">
+              <PhoneButton phoneDisplay={phoneDisplay} phoneTel={phoneTel} />
             </li>
             <li>
               <AppLink
@@ -191,6 +336,11 @@ export function SiteFooter({
             <li>
               <AppLink className="underline" href="/faq" data-bam-client-nav="1">
                 FAQ
+              </AppLink>
+            </li>
+            <li>
+              <AppLink className="underline" href="/about" data-bam-client-nav="1">
+                About
               </AppLink>
             </li>
             <li>

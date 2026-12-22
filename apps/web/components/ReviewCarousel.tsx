@@ -1,7 +1,7 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
 import type { GoogleReview } from '@bam/db/reviews';
+import { Marquee } from './Marquee';
 
 function GoldStars() {
   return (
@@ -30,80 +30,36 @@ function ReviewCard({ review }: { review: GoogleReview }) {
   );
 }
 
-export function ReviewCarousel({ reviews }: { reviews: GoogleReview[] }) {
-  const scroller = useRef<HTMLDivElement>(null);
-  const [paused, setPaused] = useState(false);
-
-  function cardStep(): number {
-    const node = scroller.current;
-    const card = node?.querySelector('li');
-    if (!node || !card) return 320;
-    return card.getBoundingClientRect().width + 16;
-  }
-
-  function move(direction: number) {
-    const node = scroller.current;
-    if (!node) return;
-    setPaused(true);
-    const max = node.scrollWidth - node.clientWidth;
-    const next = node.scrollLeft + direction * cardStep();
-    if (next > max - 8) node.scrollTo({ left: 0, behavior: 'smooth' });
-    else if (next < 8) node.scrollTo({ left: max, behavior: 'smooth' });
-    else node.scrollBy({ left: direction * cardStep(), behavior: 'smooth' });
-  }
-
-  useEffect(() => {
-    if (paused) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const id = window.setInterval(() => move(1), 4800);
-    return () => window.clearInterval(id);
-  }, [paused]);
-
+function ReviewList({ reviews, hidden }: { reviews: GoogleReview[]; hidden?: boolean }) {
   return (
-    <div
-      data-carousel="google-reviews"
-      className="mt-6"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocusCapture={() => setPaused(true)}
-      onBlurCapture={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPaused(false);
-      }}
+    <ul
+      className={`${hidden ? 'bam-marquee-copy ' : ''}flex gap-4 pr-4`}
+      aria-hidden={hidden ? true : undefined}
+      aria-label={hidden ? undefined : 'Google reviews'}
     >
-      <div className="mb-3 flex justify-end gap-2">
-        <button
-          type="button"
-          className="grid h-11 w-11 place-items-center rounded-full border border-line bg-paper text-xl text-ink"
-          aria-label="Previous reviews"
-          onClick={() => move(-1)}
+      {reviews.map((review) => (
+        <li
+          key={`${hidden ? 'copy-' : ''}${review.author}`}
+          className="w-[82vw] shrink-0 sm:w-[22rem] md:w-[24rem]"
         >
-          ‹
-        </button>
-        <button
-          type="button"
-          className="grid h-11 w-11 place-items-center rounded-full border border-line bg-paper text-xl text-ink"
-          aria-label="Next reviews"
-          onClick={() => move(1)}
-        >
-          ›
-        </button>
-      </div>
-      <div
-        ref={scroller}
-        className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-        tabIndex={0}
-        aria-label="Google reviews"
-        onTouchStart={() => setPaused(true)}
-        onPointerDown={() => setPaused(true)}
+          <ReviewCard review={review} />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function ReviewCarousel({ reviews }: { reviews: GoogleReview[] }) {
+  return (
+    <div className="mt-6">
+      <Marquee
+        carousel="google-reviews"
+        label="Google reviews"
+        duration="72s"
+        copy={<ReviewList reviews={reviews} hidden />}
       >
-        <ul className="flex gap-4">
-          {reviews.map((review) => (
-            <li key={review.author} className="w-[82vw] shrink-0 snap-start sm:w-[22rem] md:w-[24rem]">
-              <ReviewCard review={review} />
-            </li>
-          ))}
-        </ul>
-      </div>
+        <ReviewList reviews={reviews} />
+      </Marquee>
     </div>
   );
 }

@@ -4,6 +4,16 @@ import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useRef } from 'react';
 
 const scrollPrefix = 'bam-scroll:';
+let scrollLocked = false;
+let scrollLockTimer = 0;
+
+function lockScrollSave(ms = 450): void {
+  scrollLocked = true;
+  window.clearTimeout(scrollLockTimer);
+  scrollLockTimer = window.setTimeout(() => {
+    scrollLocked = false;
+  }, ms);
+}
 
 interface BamHistoryState {
   bamScrollId?: string;
@@ -27,6 +37,7 @@ function pathKey(): string {
 }
 
 function saveScroll(): void {
+  if (scrollLocked) return;
   try {
     const y = String(window.scrollY);
     sessionStorage.setItem(`${scrollPrefix}${scrollId()}`, y);
@@ -61,7 +72,8 @@ function scrollToHash(hash: string): boolean {
   if (!id) return false;
   const node = document.getElementById(id);
   if (!node) return false;
-  node.scrollIntoView({ behavior: 'auto', block: 'start' });
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  node.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
   return true;
 }
 
@@ -99,6 +111,7 @@ export function NavigationClient() {
     const onScroll = () => saveScroll();
     const onPop = () => {
       popping.current = true;
+      lockScrollSave();
       window.setTimeout(() => {
         const hash = window.location.hash;
         if (hash && scrollToHash(hash)) return;
@@ -130,8 +143,14 @@ export function NavigationClient() {
       if (!url) return;
       const samePage =
         url.pathname === window.location.pathname && url.search === window.location.search;
-      if (samePage && url.hash) return;
+      if (samePage && url.hash) {
+        event.preventDefault();
+        window.history.pushState(window.history.state, '', `${url.pathname}${url.search}${url.hash}`);
+        scrollToHash(url.hash);
+        return;
+      }
       saveScroll();
+      lockScrollSave();
       if (anchor.dataset.bamClientNav === '1') return;
       event.preventDefault();
       router.push(`${url.pathname}${url.search}${url.hash}`);
@@ -170,6 +189,7 @@ export function NavigationClient() {
 
     if (popping.current) {
       popping.current = false;
+      lockScrollSave();
       if (hash) {
         requestAnimationFrame(() => scrollToHash(hash));
         window.setTimeout(() => scrollToHash(hash), 80);
@@ -187,6 +207,7 @@ export function NavigationClient() {
       return;
     }
 
+    lockScrollSave();
     jumpTo(0);
   }, [pathname]);
 

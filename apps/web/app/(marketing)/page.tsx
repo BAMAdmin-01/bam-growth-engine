@@ -203,7 +203,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section data-section="social-proof" className="bg-cream px-4 py-8 md:py-16">
+      <section id="reviews" data-section="social-proof" className="bg-cream px-4 py-8 md:py-16">
         <div className="mx-auto max-w-5xl">
           <SectionHeader title="TRUSTED BY CENTRAL KENTUCKY." />
           <p className="mt-3 text-center text-sm font-semibold text-ink">
@@ -298,7 +298,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="bg-paper px-4 py-8 md:py-16">
+      <section id="service-area" className="bg-paper px-4 py-8 md:py-16">
         <div className="mx-auto max-w-5xl text-center">
           <SectionHeader title="CENTRAL KENTUCKY, AT YOUR CURB." />
           <h3 className="mt-8 text-xs font-semibold uppercase tracking-[0.18em] text-pine">

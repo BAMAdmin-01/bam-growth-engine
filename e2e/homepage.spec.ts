@@ -136,16 +136,23 @@ test('the homepage shows the new layout, carousel, and booking links', async ({ 
   );
 
   await expect(page.getByRole('heading', { name: /Trusted by Central Kentucky/i })).toBeVisible();
-  await expect(page.locator('[data-section="social-proof"]').getByText('100+ 5-star Google reviews')).toBeVisible();
+  await expect(page.locator('[data-section="social-proof"]').getByText('5.0 · 100+ 5-star Google reviews')).toBeVisible();
   await expect(page.getByRole('link', { name: 'Read all on Google →' })).toHaveAttribute(
     'href',
     'https://search.google.com/local/reviews?placeid=ChIJB56UkpZFiKoR8GWke6RgKPE',
   );
   const reviews = page.locator('[data-section="social-proof"]');
-  await expect(reviews.locator('[data-carousel="google-reviews"]')).toBeVisible();
-  await expect(reviews.getByText('Angelina D.')).toBeVisible();
-  await expect(reviews.getByRole('button', { name: 'Next reviews' })).toBeVisible();
-  await reviews.getByRole('button', { name: 'Next reviews' }).click();
+  const carousel = reviews.locator('[data-carousel="google-reviews"]');
+  await expect(carousel).toBeVisible();
+  await expect(reviews.getByText('Angelina D.').first()).toBeVisible();
+  const track = carousel.locator('.bam-marquee');
+  const start = await track.evaluate((node) => getComputedStyle(node).transform);
+  await expect
+    .poll(async () => track.evaluate((node) => getComputedStyle(node).transform))
+    .not.toBe(start);
+  await carousel.hover();
+  await expect(track).toHaveAttribute('data-paused', 'true');
+  await expect(track).toHaveCSS('animation-play-state', 'paused');
   await expect(page.getByText('Best for well-kept vehicles that need a thorough interior and exterior refresh.')).toBeVisible();
   await expect(page.getByText('Best for family vehicles, stains, buildup, or vehicles that need a deeper clean.')).toBeVisible();
   await expect(
