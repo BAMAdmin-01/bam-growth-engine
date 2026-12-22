@@ -20,6 +20,7 @@ export function BeforeAfter({
 }) {
   const [index, setIndex] = useState(0);
   const [position, setPosition] = useState(START_POSITION);
+  const [draggingView, setDraggingView] = useState(false);
   const frame = useRef<HTMLDivElement>(null);
   const dragging = useRef(false);
   const swipeStart = useRef<{ x: number; y: number } | null>(null);
@@ -41,7 +42,9 @@ export function BeforeAfter({
   }
 
   function onPointerDown(event: PointerEvent<HTMLDivElement>) {
+    event.preventDefault();
     dragging.current = true;
+    setDraggingView(true);
     swipeStart.current = null;
     try {
       event.currentTarget.setPointerCapture(event.pointerId);
@@ -53,11 +56,13 @@ export function BeforeAfter({
 
   function onPointerMove(event: PointerEvent<HTMLDivElement>) {
     if (!dragging.current) return;
+    event.preventDefault();
     positionFromClientX(event.clientX);
   }
 
   function onPointerUp(event: PointerEvent<HTMLDivElement>) {
     dragging.current = false;
+    setDraggingView(false);
     try {
       if (event.currentTarget.hasPointerCapture(event.pointerId)) {
         event.currentTarget.releasePointerCapture(event.pointerId);
@@ -170,7 +175,7 @@ export function BeforeAfter({
           aria-valuemax={100}
           aria-valuenow={position}
           aria-valuetext={`${position}% before`}
-          className="relative aspect-[3/4] touch-pan-y overflow-hidden rounded-3xl bg-ink outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine"
+          className="relative aspect-[3/4] cursor-ew-resize touch-none select-none overflow-hidden rounded-3xl bg-ink outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine"
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}
           onPointerUp={onPointerUp}
@@ -183,12 +188,13 @@ export function BeforeAfter({
             alt={pair.after.alt}
             width={pair.after.width}
             height={pair.after.height}
-            className="absolute inset-0 h-full w-full object-contain"
+            className="pointer-events-none absolute inset-0 h-full w-full object-contain"
             sizes="(max-width: 768px) 100vw, 480px"
+            draggable={false}
             priority
           />
           <div
-            className="absolute inset-0"
+            className="pointer-events-none absolute inset-0"
             style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}
           >
             <Image
@@ -197,8 +203,9 @@ export function BeforeAfter({
               alt={pair.before.alt}
               width={pair.before.width}
               height={pair.before.height}
-              className="absolute inset-0 h-full w-full object-contain"
+              className="pointer-events-none absolute inset-0 h-full w-full object-contain"
               sizes="(max-width: 768px) 100vw, 480px"
+              draggable={false}
               priority
             />
           </div>
@@ -213,7 +220,12 @@ export function BeforeAfter({
             style={{ left: `${position}%` }}
             aria-hidden="true"
           >
-            <span className="absolute left-1/2 top-1/2 grid h-12 w-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 border-paper bg-pine text-sm font-semibold text-paper shadow-md">
+            <span
+              data-ba-handle
+              className={`pointer-events-auto absolute left-1/2 top-1/2 grid h-12 w-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 border-paper bg-pine text-sm font-semibold text-paper shadow-md ${
+                draggingView ? 'cursor-grabbing' : 'cursor-grab'
+              }`}
+            >
               ← →
             </span>
           </div>

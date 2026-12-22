@@ -110,3 +110,45 @@ test('the before and after slider sits under the hero and switches the five area
   await expect(after).toHaveAttribute('src', /tacoma-passenger-dash-after/);
   await expect(results.getByRole('tab', { name: 'Door panel' })).toHaveCount(0);
 });
+
+test('desktop mouse drag moves the before and after split', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  const results = page.locator('#results');
+  const slider = results.getByRole('slider');
+  await slider.scrollIntoViewIfNeeded();
+  await expect(slider).toHaveAttribute('aria-valuenow', '67');
+  await expect(slider).toHaveCSS('cursor', 'ew-resize');
+  await expect(results.locator('[data-ba-before]')).toHaveJSProperty('draggable', false);
+  await expect(results.locator('[data-ba-after]')).toHaveJSProperty('draggable', false);
+
+  const box = await slider.boundingBox();
+  if (!box) throw new Error('before and after slider is missing');
+  const y = box.y + box.height / 2;
+
+  await page.mouse.move(box.x + box.width * 0.67, y);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width * 0.25, y, { steps: 10 });
+  await page.mouse.up();
+  const frameDrag = Number(await slider.getAttribute('aria-valuenow'));
+  expect(frameDrag).toBeGreaterThanOrEqual(22);
+  expect(frameDrag).toBeLessThanOrEqual(28);
+
+  const handle = results.locator('[data-ba-handle]');
+  const handleBox = await handle.boundingBox();
+  if (!handleBox) throw new Error('before and after handle is missing');
+  await page.mouse.move(handleBox.x + handleBox.width / 2, handleBox.y + handleBox.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width * 0.85, y, { steps: 10 });
+  await page.mouse.up();
+  const handleDrag = Number(await slider.getAttribute('aria-valuenow'));
+  expect(handleDrag).toBeGreaterThanOrEqual(82);
+  expect(handleDrag).toBeLessThanOrEqual(88);
+
+  await results.getByRole('button', { name: 'Next pair' }).click();
+  await expect(slider).toHaveAttribute('aria-valuenow', '67');
+  await expect(slider).toHaveAttribute(
+    'aria-label',
+    'Compare before and after: 2018 Chevrolet Silverado, Driver floor & pedals',
+  );
+});
