@@ -55,10 +55,18 @@ test('services menu links resolve and homepage section links land on the section
     await expect(page.getByRole('menuitem', { name: 'Exterior Detailing' })).toBeVisible();
     await expect(page.getByRole('menuitem', { name: 'Pet Hair Removal' })).toBeVisible();
     await expect(page.getByRole('menuitem', { name: 'Headlight Restoration' })).toBeVisible();
-    await expect(primary.getByRole('link', { name: '(859) 710-1320' })).toHaveAttribute(
+    await expect(page.getByRole('link', { name: 'Call (859) 710-1320' })).toHaveAttribute(
       'href',
       'tel:+18597101320',
     );
+    await expect(primary.getByText('(859) 710-1320')).toHaveCount(0);
+    await expect(primary.getByRole('link', { name: 'Gift Cards' })).toHaveCount(0);
+    await expect(page.locator('[data-announcement-bar]').getByRole('link', { name: /gift cards/i })).toBeVisible();
+    await expect(page.locator('footer').getByRole('link', { name: 'Gift cards' })).toBeVisible();
+    const headerBox = await page.locator('header').boundingBox();
+    const navBox = await primary.boundingBox();
+    if (!headerBox || !navBox) throw new Error('header nav is missing');
+    expect(Math.abs(navBox.x + navBox.width / 2 - (headerBox.x + headerBox.width / 2))).toBeLessThan(28);
     await primary.getByRole('link', { name: 'Pricing' }).click();
   }
 
@@ -96,4 +104,36 @@ test('services menu links resolve and homepage section links land on the section
   }
   await expect(page).toHaveURL(/\/#service-area$/);
   await expect(page.getByRole('heading', { name: /Central Kentucky, at your curb/i })).toBeVisible();
+});
+
+test('desktop Services menu stays open while the cursor moves into it', async ({ page }) => {
+  test.skip(test.info().project.name === 'iphone', 'desktop hover menu');
+  await page.goto('/');
+  const services = page.getByRole('navigation', { name: 'Primary' }).getByRole('button', { name: 'Services' });
+  await services.hover();
+  const menu = page.getByRole('menu');
+  await expect(menu).toBeVisible();
+  const trigger = await services.boundingBox();
+  const item = page.getByRole('menuitem', { name: 'Pet Hair Removal' });
+  const target = await item.boundingBox();
+  if (!trigger || !target) throw new Error('services menu geometry is missing');
+  await page.mouse.move(trigger.x + trigger.width / 2, trigger.y + trigger.height / 2);
+  await page.mouse.move(target.x + 24, target.y + target.height / 2, { steps: 16 });
+  await expect(menu).toBeVisible();
+  await item.click();
+  await expect(page).toHaveURL(/\/pet-hair-removal$/);
+
+  await page.goto('/');
+  await services.click();
+  await expect(menu).toBeVisible();
+  await page.mouse.move(24, 420);
+  await page.waitForTimeout(400);
+  await expect(menu).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(menu).toHaveCount(0);
+
+  await services.click();
+  await expect(menu).toBeVisible();
+  await page.mouse.click(24, 420);
+  await expect(menu).toHaveCount(0);
 });

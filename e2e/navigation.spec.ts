@@ -12,7 +12,7 @@ async function leaveHome(page: import('@playwright/test').Page) {
   const link =
     test.info().project.name === 'iphone'
       ? page.locator('footer').getByRole('link', { name: 'FAQ' })
-      : page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Gift Cards' });
+      : page.locator('footer').getByRole('link', { name: 'Gift cards' });
   await link.dispatchEvent('click');
 }
 

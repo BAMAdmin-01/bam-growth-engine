@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { business } from '@bam/db/catalog';
 import { GoogleRatingLink } from '@/components/Reviews';
 import { AppLink } from '@/components/AppLink';
@@ -36,28 +36,76 @@ const serviceMenu = [
 ] as const;
 
 function PhoneButton({ phoneDisplay, phoneTel }: { phoneDisplay: string; phoneTel: string }) {
+  const label = `Call ${phoneDisplay}`;
   return (
     <a
       href={`tel:${phoneTel}`}
-      className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-paper px-3 text-sm font-semibold text-ink"
+      aria-label={label}
+      title={label}
+      className="grid h-11 w-11 place-items-center rounded-full border border-line bg-paper text-ink"
     >
-      <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4 fill-current">
+      <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 fill-current">
         <path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.4 21 3 13.6 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8Z" />
       </svg>
-      {phoneDisplay}
     </a>
   );
 }
 
 function ServicesDropdown() {
   const [open, setOpen] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+  const locked = useRef(false);
+  const closeTimer = useRef(0);
+
+  function cancelClose() {
+    window.clearTimeout(closeTimer.current);
+  }
+
+  function openMenu() {
+    cancelClose();
+    setOpen(true);
+  }
+
+  function closeMenu() {
+    cancelClose();
+    locked.current = false;
+    setOpen(false);
+  }
+
+  function scheduleClose() {
+    if (locked.current) return;
+    cancelClose();
+    closeTimer.current = window.setTimeout(() => setOpen(false), 250);
+  }
+
+  useEffect(() => () => cancelClose(), []);
+
+  useEffect(() => {
+    if (!open) return;
+    const onPointerDown = (event: PointerEvent) => {
+      if (!root.current?.contains(event.target as Node)) closeMenu();
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') closeMenu();
+    };
+    document.addEventListener('pointerdown', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [open]);
+
   return (
     <div
+      ref={root}
       className="relative"
-      onMouseEnter={() => setOpen(true)}
-      onMouseLeave={() => setOpen(false)}
+      onMouseEnter={openMenu}
+      onMouseLeave={scheduleClose}
       onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setOpen(false);
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null) && !locked.current) {
+          scheduleClose();
+        }
       }}
     >
       <button
@@ -66,50 +114,60 @@ function ServicesDropdown() {
         aria-expanded={open}
         aria-haspopup="true"
         aria-controls="services-menu"
-        onClick={() => setOpen((value) => !value)}
+        onClick={() => {
+          if (open && locked.current) {
+            closeMenu();
+            return;
+          }
+          locked.current = true;
+          openMenu();
+        }}
         onKeyDown={(event) => {
-          if (event.key === 'Escape') setOpen(false);
+          if (event.key === 'Escape') closeMenu();
           if (event.key === 'ArrowDown') {
             event.preventDefault();
-            setOpen(true);
+            locked.current = true;
+            openMenu();
           }
         }}
       >
         Services
       </button>
       {open ? (
-        <div
-          id="services-menu"
-          role="menu"
-          className="absolute left-0 top-full z-50 mt-2 w-72 rounded-3xl border border-line bg-paper p-3 shadow-[0_10px_30px_rgba(32,32,32,0.08)]"
-        >
-          {serviceMenu.map((item) => (
-            <div key={item.href} className="py-1">
-              <AppLink
-                role="menuitem"
-                href={item.href}
-                data-bam-client-nav="1"
-                className="block rounded-xl px-3 py-2 text-sm font-semibold text-ink"
-                onClick={() => setOpen(false)}
-              >
-                {item.label}
-              </AppLink>
-              {'items' in item
-                ? item.items.map((child) => (
-                    <AppLink
-                      key={child.href}
-                      role="menuitem"
-                      href={child.href}
-                      data-bam-client-nav="1"
-                      className="block rounded-xl px-5 py-1.5 text-sm text-ink/80"
-                      onClick={() => setOpen(false)}
-                    >
-                      {child.label}
-                    </AppLink>
-                  ))
-                : null}
-            </div>
-          ))}
+        <div className="absolute left-0 top-full z-50 w-72 pt-2" onMouseEnter={openMenu}>
+          <div
+            id="services-menu"
+            role="menu"
+            className="rounded-3xl border border-line bg-paper p-3 shadow-[0_10px_30px_rgba(32,32,32,0.08)]"
+          >
+            {serviceMenu.map((item) => (
+              <div key={item.href} className="py-1">
+                <AppLink
+                  role="menuitem"
+                  href={item.href}
+                  data-bam-client-nav="1"
+                  className="block rounded-xl px-3 py-2 text-sm font-semibold text-ink"
+                  onClick={closeMenu}
+                >
+                  {item.label}
+                </AppLink>
+                {'items' in item
+                  ? item.items.map((child) => (
+                      <AppLink
+                        key={child.href}
+                        role="menuitem"
+                        href={child.href}
+                        data-bam-client-nav="1"
+                        className="block rounded-xl px-5 py-1.5 text-sm text-ink/80"
+                        onClick={closeMenu}
+                      >
+                        {child.label}
+                      </AppLink>
+                    ))
+                  : null}
+              </div>
+            ))}
+          </div>
         </div>
       ) : null}
     </div>
@@ -121,8 +179,8 @@ export function SiteHeader({ phoneDisplay, phoneTel }: { phoneDisplay: string; p
   const [servicesOpen, setServicesOpen] = useState(false);
   return (
     <header className="bg-cream md:sticky md:top-0 md:z-40">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2 md:py-3">
-        <AppLink href="/" data-bam-client-nav="1" className="min-w-0">
+      <div className="mx-auto grid max-w-6xl grid-cols-[1fr_auto_1fr] items-center gap-3 px-4 py-2 md:py-3">
+        <AppLink href="/" data-bam-client-nav="1" className="min-w-0 justify-self-start">
           <Image
             src="/brand/logo-mark.webp"
             alt="BAM Mobile Detailing"
@@ -132,7 +190,7 @@ export function SiteHeader({ phoneDisplay, phoneTel }: { phoneDisplay: string; p
           />
         </AppLink>
         <nav
-          className="hidden flex-nowrap items-center justify-end gap-x-4 text-sm md:flex"
+          className="col-start-2 hidden flex-nowrap items-center justify-center gap-x-5 text-sm md:flex"
           aria-label="Primary"
         >
           <ServicesDropdown />
@@ -141,33 +199,34 @@ export function SiteHeader({ phoneDisplay, phoneTel }: { phoneDisplay: string; p
               {link.label}
             </AppLink>
           ))}
-          <PhoneButton phoneDisplay={phoneDisplay} phoneTel={phoneTel} />
-          <AppLink className="text-ink/70" href="/gift-cards" data-bam-client-nav="1">
-            Gift Cards
-          </AppLink>
-          <AppLink
-            className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#FFF212] px-5 text-sm font-semibold text-ink"
-            href="/book"
-            data-cta="book"
-            data-bam-client-nav="1"
-          >
-            Book Now
-          </AppLink>
         </nav>
-        <button
-          type="button"
-          className="grid h-11 w-11 place-items-center rounded-full border border-line bg-paper md:hidden"
-          aria-expanded={open}
-          aria-controls="mobile-nav"
-          aria-label={open ? 'Close menu' : 'Open menu'}
-          onClick={() => setOpen((value) => !value)}
-        >
-          <span className="flex w-5 flex-col gap-1.5" aria-hidden="true">
-            <span className="block h-0.5 w-full bg-ink" />
-            <span className="block h-0.5 w-full bg-ink" />
-            <span className="block h-0.5 w-full bg-ink" />
-          </span>
-        </button>
+        <div className="col-start-3 flex items-center justify-end gap-2 justify-self-end">
+          <div className="hidden items-center gap-2 md:flex">
+            <PhoneButton phoneDisplay={phoneDisplay} phoneTel={phoneTel} />
+            <AppLink
+              className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#FFF212] px-5 text-sm font-semibold text-ink"
+              href="/book"
+              data-cta="book"
+              data-bam-client-nav="1"
+            >
+              Book Now
+            </AppLink>
+          </div>
+          <button
+            type="button"
+            className="grid h-11 w-11 place-items-center rounded-full border border-line bg-paper md:hidden"
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            onClick={() => setOpen((value) => !value)}
+          >
+            <span className="flex w-5 flex-col gap-1.5" aria-hidden="true">
+              <span className="block h-0.5 w-full bg-ink" />
+              <span className="block h-0.5 w-full bg-ink" />
+              <span className="block h-0.5 w-full bg-ink" />
+            </span>
+          </button>
+        </div>
       </div>
       {open ? (
         <nav
