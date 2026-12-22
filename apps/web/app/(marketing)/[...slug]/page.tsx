@@ -6,7 +6,7 @@ import { isProduction } from '@/lib/env';
 
 export function generateStaticParams() {
   return publicPaths
-    .filter((page) => page.path !== '/')
+    .filter((page) => page.path !== '/' && page.path !== '/car-detailing')
     .map((page) => ({ slug: page.path.slice(1).split('/') }));
 }
 

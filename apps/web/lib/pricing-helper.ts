@@ -22,3 +22,15 @@ export function pricingHelperText(choice: PricingChoice | null): string {
   const price = cents === null ? 'request' : formatPrice(cents).replace(/\.00$/, '');
   return `Prices shown are for ${pricingSizePlurals[sizeId]}. Standalone services start at ${price}.`;
 }
+
+/** Essentials Detail is the catalog full-detailing starting price for each size. */
+export function fullDetailingStartingCents(sizeId: SizeClassId): number | null {
+  return services.find((service) => service.slug === 'essentials')?.prices[sizeId] ?? null;
+}
+
+export function fullDetailingHelperText(choice: PricingChoice | null): string {
+  const sizeId = choice?.sizeId ?? 'car';
+  const cents = fullDetailingStartingCents(sizeId);
+  const price = cents === null ? 'request' : formatPrice(cents).replace(/\.00$/, '');
+  return `Prices shown are for ${pricingSizePlurals[sizeId]}. Full detailing starts at ${price}.`;
+}

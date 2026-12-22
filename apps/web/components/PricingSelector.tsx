@@ -18,9 +18,11 @@ const sizeOrder: SizeClassId[] = ['car', 'suv', 'truck', 'large_suv', 'large_tru
 export function PricingSelector({
   choice,
   onChoice,
+  helperText,
 }: {
   choice: PricingChoice | null;
   onChoice: (choice: PricingChoice | null) => void;
+  helperText?: string;
 }) {
   const listId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
@@ -141,7 +143,7 @@ export function PricingSelector({
           your time; the balance is electronically invoiced when the job is done.
         </p>
         <p className="mt-3 text-sm font-semibold text-ink sm:text-base" data-pricing-helper="">
-          {pricingHelperText(choice)}
+          {helperText ?? pricingHelperText(choice)}
         </p>
       </div>
 

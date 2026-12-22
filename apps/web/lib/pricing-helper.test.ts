@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { choiceFromSize } from './pricing-search';
-import { pricingHelperText, standaloneStartingCents } from './pricing-helper';
+import {
+  fullDetailingHelperText,
+  pricingHelperText,
+  standaloneStartingCents,
+} from './pricing-helper';
 
 describe('pricing helper text', () => {
   it('pluralizes each vehicle size and uses the catalog standalone start price', () => {
@@ -27,6 +31,18 @@ describe('pricing helper text', () => {
     );
     expect(pricingHelperText(choiceFromSize('minivan'))).toBe(
       'Prices shown are for minivans. Standalone services start at $249.',
+    );
+  });
+
+  it('uses the Essentials Detail catalog price for full detailing helper text', () => {
+    expect(fullDetailingHelperText(null)).toBe(
+      'Prices shown are for cars. Full detailing starts at $249.',
+    );
+    expect(fullDetailingHelperText(choiceFromSize('suv'))).toBe(
+      'Prices shown are for SUVs. Full detailing starts at $269.',
+    );
+    expect(fullDetailingHelperText(choiceFromSize('minivan'))).toBe(
+      'Prices shown are for minivans. Full detailing starts at $299.',
     );
   });
 });

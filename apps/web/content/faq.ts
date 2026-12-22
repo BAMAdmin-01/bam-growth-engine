@@ -23,6 +23,8 @@ const whichServiceAnswer = `${essentials.name}: ${essentials.summary} ${deluxe.n
 const durationAnswer = `${essentialsInterior.name} is ${serviceDurationLabel(essentialsInterior.slug)}. ${essentials.name} is ${serviceDurationLabel(essentials.slug)} for a car and ${serviceDurationLabel(essentials.slug, 'suv')} for larger vehicles. ${deluxe.name} is ${serviceDurationLabel(deluxe.slug)}. ${bamDetail.name} is ${serviceDurationLabel(bamDetail.slug)}.`;
 
 const petHairAnswer = `Yes, as an add-on when the cabin needs it. It is not included in ${essentials.name} or ${deluxe.name}. ${petHair.name} is a ${dollars(petHair.prices.car)} upgrade.`;
+const stainRemoval = addons.find((item) => item.slug === 'stain-odor');
+if (!stainRemoval) throw new Error('Missing catalog add-on stain-odor');
 
 export const faqs: Array<{ question: string; answer: string }> = [
   { question: 'Do I need to be home?', answer: policies.home },
@@ -90,5 +92,33 @@ export const homepageFaqs: Array<{
   {
     question: 'Do you remove pet hair?',
     answer: petHairAnswer,
+  },
+];
+
+/** Full Detailing landing page. Answers stay on catalog and policy copy. */
+export const fullDetailingFaqs: Array<{ question: string; answer: string }> = [
+  {
+    question: 'How long does a full detail take?',
+    answer: `${essentials.name} is ${serviceDurationLabel(essentials.slug)} for a car and ${serviceDurationLabel(essentials.slug, 'suv')} for larger vehicles. ${deluxe.name} is ${serviceDurationLabel(deluxe.slug)}. ${bamDetail.name} is ${serviceDurationLabel(bamDetail.slug)}.`,
+  },
+  {
+    question: 'What is the difference between Essentials, Deluxe, and BAM Detail?',
+    answer: `${essentials.name}: ${essentials.summary} ${deluxe.name}: ${deluxe.summary} ${bamDetail.name}: ${bamDetail.summary}`,
+  },
+  {
+    question: 'Do I need to be home or provide water and power?',
+    answer: policies.home,
+  },
+  {
+    question: 'Do you remove pet hair or stains?',
+    answer: `${petHairAnswer} ${stainRemoval.name} is a ${dollars(stainRemoval.prices.car)} add-on. ${stainRemoval.summary}`,
+  },
+  {
+    question: 'What are the deposit, cancellation, and weather rules?',
+    answer: `${policies.deposit} ${policies.payment} ${policies.cancellation} ${policies.weather}`,
+  },
+  {
+    question: 'What if I am not satisfied?',
+    answer: policies.guarantee,
   },
 ];

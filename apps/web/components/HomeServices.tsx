@@ -81,23 +81,30 @@ function showsEveryInclusion(service: (typeof services)[number]): boolean {
   return service.slug === 'essentials' || service.slug === 'interior';
 }
 
-export function HomeServices({ choice = null }: { choice?: PricingChoice | null }) {
-  const [group, setGroup] = useState<Group>('full');
+export function HomeServices({
+  choice = null,
+  lockedGroup,
+}: {
+  choice?: PricingChoice | null;
+  lockedGroup?: Group;
+}) {
+  const [group, setGroup] = useState<Group>(lockedGroup ?? 'full');
   const [open, setOpen] = useState<string | null>(null);
   const [zipTick, setZipTick] = useState(0);
 
   useLayoutEffect(() => {
-    setGroup(readPricingTab());
+    setGroup(lockedGroup ?? readPricingTab());
     setZipTick((value) => value + 1);
     const refresh = () => setZipTick((value) => value + 1);
     window.addEventListener('bam-zip-checked', refresh);
     return () => window.removeEventListener('bam-zip-checked', refresh);
-  }, []);
+  }, [lockedGroup]);
   const caption = priceCaption(choice);
   const items = listed(group);
 
   return (
     <div className="mt-8 md:mt-10">
+      {lockedGroup ? null : (
       <div className="flex flex-wrap justify-center gap-2" role="tablist" aria-label="Service type">
         {tabs.map((tab) => {
           const on = tab.id === group;
@@ -120,8 +127,9 @@ export function HomeServices({ choice = null }: { choice?: PricingChoice | null 
           );
         })}
       </div>
+      )}
 
-      <ul className={`mt-6 grid gap-4 md:items-stretch md:gap-5 ${items.length > 2 ? 'md:grid-cols-3' : 'md:grid-cols-2'}`}>
+      <ul className={`${lockedGroup ? '' : 'mt-6 '}grid gap-4 md:items-stretch md:gap-5 ${items.length > 2 ? 'md:grid-cols-3' : 'md:grid-cols-2'}`}>
         {items.map((service) => {
           const featured = service.slug === 'deluxe';
           const range = priceRange(service.prices);
