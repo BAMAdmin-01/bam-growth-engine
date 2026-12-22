@@ -22,6 +22,13 @@ export const bamHeroVanPhoto: SitePhoto = {
   height: 1014,
 };
 
+export const bmwRedLeatherInteriorPhoto: SitePhoto = {
+  src: '/images/bmw-red-leather-interior.webp',
+  alt: 'Finished BMW rear cabin with red quilted leather seats, black seatbacks, and freshly vacuumed dark carpet.',
+  width: 1200,
+  height: 1600,
+};
+
 export const teamPortrait: SitePhoto = {
   src: '/images/team-polo.webp',
   alt: 'A BAM technician in a blue polo, standing in front of the company van.',

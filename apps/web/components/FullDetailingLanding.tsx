@@ -16,7 +16,7 @@ import { SeePricing } from '@/components/SeePricing';
 import { ServicePricingBoard } from '@/components/ServicePricingBoard';
 import { beforeAfterPairs } from '@/content/before-after-pairs';
 import { fullDetailingFaqs } from '@/content/faq';
-import { bamHeroVanPhoto } from '@/content/photos';
+import { bamHeroVanPhoto, bmwRedLeatherInteriorPhoto } from '@/content/photos';
 import { ctaClass } from '@/lib/cta-styles';
 import { breadcrumb, faqSchema, serviceSchema } from '@/lib/schema';
 
@@ -163,14 +163,25 @@ export function FullDetailingLanding() {
               WHY CHOOSE BAM.
             </h2>
           </div>
-          <ul className="mt-8 grid gap-6 md:grid-cols-2">
-            {differentiators.map((item) => (
-              <li key={item.title} className="rounded-3xl bg-white px-5 py-5 shadow-[0_12px_28px_rgba(32,32,32,0.08)]">
-                <h3 className="font-serif text-2xl uppercase leading-none text-brand">{item.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-ink/80">{item.body}</p>
-              </li>
-            ))}
-          </ul>
+          <div className="mt-8 grid items-center gap-6 md:grid-cols-[minmax(0,20rem)_1fr] md:gap-8">
+            <Image
+              src={bmwRedLeatherInteriorPhoto.src}
+              alt={bmwRedLeatherInteriorPhoto.alt}
+              width={bmwRedLeatherInteriorPhoto.width}
+              height={bmwRedLeatherInteriorPhoto.height}
+              data-photo="bmw-red-leather-interior"
+              className="mx-auto aspect-[3/4] h-auto w-full max-w-[20rem] rounded-3xl object-cover object-center md:max-w-none"
+              sizes="(max-width: 768px) 80vw, 320px"
+            />
+            <ul className="grid gap-6 sm:grid-cols-2">
+              {differentiators.map((item) => (
+                <li key={item.title} className="rounded-3xl bg-white px-5 py-5 shadow-[0_12px_28px_rgba(32,32,32,0.08)]">
+                  <h3 className="font-serif text-2xl uppercase leading-none text-brand">{item.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-ink/80">{item.body}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
           <div className="mt-6 flex justify-center">
             <BookCta label="Book With Confidence" sectionId="professional_detailing" />
           </div>

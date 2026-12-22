@@ -19,6 +19,13 @@ test('full detailing landing page prices, inclusions, and booking carry through'
   await expect(page.getByRole('heading', { name: 'Essentials Detail' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Deluxe Detail' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'BAM Detail' })).toBeVisible();
+  const interiorPhoto = page.locator('[data-section="professional_detailing"] [data-photo="bmw-red-leather-interior"]');
+  await expect(interiorPhoto).toBeVisible();
+  await expect(interiorPhoto).toHaveAttribute('src', /bmw-red-leather-interior/);
+  const photoBox = await interiorPhoto.boundingBox();
+  if (!photoBox) throw new Error('BMW interior photo has no box');
+  expect(photoBox.height / photoBox.width).toBeGreaterThan(1.2);
+  expect(photoBox.height / photoBox.width).toBeLessThan(1.45);
 
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
   expect(overflow).toBe(false);
