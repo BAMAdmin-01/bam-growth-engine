@@ -66,6 +66,15 @@ function showsEveryInclusion(service: (typeof services)[number]): boolean {
   return service.slug === 'essentials' || service.slug === 'interior';
 }
 
+/** Collapsed Full Detail preview. Essentials swaps the tire dressing for the catalog wipe-down. */
+function highlightInclusions(service: (typeof services)[number]): string[] {
+  const preview = service.inclusions.slice(0, 4);
+  if (service.slug !== 'essentials') return preview;
+  const wipeDown = 'Dash, panels, and console cleaned';
+  if (!service.inclusions.includes(wipeDown)) return preview;
+  return preview.map((item) => (item === 'Tires dressed' ? wipeDown : item));
+}
+
 export function HomeServices({
   choice = null,
   lockedGroup,
@@ -123,6 +132,7 @@ export function HomeServices({
           const showAll = showsEveryInclusion(service);
           const preview = keyInclusions(service);
           const collapsed = compact && showAll && !expanded && service.inclusions.length > 4;
+          const highlights = highlightInclusions(service);
           return (
             <li
               key={service.id}
@@ -187,14 +197,28 @@ export function HomeServices({
                 {service.slug === 'bam-exterior' ? (
                   <li className="font-semibold text-ink">Everything in Deluxe Exterior +</li>
                 ) : null}
-                {(expanded || showAll ? service.inclusions : preview).map((item, index) => (
-                  <li key={item} className={`flex gap-2 ${collapsed && index >= 4 ? 'hidden' : ''}`}>
+                {(collapsed
+                  ? highlights
+                  : expanded || showAll
+                    ? service.inclusions
+                    : preview
+                ).map((item) => (
+                  <li key={item} className="flex gap-2">
                     <span className="mt-0.5 text-pine" aria-hidden="true">
                       ✓
                     </span>
                     {item}
                   </li>
                 ))}
+                {collapsed
+                  ? service.inclusions
+                      .filter((item) => !highlights.includes(item))
+                      .map((item) => (
+                        <li key={item} className="hidden">
+                          {item}
+                        </li>
+                      ))
+                  : null}
               </ul>
               {showAll && !(compact && service.inclusions.length > 4) ? null : (
                 <button

@@ -65,14 +65,16 @@ test('the homepage shows the new layout, carousel, and booking links', async ({ 
   for (const inclusion of [
     'Hand wash, with wax on the paint',
     'Wheels and tires cleaned',
-    'Tires dressed',
+    'Dash, panels, and console cleaned',
     'Interior vacuum',
   ]) {
     await expect(essentials.getByRole('listitem').filter({ hasText: inclusion })).toBeVisible();
   }
+  await expect(essentials.getByRole('listitem').filter({ hasText: 'Tires dressed' })).toBeHidden();
   await expect(essentials.getByRole('listitem').filter({ hasText: 'Door jambs cleaned' })).toBeHidden();
   await essentials.getByRole('button', { name: 'See everything included' }).click();
   for (const inclusion of [
+    'Tires dressed',
     'Air blowout of cup holders and crevices',
     'Dash, panels, and console cleaned',
     'Windows inside and out',
