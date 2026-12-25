@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { NextResponse } from 'next/server';
 import Stripe from 'stripe';
-import { giftAmountOk, getGiftLedger, normalizeEmail } from '@bam/booking-core';
+import { giftAmountOk, getGiftLedger, normalizeEmail, normalizeGiftCertificate } from '@bam/booking-core';
 import { stripeMode } from '@bam/integrations';
 import {
   asRecord,
@@ -29,6 +29,15 @@ export async function POST(req: Request) {
     ? buyerEmail
     : (normalizeEmail(asString(body.recipientEmail)) ?? buyerEmail);
   const deliverOn = asString(body.deliverOn).trim();
+  const certificateResult = normalizeGiftCertificate({
+    wantsPersonalizedCertificate: body.wantsPersonalizedCertificate === true,
+    occasion: asString(body.certificateOccasion),
+    occasionOther: asString(body.certificateOccasionOther),
+    to: asString(body.certificateTo) || recipientName,
+    from: asString(body.certificateFrom) || buyerName,
+    details: asString(body.certificateDetails),
+  });
+  if (!certificateResult.ok) return errorBody('invalid_certificate', 400);
   const order = getGiftLedger().createOrder({
     id: randomUUID(),
     amountCents,
@@ -38,6 +47,7 @@ export async function POST(req: Request) {
     recipientEmail,
     message: asString(body.message).trim().slice(0, 280),
     deliverOn: /^\d{4}-\d{2}-\d{2}$/.test(deliverOn) ? deliverOn : null,
+    certificate: certificateResult.certificate,
   });
   const mode = stripeMode(process.env.STRIPE_SECRET_KEY);
   if (mode === 'refused') return errorBody('live_key_refused', 503);
@@ -51,7 +61,14 @@ export async function POST(req: Request) {
       currency: 'usd',
       automatic_payment_methods: { enabled: true },
       receipt_email: buyerEmail,
-      metadata: { gift_order_id: order.id },
+      metadata: {
+        gift_order_id: order.id,
+        wants_personalized_certificate: order.certificate.wantsPersonalizedCertificate ? 'true' : 'false',
+        certificate_occasion: order.certificate.occasion,
+        certificate_to: order.certificate.to,
+        certificate_from: order.certificate.from,
+        certificate_details: order.certificate.details,
+      },
     },
     { idempotencyKey: `gift_${order.id}` },
   );

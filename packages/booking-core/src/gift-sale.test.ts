@@ -3,6 +3,7 @@ import {
   MemoryGiftLedger,
   generateGiftCode,
   isBamGiftCode,
+  normalizeGiftCertificate,
   saneGiftCode,
   urableGiftSync,
 } from './gift-sale';
@@ -178,6 +179,57 @@ describe('gift card sale', () => {
       type: 'credit',
       label: `Gift card ${issued.card?.code}`,
       amountCents: 5_000,
+    });
+  });
+
+  it('keeps certificate details only when a personalized certificate is requested', () => {
+    expect(
+      normalizeGiftCertificate({
+        wantsPersonalizedCertificate: false,
+        occasion: 'Birthday',
+        occasionOther: '',
+        to: 'Grace',
+        from: 'Ada',
+        details: 'Print this',
+      }),
+    ).toEqual({
+      ok: true,
+      certificate: {
+        wantsPersonalizedCertificate: false,
+        occasion: '',
+        to: '',
+        from: '',
+        details: '',
+      },
+    });
+    expect(
+      normalizeGiftCertificate({
+        wantsPersonalizedCertificate: true,
+        occasion: '',
+        occasionOther: '',
+        to: 'Grace',
+        from: 'Ada',
+        details: '',
+      }),
+    ).toEqual({ ok: false, error: 'occasion_required' });
+    expect(
+      normalizeGiftCertificate({
+        wantsPersonalizedCertificate: true,
+        occasion: 'Other',
+        occasionOther: 'Housewarming',
+        to: 'Grace',
+        from: 'Ada',
+        details: 'Blue envelope',
+      }),
+    ).toEqual({
+      ok: true,
+      certificate: {
+        wantsPersonalizedCertificate: true,
+        occasion: 'Housewarming',
+        to: 'Grace',
+        from: 'Ada',
+        details: 'Blue envelope',
+      },
     });
   });
 });

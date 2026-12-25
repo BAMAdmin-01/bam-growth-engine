@@ -1,11 +1,12 @@
 import { randomInt, randomUUID } from 'node:crypto';
+import { GIFT_OCCASIONS } from './gift-amounts';
 
 /** No 0, O, 1, or I. */
 const ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const BAM_CODE =
   /^BAM-[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{4}-[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{4}$/;
 
-export { GIFT_MAX_CENTS, GIFT_MIN_CENTS, GIFT_PRESET_CENTS, giftAmountOk } from './gift-amounts';
+export { GIFT_MAX_CENTS, GIFT_MIN_CENTS, GIFT_OCCASIONS, GIFT_PRESET_CENTS, giftAmountOk } from './gift-amounts';
 
 export function normalizeGiftCode(code: string): string {
   return code.trim().toUpperCase().replace(/\s+/g, '');
@@ -35,6 +36,49 @@ export function generateGiftCode(): string {
   return `BAM-${block()}-${block()}`;
 }
 
+export interface GiftCertificate {
+  wantsPersonalizedCertificate: boolean;
+  occasion: string;
+  to: string;
+  from: string;
+  details: string;
+}
+
+export const emptyGiftCertificate: GiftCertificate = {
+  wantsPersonalizedCertificate: false,
+  occasion: '',
+  to: '',
+  from: '',
+  details: '',
+};
+
+export function normalizeGiftCertificate(input: {
+  wantsPersonalizedCertificate: boolean;
+  occasion: string;
+  occasionOther: string;
+  to: string;
+  from: string;
+  details: string;
+}): { ok: true; certificate: GiftCertificate } | { ok: false; error: 'occasion_required' } {
+  if (!input.wantsPersonalizedCertificate) return { ok: true, certificate: emptyGiftCertificate };
+  const occasionChoice = input.occasion.trim();
+  const occasion =
+    occasionChoice === 'Other' ? input.occasionOther.trim().slice(0, 80) : occasionChoice.slice(0, 80);
+  if (!occasion || (occasionChoice !== 'Other' && !GIFT_OCCASIONS.includes(occasionChoice as (typeof GIFT_OCCASIONS)[number]))) {
+    return { ok: false, error: 'occasion_required' };
+  }
+  return {
+    ok: true,
+    certificate: {
+      wantsPersonalizedCertificate: true,
+      occasion,
+      to: input.to.trim().slice(0, 80),
+      from: input.from.trim().slice(0, 80),
+      details: input.details.trim().slice(0, 280),
+    },
+  };
+}
+
 export interface GiftCardRecord {
   id: string;
   code: string;
@@ -47,6 +91,7 @@ export interface GiftCardRecord {
   recipientEmail: string;
   message: string;
   deliverOn: string | null;
+  certificate: GiftCertificate;
   createdAt: string;
 }
 
@@ -82,6 +127,7 @@ export interface GiftOrder {
   recipientEmail: string;
   message: string;
   deliverOn: string | null;
+  certificate: GiftCertificate;
   paymentIntentId: string | null;
   cardId: string | null;
   emailLogged: boolean;
@@ -140,8 +186,18 @@ export class MemoryGiftLedger {
     return run;
   }
 
-  createOrder(input: Omit<GiftOrder, 'paymentIntentId' | 'cardId' | 'emailLogged'>): GiftOrder {
-    const order: GiftOrder = { ...input, paymentIntentId: null, cardId: null, emailLogged: false };
+  createOrder(
+    input: Omit<GiftOrder, 'paymentIntentId' | 'cardId' | 'emailLogged' | 'certificate'> & {
+      certificate?: GiftCertificate;
+    },
+  ): GiftOrder {
+    const order: GiftOrder = {
+      ...input,
+      certificate: input.certificate ?? emptyGiftCertificate,
+      paymentIntentId: null,
+      cardId: null,
+      emailLogged: false,
+    };
     this.orders.set(order.id, order);
     return order;
   }
@@ -157,6 +213,7 @@ export class MemoryGiftLedger {
     recipientEmail: string;
     message: string;
     deliverOn: string | null;
+    certificate: GiftCertificate;
   } | null {
     const order = this.orders.get(orderId);
     if (!order?.cardId) return null;
@@ -169,6 +226,7 @@ export class MemoryGiftLedger {
       recipientEmail: card.recipientEmail || card.buyerEmail,
       message: card.message,
       deliverOn: card.deliverOn,
+      certificate: card.certificate,
     };
   }
 
@@ -212,6 +270,7 @@ export class MemoryGiftLedger {
         recipientEmail: order.recipientEmail,
         message: order.message,
         deliverOn: order.deliverOn,
+        certificate: order.certificate,
         createdAt: new Date().toISOString(),
       };
       this.cards.set(card.id, card);

@@ -27,6 +27,15 @@ export default async function GiftPreviewPage({
         <p className="mt-4 font-mono text-2xl tracking-wide">{card.code}</p>
         <p className="mt-4 text-sm">To {card.recipientName}</p>
         {card.message ? <p className="mt-2 text-sm">{card.message}</p> : null}
+        {card.certificate.wantsPersonalizedCertificate ? (
+          <div className="mt-4 text-sm" data-certificate-summary="">
+            <p>Personalized certificate requested.</p>
+            <p className="mt-1">Occasion: {card.certificate.occasion}</p>
+            {card.certificate.to ? <p className="mt-1">To {card.certificate.to}</p> : null}
+            {card.certificate.from ? <p className="mt-1">From {card.certificate.from}</p> : null}
+            {card.certificate.details ? <p className="mt-1">{card.certificate.details}</p> : null}
+          </div>
+        ) : null}
         <p className="mt-4 text-sm">Gift cards never expire. Use this code when you book.</p>
         {card.deliverOn ? <p className="mt-2 text-sm">Deliver on {card.deliverOn}</p> : null}
       </article>
