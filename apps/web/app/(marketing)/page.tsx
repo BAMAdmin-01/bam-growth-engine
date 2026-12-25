@@ -12,10 +12,11 @@ import { PricingBoard } from '@/components/PricingBoard';
 import { ReviewCarousel } from '@/components/ReviewCarousel';
 import { SeePricing } from '@/components/SeePricing';
 import { ZipChecker } from '@/components/ZipChecker';
+import { SitePicture } from '@/components/SitePicture';
 import {
-  hellcatAndVanPhoto,
   hellcatWidebodyPhoto,
-  techBlackwingPhoto,
+  matWashTablePhoto,
+  vanRearSetupPhoto,
   bamHeroVanPhoto,
 } from '@/content/photos';
 import { homepageFaqs } from '@/content/faq';
@@ -306,32 +307,29 @@ export default function HomePage() {
               {
                 title: 'Trained in-house and IDA-certified technicians',
                 body: 'The person at your car is IDA-certified and trained in-house.',
-                photo: techBlackwingPhoto,
-                imageClass: 'h-72 object-[center_32%] md:h-60 md:object-[center_38%]',
+                photo: matWashTablePhoto,
+                imageClass: 'aspect-[4/5] object-[center_42%] md:aspect-[4/3] md:object-[center_38%]',
               },
               {
                 title: 'We bring water, power, and equipment',
                 body: 'The van carries water, power, and the equipment.',
-                photo: hellcatAndVanPhoto,
+                photo: vanRearSetupPhoto,
+                imageClass: 'aspect-[4/5] object-[center_46%] md:aspect-[4/3] md:object-[center_42%]',
               },
               {
                 title: '24-hour satisfaction guarantee',
                 body: policies.guarantee,
                 photo: hellcatWidebodyPhoto,
+                imageClass: 'aspect-[4/5] object-center md:aspect-[4/3]',
               },
             ].map((item, index) => (
               <article
                 key={item.title}
                 className={`text-center md:px-6 ${index > 0 ? 'md:border-l md:border-ink/15' : ''}`}
               >
-                <Image
-                  src={item.photo.src}
-                  alt={item.photo.alt}
-                  width={item.photo.width}
-                  height={item.photo.height}
-                  className={`w-full rounded-3xl object-cover ${
-                    'imageClass' in item ? item.imageClass : 'h-52 object-center md:h-60'
-                  }`}
+                <SitePicture
+                  photo={item.photo}
+                  className={`h-auto w-full rounded-3xl object-cover ${item.imageClass}`}
                   sizes="(max-width: 768px) 100vw, 320px"
                 />
                 <h3 className="mt-5 font-serif text-2xl uppercase leading-none">{item.title}</h3>

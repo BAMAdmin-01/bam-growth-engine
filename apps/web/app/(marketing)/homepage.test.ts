@@ -150,12 +150,14 @@ describe('homepage layout', () => {
     expect(html).not.toContain('100+ Google reviews');
     expect(html).not.toContain('100+ reviews');
     expect(html).not.toContain('ghl-16-bmw-cream-interior-bam-van.webp');
-    expect(html).toContain('bam-tech-blackwing-van.webp');
-    expect(html).toContain('bam-hellcat-and-van.webp');
+    expect(html).toContain('bam-mat-wash-table.webp');
+    expect(html).toContain('bam-van-rear-setup.webp');
+    expect(html).toContain('bam-mat-wash-table.jpg');
+    expect(html).toContain('bam-van-rear-setup.jpg');
+    expect(html).toContain('bam-hero-van-driveway.webp');
     expect(html).not.toContain('community-booth.webp');
     expect(html).not.toContain('The people at your car');
     expect(html).not.toContain('Meet the team');
-    expect(html).toContain('bam-hellcat-and-van.webp');
     expect(html).toContain('bam-hellcat-widebody.webp');
     expect(html).not.toContain('camry-rear-seats.webp');
     expect(html).not.toContain('driveway-bmw-van.webp');

@@ -44,6 +44,8 @@ test('full detailing landing page prices, inclusions, and booking carry through'
   await expect
     .poll(async () => results.locator('[data-ba-after]').evaluate((image: HTMLImageElement) => image.naturalWidth))
     .toBeGreaterThan(0);
+  await expect(page.locator('[data-section="professional_detailing"] [data-photo="bam-van-rear-setup"]')).toBeVisible();
+  await expect(page.locator('[data-section="professional_detailing"] [data-photo="bam-mat-wash-table"]')).toBeVisible();
   const interiorPhoto = page.locator('[data-section="professional_detailing"] [data-photo="bmw-red-leather-interior"]');
   await expect(interiorPhoto).toBeVisible();
   await expect(interiorPhoto).toHaveAttribute('src', /bmw-red-leather-interior/);

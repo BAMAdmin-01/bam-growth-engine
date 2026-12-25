@@ -167,8 +167,10 @@ test('the homepage shows the new layout, carousel, and booking links', async ({ 
     page.getByText('Walk out to a freshly detailed vehicle—the remaining invoice is sent via text when the job is done.'),
   ).toBeVisible();
   await expect(page.locator('[data-carousel="detail-photos"]')).toHaveCount(0);
-  await expect(page.locator('[data-section="professional_detailing"] img[src*="bam-tech-blackwing-van"]')).toHaveCount(1);
+  await expect(page.locator('[data-section="professional_detailing"] img[src*="bam-mat-wash-table"]')).toHaveCount(1);
+  await expect(page.locator('[data-section="professional_detailing"] img[src*="bam-van-rear-setup"]')).toHaveCount(1);
   await expect(page.locator('[data-section="professional_detailing"] img[src*="bam-hellcat-widebody"]')).toHaveCount(1);
+  await expect(page.locator('[data-section="hero"] img[src*="bam-hero-van-driveway"]:visible')).toHaveCount(1);
 
   await expect(
     page.getByRole('heading', { name: /Trained in-house and IDA-certified technicians/i }),

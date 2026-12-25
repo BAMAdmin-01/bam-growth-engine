@@ -4,6 +4,9 @@ export interface SitePhoto {
   alt: string;
   width: number;
   height: number;
+  id?: string;
+  webp?: string;
+  jpg?: string;
 }
 
 const landscape = { width: 1600, height: 1200 } as const;
@@ -59,6 +62,66 @@ export const blackwingHellcatPhoto: SitePhoto = {
   src: '/images/bam-blackwing-hellcat-pair.webp',
   alt: 'A glossy black Cadillac sedan and a black Widebody Hellcat parked side by side.',
   ...landscape,
+};
+
+export const vanRearSetupPhoto: SitePhoto = {
+  id: 'bam-van-rear-setup',
+  src: '/images/bam-van-rear-setup.webp',
+  webp: '/images/bam-van-rear-setup.webp',
+  jpg: '/images/bam-van-rear-setup.jpg',
+  alt: 'A BAM technician working from the open rear doors of the BAM van, with chemicals, tool cases, and hose reels.',
+  width: 1008,
+  height: 1200,
+};
+
+export const matWashTablePhoto: SitePhoto = {
+  id: 'bam-mat-wash-table',
+  src: '/images/bam-mat-wash-table.webp',
+  webp: '/images/bam-mat-wash-table.webp',
+  jpg: '/images/bam-mat-wash-table.jpg',
+  alt: 'A BAM technician pressure-washing a floor mat on a portable table beside the open BAM van.',
+  width: 1031,
+  height: 1200,
+};
+
+export const foamCannonBmwPhoto: SitePhoto = {
+  id: 'bam-foam-cannon-bmw',
+  src: '/images/bam-foam-cannon-bmw.webp',
+  webp: '/images/bam-foam-cannon-bmw.webp',
+  jpg: '/images/bam-foam-cannon-bmw.jpg',
+  alt: 'A BAM technician covering a dark BMW SUV with foam from a foam cannon.',
+  width: 902,
+  height: 1200,
+};
+
+export const bmwSteeringWheelPhoto: SitePhoto = {
+  id: 'bam-bmw-steering-wheel',
+  src: '/images/bam-bmw-steering-wheel.webp',
+  webp: '/images/bam-bmw-steering-wheel.webp',
+  jpg: '/images/bam-bmw-steering-wheel.jpg',
+  alt: 'A gloved hand cleaning a carbon-fiber BMW M steering wheel.',
+  width: 656,
+  height: 1200,
+};
+
+export const wheelFoamVanRigPhoto: SitePhoto = {
+  id: 'bam-wheel-foam-van-rig',
+  src: '/images/bam-wheel-foam-van-rig.webp',
+  webp: '/images/bam-wheel-foam-van-rig.webp',
+  jpg: '/images/bam-wheel-foam-van-rig.jpg',
+  alt: 'A foamed BMW wheel and tire, with the BAM mobile van setup behind it.',
+  width: 733,
+  height: 1200,
+};
+
+export const wheelFoamLowAnglePhoto: SitePhoto = {
+  id: 'bam-wheel-foam-low-angle',
+  src: '/images/bam-wheel-foam-low-angle.webp',
+  webp: '/images/bam-wheel-foam-low-angle.webp',
+  jpg: '/images/bam-wheel-foam-low-angle.jpg',
+  alt: 'A low-angle view of a foamed wheel and fender during an exterior wash.',
+  width: 686,
+  height: 1200,
 };
 
 export const hellcatWidebodyPhoto: SitePhoto = {

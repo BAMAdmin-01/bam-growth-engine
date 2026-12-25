@@ -16,7 +16,8 @@ import { SeePricing } from '@/components/SeePricing';
 import { ServicePricingBoard } from '@/components/ServicePricingBoard';
 import { fullDetailingBeforeAfterPairs } from '@/content/before-after-pairs';
 import { fullDetailingFaqs } from '@/content/faq';
-import { bamHeroVanPhoto, bmwRedLeatherInteriorPhoto } from '@/content/photos';
+import { SitePicture } from '@/components/SitePicture';
+import { bamHeroVanPhoto, bmwRedLeatherInteriorPhoto, matWashTablePhoto, vanRearSetupPhoto } from '@/content/photos';
 import { ctaClass } from '@/lib/cta-styles';
 import { breadcrumb, faqSchema, serviceSchema } from '@/lib/schema';
 
@@ -163,7 +164,19 @@ export function FullDetailingLanding() {
               WHY CHOOSE BAM.
             </h2>
           </div>
-          <div className="mt-8 grid items-center gap-6 md:grid-cols-[minmax(0,20rem)_1fr] md:gap-8">
+          <div className="mt-6 grid grid-cols-2 gap-3 md:gap-4">
+            <SitePicture
+              photo={vanRearSetupPhoto}
+              className="aspect-[4/5] h-auto w-full rounded-3xl object-cover object-[center_46%] md:aspect-[4/3] md:object-[center_42%]"
+              sizes="(max-width: 768px) 50vw, 480px"
+            />
+            <SitePicture
+              photo={matWashTablePhoto}
+              className="aspect-[4/5] h-auto w-full rounded-3xl object-cover object-[center_42%] md:aspect-[4/3] md:object-[center_38%]"
+              sizes="(max-width: 768px) 50vw, 480px"
+            />
+          </div>
+          <div className="mt-6 grid items-center gap-6 md:mt-8 md:grid-cols-[minmax(0,20rem)_1fr] md:gap-8">
             <Image
               src={bmwRedLeatherInteriorPhoto.src}
               alt={bmwRedLeatherInteriorPhoto.alt}

@@ -2,7 +2,19 @@ import { existsSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { communityPhoto, comparisons, heroPhoto, teamPortrait, visitPhotos } from './photos';
+import {
+  bmwSteeringWheelPhoto,
+  communityPhoto,
+  comparisons,
+  foamCannonBmwPhoto,
+  heroPhoto,
+  matWashTablePhoto,
+  teamPortrait,
+  vanRearSetupPhoto,
+  visitPhotos,
+  wheelFoamLowAnglePhoto,
+  wheelFoamVanRigPhoto,
+} from './photos';
 
 const images = resolve(dirname(fileURLToPath(import.meta.url)), '../public');
 
@@ -11,6 +23,17 @@ describe('curated photos', () => {
     expect(existsSync(resolve(images, teamPortrait.src.slice(1)))).toBe(true);
     expect(existsSync(resolve(images, communityPhoto.src.slice(1)))).toBe(true);
     expect(existsSync(resolve(images, heroPhoto.src.slice(1)))).toBe(true);
+    for (const photo of [
+      vanRearSetupPhoto,
+      matWashTablePhoto,
+      foamCannonBmwPhoto,
+      bmwSteeringWheelPhoto,
+      wheelFoamVanRigPhoto,
+      wheelFoamLowAnglePhoto,
+    ]) {
+      expect(existsSync(resolve(images, photo.webp!.slice(1)))).toBe(true);
+      expect(existsSync(resolve(images, photo.jpg!.slice(1)))).toBe(true);
+    }
     expect(visitPhotos).toHaveLength(10);
     expect(visitPhotos.some((photo) => photo.src.includes('ghl-11'))).toBe(false);
     for (const photo of visitPhotos) {
