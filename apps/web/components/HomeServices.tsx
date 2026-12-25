@@ -84,9 +84,11 @@ function showsEveryInclusion(service: (typeof services)[number]): boolean {
 export function HomeServices({
   choice = null,
   lockedGroup,
+  compact = false,
 }: {
   choice?: PricingChoice | null;
   lockedGroup?: Group;
+  compact?: boolean;
 }) {
   const [group, setGroup] = useState<Group>(lockedGroup ?? 'full');
   const [open, setOpen] = useState<string | null>(null);
@@ -103,7 +105,7 @@ export function HomeServices({
   const items = listed(group);
 
   return (
-    <div className="mt-8 md:mt-10">
+    <div className={compact ? 'mt-5 md:mt-6' : 'mt-8 md:mt-10'}>
       {lockedGroup ? null : (
       <div className="flex flex-wrap justify-center gap-2" role="tablist" aria-label="Service type">
         {tabs.map((tab) => {
@@ -129,42 +131,70 @@ export function HomeServices({
       </div>
       )}
 
-      <ul className={`${lockedGroup ? '' : 'mt-6 '}grid gap-4 md:items-stretch md:gap-5 ${items.length > 2 ? 'md:grid-cols-3' : 'md:grid-cols-2'}`}>
+      <ul className={`${lockedGroup ? '' : compact ? 'mt-4 ' : 'mt-6 '}grid ${compact ? 'gap-3' : 'gap-4'} md:items-stretch ${compact ? 'md:gap-3' : 'md:gap-5'} ${items.length > 2 ? 'md:grid-cols-3' : 'md:grid-cols-2'}`}>
         {items.map((service) => {
           const featured = service.slug === 'deluxe';
           const range = priceRange(service.prices);
           const expanded = open === service.slug;
           const showAll = showsEveryInclusion(service);
+          const preview = keyInclusions(service);
+          const collapsed = compact && showAll && !expanded && service.inclusions.length > 4;
           return (
             <li
               key={service.id}
               data-service={service.slug}
               data-popular={featured ? 'true' : undefined}
-              className={`flex flex-col rounded-3xl bg-white px-4 py-5 md:px-5 md:py-6 ${
+              className={`flex flex-col rounded-3xl bg-white ${compact ? 'px-3 py-3 md:px-4 md:py-4' : 'px-4 py-5 md:px-5 md:py-6'} ${
                 featured
                   ? 'border-2 border-[#364E9B] shadow-[0_16px_36px_rgba(54,78,155,0.2)]'
                   : 'border border-[#cfc8b8] shadow-[0_12px_28px_rgba(32,32,32,0.1)]'
               }`}
             >
-              {featured ? (
-                <p className="mb-3 inline-flex w-fit rounded-full bg-pine px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-paper">
-                  MOST POPULAR
-                </p>
+              {compact ? (
+                <>
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="min-w-0 font-serif text-lg uppercase leading-none md:text-xl">{service.name}</h3>
+                    {featured ? (
+                      <p className="shrink-0 rounded-full bg-pine px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-paper">
+                        MOST POPULAR
+                      </p>
+                    ) : null}
+                  </div>
+                  <div className="mt-2 flex items-baseline justify-between gap-2">
+                    <p className="text-2xl font-semibold leading-none">{livePrice(service.prices, choice)}</p>
+                    <p className="text-right text-xs text-ink/70">
+                      {serviceDurationLabel(service.slug, choice?.sizeId)}
+                    </p>
+                  </div>
+                  {caption ? (
+                    <p className="mt-1 text-xs font-semibold text-ink/80">{caption}</p>
+                  ) : range ? (
+                    <p className="mt-1 text-xs font-semibold text-ink/80">{range} by vehicle size</p>
+                  ) : null}
+                </>
               ) : (
-                <p className="mb-3 h-[1.625rem]" aria-hidden="true" />
+                <>
+                  {featured ? (
+                    <p className="mb-3 inline-flex w-fit rounded-full bg-pine px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-paper">
+                      MOST POPULAR
+                    </p>
+                  ) : (
+                    <p className="mb-3 h-[1.625rem]" aria-hidden="true" />
+                  )}
+                  <h3 className="font-serif text-2xl uppercase leading-none">{service.name}</h3>
+                  <p className="mt-4 text-3xl font-semibold">{livePrice(service.prices, choice)}</p>
+                  {caption ? (
+                    <p className="mt-1 text-sm font-semibold text-ink/80">{caption}</p>
+                  ) : range ? (
+                    <p className="mt-1 text-sm font-semibold text-ink/80">{range} by vehicle size</p>
+                  ) : null}
+                  <p className="mt-2 text-sm text-ink/70">
+                    {serviceDurationLabel(service.slug, choice?.sizeId)}
+                  </p>
+                </>
               )}
-              <h3 className="font-serif text-2xl uppercase leading-none">{service.name}</h3>
-              <p className="mt-4 text-3xl font-semibold">{livePrice(service.prices, choice)}</p>
-              {caption ? (
-                <p className="mt-1 text-sm font-semibold text-ink/80">{caption}</p>
-              ) : range ? (
-                <p className="mt-1 text-sm font-semibold text-ink/80">{range} by vehicle size</p>
-              ) : null}
-              <p className="mt-2 text-sm text-ink/70">
-                {serviceDurationLabel(service.slug, choice?.sizeId)}
-              </p>
-              <p className="mt-3 text-sm leading-relaxed text-ink/80">{service.audience}</p>
-              <ul className="mt-4 grid flex-1 gap-2 text-sm leading-relaxed text-ink/80">
+              <p className={`${compact ? 'mt-2 text-sm leading-snug' : 'mt-3 text-sm leading-relaxed'} text-ink/80`}>{service.audience}</p>
+              <ul className={`${compact ? 'mt-2 gap-1 text-sm leading-snug' : 'mt-4 gap-2 text-sm leading-relaxed'} grid flex-1 text-ink/80`}>
                 {service.slug === 'deluxe' ? (
                   <li className="font-semibold text-ink">Everything in Essentials +</li>
                 ) : null}
@@ -177,8 +207,8 @@ export function HomeServices({
                 {service.slug === 'bam-exterior' ? (
                   <li className="font-semibold text-ink">Everything in Deluxe Exterior +</li>
                 ) : null}
-                {(expanded || showAll ? service.inclusions : keyInclusions(service)).map((item) => (
-                  <li key={item} className="flex gap-2">
+                {(expanded || showAll ? service.inclusions : preview).map((item, index) => (
+                  <li key={item} className={`flex gap-2 ${collapsed && index >= 4 ? 'hidden' : ''}`}>
                     <span className="mt-0.5 text-pine" aria-hidden="true">
                       ✓
                     </span>
@@ -186,13 +216,17 @@ export function HomeServices({
                   </li>
                 ))}
               </ul>
-              {showAll ? null : (
+              {showAll && !(compact && service.inclusions.length > 4) ? null : (
                 <button
                   type="button"
-                  className="mt-3 text-left text-sm font-semibold text-pine underline"
+                  className={`${compact ? 'mt-2 min-h-11' : 'mt-3'} text-left text-sm font-semibold text-pine underline`}
                   onClick={() => setOpen(expanded ? null : service.slug)}
                 >
-                  {expanded ? 'Hide full inclusions' : 'View full inclusions'}
+                  {expanded
+                    ? 'Hide full inclusions'
+                    : compact && showAll
+                      ? 'See everything included'
+                      : 'View full inclusions'}
                 </button>
               )}
               <AppLink
@@ -206,7 +240,7 @@ export function HomeServices({
                   zipTick > 0 ? serviceBookHref(service.slug, choice) : `/book?service=${service.slug}`
                 }
                 href={zipTick > 0 ? serviceBookHref(service.slug, choice) : `/book?service=${service.slug}`}
-                className="mt-6 inline-flex min-h-12 items-center justify-center rounded-full bg-[#FFF212] px-5 text-sm font-semibold text-ink"
+                className={`${compact ? 'mt-3' : 'mt-6'} inline-flex min-h-12 items-center justify-center rounded-full bg-[#FFF212] px-5 text-sm font-semibold text-ink`}
               >
                 Book Now
               </AppLink>
@@ -215,7 +249,7 @@ export function HomeServices({
         })}
       </ul>
 
-      <p className="mx-auto mt-8 max-w-2xl text-center text-sm leading-relaxed text-ink/80">
+      <p className={`mx-auto ${compact ? 'mt-4' : 'mt-8'} max-w-2xl text-center text-sm leading-relaxed text-ink/80`}>
         Need pet hair removal, stain treatment, odor removal or additional protection? Customize your
         detail during booking.
       </p>

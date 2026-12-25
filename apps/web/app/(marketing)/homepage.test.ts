@@ -71,6 +71,7 @@ describe('homepage layout', () => {
     );
     expect(html).toContain('Full Detail');
     expect(html).toContain('View full inclusions');
+    expect(html).toContain('See everything included');
     expect(html).toContain('Read All Reviews on Google');
     expect(html).toContain('Get Results Like These');
     expect(html).toContain('Book Your Detail');

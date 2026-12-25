@@ -22,7 +22,7 @@ export function PricingBoard() {
           writePricingChoice(next);
         }}
       />
-      <HomeServices choice={choice} />
+      <HomeServices choice={choice} compact />
     </div>
   );
 }

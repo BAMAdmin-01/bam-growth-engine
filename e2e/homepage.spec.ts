@@ -59,12 +59,18 @@ test('the homepage shows the new layout, carousel, and booking links', async ({ 
   await expect(page.getByRole('heading', { name: 'Deluxe Detail' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'BAM Detail' })).toBeVisible();
   const essentials = page.locator('[data-service="essentials"]');
-  await expect(essentials.getByRole('button', { name: 'View full inclusions' })).toHaveCount(0);
+  await expect(essentials.getByRole('button', { name: 'See everything included' })).toBeVisible();
   for (const inclusion of [
     'Hand wash, with wax on the paint',
     'Wheels and tires cleaned',
     'Tires dressed',
     'Interior vacuum',
+  ]) {
+    await expect(essentials.getByRole('listitem').filter({ hasText: inclusion })).toBeVisible();
+  }
+  await expect(essentials.getByRole('listitem').filter({ hasText: 'Door jambs cleaned' })).toBeHidden();
+  await essentials.getByRole('button', { name: 'See everything included' }).click();
+  for (const inclusion of [
     'Air blowout of cup holders and crevices',
     'Dash, panels, and console cleaned',
     'Windows inside and out',
@@ -72,6 +78,7 @@ test('the homepage shows the new layout, carousel, and booking links', async ({ 
   ]) {
     await expect(essentials.getByRole('listitem').filter({ hasText: inclusion })).toBeVisible();
   }
+  await essentials.getByRole('button', { name: 'Hide full inclusions' }).click();
   const deluxe = page.locator('[data-service="deluxe"]');
   await expect(deluxe.getByText('MOST POPULAR')).toBeVisible();
   await expect(deluxe.getByText('From $319')).toBeVisible();
@@ -117,16 +124,19 @@ test('the homepage shows the new layout, carousel, and booking links', async ({ 
   await expect(page.getByRole('heading', { name: 'Essentials Interior' })).toBeVisible();
   await expect(page.locator('[data-service="interior"]').getByText('for your 2022 BMW X5')).toBeVisible();
   const essentialsInterior = page.locator('[data-service="interior"]');
-  await expect(essentialsInterior.getByRole('button', { name: 'View full inclusions' })).toHaveCount(0);
+  await expect(essentialsInterior.getByRole('button', { name: 'See everything included' })).toBeVisible();
   for (const inclusion of [
     'Interior vacuum',
     'Air blowout of cup holders and crevices',
     'Dash, panels, and console cleaned',
     'Interior windows cleaned',
-    'Door jambs cleaned',
   ]) {
     await expect(essentialsInterior.getByRole('listitem').filter({ hasText: inclusion })).toBeVisible();
   }
+  await expect(essentialsInterior.getByRole('listitem').filter({ hasText: 'Door jambs cleaned' })).toBeHidden();
+  await essentialsInterior.getByRole('button', { name: 'See everything included' }).click();
+  await expect(essentialsInterior.getByRole('listitem').filter({ hasText: 'Door jambs cleaned' })).toBeVisible();
+  await essentialsInterior.getByRole('button', { name: 'Hide full inclusions' }).click();
   const deluxeInterior = page.locator('[data-service="interior-deluxe"]');
   await expect(deluxeInterior.getByRole('button', { name: 'View full inclusions' })).toBeVisible();
   await expect(deluxeInterior.getByRole('listitem').filter({ hasText: 'Dash, panels, and console cleaned, with UV protectant' })).toBeVisible();
