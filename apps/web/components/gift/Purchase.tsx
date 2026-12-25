@@ -217,9 +217,9 @@ export function GiftPurchase({
           }}
         />
         <span>
-          <span className="font-semibold">Email me a personalized certificate</span>
+          <span className="font-semibold">Email a personalized gift certificate</span>
           <span className="mt-1 block font-normal text-ink/70">
-            We will email a printable personalized gift certificate to you.
+            We&apos;ll email a printable personalized gift certificate to you or directly to your recipient.
           </span>
         </span>
       </label>

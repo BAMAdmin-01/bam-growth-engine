@@ -29,7 +29,10 @@ export default async function GiftPreviewPage({
         {card.message ? <p className="mt-2 text-sm">{card.message}</p> : null}
         {card.certificate.wantsPersonalizedCertificate ? (
           <div className="mt-4 text-sm" data-certificate-summary="">
-            <p>Personalized certificate requested.</p>
+            <p>
+              A printable personalized gift certificate will be emailed to you or directly to the
+              recipient.
+            </p>
             <p className="mt-1">Occasion: {card.certificate.occasion}</p>
             {card.certificate.to ? <p className="mt-1">To {card.certificate.to}</p> : null}
             {card.certificate.from ? <p className="mt-1">From {card.certificate.from}</p> : null}
