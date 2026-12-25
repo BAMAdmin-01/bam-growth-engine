@@ -24,6 +24,12 @@ export function BeforeAfter({
   const frame = useRef<HTMLDivElement>(null);
   const dragging = useRef(false);
   const swipeStart = useRef<{ x: number; y: number } | null>(null);
+  const gesture = useRef<{
+    pointerId: number;
+    startX: number;
+    startY: number;
+    mode: 'pending' | 'drag' | 'scroll';
+  } | null>(null);
 
   const pair = pairs[index] ?? pairs[0];
   if (!pair) return null;
@@ -41,8 +47,7 @@ export function BeforeAfter({
     setPosition(clamp(((clientX - rect.left) / rect.width) * 100));
   }
 
-  function onPointerDown(event: PointerEvent<HTMLDivElement>) {
-    event.preventDefault();
+  function beginDrag(event: PointerEvent<HTMLDivElement>) {
     dragging.current = true;
     setDraggingView(true);
     swipeStart.current = null;
@@ -54,13 +59,40 @@ export function BeforeAfter({
     positionFromClientX(event.clientX);
   }
 
+  function onPointerDown(event: PointerEvent<HTMLDivElement>) {
+    const fromHandle = Boolean((event.target as HTMLElement).closest('[data-ba-handle]'));
+    gesture.current = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startY: event.clientY,
+      mode: event.pointerType === 'mouse' || fromHandle ? 'drag' : 'pending',
+    };
+    if (gesture.current.mode !== 'drag') return;
+    event.preventDefault();
+    beginDrag(event);
+  }
+
   function onPointerMove(event: PointerEvent<HTMLDivElement>) {
+    const active = gesture.current;
+    if (!active || active.pointerId !== event.pointerId || active.mode === 'scroll') return;
+    if (active.mode === 'pending') {
+      const dx = event.clientX - active.startX;
+      const dy = event.clientY - active.startY;
+      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+      if (Math.abs(dy) >= Math.abs(dx)) {
+        active.mode = 'scroll';
+        return;
+      }
+      active.mode = 'drag';
+      beginDrag(event);
+    }
     if (!dragging.current) return;
     event.preventDefault();
     positionFromClientX(event.clientX);
   }
 
   function onPointerUp(event: PointerEvent<HTMLDivElement>) {
+    if (gesture.current?.pointerId === event.pointerId) gesture.current = null;
     dragging.current = false;
     setDraggingView(false);
     try {
@@ -145,7 +177,7 @@ export function BeforeAfter({
           aria-valuemax={100}
           aria-valuenow={position}
           aria-valuetext={`${position}% before`}
-          className="relative aspect-[3/4] cursor-ew-resize touch-none select-none overflow-hidden rounded-3xl bg-ink outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine"
+          className="relative aspect-[3/4] cursor-ew-resize touch-pan-y select-none overflow-hidden rounded-3xl bg-ink outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine"
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}
           onPointerUp={onPointerUp}
@@ -202,7 +234,7 @@ export function BeforeAfter({
           >
             <span
               data-ba-handle
-              className={`pointer-events-auto absolute left-1/2 top-1/2 grid h-12 w-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 border-paper bg-pine text-sm font-semibold text-paper shadow-md ${
+              className={`pointer-events-auto absolute left-1/2 top-1/2 grid h-12 w-12 -translate-x-1/2 -translate-y-1/2 touch-none place-items-center rounded-full border-2 border-paper bg-pine text-sm font-semibold text-paper shadow-md ${
                 draggingView ? 'cursor-grabbing' : 'cursor-grab'
               }`}
             >

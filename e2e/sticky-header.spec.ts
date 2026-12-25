@@ -15,7 +15,10 @@ test('the top bars scroll away and the desktop nav can stay pinned', async ({ pa
   expect(box.y).toBeLessThan(0);
   if (test.info().project.name === 'iphone') {
     await expect(page.getByRole('button', { name: 'Open menu' })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Call Us' })).toBeVisible();
+    const call = page.getByRole('link', { name: 'Call BAM Mobile Detailing' });
+    await expect(call).toBeVisible();
+    await expect(call).toHaveAttribute('href', 'tel:+18597101320');
+    await expect(call).toHaveText('');
     await expect(page.getByRole('link', { name: 'Book Now' }).last()).toBeVisible();
   } else {
     const header = page.locator('header');

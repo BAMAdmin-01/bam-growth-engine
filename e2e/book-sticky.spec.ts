@@ -14,6 +14,7 @@ async function expectStickyBar(page: Page) {
   const next = await bar.getByRole('button', { name: 'Next', exact: true }).boundingBox();
   if (!subtotal || !next) throw new Error('sticky bar controls missing');
   expect(subtotal.x).toBeLessThan(next.x);
+  await expect(page.getByRole('link', { name: 'Call BAM Mobile Detailing' })).toHaveCount(0);
   await expect(page.getByRole('link', { name: 'Call Us' })).toHaveCount(0);
 }
 

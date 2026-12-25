@@ -139,3 +139,60 @@ test('desktop mouse drag moves the before and after split', async ({ page }) => 
     'Compare before and after: 2023 Toyota Tacoma, Rear seats & floor',
   );
 });
+
+test('a vertical touch on the photo leaves the divider still and a horizontal touch moves it', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const slider = page.locator('#results').getByRole('slider');
+  await slider.scrollIntoViewIfNeeded();
+  await expect(slider).toHaveCSS('touch-action', 'pan-y');
+  await expect(slider).toHaveAttribute('aria-valuenow', '67');
+
+  await slider.evaluate((node) => {
+    const rect = node.getBoundingClientRect();
+    const fire = (type: string, x: number, y: number) => {
+      node.dispatchEvent(
+        new PointerEvent(type, {
+          bubbles: true,
+          cancelable: true,
+          clientX: x,
+          clientY: y,
+          pointerId: 7,
+          pointerType: 'touch',
+          buttons: type === 'pointerup' || type === 'pointercancel' ? 0 : 1,
+        }),
+      );
+    };
+    const x = rect.left + rect.width * 0.4;
+    const y = rect.top + rect.height * 0.35;
+    fire('pointerdown', x, y);
+    fire('pointermove', x + 2, y + 36);
+    fire('pointerup', x + 2, y + 36);
+  });
+  await expect(slider).toHaveAttribute('aria-valuenow', '67');
+
+  await slider.evaluate((node) => {
+    const rect = node.getBoundingClientRect();
+    const fire = (type: string, x: number, y: number) => {
+      node.dispatchEvent(
+        new PointerEvent(type, {
+          bubbles: true,
+          cancelable: true,
+          clientX: x,
+          clientY: y,
+          pointerId: 8,
+          pointerType: 'touch',
+          buttons: type === 'pointerup' ? 0 : 1,
+        }),
+      );
+    };
+    const y = rect.top + rect.height * 0.35;
+    fire('pointerdown', rect.left + rect.width * 0.4, y);
+    fire('pointermove', rect.left + rect.width * 0.55, y + 2);
+    fire('pointerup', rect.left + rect.width * 0.55, y + 2);
+  });
+  const moved = Number(await slider.getAttribute('aria-valuenow'));
+  expect(moved).toBeGreaterThan(50);
+  expect(moved).toBeLessThan(60);
+});

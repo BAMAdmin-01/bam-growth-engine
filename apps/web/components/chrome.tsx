@@ -457,11 +457,14 @@ export function MobileBookBar() {
       <a
         data-cta="call"
         href={`tel:${business.phoneTel}`}
-        className="text-sm font-semibold text-ink"
+        aria-label="Call BAM Mobile Detailing"
+        className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl border border-line bg-paper text-ink"
       >
-        Call Us
+        <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 fill-current">
+          <path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.4 21 3 13.6 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8Z" />
+        </svg>
       </a>
-      <AppLink data-cta="sticky-book" data-bam-client-nav="1" href="/book" className={`${pillClass} flex-1`}>
+      <AppLink data-cta="sticky-book" data-bam-client-nav="1" href="/book" className={`${pillClass} min-w-0 flex-1`}>
         Book Now
       </AppLink>
     </div>
