@@ -125,6 +125,12 @@ test('the homepage shows the new layout, carousel, and booking links', async ({ 
   );
   await page.getByRole('tab', { name: 'Interior Only' }).click();
   await expect(page.getByRole('heading', { name: 'Essentials Interior' })).toBeVisible();
+  await expect(
+    page.getByText('Best for well-kept vehicles that need a thorough interior refresh.'),
+  ).toBeVisible();
+  await expect(
+    page.getByText('Best for family vehicles, stains, buildup, or vehicles that need a deeper interior clean.'),
+  ).toBeVisible();
   await expect(page.locator('[data-service="interior"]').getByText('for your 2022 BMW X5')).toBeVisible();
   const essentialsInterior = page.locator('[data-service="interior"]');
   await expect(essentialsInterior.getByRole('button', { name: 'See everything included' })).toBeVisible();

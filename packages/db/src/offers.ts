@@ -166,7 +166,7 @@ export const services: ServiceOffer[] = [
     pricedOnUrable: true,
     durationMin: 120,
     durationLabel: 'About 2–3 hours',
-    audience: 'Cabins that are dusty and fingerprinted, not stained through.',
+    audience: 'Best for well-kept vehicles that need a thorough interior refresh.',
     result:
       'Dust out of the crevices, glass you can see through, and plastics that do not feel grimy. Seats are vacuumed, not shampooed.',
     inclusions: [
@@ -197,7 +197,7 @@ export const services: ServiceOffer[] = [
     pricedOnUrable: true,
     durationMin: 180,
     durationLabel: 'About 3–4 hours',
-    audience: 'Family cars, light mess, and leather that has gone dull.',
+    audience: 'Best for family vehicles, stains, buildup, or vehicles that need a deeper interior clean.',
     result:
       'Cloth seats and carpets shampooed, leather exfoliated, and UV protectant on the dash and panels.',
     inclusions: [

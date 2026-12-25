@@ -129,6 +129,12 @@ describe('catalog prices', () => {
     expect(services.find((service) => service.slug === 'bam-detail')?.audience).toBe(
       'Our most comprehensive service for a deeply cleaned, polished, showroom-style finish, inside and out.',
     );
+    expect(services.find((service) => service.slug === 'interior')?.audience).toBe(
+      'Best for well-kept vehicles that need a thorough interior refresh.',
+    );
+    expect(services.find((service) => service.slug === 'interior-deluxe')?.audience).toBe(
+      'Best for family vehicles, stains, buildup, or vehicles that need a deeper interior clean.',
+    );
     expect(services.find((service) => service.slug === 'pet-hair')?.group).toBe('addon');
     expect(services.find((service) => service.slug === 'hot-mess')?.prices.car).toBe(4000);
     expect(services.find((service) => service.slug === 'its-wrecked')).toBeUndefined();
