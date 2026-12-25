@@ -4,6 +4,7 @@ import {
   googleRatingSummary,
   googleReviewCountLabel,
   googleReviewCountPhrase,
+  homepageReviews,
   moreReviews,
   reviewLines,
 } from './reviews';
@@ -28,9 +29,40 @@ describe('google reviews', () => {
 
   it('shows one public floor for the review count', () => {
     expect(googleReviewCountLabel).toBe('100+');
-    expect(googleRatingSummary()).toBe('5.0 · 100+ reviews on Google');
-    expect(googleReviewCountPhrase()).toBe('100+ five-star Google reviews');
+    expect(googleRatingSummary()).toBe('5.0 · 100+ 5-star Google reviews');
+    expect(googleReviewCountPhrase()).toBe('100+ 5-star Google reviews');
     expect(googleRatingSummary()).toContain(googleReviewCountLabel);
     expect(googleReviewCountPhrase()).toContain(googleReviewCountLabel);
+  });
+
+  it('keeps the homepage carousel to ten verified reviews with first name and last initial', () => {
+    expect(homepageReviews).toHaveLength(10);
+    expect(homepageReviews.map((review) => review.author)).toEqual([
+      'Angelina D.',
+      'Manny G.',
+      'Debbie R.',
+      'Dan K.',
+      'Stephanie B.',
+      'Alan B.',
+      'Richard C.',
+      'Camryn K.',
+      'Dylan C.',
+      'Wes P.',
+    ]);
+    const verified = [...featuredReviews, ...moreReviews, ...homepageReviews];
+    expect(
+      homepageReviews.every((review) => {
+        const source = verified.find(
+          (item) => item.author === review.author && item.text === review.text,
+        );
+        return (
+          Boolean(source) &&
+          review.source === 'Google' &&
+          review.rating === 5 &&
+          review.date === undefined &&
+          /^[A-Z][A-Za-z]+ [A-Z]\.$/.test(review.author)
+        );
+      }),
+    ).toBe(true);
   });
 });

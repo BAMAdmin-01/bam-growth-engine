@@ -5,8 +5,10 @@
   "type": "module",
   "exports": {
     "./catalog": "./src/catalog.ts",
+    "./travel-origin": "./src/travel-origin.ts",
     "./reviews": "./src/reviews.ts",
-    "./server": "./src/server.ts"
+    "./server": "./src/server.ts",
+    "./drafts": "./src/draft-repository.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit"

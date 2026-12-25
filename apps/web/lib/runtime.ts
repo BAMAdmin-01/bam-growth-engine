@@ -7,7 +7,17 @@ import {
   type SafeBooking,
 } from '@bam/booking-core';
 import { BUSINESS_TIME_ZONE } from '@bam/booking-core';
-import { CREW_ID, depositBasisPoints, schedule, serviceAreaZips, services } from '@bam/db/catalog';
+import {
+  CREW_ID,
+  depositBasisPoints,
+  availabilityCapacity,
+  multiVehicleDiscount,
+  onlineBooking,
+  policies,
+  schedule,
+  serviceAreaZips,
+  services,
+} from '@bam/db/catalog';
 import { createPgStore, createPool } from '@bam/db/server';
 import { dispatchOutboxItem, readFlags } from '@bam/integrations';
 import { allowPlaceholderCheckout, isProduction, ownHosts } from './env';
@@ -55,6 +65,10 @@ export function getRuntime(): Runtime {
         schedule,
         crewId: CREW_ID,
         depositBasisPoints,
+        displayDepositBasisPoints: policies.depositPercent * 100,
+        multiVehicleDiscountBasisPoints: multiVehicleDiscount.rateBasisPoints,
+        maxOnlineVehicles: onlineBooking.maxVehicles,
+        concurrentJobs: availabilityCapacity.concurrentJobs,
         production: isProduction(),
         allowPlaceholderCheckout: allowPlaceholderCheckout(),
         tokenSecret: secret,

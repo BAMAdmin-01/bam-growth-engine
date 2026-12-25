@@ -69,6 +69,14 @@ export class MockStripe {
   }
 }
 
+export function bankAccountRejected(error: unknown): boolean {
+  const message =
+    error && typeof error === 'object' && 'message' in error
+      ? String((error as { message: unknown }).message)
+      : '';
+  return /us_bank_account/i.test(message);
+}
+
 export async function createTestDepositIntent(
   secretKey: string,
   input: {
@@ -79,17 +87,25 @@ export async function createTestDepositIntent(
   },
 ): Promise<DepositIntent> {
   const stripe = new Stripe(secretKey);
-  const intent = await stripe.paymentIntents.create(
-    {
-      amount: input.amountCents,
-      currency: 'usd',
-      customer: input.stripeCustomerId,
-      setup_future_usage: 'off_session',
-      automatic_payment_methods: { enabled: true },
-      metadata: { booking_id: input.bookingId },
-    },
-    { idempotencyKey: input.idempotencyKey },
-  );
+  const create = (types: Array<'card' | 'us_bank_account'>, idempotencyKey: string) =>
+    stripe.paymentIntents.create(
+      {
+        amount: input.amountCents,
+        currency: 'usd',
+        customer: input.stripeCustomerId,
+        setup_future_usage: 'off_session',
+        allowed_payment_method_types: types,
+        metadata: { booking_id: input.bookingId },
+      },
+      { idempotencyKey },
+    );
+  let intent;
+  try {
+    intent = await create(['card', 'us_bank_account'], input.idempotencyKey);
+  } catch (error) {
+    if (!bankAccountRejected(error)) throw error;
+    intent = await create(['card'], `${input.idempotencyKey}_card`);
+  }
   if (intent.livemode) {
     throw new Error('Refusing a live-mode PaymentIntent');
   }
@@ -100,6 +116,20 @@ export async function createTestDepositIntent(
     amountCents: intent.amount,
     livemode: false,
   };
+}
+
+export async function cancelTestPaymentIntent(
+  secretKey: string,
+  paymentIntentId: string,
+): Promise<void> {
+  if (!paymentIntentId.startsWith('pi_') || paymentIntentId.startsWith('pi_mock')) return;
+  const stripe = new Stripe(secretKey);
+  const intent = await stripe.paymentIntents.retrieve(paymentIntentId);
+  if (intent.livemode) throw new Error('Refusing a live-mode PaymentIntent');
+  if (intent.status === 'succeeded' || intent.status === 'canceled' || intent.status === 'processing') {
+    return;
+  }
+  await stripe.paymentIntents.cancel(paymentIntentId);
 }
 
 export async function createTestCustomer(

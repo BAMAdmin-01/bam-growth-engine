@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { policies } from '@bam/db/catalog';
 
 interface Summary {
   status: string;
@@ -53,6 +54,7 @@ export default function ConfirmedPage() {
             Deposit: {summary.depositStatus ?? 'pending'}
             {summary.placeholderDeposit ? ' · $1.00 placeholder, not BAM’s price' : ''}
           </p>
+          <p className="mt-3 text-sm">{policies.payment}</p>
         </div>
       ) : null}
       {missing ? (

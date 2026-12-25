@@ -40,6 +40,7 @@ function mapBooking(value: unknown): BookingRecord {
   return {
     ...row,
     addonIds: row.addonIds ?? [],
+    vehicles: row.vehicles ?? [],
     windowStart: iso(row.windowStart) ?? row.windowStart,
     windowEnd: iso(row.windowEnd) ?? row.windowEnd,
     depositStatus: row.depositStatus ?? null,
@@ -117,6 +118,7 @@ export function createSupabaseStore(): BookingStore {
           p_address_line1: input.addressLine1,
           p_city: input.city,
           p_zip: input.zip,
+          p_access_instructions: input.accessInstructions,
           p_service_id: input.serviceId,
           p_size_class_id: input.sizeClassId,
           p_addon_ids: input.addonIds,
@@ -128,7 +130,13 @@ export function createSupabaseStore(): BookingStore {
         }),
       );
       if (!result.ok) return { ok: false, error: result.error };
-      return { ok: true, reused: result.reused, booking: mapBooking(result.booking) };
+      const vehicles = input.vehicles ?? [];
+      await rpc('set_booking_vehicles', { p_id: input.id, p_vehicles: vehicles });
+      return {
+        ok: true,
+        reused: result.reused,
+        booking: { ...mapBooking(result.booking), vehicles },
+      };
     },
     async recordDeposit(input: RecordDepositInput) {
       const result = asJson<JsonResult<{ payment: unknown; reused: boolean }>>(
@@ -186,6 +194,23 @@ export function createSupabaseStore(): BookingStore {
     },
     getStripeCustomerId(customerId) {
       return rpc<string | null>('get_stripe_customer_id', { p_customer_id: customerId });
+    },
+    async confirmCoveredDeposit(bookingId) {
+      const { data, error } = await client
+        .from('bookings')
+        .update({ status: 'confirmed' })
+        .eq('id', bookingId)
+        .eq('status', 'pending_payment')
+        .select('reservation_id')
+        .maybeSingle();
+      if (error) throw new Error(error.message);
+      if (!data?.reservation_id) return false;
+      const reservation = await client
+        .from('reservations')
+        .update({ status: 'confirmed', expires_at: null })
+        .eq('id', data.reservation_id);
+      if (reservation.error) throw new Error(reservation.error.message);
+      return true;
     },
     async addWaitlist(input) {
       const data = asJson<{ created: boolean }>(

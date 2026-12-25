@@ -15,7 +15,13 @@ export function proxy(request: NextRequest) {
   }
 
   const response = NextResponse.next();
-  if (process.env.PRODUCTION !== 'true') {
+  const path = request.nextUrl.pathname;
+  const privatePath =
+    path.startsWith('/admin') ||
+    path.startsWith('/book') ||
+    path.startsWith('/my-booking') ||
+    path.startsWith('/api');
+  if (process.env.PRODUCTION !== 'true' || privatePath) {
     response.headers.set('X-Robots-Tag', 'noindex, nofollow');
   }
   response.headers.set('X-Content-Type-Options', 'nosniff');

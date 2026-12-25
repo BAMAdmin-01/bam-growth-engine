@@ -17,6 +17,26 @@ export interface ReservationRecord {
   bookingId: string | null;
 }
 
+export interface BookedVehicle {
+  serviceId: string;
+  sizeClassId: SizeClassId;
+  addonIds: string[];
+  petHairReported: boolean;
+  petHairDeclined: boolean;
+  year?: number;
+  make?: string;
+  model?: string;
+  trim?: string;
+  /** Year, make, model, and trim in one string for the shop's Vehicle field. */
+  yearMakeModelTrim?: string;
+  /** The customer chose a different class than the model map. */
+  sizeReview?: boolean;
+  mappedSizeClassId?: SizeClassId | null;
+  subtotalCents: number | null;
+  discountCents: number;
+  totalCents: number | null;
+}
+
 export interface BookingRecord {
   id: string;
   idempotencyKey: string;
@@ -27,6 +47,7 @@ export interface BookingRecord {
   serviceId: string;
   sizeClassId: SizeClassId;
   addonIds: string[];
+  vehicles: BookedVehicle[];
   zip: string;
   subtotalCents: number | null;
   depositCents: number | null;
@@ -90,9 +111,12 @@ export interface CreateBookingInput {
   addressLine1: string;
   city: string;
   zip: string;
+  /** Stored for the crew. Do not log, return, or send to analytics. */
+  accessInstructions: string;
   serviceId: string;
   sizeClassId: SizeClassId;
   addonIds: string[];
+  vehicles?: BookedVehicle[];
   subtotalCents: number | null;
   depositCents: number | null;
   totalCents: number | null;
@@ -170,4 +194,5 @@ export interface BookingStore {
     email: string;
     now: string;
   }): Promise<{ created: boolean }>;
+  confirmCoveredDeposit(bookingId: string): Promise<boolean>;
 }

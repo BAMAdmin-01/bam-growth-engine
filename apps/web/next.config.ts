@@ -32,6 +32,9 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
   trailingSlash: false,
+  experimental: {
+    scrollRestoration: true,
+  },
   images: {
     formats: ['image/avif', 'image/webp'],
   },

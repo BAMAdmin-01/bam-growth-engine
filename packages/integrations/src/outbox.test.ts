@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { readFlags } from './flags';
 import { buildUrableJobRequest, dispatchOutboxItem } from './outbox';
-import { MockStripe, stripeMode, verifyStripeSignature } from './stripe-gateway';
+import { MockStripe, bankAccountRejected, stripeMode, verifyStripeSignature } from './stripe-gateway';
 import Stripe from 'stripe';
 
 describe('integrations', () => {
@@ -45,6 +45,10 @@ describe('integrations', () => {
   it('reuses a mock PaymentIntent for the same idempotency key and refuses live keys', async () => {
     expect(stripeMode(undefined)).toBe('mock');
     expect(stripeMode('sk_test_123')).toBe('test');
+    expect(bankAccountRejected({ message: 'The payment method type us_bank_account is invalid' })).toBe(
+      true,
+    );
+    expect(bankAccountRejected({ message: 'card declined' })).toBe(false);
     expect(stripeMode('sk_live_123')).toBe('refused');
     const mock = new MockStripe();
     const first = await mock.createDepositIntent({

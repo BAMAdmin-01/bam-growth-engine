@@ -4,8 +4,8 @@ export interface GoogleReview {
   author: string;
   rating: 5;
   text: string;
-  /** ISO date, YYYY-MM-DD. */
-  date: string;
+  /** ISO date, YYYY-MM-DD. Omitted when Bailey did not supply a date. */
+  date?: string;
   source: 'Google';
 }
 
@@ -23,14 +23,14 @@ export const googleReviewCountLabel = '100+';
 /** Display only. Average from the same widget. */
 export const googleRatingValue = 5;
 
-/** "5.0 · 100+ reviews on Google" */
+/** "5.0 · 100+ 5-star Google reviews" */
 export function googleRatingSummary(): string {
-  return `${googleRatingValue.toFixed(1)} · ${googleReviewCountLabel} reviews on Google`;
+  return `${googleRatingValue.toFixed(1)} · ${googleReviewCountLabel} 5-star Google reviews`;
 }
 
-/** "100+ five-star Google reviews" */
+/** "100+ 5-star Google reviews" */
 export function googleReviewCountPhrase(): string {
-  return `${googleReviewCountLabel} five-star Google reviews`;
+  return `${googleReviewCountLabel} 5-star Google reviews`;
 }
 
 export const featuredReviews: GoogleReview[] = [
@@ -88,6 +88,74 @@ export const featuredReviews: GoogleReview[] = [
     rating: 5,
     text: 'I couldn’t believe how well they removed the stains from my seats. The technician was incredibly polite, professional, and took the time to explain everything. You can tell BAM Mobile Detailing is an established company that truly cares about quality and customer service. I’ll definitely be using them again! 5 stars across the whole board!!',
     date: '2026-07-31',
+    source: 'Google',
+  },
+];
+
+/**
+ * Homepage carousel. Ten verified 5-star Google reviews already in this file.
+ * Wording is unchanged. Authors are first name and last initial.
+ * Dates stay off the homepage cards.
+ */
+export const homepageReviews: GoogleReview[] = [
+  {
+    author: 'Angelina D.',
+    rating: 5,
+    text: 'Incredible, would recommend to all friends and family! Absolutely stunning detail service!',
+    source: 'Google',
+  },
+  {
+    author: 'Manny G.',
+    rating: 5,
+    text: 'Did an amazing job got all stains that I didn’t think would come out my car looks brand new',
+    source: 'Google',
+  },
+  {
+    author: 'Debbie R.',
+    rating: 5,
+    text: 'Extremely pleased with BAM Mobile Detailing, and my technician Connor! Response time and communication was excellent from beginning to end. I won’t hesitate to use them again. 5 ⭐️',
+    source: 'Google',
+  },
+  {
+    author: 'Dan K.',
+    rating: 5,
+    text: 'Connor went above and beyond, making sure every nook and cranny was cleaned to the best of his ability, then walked me through everything when he finished. I was impressed with the quality, communication, and easy booking. They showed up the same day I reached out. Fantastic experience!',
+    source: 'Google',
+  },
+  {
+    author: 'Stephanie B.',
+    rating: 5,
+    text: 'I couldn’t believe how well they removed the stains from my seats. The technician was incredibly polite, professional, and took the time to explain everything. You can tell BAM Mobile Detailing is an established company that truly cares about quality and customer service. I’ll definitely be using them again! 5 stars across the whole board!!',
+    source: 'Google',
+  },
+  {
+    author: 'Alan B.',
+    rating: 5,
+    text: 'Incredible service! Connor was fast to arrive, well within the time slot. He was professional, fast, and thorough. Informed me of any damaged panels so I could have them addressed. BAM seems like a company for car people and busy people alike. They meet you where you’re at and make the process effortless.',
+    source: 'Google',
+  },
+  {
+    author: 'Richard C.',
+    rating: 5,
+    text: 'First time using BAM and they did an amazing job! Showed up on time, handled everything, and the car looks as good as the day I bought it. Will definitely use again!',
+    source: 'Google',
+  },
+  {
+    author: 'Camryn K.',
+    rating: 5,
+    text: 'Connor did such an amazing job detailing my car! He was very thorough and easy to work with. I will definitely be using BAM in the future and requesting Connor from here on out! My car has never looked better.',
+    source: 'Google',
+  },
+  {
+    author: 'Dylan C.',
+    rating: 5,
+    text: "Elite detailing service! I used another detailer before this, but they got really busy and I went to Google to find another detailing service. Hayden came to my house showed up on time with a great price and my car looks amazing! I haven't seen my car this clean in a long time. I did not know it could even get this clean again. These guys are the real deal. I will use them every single time and I will refer them out to anyone I know as well. If you're needing detailing service I highly recommend giving them a call!",
+    source: 'Google',
+  },
+  {
+    author: 'Wes P.',
+    rating: 5,
+    text: 'So glad I chose this company to detail my car. My technician was Connor who was an extremely polite, industrious young man. He told me it would take about two hours but he spent over three to do a perfect job. It looks brand new inside and out. Definitely recommend.',
     source: 'Google',
   },
 ];

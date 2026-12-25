@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import type Stripe from 'stripe';
 import { verifyStripeSignature } from '@bam/integrations';
-import { logInfo } from '@bam/booking-core';
+import { getGiftLedger, logInfo } from '@bam/booking-core';
 import { drainOutbox, getRuntime } from '@/lib/runtime';
 
 function paymentFromEvent(event: Stripe.Event): { id: string | null; amount: number | null } {
@@ -46,6 +46,30 @@ export async function POST(req: Request) {
     now: new Date(),
   });
   if (!result.duplicate && result.applied) await drainOutbox();
+  const metadata = (
+    verified.event.data.object as { metadata?: { gift_order_id?: string } }
+  ).metadata;
+  if (
+    verified.event.type === 'payment_intent.succeeded' &&
+    metadata?.gift_order_id &&
+    payment.id &&
+    payment.amount != null
+  ) {
+    const issued = await getGiftLedger().issueFromPayment({
+      eventId: verified.event.id,
+      paymentIntentId: payment.id,
+      amountCents: payment.amount,
+      orderId: metadata.gift_order_id,
+    });
+    if (issued.card) {
+      const order = getGiftLedger().getOrder(metadata.gift_order_id);
+      logInfo('gift card email intent', {
+        orderId: metadata.gift_order_id,
+        to: order?.recipientEmail || order?.buyerEmail || null,
+        provider: 'off',
+      });
+    }
+  }
   logInfo('stripe webhook stored', { eventId: verified.event.id, duplicate: result.duplicate });
   return NextResponse.json({ received: true, duplicate: result.duplicate });
 }

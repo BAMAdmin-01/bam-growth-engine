@@ -1,11 +1,21 @@
 import type { Metadata, Viewport } from 'next';
 import { Ubuntu } from 'next/font/google';
+import Script from 'next/script';
 import localFont from 'next/font/local';
 import { business } from '@bam/db/catalog';
 import { Analytics } from '@/components/Analytics';
+import { ClarityRouteGuard } from '@/components/ClarityRouteGuard';
+import { GoogleTagManager } from '@/components/GoogleTagManager';
 import { AttributionCapture } from '@/components/AttributionCapture';
+import { CtaTracker } from '@/components/CtaTracker';
+import { AnnouncementBar } from '@/components/AnnouncementBar';
+import { GuaranteeStrip, StickyTopStrips } from '@/components/StickyTopStrips';
 import { SiteFooter, SiteHeader, StagingBanner } from '@/components/chrome';
-import { isProduction, siteUrl } from '@/lib/env';
+import { NavigationClient } from '@/components/NavigationClient';
+import { SiteFrame } from '@/components/SiteFrame';
+import { isProduction } from '@/lib/env';
+import { resolveGtm } from '@/lib/gtm';
+import { rootMetadata } from '@/lib/site-metadata';
 import './globals.css';
 
 const ubuntu = Ubuntu({
@@ -23,26 +33,12 @@ const cyberion = localFont({
 
 export const viewport: Viewport = {
   themeColor: '#364E9B',
+  viewportFit: 'cover',
 };
 
-export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl()),
-  title: {
-    default: 'BAM Mobile Detailing',
-    template: '%s · BAM Mobile Detailing',
-  },
-  description:
-    'BAM Mobile Detailing comes to driveways around Lexington, Kentucky. This staging site is still being filled in.',
-  robots: isProduction()
-    ? { index: true, follow: true }
-    : { index: false, follow: false, nocache: true },
-  openGraph: {
-    title: 'BAM Mobile Detailing',
-    description: 'Detailing that meets you outside. Lexington, Kentucky.',
-    locale: 'en_US',
-    type: 'website',
-  },
-};
+export function generateMetadata(): Metadata {
+  return rootMetadata();
+}
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -54,20 +50,59 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to content
         </a>
+        <Script id="bam-announce-dismiss" strategy="beforeInteractive">
+          {`try{if(sessionStorage.getItem('bam-gift-announcement-dismissed')==='1')document.documentElement.setAttribute('data-bam-announce','off')}catch(e){}`}
+        </Script>
+        <NavigationClient />
         <StagingBanner show={!isProduction()} />
-        <SiteHeader phoneDisplay={business.phoneDisplay} phoneTel={business.phoneTel} />
-        <AttributionCapture />
-        <Analytics />
-        {children}
-        <SiteFooter
-          legalName={business.legalName}
-          city={business.city}
-          region={business.region}
-          phoneSource={business.hours}
-          email={business.email}
-          phoneDisplay={business.phoneDisplay}
-          phoneTel={business.phoneTel}
-        />
+        <SiteFrame
+          header={
+            <>
+              <StickyTopStrips>
+                <AnnouncementBar />
+                <GuaranteeStrip />
+              </StickyTopStrips>
+              <SiteHeader phoneDisplay={business.phoneDisplay} phoneTel={business.phoneTel} />
+            </>
+          }
+          footer={
+            <SiteFooter
+              legalName={business.legalName}
+              city={business.city}
+              region={business.region}
+              phoneSource={business.hours}
+              email={business.email}
+              phoneDisplay={business.phoneDisplay}
+              phoneTel={business.phoneTel}
+            />
+          }
+        >
+          <AttributionCapture />
+          <CtaTracker />
+          <GoogleTagManager />
+          <Analytics
+            enabled={isProduction() && process.env.NEXT_PUBLIC_ANALYTICS_ENABLED === 'true'}
+            gtm={
+              resolveGtm({
+                production: process.env.PRODUCTION,
+                analyticsEnabled: process.env.NEXT_PUBLIC_ANALYTICS_ENABLED,
+                containerId: process.env.NEXT_PUBLIC_GTM_CONTAINER_ID,
+              }).load
+            }
+          />
+          <ClarityRouteGuard
+            production={isProduction()}
+            analyticsEnabled={process.env.NEXT_PUBLIC_ANALYTICS_ENABLED === 'true'}
+            gtmActive={
+              resolveGtm({
+                production: process.env.PRODUCTION,
+                analyticsEnabled: process.env.NEXT_PUBLIC_ANALYTICS_ENABLED,
+                containerId: process.env.NEXT_PUBLIC_GTM_CONTAINER_ID,
+              }).load
+            }
+          />
+          {children}
+        </SiteFrame>
       </body>
     </html>
   );

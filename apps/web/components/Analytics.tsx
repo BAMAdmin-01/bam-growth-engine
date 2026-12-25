@@ -1,57 +1,63 @@
 'use client';
 
 import { useEffect } from 'react';
+import { dispatchMarketingEvent } from '@/lib/dispatch-marketing-event';
+import type { MarketingEventName } from '@/lib/marketing-events';
 
-const enabled = process.env.NEXT_PUBLIC_ANALYTICS_ENABLED === 'true';
+const ctaEvent: Record<string, MarketingEventName> = {
+  'book-service': 'service_selected',
+  pricing: 'pricing_viewed',
+  call: 'phone_or_text_click',
+  text: 'phone_or_text_click',
+};
 
-function track(name: string, detail: Record<string, string | null>) {
-  if (!enabled) return;
-  const body = JSON.stringify({ name, ...detail, page: window.location.pathname });
-  if (navigator.sendBeacon) {
-    navigator.sendBeacon('/api/events', new Blob([body], { type: 'application/json' }));
-    return;
-  }
-  void fetch('/api/events', {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
-    body,
-    keepalive: true,
-  });
+function track(name: MarketingEventName, properties: Record<string, unknown>, gtm: boolean) {
+  dispatchMarketingEvent(name, properties, { gtm });
 }
 
-/** Section views and CTA clicks. Does nothing unless analytics is explicitly turned on. */
-export function Analytics() {
+/** Sends nothing unless the server says production analytics are on. GTM pushes only when the container is allowed. */
+export function Analytics({ enabled, gtm }: { enabled: boolean; gtm: boolean }) {
   useEffect(() => {
     if (!enabled) return;
+    track('page_view', {}, gtm);
     const seen = new Set<string>();
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (!entry.isIntersecting) continue;
-          const section = (entry.target as HTMLElement).dataset.section;
-          if (!section || seen.has(section)) continue;
-          seen.add(section);
-          track('section_view', { section });
+          const node = entry.target as HTMLElement;
+          const service = node.dataset.service;
+          if (service && !seen.has(`service:${service}`)) {
+            seen.add(`service:${service}`);
+            track('service_page_view', { service }, gtm);
+          }
         }
       },
-      { threshold: 0.45 },
+      { threshold: 0.4 },
     );
     document
-      .querySelectorAll<HTMLElement>('[data-section]')
+      .querySelectorAll<HTMLElement>('[data-section="service"]')
       .forEach((node) => observer.observe(node));
     const onClick = (event: MouseEvent) => {
       const target = (event.target as HTMLElement | null)?.closest<HTMLElement>('[data-cta]');
       if (!target) return;
-      track('cta_click', {
-        cta: target.dataset.cta ?? 'unknown',
-        section: target.closest<HTMLElement>('[data-section]')?.dataset.section ?? null,
-      });
+      const cta = target.dataset.cta ?? '';
+      const name = ctaEvent[cta];
+      if (!name) return;
+      track(
+        name,
+        {
+          cta,
+          service: target.dataset.service ?? null,
+        },
+        gtm,
+      );
     };
     document.addEventListener('click', onClick);
     return () => {
       observer.disconnect();
       document.removeEventListener('click', onClick);
     };
-  }, []);
+  }, [enabled, gtm]);
   return null;
 }

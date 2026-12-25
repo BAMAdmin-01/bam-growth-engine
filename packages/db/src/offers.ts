@@ -31,6 +31,16 @@ const URABLE = 'https://app.urable.com/virtual-shop/olVdEEwfde1Mfb4ymXNW';
 
 export const priceSourceUrl = URABLE;
 
+/**
+ * Native gift-card checkout stays off.
+ * externalUrl is null until a gift-card-specific Urable link is confirmed.
+ * priceSourceUrl is the service shop, not that link.
+ */
+export const giftCardPurchase = {
+  nativeCheckoutEnabled: false,
+  externalUrl: null as string | null,
+};
+
 export const services: ServiceOffer[] = [
   {
     id: '20000000-0000-4000-8000-000000000001',
@@ -39,21 +49,22 @@ export const services: ServiceOffer[] = [
     kind: 'package',
     group: 'full',
     summary:
-      'A full reset, inside and out, for a car that needs a proper clean without paint correction.',
+      'A complete clean inside and out. Wax on the paint, a vacuumed cabin, and no machine polish.',
     bookable: true,
     pricedOnUrable: true,
-    durationMin: 160,
-    durationLabel: 'About 2 hours 40 minutes',
-    audience: 'Daily drivers that need the whole car brought back in one visit.',
+    durationMin: 180,
+    durationLabel: '3 hr',
+    audience: 'Best for well-kept vehicles that need a thorough interior and exterior refresh.',
     result:
-      'Paint rinsed clean, glass clear, and a cabin you can sit in without wiping the wheel first. Wax is on the paint. The headliner is left alone unless you ask.',
+      'The paint is hand washed and waxed, the wheels are dressed, and the cabin is vacuumed and wiped down so you can get back in without a dusty wheel.',
     inclusions: [
-      'Exterior hand wash and wax',
-      'Wheels and tires cleaned, tires dressed',
+      'Hand wash, with wax on the paint',
+      'Wheels and tires cleaned',
+      'Tires dressed',
       'Interior vacuum',
       'Air blowout of cup holders and crevices',
-      'Panels, dashboard, and console cleaned',
-      'Interior and exterior windows',
+      'Dash, panels, and console cleaned',
+      'Windows inside and out',
       'Door jambs cleaned',
     ],
     prices: {
@@ -71,24 +82,27 @@ export const services: ServiceOffer[] = [
     name: 'Deluxe Detail',
     kind: 'package',
     group: 'full',
-    summary: 'The full clean plus cabin treatment and a six-month ceramic sealant on the paint.',
+    summary:
+      'The Essentials clean, plus a Gtechniq 6-month ceramic sealant and cloth seats and carpets shampooed. Machine polishing is not included. Pet hair removal is an add-on.',
     bookable: true,
     pricedOnUrable: true,
     popular: true,
-    durationMin: 180,
-    durationLabel: 'About 3 hours',
-    audience: 'Owners who want the clean to last longer than the next rain.',
+    durationMin: 210,
+    durationLabel: '3.5 hr',
+    audience: 'Best for family vehicles, stains, buildup, or vehicles that need a deeper clean.',
     result:
-      'Seats and carpets actually worked, not just vacuumed, and paint that sheds water for months. Gtechniq’s 6-month ceramic sealant is what the booking shop applies.',
+      'Paint sealed for about six months, cloth seats and carpets shampooed, and leather exfoliated.',
     inclusions: [
-      'Exterior hand wash',
-      'Wheels and tires cleaned, tires dressed',
+      'Hand wash',
+      'Wheels and tires cleaned',
+      'Tires dressed',
       'Gtechniq 6-month ceramic sealant',
-      'Interior vacuum and crevice blowout',
-      'Panels, dashboard, and console cleaned, with UV protectant',
-      'Interior and exterior windows',
+      'Interior vacuum',
+      'Air blowout of cup holders and crevices',
+      'Dash, panels, and console cleaned, with UV protectant',
+      'Windows inside and out',
       'Door jambs cleaned',
-      'Cloth seats and carpets dry-shampooed',
+      'Cloth seats & carpets shampooed',
       'Leather seats exfoliated',
     ],
     prices: {
@@ -106,25 +120,29 @@ export const services: ServiceOffer[] = [
     name: 'BAM Detail',
     kind: 'package',
     group: 'full',
-    summary: 'Deep clean plus a single-step machine polish when the paint needs more than a wash.',
+    summary:
+      'The Deluxe clean, plus machine-applied wax and a steamed cabin. Cloth seats and carpets are shampooed and steam cleaned.',
     bookable: true,
     pricedOnUrable: true,
     durationMin: 300,
-    durationLabel: 'About 5 hours',
-    audience: 'Paint that looks tired in the sun and a cabin that needs a steam, not a wipe.',
+    durationLabel: '5 hr',
+    audience:
+      'Our most comprehensive service for a deeply cleaned, polished, showroom-style finish, inside and out.',
     result:
-      'A smoother, clearer finish from one machine-polish step, sealant on top, and an interior that has been steamed as well as shampooed. This is the long visit.',
+      'Machine-applied wax, Gtechniq sealant on top, and seats and carpets that have been shampooed and steam cleaned.',
     inclusions: [
-      'Exterior hand wash',
-      'Wheels and tires cleaned, tires dressed',
+      'Hand wash',
+      'Wheels and tires cleaned',
+      'Tires dressed',
       'Gtechniq 6-month ceramic sealant',
-      'Single-step machine polish and paint enhancement',
-      'Interior vacuum and crevice blowout',
-      'Full interior steam clean and cabin decontamination',
-      'Panels, dashboard, and console cleaned, with UV protectant',
-      'Interior and exterior windows',
+      'Machine-applied wax',
+      'Interior vacuum',
+      'Air blowout of cup holders and crevices',
+      'Full interior steam clean & cabin decontamination',
+      'Dash, panels, and console cleaned, with UV protectant',
+      'Windows inside and out',
       'Door jambs cleaned',
-      'Cloth seats and carpets shampooed and steam cleaned',
+      'Cloth seats & carpets shampooed & steam cleaned',
       'Leather seats exfoliated',
     ],
     prices: {
@@ -142,18 +160,19 @@ export const services: ServiceOffer[] = [
     name: 'Essentials Interior',
     kind: 'package',
     group: 'interior',
-    summary: 'A cabin refresh: vacuum, surfaces, glass, and jambs. Not a shampoo.',
+    summary:
+      'A cabin refresh: vacuum, wipe-down, interior glass, and door jambs. Seats are not shampooed.',
     bookable: true,
     pricedOnUrable: true,
     durationMin: 120,
-    durationLabel: 'About 2 hours',
-    audience: 'Cabins that are dusty and fingerprinted, not stained through.',
+    durationLabel: 'About 2–3 hours',
+    audience: 'Best for well-kept vehicles that need a thorough interior refresh.',
     result:
-      'Dust out of the crevices, glass you can see through, and plastics that don’t feel grimy. Seats are vacuumed, not extracted.',
+      'Dust out of the crevices, glass you can see through, and plastics that do not feel grimy. Seats are vacuumed, not shampooed.',
     inclusions: [
       'Interior vacuum',
       'Air blowout of cup holders and crevices',
-      'Panels, dashboard, and console cleaned',
+      'Dash, panels, and console cleaned',
       'Interior windows cleaned',
       'Door jambs cleaned',
     ],
@@ -172,20 +191,22 @@ export const services: ServiceOffer[] = [
     name: 'Deluxe Interior',
     kind: 'package',
     group: 'interior',
-    summary: 'The cabin clean plus shampoo on cloth and an exfoliation on leather.',
+    summary:
+      'The Essentials interior, plus shampoo on cloth seats and carpets, leather exfoliated, and UV protectant on the panels. Pet hair removal is an add-on.',
     bookable: true,
     pricedOnUrable: true,
     durationMin: 180,
-    durationLabel: 'About 3 hours',
-    audience: 'Family cars, pet hair that is light, and leather that has gone dull.',
+    durationLabel: 'About 3–4 hours',
+    audience: 'Best for family vehicles, stains, buildup, or vehicles that need a deeper interior clean.',
     result:
-      'Seats and carpets that have been shampooed, leather that has been worked, and UV protectant on the panels so the dash is not left bare.',
+      'Cloth seats and carpets shampooed, leather exfoliated, and UV protectant on the dash and panels.',
     inclusions: [
-      'Interior vacuum and crevice blowout',
-      'Panels, dashboard, and console cleaned, with UV protectant',
+      'Interior vacuum',
+      'Air blowout of cup holders and crevices',
+      'Dash, panels, and console cleaned, with UV protectant',
       'Interior windows cleaned',
       'Door jambs cleaned',
-      'Cloth seats and carpets shampooed',
+      'Cloth seats & carpets shampooed',
       'Leather seats exfoliated',
     ],
     prices: {
@@ -203,19 +224,20 @@ export const services: ServiceOffer[] = [
     name: 'Deluxe Exterior',
     kind: 'package',
     group: 'exterior',
-    summary: 'Hand wash, wheels, jambs, and a ceramic sealant. No machine polish.',
+    summary: 'A hand wash, wheels and tires, and ceramic sealant on the paint. No machine polish.',
     bookable: true,
     pricedOnUrable: true,
     durationMin: 120,
     durationLabel: 'About 2 hours',
     audience: 'Paint that is clean enough to protect, not correct.',
     result:
-      'A hand-washed body, dressed tires, and sealant that makes the next rain bead. Windows and door jambs are included so the edges are not skipped.',
+      'A hand-washed body, dressed tires, and ceramic sealant so the next rain beads. Windows and door jambs are cleaned so the edges are not skipped.',
     inclusions: [
-      'Exterior hand wash',
-      'Wheels and tires cleaned, tires dressed',
-      'Ceramic sealant applied',
-      'Interior and exterior windows cleaned',
+      'Hand wash',
+      'Wheels and tires cleaned',
+      'Tires dressed',
+      'Ceramic sealant on the paint',
+      'Windows inside and out',
       'Door jambs cleaned',
     ],
     prices: {
@@ -233,17 +255,18 @@ export const services: ServiceOffer[] = [
     name: 'BAM Exterior',
     kind: 'package',
     group: 'exterior',
-    summary: 'The exterior clean plus one machine-polish step and a six-month sealant.',
+    summary:
+      'The exterior wash and sealant, plus one machine-polish step. Machine polishing needs dry conditions and temperatures above 40°F.',
     bookable: true,
     pricedOnUrable: true,
     durationMin: 180,
     durationLabel: 'About 3 hours',
     audience: 'Paint that looks dull or lightly marked in daylight.',
-    result:
-      'Clearer paint after a single polish pass, then Gtechniq sealant so the gloss is not only for the driveway photo.',
+    result: 'Clearer paint after a single polish pass, then a Gtechniq 6-month ceramic sealant.',
     inclusions: [
-      'Exterior hand wash',
-      'Wheels and tires cleaned, tires dressed',
+      'Hand wash',
+      'Wheels and tires cleaned',
+      'Tires dressed',
       'Gtechniq 6-month ceramic sealant',
       'Single-step machine polish and paint enhancement',
       'Exterior windows cleaned',
@@ -260,77 +283,72 @@ export const services: ServiceOffer[] = [
   addon(
     '20000000-0000-4000-8000-000000000004',
     'pet-hair',
-    'Pet hair removal',
+    'Pet Hair Removal',
     5000,
     'Extra time pulling pet hair out of cloth and carpet.',
   ),
   addon(
     '20000000-0000-4000-8000-000000000005',
     'headlight-restoration',
-    'Headlight restoration',
+    'Headlight Restoration',
     9900,
     'Both headlights. For lenses that have gone cloudy.',
+    { durationMin: 45, durationLabel: 'About 45 minutes' },
   ),
   addon(
     '20000000-0000-4000-8000-000000000006',
     'stain-odor',
-    'Stain removal',
+    'Stain Removal',
     9900,
-    'Targeted stain work. Not a whole-cabin shampoo.',
+    'Stain removal is not guaranteed. Heated extraction may be used.',
   ),
   addon(
     '20000000-0000-4000-8000-000000000011',
     'ceramic-sealant',
-    'Ceramic sealant',
+    'Ceramic Sealant',
     4000,
-    'Add-on sealant when it is not already in the package.',
+    'Add-on sealant when the service does not already include it.',
+    { popular: true },
   ),
   addon(
     '20000000-0000-4000-8000-000000000012',
     'hot-mess',
-    'Hot mess',
-    3500,
-    'A smaller extra mess than a full wrecked interior.',
-  ),
-  addon(
-    '20000000-0000-4000-8000-000000000013',
-    'its-wrecked',
-    "It's wrecked",
-    7500,
-    'Heavy interior mess beyond a normal detail.',
+    'Hot Mess!',
+    4000,
+    'Extra time for a messy interior.',
   ),
   addon(
     '20000000-0000-4000-8000-000000000014',
     'shampooing',
     'Shampooing',
     6500,
-    'Shampoo when the package does not already include it.',
+    'Shampoo when the service does not already include it.',
   ),
   addon(
     '20000000-0000-4000-8000-000000000015',
     'air-purification',
-    'Interior air purification',
+    'Interior Air Purification',
     9900,
     'For smells that vacuuming will not touch.',
   ),
   addon(
     '20000000-0000-4000-8000-000000000016',
     'leather-conditioning',
-    'Leather conditioning',
+    'Leather Conditioning',
     5000,
     'Conditioner after the leather has been cleaned.',
   ),
   addon(
     '20000000-0000-4000-8000-000000000017',
     'uv-dressing',
-    'Interior dressing and UV protectant',
+    'Interior Dressing and UV Protectant',
     3500,
-    'Dressing for plastics when the package does not include it.',
+    'Dressing for plastics when the service does not include it.',
   ),
   addon(
     '20000000-0000-4000-8000-000000000018',
     'truck-bed',
-    'Truck bed cleaning',
+    'Truck Bed Cleaning',
     7500,
     'The bed, priced on its own. Not included in a cab detail.',
   ),
@@ -342,6 +360,7 @@ function addon(
   name: string,
   cents: number,
   summary: string,
+  extra?: { popular?: boolean; durationMin?: number; durationLabel?: string },
 ): ServiceOffer {
   return {
     id,
@@ -352,8 +371,9 @@ function addon(
     summary,
     bookable: true,
     pricedOnUrable: true,
-    durationMin: null,
-    durationLabel: 'Added to the visit',
+    popular: extra?.popular,
+    durationMin: extra?.durationMin ?? null,
+    durationLabel: extra?.durationLabel ?? 'Added to the visit',
     audience: 'Only if the car needs it.',
     result: summary,
     inclusions: [summary],
@@ -367,52 +387,43 @@ export function lowestPriceCents(prices: Prices): number | null {
   return Math.min(...amounts);
 }
 
-export function formatFromPrice(cents: number | null): string {
-  if (cents === null) return 'Price TBD';
+export function highestPriceCents(prices: Prices): number | null {
+  const amounts = Object.values(prices).filter((amount): amount is number => amount !== null);
+  if (amounts.length === 0) return null;
+  return Math.max(...amounts);
+}
+
+export function formatPrice(cents: number | null): string {
+  if (cents === null) return 'Price on request';
   const dollars = Math.floor(cents / 100);
   const rest = (cents % 100).toString().padStart(2, '0');
-  return `From $${dollars}.${rest}`;
+  return `$${dollars}.${rest}`;
+}
+
+export function formatFromPrice(cents: number | null): string {
+  if (cents === null) return 'Price on request';
+  return `From ${formatPrice(cents)}`;
 }
 
 export const packages = services.filter((service) => service.kind === 'package');
 export const addons = services.filter((service) => service.kind === 'addon');
 
 /** Lowest Urable package price. Interior essentials, car. */
-export const startingAtCents = 17900;
+export const startingAtCents =
+  services.find((service) => service.slug === 'interior')?.prices.car ?? 17900;
 
-export const maintenancePlans = [
-  {
-    id: '30000000-0000-4000-8000-000000000001',
-    slug: 'maintenance-biweekly',
-    name: 'Bi-weekly maintenance',
-    amountCents: 9900,
-    durationLabel: 'Typically 1–2 hours',
-    frequency: 'Every two weeks',
-    source: 'website' as const,
-    sized: false,
-    inclusions: [
-      'Vacuum floors, trunk, and cloth seats',
-      'Wipe floor mats, leather, console, cup holders, crevices, and vents',
-      'Clean interior trim, plastics, door jambs, and glass inside and out',
-      'Foam-cannon wash and two-bucket hand wash',
-      'Hand-wash wheels and tires, no-sling tire dressing, spray wax',
-    ],
-  },
-  {
-    id: '30000000-0000-4000-8000-000000000002',
-    slug: 'maintenance-monthly',
-    name: 'Monthly maintenance',
-    amountCents: 14900,
-    durationLabel: 'Typically 1–2 hours',
-    frequency: 'Monthly',
-    source: 'website' as const,
-    sized: false,
-    inclusions: [
-      'The bi-weekly interior and exterior steps',
-      'Paint decontamination for light bugs, tar, and grime',
-    ],
-  },
-];
+/** Maintenance plans stay unpublished until Bailey builds the dedicated page. */
+export const maintenancePlans: Array<{
+  id: string;
+  slug: string;
+  name: string;
+  amountCents: number;
+  durationLabel: string;
+  frequency: string;
+  source: 'website';
+  sized: false;
+  inclusions: string[];
+}> = [];
 
 export const giftCardMenu = [
   { name: 'Deluxe Interior Detail card', listCents: 25900, saleCents: 23310 },

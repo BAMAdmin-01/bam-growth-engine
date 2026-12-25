@@ -47,6 +47,7 @@ function bookingInput(
     smsTextVersion: 'sms-v0-unreviewed',
     addressLine1: '1 Driveway Lane',
     city: 'Lexington',
+    accessInstructions: '',
     zip: '40502',
     serviceId: '20000000-0000-4000-8000-000000000001',
     sizeClassId: 'car',

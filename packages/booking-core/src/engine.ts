@@ -4,14 +4,20 @@ import { normalizeEmail, normalizePersonName, normalizePhone, normalizeZip } fro
 import {
   placeholderCheckoutAllowed,
   quoteSelection,
+  quoteVisit,
   type CatalogService,
   type Quote,
   type SizeClassId,
+  type VisitQuote,
 } from './quote';
-import type { BookingRecord, BookingStore } from './store';
-import { generateWindows, rangesOverlap, type Schedule } from './time';
+import type { BookedVehicle, BookingRecord, BookingStore } from './store';
+import { modelRequiresQuote, resolveVehicleSize } from './model-size';
+import { yearMakeModelTrim } from './vehicle-line';
+import { generateWindows, rangesOverlap, visitWindows, type Schedule } from './time';
 
 export const HOLD_TTL_MINUTES = 10;
+/** The Pay step holds the slot for five minutes. The countdown uses this expiry. */
+export const PAY_HOLD_MINUTES = 5;
 export const PLACEHOLDER_TEST_DEPOSIT_CENTS = 100;
 export const SMS_TEXT_VERSION = 'sms-v0-unreviewed';
 
@@ -42,6 +48,14 @@ export interface EngineDeps {
   schedule: Schedule;
   crewId: string;
   depositBasisPoints: number | null;
+  /** Real deposit percent for display and tamper checks. 2500 = 25%. */
+  displayDepositBasisPoints: number | null;
+  /** 1000 = 10% off each vehicle after the highest-priced one. */
+  multiVehicleDiscountBasisPoints: number;
+  /** Online checkout cap. Defaults to 2. */
+  maxOnlineVehicles?: number;
+  /** Overlapping jobs the one crew can hold. Defaults to 1. */
+  concurrentJobs?: number;
   production: boolean;
   allowPlaceholderCheckout: boolean;
   tokenSecret: string;
@@ -55,6 +69,8 @@ export interface ContactInput {
   smsConsent: boolean;
   addressLine1: string;
   city: string;
+  /** Gate code, key location, or parking. Optional. Never log this value. */
+  accessInstructions?: string;
   companyWebsite?: string;
 }
 
@@ -62,16 +78,24 @@ function hashPayload(input: {
   serviceId: string;
   sizeClassId: string;
   addonIds: string[];
+  vehicles: BookedVehicle[];
   zip: string;
   holdId: string;
   email: string;
   phone: string;
+  accessNoteHash: string;
+  travelFeeCents: number | null;
+  travelPending: boolean;
 }): string {
   return createHash('sha256')
     .update(
       JSON.stringify({
         ...input,
         addonIds: [...input.addonIds].sort(),
+        vehicles: input.vehicles.map((vehicle) => ({
+          ...vehicle,
+          addonIds: [...vehicle.addonIds].sort(),
+        })),
       }),
     )
     .digest('hex');
@@ -113,28 +137,41 @@ export class BookingEngine {
   constructor(private readonly deps: EngineDeps) {}
 
   lookupZip(zip: string): { zip: string; city: string; confirmed: boolean } | 'invalid' | null {
-    const normalized = normalizeZip(zip);
-    if (!normalized) return 'invalid';
-    return this.deps.areas.find((area) => area.zip === normalized) ?? null;
+    const resolved = this.resolveZip(zip);
+    if (resolved === 'invalid' || !resolved.listed || !resolved.city)
+      return resolved === 'invalid' ? 'invalid' : null;
+    return { zip: resolved.zip, city: resolved.city, confirmed: resolved.confirmed };
   }
 
-  async availability(input: { zip: string; now: Date; days?: number }) {
-    const match = this.lookupZip(input.zip);
-    if (match === 'invalid') return { ok: false as const, error: 'invalid_zip' as const };
-    if (!match)
-      return { ok: true as const, inArea: false as const, confirmed: false, city: null, days: [] };
+  /**
+   * Any valid ZIP can book. ZIPs outside the working list are soft-accepted
+   * (`needsConfirmation`) because the exact list is not final.
+   */
+  private resolveZip(
+    zip: string,
+  ): { zip: string; city: string | null; listed: boolean; confirmed: boolean } | 'invalid' {
+    const normalized = normalizeZip(zip);
+    if (!normalized) return 'invalid';
+    const match = this.deps.areas.find((area) => area.zip === normalized);
+    if (!match) return { zip: normalized, city: null, listed: false, confirmed: false };
+    return { zip: match.zip, city: match.city, listed: true, confirmed: match.confirmed };
+  }
 
+  private async openDays(now: Date, days?: number, durationMinutes?: number) {
     const schedule = {
       ...this.deps.schedule,
-      horizonDays: input.days ?? this.deps.schedule.horizonDays,
+      horizonDays: days ?? this.deps.schedule.horizonDays,
     };
-    await this.deps.store.expireHolds(input.now.toISOString());
-    const from = input.now.toISOString();
-    const to = new Date(input.now.getTime() + schedule.horizonDays * 86_400_000).toISOString();
+    await this.deps.store.expireHolds(now.toISOString());
+    const from = now.toISOString();
+    const to = new Date(now.getTime() + schedule.horizonDays * 86_400_000).toISOString();
     const blocking = await this.deps.store.listBlockingReservations(this.deps.crewId, from, to);
-    const windows = generateWindows(input.now, schedule).map((window) => ({
+    const capacity = this.deps.concurrentJobs ?? 1;
+    const windows = visitWindows(now, schedule, durationMinutes).map((window) => ({
       ...window,
-      available: !blocking.some((reservation) => rangesOverlap(reservation, window)),
+      available:
+        window.fits &&
+        blocking.filter((reservation) => rangesOverlap(reservation, window)).length < capacity,
     }));
     const byDate = new Map<string, typeof windows>();
     for (const window of windows) {
@@ -142,12 +179,20 @@ export class BookingEngine {
       list.push(window);
       byDate.set(window.date, list);
     }
+    return [...byDate.entries()].map(([date, dayWindows]) => ({ date, windows: dayWindows }));
+  }
+
+  async availability(input: { zip: string; now: Date; days?: number; durationMinutes?: number }) {
+    const match = this.resolveZip(input.zip);
+    if (match === 'invalid') return { ok: false as const, error: 'invalid_zip' as const };
     return {
       ok: true as const,
       inArea: true as const,
+      listed: match.listed,
+      needsConfirmation: !match.listed,
       confirmed: match.confirmed,
       city: match.city,
-      days: [...byDate.entries()].map(([date, dayWindows]) => ({ date, windows: dayWindows })),
+      days: await this.openDays(input.now, input.days, input.durationMinutes),
     };
   }
 
@@ -160,20 +205,23 @@ export class BookingEngine {
     start: string;
     end: string;
     now: Date;
+    durationMinutes?: number;
   }) {
     const selection = this.selectionQuote(input.serviceId, input.sizeClassId, input.addonIds);
     if (!selection) return { ok: false as const, error: 'unknown_service' as const };
+    if (selection.quote.reasons.includes('addon_not_offered')) {
+      return { ok: false as const, error: 'addon_not_offered' as const };
+    }
     if (
       selection.quote.reasons.includes('service_not_bookable') ||
       selection.quote.reasons.includes('addon_not_bookable')
     ) {
       return { ok: false as const, error: 'not_bookable' as const };
     }
-    const area = this.lookupZip(input.zip);
+    const area = this.resolveZip(input.zip);
     if (area === 'invalid') return { ok: false as const, error: 'invalid_zip' as const };
-    if (!area) return { ok: false as const, error: 'out_of_area' as const };
 
-    const offered = generateWindows(input.now, this.deps.schedule);
+    const offered = generateWindows(input.now, this.deps.schedule, input.durationMinutes);
     const match = offered.find(
       (window) =>
         window.start === new Date(input.start).toISOString() &&
@@ -205,10 +253,27 @@ export class BookingEngine {
     serviceId: string;
     sizeClassId: SizeClassId;
     addonIds: string[];
+    vehicles?: Array<{
+      serviceId: string;
+      sizeClassId: SizeClassId;
+      addonIds: string[];
+      petHairReported?: boolean;
+      petHairDeclined?: boolean;
+      year?: number;
+      make?: string;
+      model?: string;
+      trim?: string;
+    }>;
     zip: string;
     contact: ContactInput;
     attribution: AttributionState | null;
     now: Date;
+    travelFeeCents?: number | null;
+    travelPending?: boolean;
+    /** Ignored as a price. Rejected when it disagrees with the catalog total. */
+    claimedTotalCents?: number | null;
+    /** Ignored as a charge. Rejected when it disagrees with the 25% calculation. */
+    claimedDepositCents?: number | null;
   }) {
     if (input.contact.companyWebsite && input.contact.companyWebsite.trim() !== '') {
       return { ok: true as const, ignored: true as const };
@@ -216,14 +281,54 @@ export class BookingEngine {
     if (!/^[0-9a-f-]{36}$/i.test(input.idempotencyKey)) {
       return { ok: false as const, error: 'invalid_idempotency_key' as const };
     }
-    const selection = this.selectionQuote(input.serviceId, input.sizeClassId, input.addonIds);
-    if (!selection) return { ok: false as const, error: 'unknown_service' as const };
-    if (!selection.quote.purchasable || selection.quote.depositCents === null) {
-      return { ok: false as const, error: 'not_purchasable' as const, quote: selection.quote };
+    const requested = input.vehicles?.length
+      ? input.vehicles
+      : [
+          {
+            serviceId: input.serviceId,
+            sizeClassId: input.sizeClassId,
+            addonIds: input.addonIds,
+          },
+        ];
+    const vehicleCap = this.deps.maxOnlineVehicles ?? 2;
+    if (requested.length > vehicleCap) {
+      return { ok: false as const, error: 'too_many_vehicles' as const };
     }
-    const area = this.lookupZip(input.zip);
+    if (
+      requested.some((vehicle) =>
+        modelRequiresQuote(vehicle.make ?? '', vehicle.model ?? '', vehicle.year ?? null),
+      )
+    ) {
+      return { ok: false as const, error: 'quote_required' as const };
+    }
+    const quoted = this.visitQuote(
+      requested,
+      input.travelFeeCents ?? null,
+      input.travelPending ?? false,
+    );
+    if (!quoted) return { ok: false as const, error: 'unknown_service' as const };
+    const { quote, vehicles } = quoted;
+    if (quote.reasons.includes('addon_not_offered')) {
+      return { ok: false as const, error: 'addon_not_offered' as const, quote };
+    }
+    if (!quote.purchasable || quote.depositCents === null) {
+      return { ok: false as const, error: 'not_purchasable' as const, quote };
+    }
+    if (input.claimedTotalCents != null && input.claimedTotalCents !== quote.totalCents) {
+      return { ok: false as const, error: 'total_mismatch' as const, quote };
+    }
+    if (
+      input.claimedDepositCents != null &&
+      input.claimedDepositCents !== quote.calculatedDepositCents
+    ) {
+      return { ok: false as const, error: 'total_mismatch' as const, quote };
+    }
+    const area = this.resolveZip(input.zip);
     if (area === 'invalid') return { ok: false as const, error: 'invalid_zip' as const };
-    if (!area) return { ok: false as const, error: 'out_of_area' as const };
+    const accessInstructions = (input.contact.accessInstructions ?? '').replace(/\s+/g, ' ').trim();
+    if (accessInstructions.length > 400) {
+      return { ok: false as const, error: 'invalid_contact' as const };
+    }
 
     const firstName = normalizePersonName(input.contact.firstName);
     const lastName = normalizePersonName(input.contact.lastName);
@@ -249,18 +354,22 @@ export class BookingEngine {
       id: bookingId,
       idempotencyKey: input.idempotencyKey,
       payloadHash: hashPayload({
-        serviceId: input.serviceId,
-        sizeClassId: input.sizeClassId,
-        addonIds: input.addonIds,
+        serviceId: vehicles[0]?.serviceId ?? input.serviceId,
+        sizeClassId: vehicles[0]?.sizeClassId ?? input.sizeClassId,
+        addonIds: vehicles[0]?.addonIds ?? input.addonIds,
+        vehicles,
         zip: area.zip,
         holdId: input.holdId,
         email,
         phone,
+        accessNoteHash: createHash('sha256').update(accessInstructions).digest('hex'),
+        travelFeeCents: quote.travelFeeCents,
+        travelPending: quote.travelPending,
       }),
       holdId: input.holdId,
       sessionId: input.sessionId,
       now: input.now.toISOString(),
-      ttlMinutes: HOLD_TTL_MINUTES,
+      ttlMinutes: PAY_HOLD_MINUTES,
       firstName,
       lastName,
       email,
@@ -270,26 +379,37 @@ export class BookingEngine {
       addressLine1: address,
       city,
       zip: area.zip,
-      serviceId: input.serviceId,
-      sizeClassId: input.sizeClassId,
-      addonIds: input.addonIds,
-      subtotalCents: selection.quote.subtotalCents,
-      depositCents: selection.quote.depositCents,
-      totalCents: selection.quote.totalCents,
-      placeholderDeposit: selection.quote.placeholderDeposit,
+      accessInstructions,
+      serviceId: vehicles[0]?.serviceId ?? input.serviceId,
+      sizeClassId: vehicles[0]?.sizeClassId ?? input.sizeClassId,
+      addonIds: vehicles[0]?.addonIds ?? input.addonIds,
+      vehicles,
+      subtotalCents: quote.subtotalCents,
+      depositCents: quote.depositCents,
+      totalCents: quote.totalCents,
+      placeholderDeposit: quote.placeholderDeposit,
       confirmationTokenHash: tokenHash(token),
       firstTouch: input.attribution?.first ?? null,
       lastTouch: input.attribution?.last ?? null,
     });
     if (!created.ok) return created;
     const returnedToken = confirmationToken(this.deps.tokenSecret, created.booking.id);
+    const blocking = await this.deps.store.listBlockingReservations(
+      this.deps.crewId,
+      created.booking.windowStart,
+      created.booking.windowEnd,
+    );
+    const reservation = blocking.find((item) => item.bookingId === created.booking.id);
     return {
       ok: true as const,
       ignored: false as const,
       reused: created.reused,
       booking: toSafeBooking(created.booking),
       confirmationToken: returnedToken,
-      quote: selection.quote,
+      holdExpiresAt:
+        reservation?.expiresAt ??
+        new Date(input.now.getTime() + PAY_HOLD_MINUTES * 60_000).toISOString(),
+      quote,
     };
   }
 
@@ -305,12 +425,31 @@ export class BookingEngine {
     if (!booking || booking.depositCents === null) {
       return { ok: false as const, error: 'not_found' as const };
     }
+    const now = new Date();
+    await this.deps.store.expireHolds(now.toISOString());
+    const blocking = await this.deps.store.listBlockingReservations(
+      this.deps.crewId,
+      booking.windowStart,
+      booking.windowEnd,
+    );
+    if (!blocking.some((item) => item.bookingId === booking.id)) {
+      return { ok: false as const, error: 'hold_expired' as const };
+    }
     return {
       ok: true as const,
       booking,
       idempotencyKey: this.depositIdempotencyKey(booking.id),
       amountCents: booking.depositCents,
     };
+  }
+
+  async unpaidIntent(bookingId: string, presentedToken: string) {
+    if (!tokenMatches(this.deps.tokenSecret, bookingId, presentedToken)) {
+      return { ok: false as const, error: 'not_found' as const };
+    }
+    const booking = await this.deps.store.getBooking(bookingId);
+    if (!booking) return { ok: false as const, error: 'not_found' as const };
+    return { ok: true as const, paymentIntentId: booking.paymentIntentId };
   }
 
   async rememberDeposit(input: {
@@ -369,6 +508,80 @@ export class BookingEngine {
       now: input.now.toISOString(),
     });
     return { ok: true as const, ignored: false as const };
+  }
+
+  private visitQuote(
+    requested: Array<{
+      serviceId: string;
+      sizeClassId: SizeClassId;
+      addonIds: string[];
+      petHairReported?: boolean;
+      petHairDeclined?: boolean;
+      year?: number;
+      make?: string;
+      model?: string;
+      trim?: string;
+    }>,
+    travelFeeCents: number | null,
+    travelPending: boolean,
+  ): { quote: VisitQuote; vehicles: BookedVehicle[] } | null {
+    const priced: Array<{
+      packageService: CatalogService;
+      sizeClassId: SizeClassId;
+      addons: CatalogService[];
+    }> = [];
+    const resolved = requested.map((vehicle) => ({
+      vehicle,
+      size: resolveVehicleSize(vehicle),
+    }));
+    for (const { vehicle, size } of resolved) {
+      const packageService = this.deps.services.find((service) => service.id === vehicle.serviceId);
+      if (!packageService) return null;
+      const addons = vehicle.addonIds.map((id) =>
+        this.deps.services.find((service) => service.id === id),
+      );
+      if (addons.some((addon) => !addon)) return null;
+      priced.push({
+        packageService,
+        sizeClassId: size.sizeClassId,
+        addons: addons.filter((addon): addon is CatalogService => Boolean(addon)),
+      });
+    }
+    const quote = quoteVisit({
+      vehicles: priced,
+      travelFeeCents,
+      travelPending,
+      depositBasisPoints: this.deps.depositBasisPoints,
+      displayDepositBasisPoints: this.deps.displayDepositBasisPoints,
+      multiVehicleDiscountBasisPoints: this.deps.multiVehicleDiscountBasisPoints,
+      placeholder: placeholderCheckoutAllowed({
+        production: this.deps.production,
+        allowFlag: this.deps.allowPlaceholderCheckout,
+      })
+        ? { enabled: true, amountCents: PLACEHOLDER_TEST_DEPOSIT_CENTS }
+        : null,
+    });
+    const vehicles: BookedVehicle[] = resolved.map(({ vehicle, size }, index) => {
+      const pricedVehicle = quote.vehicles[index];
+      const line = yearMakeModelTrim(vehicle);
+      return {
+        serviceId: vehicle.serviceId,
+        sizeClassId: size.sizeClassId,
+        addonIds: vehicle.addonIds,
+        petHairReported: vehicle.petHairReported === true,
+        petHairDeclined: vehicle.petHairDeclined === true,
+        ...(size.sizeReview ? { sizeReview: true, mappedSizeClassId: size.mappedSizeClassId } : {}),
+        ...(vehicle.year != null ? { year: vehicle.year } : {}),
+        ...(vehicle.make ? { make: vehicle.make } : {}),
+        ...(vehicle.model ? { model: vehicle.model } : {}),
+        ...(vehicle.trim ? { trim: vehicle.trim } : {}),
+        ...(line ? { yearMakeModelTrim: line } : {}),
+        subtotalCents: pricedVehicle?.subtotalCents ?? null,
+        discountCents: pricedVehicle?.discountCents ?? 0,
+        totalCents: pricedVehicle?.totalCents ?? null,
+      };
+    });
+    return { quote, vehicles };
   }
 
   private selectionQuote(
