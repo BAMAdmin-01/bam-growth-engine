@@ -54,7 +54,9 @@ test('the homepage shows the new layout, carousel, and booking links', async ({ 
   const resultsBook = page.locator('#results').locator('xpath=following::a[@data-cta="book"][1]');
   await expect(resultsBook).toHaveAttribute('href', /\/book\?service=interior-deluxe/);
 
-  await expect(page.getByText('From $249').first()).toBeVisible();
+  await expect(page.locator('[data-service="essentials"]').getByText('$249', { exact: true })).toBeVisible();
+  await expect(page.getByText('From $249')).toHaveCount(0);
+  await expect(page.getByText('by vehicle size')).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Essentials Detail' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Deluxe Detail' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'BAM Detail' })).toBeVisible();
@@ -81,8 +83,9 @@ test('the homepage shows the new layout, carousel, and booking links', async ({ 
   await essentials.getByRole('button', { name: 'Hide full inclusions' }).click();
   const deluxe = page.locator('[data-service="deluxe"]');
   await expect(deluxe.getByText('MOST POPULAR')).toBeVisible();
-  await expect(deluxe.getByText('From $319')).toBeVisible();
-  await expect(deluxe.getByText('$319–$379 by vehicle size')).toBeVisible();
+  await expect(deluxe.getByText('$319', { exact: true })).toBeVisible();
+  await expect(deluxe.getByText('3.5 hr')).toBeVisible();
+  await expect(page.locator('[data-service="essentials"]').getByText('3 hr', { exact: true })).toBeVisible();
   await expect(deluxe.getByRole('listitem').filter({ hasText: 'Gtechniq 6-month ceramic sealant' })).toBeVisible();
   await expect(deluxe.getByText(/dry shampoo/i)).toHaveCount(0);
   await expect(deluxe.getByRole('listitem').filter({ hasText: 'Cloth seats & carpets shampooed' })).toBeVisible();
@@ -93,8 +96,8 @@ test('the homepage shows the new layout, carousel, and booking links', async ({ 
   await deluxe.getByRole('button', { name: 'View full inclusions' }).click();
   await expect(deluxe.getByRole('listitem').filter({ hasText: 'Hand wash' })).toBeVisible();
   await deluxe.getByRole('button', { name: 'Hide full inclusions' }).click();
-  await expect(page.getByText('$249–$299 by vehicle size')).toBeVisible();
-  await expect(page.getByText('$449–$599 by vehicle size')).toBeVisible();
+  await expect(page.locator('[data-service="bam-detail"]').getByText('$449', { exact: true })).toBeVisible();
+  await expect(page.locator('[data-service="bam-detail"]').getByText('5 hr', { exact: true })).toBeVisible();
   await expect(page.getByText('Hand wash, with wax on the paint')).toBeVisible();
   await expect(page.getByText('Everything in Essentials +')).toBeVisible();
   await expect(page.getByText('Everything in Deluxe +')).toBeVisible();
@@ -161,7 +164,7 @@ test('the homepage shows the new layout, carousel, and booking links', async ({ 
   await expect(deluxe.getByText('$359')).toBeVisible();
   await expect(deluxe.getByText('for a Large / XL SUV')).toBeVisible();
   await page.getByRole('button', { name: 'Clear' }).click();
-  await expect(deluxe.getByText('From $319')).toBeVisible();
+  await expect(deluxe.getByText('$319', { exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: /Three steps/i })).toBeVisible();
   await expect(
     page.getByText('Walk out to a freshly detailed vehicle—the remaining invoice is sent via text when the job is done.'),

@@ -1,6 +1,6 @@
 service_slug,service_name,car,suv,truck,large_suv,large_truck,minivan,technician_count,buffer_minutes,status,source
-essentials,Essentials Detail,160,180,180,180,180,180,,,working_default,urable-discovery-2026-12-15
-deluxe,Deluxe Detail,180,180,180,180,180,180,,,working_default,urable-discovery-2026-12-15
+essentials,Essentials Detail,180,180,180,180,180,180,,,working_default,urable-discovery-2026-12-15
+deluxe,Deluxe Detail,210,210,210,210,210,210,,,working_default,urable-discovery-2026-12-15
 bam-detail,BAM Detail,300,300,300,300,300,300,,,working_default,urable-discovery-2026-12-15
 interior,Essentials Interior,120,120,150,180,150,180,,,working_default,urable-discovery-2026-12-15
 interior-deluxe,Deluxe Interior,180,180,210,240,210,240,,,working_default,urable-discovery-2026-12-15

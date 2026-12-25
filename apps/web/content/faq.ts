@@ -20,7 +20,7 @@ if (!petHair) throw new Error('Missing catalog add-on pet-hair');
 
 const whichServiceAnswer = `${essentials.name}: ${essentials.summary} ${deluxe.name}: ${deluxe.summary} ${bamDetail.name}: ${bamDetail.summary} Interior-only and exterior-only are there when you do not need both.`;
 
-const durationAnswer = `${essentialsInterior.name} is ${serviceDurationLabel(essentialsInterior.slug)}. ${essentials.name} is ${serviceDurationLabel(essentials.slug)} for a car and ${serviceDurationLabel(essentials.slug, 'suv')} for larger vehicles. ${deluxe.name} is ${serviceDurationLabel(deluxe.slug)}. ${bamDetail.name} is ${serviceDurationLabel(bamDetail.slug)}.`;
+const durationAnswer = `${essentialsInterior.name} is ${serviceDurationLabel(essentialsInterior.slug)}. ${essentials.name} is ${serviceDurationLabel(essentials.slug)}. ${deluxe.name} is ${serviceDurationLabel(deluxe.slug)}. ${bamDetail.name} is ${serviceDurationLabel(bamDetail.slug)}.`;
 
 const petHairAnswer = `Yes, as an add-on when the cabin needs it. It is not included in ${essentials.name} or ${deluxe.name}. ${petHair.name} is a ${dollars(petHair.prices.car)} upgrade.`;
 const stainRemoval = addons.find((item) => item.slug === 'stain-odor');
@@ -99,7 +99,7 @@ export const homepageFaqs: Array<{
 export const fullDetailingFaqs: Array<{ question: string; answer: string }> = [
   {
     question: 'How long does a full detail take?',
-    answer: `${essentials.name} is ${serviceDurationLabel(essentials.slug)} for a car and ${serviceDurationLabel(essentials.slug, 'suv')} for larger vehicles. ${deluxe.name} is ${serviceDurationLabel(deluxe.slug)}. ${bamDetail.name} is ${serviceDurationLabel(bamDetail.slug)}.`,
+    answer: `${essentials.name} is ${serviceDurationLabel(essentials.slug)}. ${deluxe.name} is ${serviceDurationLabel(deluxe.slug)}. ${bamDetail.name} is ${serviceDurationLabel(bamDetail.slug)}.`,
   },
   {
     question: 'What is the difference between Essentials, Deluxe, and BAM Detail?',

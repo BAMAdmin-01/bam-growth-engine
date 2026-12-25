@@ -75,8 +75,8 @@ function emptyRow(): Record<SizeClassId, ServiceDurationCell> {
 const bySlug: Record<string, Record<SizeClassId, ServiceDurationCell>> = {
   interior: row([120, 120, 150, 180, 150, 180]),
   'interior-deluxe': row([180, 180, 210, 240, 210, 240]),
-  essentials: row([160, 180, 180, 180, 180, 180]),
-  deluxe: same(180),
+  essentials: same(180),
+  deluxe: same(210),
   'bam-detail': same(300),
   exterior: same(120),
   'bam-exterior': same(180),
@@ -137,6 +137,7 @@ export function formatDurationMinutes(minutes: number): string {
   const rest = minutes % 60;
   if (hours === 0) return `${rest} min`;
   if (rest === 0) return hours === 1 ? '1 hr' : `${hours} hr`;
+  if (rest === 30) return `${hours}.5 hr`;
   return `${hours} hr ${rest} min`;
 }
 

@@ -17,11 +17,12 @@ describe('service duration matrix', () => {
       services.map((service) => service.slug).sort(),
     );
     expect(serviceDurationMatrix.essentials?.car).toMatchObject({
-      minutes: 160,
+      minutes: 180,
       status: 'working_default',
       source: 'urable-discovery-2026-12-15',
     });
     expect(serviceDurationMatrix.essentials?.suv?.minutes).toBe(180);
+    expect(serviceDurationMatrix.deluxe?.car?.minutes).toBe(210);
     expect(serviceDurationMatrix['bam-detail']?.car?.minutes).toBe(300);
     expect(serviceDurationMatrix.interior?.truck?.minutes).toBe(150);
     expect(serviceDurationMatrix.interior?.large_suv?.minutes).toBe(180);
@@ -33,8 +34,9 @@ describe('service duration matrix', () => {
     });
     expect(serviceDurationMatrix['leather-conditioning']?.suv?.minutes).toBe(30);
     expect(serviceDurationMatrix['headlight-restoration']?.car?.minutes).toBe(45);
-    expect(serviceDurationLabel('essentials', 'car')).toBe('2 hr 40 min');
+    expect(serviceDurationLabel('essentials', 'car')).toBe('3 hr');
     expect(serviceDurationLabel('essentials', 'suv')).toBe('3 hr');
+    expect(serviceDurationLabel('deluxe')).toBe('3.5 hr');
     expect(serviceDurationLabel('interior')).toBe('2 hr–3 hr');
     expect(serviceDurationLabel('interior-deluxe')).toBe('3 hr–4 hr');
     for (const size of SIZE_CLASS_IDS) {

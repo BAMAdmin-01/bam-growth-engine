@@ -52,8 +52,8 @@ export const services: ServiceOffer[] = [
       'A complete clean inside and out. Wax on the paint, a vacuumed cabin, and no machine polish.',
     bookable: true,
     pricedOnUrable: true,
-    durationMin: 160,
-    durationLabel: 'About 2 hours 40 minutes–3 hours',
+    durationMin: 180,
+    durationLabel: '3 hr',
     audience: 'Best for well-kept vehicles that need a thorough interior and exterior refresh.',
     result:
       'The paint is hand washed and waxed, the wheels are dressed, and the cabin is vacuumed and wiped down so you can get back in without a dusty wheel.',
@@ -87,8 +87,8 @@ export const services: ServiceOffer[] = [
     bookable: true,
     pricedOnUrable: true,
     popular: true,
-    durationMin: 180,
-    durationLabel: 'About 3 hours',
+    durationMin: 210,
+    durationLabel: '3.5 hr',
     audience: 'Best for family vehicles, stains, buildup, or vehicles that need a deeper clean.',
     result:
       'Paint sealed for about six months, cloth seats and carpets shampooed, and leather exfoliated.',
@@ -125,7 +125,7 @@ export const services: ServiceOffer[] = [
     bookable: true,
     pricedOnUrable: true,
     durationMin: 300,
-    durationLabel: 'About 5 hours',
+    durationLabel: '5 hr',
     audience:
       'Our most comprehensive service for a deeply cleaned, polished, showroom-style finish, inside and out.',
     result:

@@ -2,7 +2,7 @@
 
 import { useLayoutEffect, useState } from 'react';
 import { readPricingTab, writePricingTab, type PricingTab } from '@/lib/pricing-session';
-import { highestPriceCents, lowestPriceCents, serviceDurationLabel, services } from '@bam/db/catalog';
+import { lowestPriceCents, serviceDurationLabel, services } from '@bam/db/catalog';
 import { AppLink } from '@/components/AppLink';
 import { serviceBookHref } from '@/lib/booking-href';
 import { priceCaption, type PricingChoice } from '@/lib/pricing-search';
@@ -21,26 +21,11 @@ function dollars(cents: number): string {
   return formatted.endsWith('.00') ? formatted.slice(0, -3) : formatted;
 }
 
-function startingPrice(prices: (typeof services)[number]['prices']): string {
-  const cents = lowestPriceCents(prices);
-  if (cents === null) return 'Price on request';
-  return `From ${dollars(cents)}`;
-}
-
-function priceRange(prices: (typeof services)[number]['prices']): string | null {
-  const low = lowestPriceCents(prices);
-  const high = highestPriceCents(prices);
-  if (low === null || high === null) return null;
-  if (low === high) return dollars(low);
-  return `${dollars(low)}–${dollars(high)}`;
-}
-
 function livePrice(
   prices: (typeof services)[number]['prices'],
   choice: PricingChoice | null,
 ): string {
-  if (!choice) return startingPrice(prices);
-  const cents = prices[choice.sizeId];
+  const cents = choice ? prices[choice.sizeId] : lowestPriceCents(prices);
   if (cents === null) return 'Price on request';
   return dollars(cents);
 }
@@ -134,7 +119,6 @@ export function HomeServices({
       <ul className={`${lockedGroup ? '' : compact ? 'mt-4 ' : 'mt-6 '}grid ${compact ? 'gap-3' : 'gap-4'} md:items-stretch ${compact ? 'md:gap-3' : 'md:gap-5'} ${items.length > 2 ? 'md:grid-cols-3' : 'md:grid-cols-2'}`}>
         {items.map((service) => {
           const featured = service.slug === 'deluxe';
-          const range = priceRange(service.prices);
           const expanded = open === service.slug;
           const showAll = showsEveryInclusion(service);
           const preview = keyInclusions(service);
@@ -168,8 +152,6 @@ export function HomeServices({
                   </div>
                   {caption ? (
                     <p className="mt-1 text-xs font-semibold text-ink/80">{caption}</p>
-                  ) : range ? (
-                    <p className="mt-1 text-xs font-semibold text-ink/80">{range} by vehicle size</p>
                   ) : null}
                 </>
               ) : (
@@ -185,8 +167,6 @@ export function HomeServices({
                   <p className="mt-4 text-3xl font-semibold">{livePrice(service.prices, choice)}</p>
                   {caption ? (
                     <p className="mt-1 text-sm font-semibold text-ink/80">{caption}</p>
-                  ) : range ? (
-                    <p className="mt-1 text-sm font-semibold text-ink/80">{range} by vehicle size</p>
                   ) : null}
                   <p className="mt-2 text-sm text-ink/70">
                     {serviceDurationLabel(service.slug, choice?.sizeId)}
